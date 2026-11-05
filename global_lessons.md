@@ -10859,3 +10859,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Make "read the file back and state its size and first line" part of the assistant's instructions.
     - The reviewer checks the hash or size on disk.
     - Byte-identical copies in a second folder can come from the owner. Ask before calling them a breach (the 14:46 copies on 5 Nov were the owner's).
+
+2655. **Before an edit, keep a safety copy of a big file in git (commit), not as a full copy beside it. Repeated copies in a synced folder pile up quietly: 300 copies of global_lessons.md (880 MB) built up in 14 weeks and slowed the RAG index.**
+  - **Evidence:** 5 Nov 2026, Global Lessons.
+    - 300 `global_lessons.backup-*` / `.md.bak-*` copies, about 3 MB each, dated 30 Jul to 5 Nov 2026. No hook, script or skill made them: each session copied the file before appending, and the next session followed the pattern it found.
+    - Meanwhile git went unused: last commit 25 Sep, 6,988 uncommitted lines. So the copies were the only history.
+    - Fix: commit `4bb2de3`; 299 copies moved to `D:\Backups\global_lessons-backups-2026-11-05\` (local, not synced) with a SHA-256 manifest, 299/299 verified; the "commit, don't copy" rule added to the folder's CLAUDE.md.
+  - **How to apply:**
+    - Before editing a git-tracked file, commit it. Don't copy it.
+    - If a physical copy is needed, keep one rolling copy, never one per edit.
+    - When cleaning up, move the copies outside the synced folder with a hash manifest; don't delete.
+  - Related: #2560.
