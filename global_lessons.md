@@ -10882,3 +10882,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Prefer one dispatcher hook per event over many separate hooks; each Edit fired about 9 hook processes.
     - `hook_health.py` counts only recorded runs (silent successes are not logged), so "17/17 failed" is not a failure rate.
   - Related: #2117.
+
+2657. **A Claude Code sub-agent with `memory:` set is not read-only: the memory feature silently adds Write and Edit to its tools. Leave `memory` off any agent that must stay read-only, and check the agent's effective tool list after creating it.**
+  - **Evidence:** 5 Nov 2026. Two new agents (`lessons-curator`, `ado-governance-auditor`) were written with read-only `tools:` lists plus `memory: user`. The session's agent listing then showed `Write, Edit` on both. The official sub-agents page says memory enables Read, Write and Edit automatically. `memory` was removed from both.
+  - **How to apply:**
+    - For read-only agents, list tools explicitly and do not set `memory`.
+    - After creating or editing an agent, read the tool list Claude Code reports, not the frontmatter you wrote.
+  - Related: #2654.
