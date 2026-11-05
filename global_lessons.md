@@ -10870,3 +10870,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If a physical copy is needed, keep one rolling copy, never one per edit.
     - When cleaning up, move the copies outside the synced folder with a hash manifest; don't delete.
   - Related: #2560.
+
+2656. **When many Claude Code hooks "fail" together with exit codes their scripts never produce, suspect the machine, not the hooks: out of commit memory, Windows cannot start the hook processes, and guard hooks then fail open, so the tool call runs unguarded.**
+  - **Evidence:** 5 Nov 2026, Claude Code optimization audit (`Global Lessons\claude-optimization\hook_diagnosis_2026-11-05.md`).
+    - pm-guidelines guards showed non-zero exits on every recorded run (pat_token_guard 17/17). The scripts only exit 0 or 2; the recorded codes were 45, 66, 101, 126, 127, with "The paging file is too small" and `ENOMEM uv_spawn`.
+    - 134 of 142 hook errors fell within 5 minutes of one of 60 Windows low-virtual-memory events in 30 days. Live check: 39.9 GB commit limit with 2.8 GB free, 26 `claude.exe` and 85 `node.exe` processes (each session starts its own MCP servers).
+    - Result: the secret guard did not run on 17 Write/Edit/Bash calls.
+  - **How to apply:**
+    - Before "fixing" a hook that errors, compare its exit codes with what the script can return, and check the System log for Resource-Exhaustion-Detector events.
+    - Keep the number of open sessions down. Each one costs several MCP processes.
+    - Prefer one dispatcher hook per event over many separate hooks; each Edit fired about 9 hook processes.
+    - `hook_health.py` counts only recorded runs (silent successes are not logged), so "17/17 failed" is not a failure rate.
+  - Related: #2117.
