@@ -10889,3 +10889,7 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For read-only agents, list tools explicitly and do not set `memory`.
     - After creating or editing an agent, read the tool list Claude Code reports, not the frontmatter you wrote.
   - Related: #2654.
+
+2658. **Before you design a step that posts in Teams through the Microsoft 365 connector, read its granted scopes: on 8-Nov-2026 it could read every chat but could not send a message or look up people, so a "post through the connector" step fails.**
+  - **Evidence:** 08 Nov 2026 (HUB, the Sprint 5 close). Every automation browser profile was signed out of Teams. The connector read the HUB chat (`chat_message_search`, Chat.Read, ChannelMessage.Read.All), but `search_people` returned FORBIDDEN with the granted list: Chat.Read, ChatMessage.Read, User.ReadBasic.All, Mail.Read … and no ChatMessage.Send, Chat.ReadWrite or People.Read. The scheduled triage had been changed on 5-Nov to auto-post one follow-up a day "through the connector", which cannot work as set up. The close note was prepared and left for the owner's Teams sign-in.
+  - **How to apply:** call one cheap tool that needs the scope (or read the FORBIDDEN error's scope list) before relying on the connector for a write; keep the browser method as the posting path; use the connector to read the chat when the browser is signed out. Related: #2439, #2635.
