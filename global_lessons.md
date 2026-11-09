@@ -10974,3 +10974,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before an action list, a status note or a draft quotes a count, read the board read-only (WIQL with an `az` token; the Azure DevOps MCP can return anonymous results) and write the as-of time.
     - Compare with the project session's state file and flag a gap of more than a few items (here 48 against 118).
     - In a sprint with active QA, treat any count older than an hour as stale.
+
+2672. **After adding an unattended auto-send step, prove its send route once before relying on it, and write down the permission it needs. An untested route fails at the moment it is needed.**
+  - **Evidence:** 9 Nov 2026, Archiving System. The board-check task got an AUTO-POST step on 5 Nov (owner-approved: one chat, fixed wording) that sends with the connector tool `teams_send_chat_message`. Nobody had sent with it. On 9 Nov it returned 403 "Missing scope ChatMessage.Send" (and `search_people` returned 403 "Missing scope People.Read"), so the step could not have posted for four days. The browser route was then rehearsed in the real composer without sending (paste, one mention, one link, no token left, composer cleared, chat unchanged) and drafted into the task. Claude's own edit of the task file was blocked twice as self-modification; the owner copied the proposed file in, and a byte comparison confirmed it.
+  - **How to apply:**
+    - When an auto-send step is added, send one harmless test message through its route to the owner's own notes chat (`48:notes`), and write the scope or condition it needs in the task file.
+    - For a second route, rehearse it in the composer without sending, then clear the composer. List the preconditions (pane shown and signed in, right chat, empty composer) and send nothing if one fails.
+    - If the classifier blocks the edit of the task file, put the change in a proposed file with a diff and a one-line copy command for the owner, then verify by comparing bytes. A copy can keep the source's modified time, so the time proves nothing. Do not retry through another tool.
+  - Related: #2261, #2314, #789, #2668.
