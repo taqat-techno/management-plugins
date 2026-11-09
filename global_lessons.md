@@ -11033,3 +11033,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before posting, open the chat in the browser pane (signed in, the pane shown) and read everything after your last message; read it again just before pressing Send.
     - In a digest, say "search index may lag about 35 minutes" next to any "no new messages" line, and give the last message time you did see.
   - Related: #2591, #2618, #2658.
+
+2679. **Before a note asks someone to close, move or resolve an item, read that person's own latest status post about it, even if it is older than the digest window. A board state alone hides a refused change and a blocker, and a window that starts at 13:00 misses the morning's status post.**
+  - **Evidence:** 09 Nov 2026, Maein. The Maein check note v1 (8 Nov) told Mostafa to close #44761 "because its PBI #44698 is Done" and to close #44753, #44755 and #44779. Reading the chat before posting showed Mostafa had posted the full board on Sun 08-Nov at 12:05 Doha, before the digest window began at 13:00, with a "Needs a human" list: #44698 is still Done although bug #53961 shows M-16 failed, the board refused his change to Return so #44761 is blocked, #44779 cannot close while bugs are open, and #44753 and #44755 can be Removed once a person confirms. The first v3 was rewritten around those points before it was posted at 10:16.
+  - **How to apply:**
+    - For each item an action touches, find the item owner's latest post about it (a QC or developer status post, a "needs a human" list) and start from it; do not recount what the post already says, ask for the decisions it leaves open.
+    - Read back to the date of the draft being refreshed, not only to the start of the digest window.
+    - If the post gives the action to the sender ("the PM or Basha has to move it"), ask the decision owner, or name the choice; do not commit the sender.
+    - Check every "close it" ask against what the assignee said he can and cannot do.
+  - Related: #2599, #2618, #2670, #2671.
