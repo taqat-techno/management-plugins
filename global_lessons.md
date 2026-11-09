@@ -10949,3 +10949,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If a pane tab hangs, open a new foreground tab instead of retrying the navigation.
     - Before Send, check in the composer DOM the mention count, the links and that no placeholder token is left; remove the Azure DevOps link-preview card; after Send, reload and count the copies.
   - Related: #2573, #2492, #2435, #2266, #2539.
+
+2669. **In a PowerShell double-quoted string a backtick is an escape character, so markdown code spans silently corrupt text you append: a backtick before `0` becomes a NUL byte and a backtick before a comma just disappears. Build any text that contains backticks from a single-quoted string or from a file, and count NUL bytes after the write.**
+  - **Evidence:** 9 Nov 2026, KhairGate (HUB). I appended a dated paragraph to `Projects\KhairGate (HUB)\HISTORY.md` with `[System.IO.File]::AppendAllText` from a double-quoted string that contained a code span around `02_Executive_Reporting/Teams_Message_Sprint6_QC_Accounts_2026-11-09.md`. PowerShell read the backtick plus `0` as a NUL byte and dropped the closing backtick before the comma. The tail read-back showed a gap where the file name should start, and a byte count found exactly one NUL byte. The file length equalled the length after my first append plus the new bytes, so nobody else had written; I truncated to that earlier length with `FileStream.SetLength`, re-appended from a single-quoted string, and checked NUL count 0 and the previous section intact.
+  - **How to apply:**
+    - Put the text in a file with the Write tool and append from that file, or use a single-quoted string (double any single quote inside). Never use a double-quoted string for text that holds backticks, `$` or backslashes.
+    - After any append to a synced notes file, check four things: NUL byte count is 0; new length = old length + appended bytes; the earlier content is unchanged; the tail reads back as written.
+    - To repair, locate the paragraph by a marker string, truncate just before it, re-append, and re-check. Never rewrite the whole file.
+  - Related: #1235, #1583, #1968.
