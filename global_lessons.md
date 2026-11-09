@@ -10925,3 +10925,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a page is rebuilt from its previous version, re-verify every dated future event instead of copying it forward.
     - If a wrong date was already sent, correct it in the same channel and on the page, and say so at the top of the new page version.
   - Related: #2218, #2524.
+
+2666. **Before a status note asks a named person to do something, or a register says someone "has not answered", search the chat, the Inbox and Sent Items for that item's latest word. Recurrence of #2524 and #2265.**
+  - **Evidence:** 9 Nov 2026, Archiving System. (1) The first draft of the team note asked Hatem to "tell the chat when the dev email limit is live". He had done it on 4 Nov at 11:47 Doha. It was caught only because the chat was read before sending, and the note went through three drafts. (2) The readiness page (register line R11, versions v4 to v10) and an answer to the owner said the question about the removed dev approval checks had "no answer". Hatem had replied on 22 Sep ("Agreed. No action required"), in a mail in the category "Archiving System".
+  - **How to apply:**
+    - Read the chat since the cursor before drafting the asks, not after.
+    - Search the mail category for the subject of every "no answer" line and read the newest message of the thread.
+    - Write the source and date next to each "waiting for" line, so a stale one is visible at the next refresh.
+  - Related: #2524, #2265.
