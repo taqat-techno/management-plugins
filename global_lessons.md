@@ -10966,3 +10966,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Write "replaces vN, do not post vN" in the new file's header and in the session's state file, so the next scheduled run does not offer the old one again.
     - Re-read the board just before the owner posts: in one morning Return went from 118 to 122 and open bugs from 2 to 54.
   - Related: #2411.
+
+2671. **A chat-only digest cannot state board counts: it reported 48 returned stories while the board held 118, and open bugs went from 2 to 54 within an hour. Label every chat-sourced number with its sender and time, and read the live board before an action list, status note or draft quotes a count.**
+  - **Evidence:** 9 Nov 2026, Archiving System. The morning digest read chat only, to 08:34 Doha, and listed the 48 Return stories from Yussef's Sunday 17:45 message. The Archiving session's state file already showed 118 in Return at 08:43 (Yussef 117), after QA moved 109 stories to Return and 34 to Done since Sunday 09:56 Doha. A live read at 09:41 showed 122 in Return, 270 Done and 54 open bugs: 52 bugs (#55427 to #55478) had been created in four minutes, 09:32 to 09:36, after the 09:12 status note said "open bugs 2". The digest alone would have missed the pile-up; it surfaced only because the state file and the board were read afterwards.
+  - **How to apply:**
+    - In a digest, write each count as "per <sender> <time>" and add the line "board not read", so it is never taken as the board state.
+    - Before an action list, a status note or a draft quotes a count, read the board read-only (WIQL with an `az` token; the Azure DevOps MCP can return anonymous results) and write the as-of time.
+    - Compare with the project session's state file and flag a gap of more than a few items (here 48 against 118).
+    - In a sprint with active QA, treat any count older than an hour as stale.
