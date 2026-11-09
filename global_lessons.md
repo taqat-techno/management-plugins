@@ -11042,3 +11042,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If the post gives the action to the sender ("the PM or Basha has to move it"), ask the decision owner, or name the choice; do not commit the sender.
     - Check every "close it" ask against what the assignee said he can and cannot do.
   - Related: #2599, #2618, #2670, #2671.
+
+2680. **When a stakeholder quotes your question and answers it under the quote, that is the answer: record it and settle the item. A wiki page that still carries old wording is a stale page to note, not a reason to ask again; first read the related summary pages. Track pending topics cumulatively across checks, so a settled point is never raised a second time.**
+  - **Evidence:** 9 Nov 2026, Apiary and Honey.
+    - Basha's 09:49 Doha message quoted both of the PM's questions and answered each one: "Eslam" for the handover, and "All 13 questions answered in the wiki".
+    - The PM took the first answer but treated the second as a mismatch, because pages 626 and 620 still said "unanswered". Page 2171 v6 called it a mismatch, and a 10:19 reply asked Basha again where the answers were.
+    - The owner: "salah is already list your request before … close the gap". The Session Summary (page 614) did cover Q1/Q2 (SQ5) and S1 (SQ11).
+    - Fixes: page 2171 v7 (Requirements 🟢, the action marked done) and a short correction reply. The scheduled check's state now has a `settled` list, and its prompt is cumulative: one pending list carried across runs, settled items never re-asked.
+  - **How to apply:**
+    - read the answer under each quoted question in a reply;
+    - when a page disagrees with a stakeholder's answer, check the summary or SOP pages, record the stale page in the notes, and do not take it back to the stakeholder;
+    - keep one cumulative pending list with open-since dates, and move answered items to settled.
+  - Corrects the "ask where it is" step of #2673. Related: #2623.
