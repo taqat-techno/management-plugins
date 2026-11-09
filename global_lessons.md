@@ -11017,3 +11017,7 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - use the browser for posting only;
     - after posting, read the new message by id through Graph rather than reloading Teams.
   - Related: #2624.
+
+2676. **For a Teams mention you need the person's Entra (AAD) object id. Azure DevOps gives it as `originId` on the graph users API, not in the identity's `subjectDescriptor`. Decoding the descriptor gives a different GUID, and a mention built from it does not resolve.**
+  - **Evidence:** 09 Nov 2026 (HUB daily stand-up card). Decoding Mostafa Ahmed's `subjectDescriptor` (`aad.MmE5…`) gave 2a9b995c-…, but his Teams message `from.id` is 2a69cad7-7c49-4336-aa6d-37fa24a4e3e5. `vssps …/_apis/graph/users?subjectTypes=aad` returned `originId` 2a69cad7-… for mahmed@pearlpixels.com, matching Teams; the same held for Salah, Hatem, Abdelrahman, Al Sum and the owner. The card's `msteams.entities` use `originId`.
+  - **How to apply:** map people to Teams ids through the graph users list (match by mail address; some people have two accounts, so pick the one the chat uses). Check one id against a known Teams message `from.id` before relying on it.
