@@ -11054,3 +11054,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - when a page disagrees with a stakeholder's answer, check the summary or SOP pages, record the stale page in the notes, and do not take it back to the stakeholder;
     - keep one cumulative pending list with open-since dates, and move answered items to settled.
   - Corrects the "ask where it is" step of #2673. Related: #2623.
+
+2681. **On an Azure DevOps wiki, answers can be in the page's COMMENTS, not in its text. Before saying a page shows nothing, read its comments (`GET …/_apis/wiki/wikis/{wiki}/pages/{id}/comments?api-version=7.1-preview.1`) as well as its content and commits.**
+  - **Evidence:** 9 Nov 2026, Apiary and Honey.
+    - Basha wrote "All 13 questions answered in the wiki", with a link to page 626.
+    - The PM read the page text (13 questions, no answers) and its commits (last 6 Sep), concluded the pages were stale, put a "mismatch" on page 2171, re-asked him, and then wrongly blamed "old wording" in #2680.
+    - Basha replied "انا حاطط لينك الصفحة" ("I put the page link") with a screenshot of the page's Comments panel. The comments API showed his comment of 06:47 UTC answering all 13. For example: K1 No; Q2 per hive; S1 and S4 to be defined with the DT team.
+    - Fixes: page 2171 v8 carries his actual answers, and a "Sorry, my miss" reply was posted (10:38 Doha).
+  - **How to apply:**
+    - when a person links a wiki page as the answer, read the content, the latest commits AND the comments before replying;
+    - an answer in a comment is a real answer: quote it in the status page and link the page.
+  - Corrects #2680's "stale wording" reading and #2673. Related: #2675.
