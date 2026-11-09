@@ -11005,3 +11005,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - after "sent", check Sent Items for the meeting request, and that no inspector window is still open;
     - re-read the chat before announcing the meeting: here the organiser had asked someone else to call the same meeting, so the note became a reply saying no second invite was needed.
   - Related: #2623.
+
+2675. **Read a known Teams chat through the Graph connector (`read_resource` on `teams:///chats/<chatId>/messages`), not through cross-chat search or the browser. Post through the browser composer only when the connector lacks send consent, and read the post back through Graph.**
+  - **Evidence:** 9 Nov 2026, Apiary and Honey.
+    - `chat_message_search` with `afterDateTime` returned messages from other chats but missed Basha's 06:49 UTC Apiary reply.
+    - `read_resource` on the Apiary chat listed it at once, and reading the message by id gave the full body and mentions.
+    - The browser pane kept hitting the Teams launcher and Microsoft sign-in pages, and one navigation timed out after 300 s; `preview_start` with the chat URL reopened it.
+    - The reply was typed in the browser (quote-reply, mentions picked by email, links pasted, then Right once), then read back by message id through Graph: mentions, links and bold all confirmed.
+  - **How to apply:**
+    - keep the chat id in the project notes; read with `read_resource` and filter by time yourself;
+    - use the browser for posting only;
+    - after posting, read the new message by id through Graph rather than reloading Teams.
+  - Related: #2624.
