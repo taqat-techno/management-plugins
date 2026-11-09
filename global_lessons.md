@@ -11082,3 +11082,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Treat a saved headcount (group size, editor list) as a hypothesis; read the live group first.
     - Name loop variables and header variables differently, and run the script on one project before the full sweep.
   - Related: #1744 (canonical descriptors), #1601 (case-insensitive variables), #1396-#1402 (ACL measurement).
+
+2683. **A team-facing status card must mention each person once, in one grouped line with their count, and name people in bold in the rows. Every work-item id on it must be a link, every point must carry its ids, and every waiting item must name who acts. A first version that @mentions on every row and lists titles without links reads as noise and cannot be acted on.**
+  - **Evidence:** 09 Nov 2026 (HUB daily stand-up card, first post 09:51 Cairo). The owner asked for six changes:
+    - the mentions grouped;
+    - bold names in the chat section;
+    - Progress with counts and bars;
+    - Waiting with the responsible person;
+    - every DevOps id a link;
+    - ids on chat points and QA rows.
+
+    Format v2 has one "👥 For action today:" line (Hatem 12 · Abdelrahman 7 · Al Sum 5 · Salah 3), bold names elsewhere, a `linkify()` pass over all text, 10-cell bars per state, and the responsible person in Waiting (PR reviewers and authors; QC Mostafa for the QC queue; Hatem for the DEV deployment). The self-test asserts no `<at>` outside the grouped line and no unlinked `#id`.
+  - **How to apply:** design team cards with one mention line, links for every id, and an owner for every action from the first version. Check a dry run for mentions outside the grouped line and for unlinked ids before posting.
