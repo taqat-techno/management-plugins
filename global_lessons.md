@@ -10957,3 +10957,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After any append to a synced notes file, check four things: NUL byte count is 0; new length = old length + appended bytes; the earlier content is unchanged; the tail reads back as written.
     - To repair, locate the paragraph by a marker string, truncate just before it, re-append, and re-check. Never rewrite the whole file.
   - Related: #1235, #1583, #1968.
+
+2670. **Before offering or writing a Teams draft, read what the project's own session has already sent and what the owner has decided since the older draft was written; draft only the difference, and mark the older draft as replaced.**
+  - **Evidence:** 9 Nov 2026, Archiving System and Electronic Services. (a) I offered "an Archiving draft on the Return pile-up" and the owner said yes. The Archiving session had already posted that topic at 09:12 Doha (`Board Checks\Teams_Status_Archiving_2026-11-09_v3.md`, marked SENT) and a follow-up at 09:32. I found it only after the yes, when I read the folder; the real new fact was 52 bugs created at 09:32 to 09:36, so the draft was rebuilt around that. (b) The Electronic Services check left `Teams_Check-Note_Electronic-Services_v3.md` waiting for the owner's `yes`. It gave the board-state step to Mostafa, but the owner's own decision of Sun 08-Nov 15:58 had given it to Abdelrahman, and it said the security plan had no reply although Abdelrahman had shared it at 16:47. Posting v3 would have given one step two owners. v4 replaced it, and the session's state file now says not to offer v3.
+  - **How to apply:**
+    - Before saying "I can draft X", list the project's draft folder (`Teams_*` files, newest first) and read the header of the latest one; if it says SENT and covers the topic, offer only what is new.
+    - Read the owner's own posts in the chat since the old draft was written; a decision there overrides the old draft's assignments.
+    - Write "replaces vN, do not post vN" in the new file's header and in the session's state file, so the next scheduled run does not offer the old one again.
+    - Re-read the board just before the owner posts: in one morning Return went from 118 to 122 and open bugs from 2 to 54.
+  - Related: #2411.
