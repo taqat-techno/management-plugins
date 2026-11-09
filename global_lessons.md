@@ -11098,3 +11098,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
 2684. **A Workflows (Flow bot) card in a Teams GROUP chat can be edited in place with the Teams connector's `UpdateCardInConversation`: Flow bot, location Group chat, the chat's thread id as `body/recipient`, the posted message id as `body/messageId`, and the new card. The same action does not work for the private "Chat with Flow bot": an email recipient gives "Invalid ThreadId" and the thread id gives "GraphUserDetailNotFound". So the edit cannot be rehearsed in the owner's private chat.**
   - **Evidence:** 09 Nov 2026 (HUB daily stand-up). A `testOnly` update of a card in the owner's Flow-bot chat failed both ways. The HUB chat update of message 1794210667425 then succeeded (flow run Succeeded 08:23 UTC; `lastEditedDateTime` 08:23:29Z; same id, new content, mentions resolved).
   - **How to apply:** to edit a posted card, keep its message id (the post action's output `body.id`, or the chat's message id) and use the group-chat form. A failed update leaves the old card unchanged, which makes trying it on the real card safe. Do not count on rehearsing in the private Flow-bot chat.
+
+## Team status cards: group by person inside each section; the daily card is the stand-up
+
+2685. **"Group the mentions" on a team status card meant one heading per person INSIDE each section (the mention, with a count), with that person's points numbered under it and the name never written again. One combined mention line under the title was the wrong reading and cost a second edit of the posted card. When the owner names a layout with an ambiguous word ("group", "split", "under"), show a three-line mock of each reading before building. A daily automated stand-up card IS the stand-up: never print "No meeting today" on it. The calendar meeting is listed in addition, never instead.**
+  - **Evidence:** 09 Nov 2026 (HUB daily stand-up card, message 1794210667425).
+    - Format v2 put one "👥 For action today" line under the title (4 mentions), with bold names on every row.
+    - The owner asked again for "🔴 Blockers (11) → Hatem Abdelaziz Mohamed → 1- #24176 … 2- #24193 … without writing the names again", the same in QA readiness.
+    - He also corrected "📅 Today: No HUB meeting today": the workflow card is the daily stand-up, and the Outlook calendar meeting (Thu 12-Nov 11:00 Cairo) comes in addition.
+    - Format v3 (`Card.group()`) was edited into the same message at 10:50 Cairo (flow run Succeeded; read back with the 4 mentions resolved on the 👤 headings).
+    - Self-test check 21 now fails on any `<at>` off a 👤 heading, any row repeating its heading's name, or a missing "Daily stand-up" line.
+  - **How to apply:**
+    - For a team card, group by person within each section from the first version.
+    - Build the Today/meetings section around the card being the daily ritual itself.
+    - Before coding a layout change, put the reading back to the owner as a tiny mock when the word could mean two layouts.
+    - When a Python heredoc writes a regex backreference into a file, `'\\1'` in a non-raw string becomes chr(1): read the written line back (`cat -A`) before trusting it.
