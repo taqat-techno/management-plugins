@@ -10933,3 +10933,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Search the mail category for the subject of every "no answer" line and read the newest message of the thread.
     - Write the source and date next to each "waiting for" line, so a stale one is visible at the next refresh.
   - Related: #2524, #2265.
+
+2667. **A board check that reads only counts misses environment events. Read the deployment, migration and seed records of the test window and name who ran them.**
+  - **Evidence:** 9 Nov 2026, Archiving System. QA returned about 110 stories and set 34 `Done` in one weekend (the board check of Sunday reported only the counts). The environment records, read the next day, showed 4 deployments and 4 database migrations on Sunday, and a manual run (build 20261108.2, started by the developer) with the seed switched on: the QA fixtures were reloaded on DEV at 15:43 Doha, in the middle of QA's pass. Whether that caused any of the returns is not proven.
+  - **How to apply:**
+    - Add to every board check the environment deployment records since the last check: stage, time, run, who asked, and any run with a seed or reset switch on.
+    - Report such an event as a fact and ask QA whether test data was reset. Do not state it as the cause of the returns.
+    - Ask the team to announce a reseed or a migration in the chat before it runs during a QA pass.
+  - Related: none.
