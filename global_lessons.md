@@ -10993,3 +10993,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - write it as "reported done on <date>; the page still shows <X>";
     - the answers are team-owned content: ask for them rather than drafting them.
   - Related: #2629.
+
+2674. **For a meeting the owner asks to "create and invite": resolve each attendee by email address (the address book's first match can be the wrong person), check free/busy, save the meeting unsent and open it on the owner's screen to add the Teams link and send. When the owner says "sent", check Sent Items before recording it.**
+  - **Evidence:** 5 Nov 2026, Apiary and Honey DT review meeting.
+    - "Waleed" resolved first to Waleed Hamad (General Services Specialist). A search of the mailbox for every Waleed/Walid found the right person, and the owner confirmed: Walid Ahmed Saadeldin Abdelmeguid.
+    - Outlook COM `GetFreeBusy` showed all 7 attendees free at the chosen slot. Note: it starts at local midnight, and the machine runs on Egypt time, one hour behind Doha.
+    - Outlook automation cannot add a Teams link. The meeting was saved unsent and opened with `Display()`; the owner clicked Teams Meeting.
+    - At "sent, check", the window was still open: Sent was off, attendee response status 0, nothing in Sent Items. The real send came a minute later, and Sent Items then held one `IPM.Schedule.Meeting.Request`.
+  - **How to apply:**
+    - search sent and received mail for name variants before inviting anyone;
+    - after "sent", check Sent Items for the meeting request, and that no inspector window is still open;
+    - re-read the chat before announcing the meeting: here the organiser had asked someone else to call the same meeting, so the note became a reply saying no second invite was needed.
+  - Related: #2623.
