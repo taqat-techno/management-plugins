@@ -11025,3 +11025,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
 2677. **A bulk read of hundreds of REST calls must use its own short per-call timeout with retries. A shared helper's long timeout (120 s) lets a few hanging calls stall the whole job, and a scheduled job then misses its slot.**
   - **Evidence:** 09 Nov 2026 (HUB daily stand-up). Reading the Business Owner's plan-day comment on 457 stories through the toolkit helper (`urlopen(timeout=120)`, no retry) ran more than 13 minutes, against a single call's 2.5 s. One call had already failed with WinError 10060. With its own `timeout=20` and 3 tries, the same read took 214 s, and the result is cached for the day.
   - **How to apply:** for loops of more than ~50 calls, give the loop its own request function (short timeout, a few tries with backoff, a bounded thread pool) and cache what changes rarely. Never let a scheduled job depend on a call without a timeout. Related: #2662.
+
+2678. **The Teams connector's `chat_message_search` lags: on 9 Nov 2026 it left out messages about 35 minutes old, so a search that shows nothing recent does not prove there are no replies. Read the chat itself in the signed-in browser pane before you post or write "no reply".**
+  - **Evidence:** 09 Nov 2026, Electronic Services, Archiving, Maein and HUB. At 09:50 Doha a search for everything after 08:30 returned six messages across all chats and omitted the owner's own 09:32 follow-up in the Archiving chat. Reading the chats in the pane at 10:02 to 10:16 showed what the search could not: Salah's reply to that follow-up at 10:02 (the production date waits for Emad, who starts today) and his answer at 10:16 to the Maein note (the client memo is a full revamp of the profile file). Both changed what the next message should say.
+  - **How to apply:**
+    - Use the connector search for sweeps and for reading history; do not use it to conclude that nobody has answered in the last hour.
+    - Before posting, open the chat in the browser pane (signed in, the pane shown) and read everything after your last message; read it again just before pressing Send.
+    - In a digest, say "search index may lag about 35 minutes" next to any "no new messages" line, and give the last message time you did see.
+  - Related: #2591, #2618, #2658.
