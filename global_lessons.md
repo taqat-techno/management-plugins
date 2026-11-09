@@ -10982,3 +10982,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a second route, rehearse it in the composer without sending, then clear the composer. List the preconditions (pane shown and signed in, right chat, empty composer) and send nothing if one fails.
     - If the classifier blocks the edit of the task file, put the change in a proposed file with a diff and a one-line copy command for the owner, then verify by comparing bytes. A copy can keep the source's modified time, so the time proves nothing. Do not retry through another tool.
   - Related: #2261, #2314, #789, #2668.
+
+2673. **When a stakeholder says work is "done in the wiki", read the cited pages live (content and commit history) before reporting it. If they do not show it, record the claim next to the evidence, and ask where it is; do not mark the item closed and do not write the content yourself.**
+  - **Evidence:** 9 Nov 2026, Apiary and Honey.
+    - Basha replied in the chat: "All 13 questions answered in the wiki", linking page 626 (*Still Open*).
+    - Read live: page 626 still listed all 13 questions; page 620 (*Questions and Answers*) said "*Not answered yet.*" for each; the Home counter still read 140 of 153. The last commit on 626 was 6 Sep, and no wiki page except the status pages had changed since 1 Nov.
+    - Status page 2171 v6 recorded both facts. A quoted reply asked Basha where the answers are, or to add them to pages 626 and 620 before the review meeting.
+  - **How to apply:**
+    - for any "already done/answered/updated" claim, read the target page and its latest commits;
+    - write it as "reported done on <date>; the page still shows <X>";
+    - the answers are team-owned content: ask for them rather than drafting them.
+  - Related: #2629.
