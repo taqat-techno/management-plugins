@@ -10941,3 +10941,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Report such an event as a fact and ask QA whether test data was reset. Do not state it as the cause of the returns.
     - Ask the team to announce a reseed or a migration in the chat before it runs during a QA pass.
   - Related: none.
+
+2668. **Teams on this machine: the connector reads but cannot send (no `ChatMessage.Send`, no `People.Read`). Send through the browser, accept a highlighted mention with Tab, and prove delivery with a full reload. Recurrence of #2573, #2492 and #2435.**
+  - **Evidence:** 9 Nov 2026, Archiving System. `teams_send_chat_message` returned 403 "Missing scope ChatMessage.Send"; `search_people` returned 403 "Missing scope People.Read". The first browser tab stayed on a login page and its navigation timed out; a new foreground tab (`tabs_create`) loaded Teams signed in. In the composer, retyping the last letter did not open the picker reliably and a click on the option missed. What worked every time in the second message (4 of 4) and for the last three mentions of the first: select the placeholder by script, type `@` alone, wait 1.5 s, type the first two or three letters, wait, check the highlighted `role=option`, press Tab. Enter was never pressed. A reload then showed one copy, the right mentions and the links.
+  - **How to apply:**
+    - Get mention ids from Graph with the Azure CLI token (`users/<mail>`), because people search is blocked.
+    - If a pane tab hangs, open a new foreground tab instead of retrying the navigation.
+    - Before Send, check in the composer DOM the mention count, the links and that no placeholder token is left; remove the Azure DevOps link-preview card; after Send, reload and count the copies.
+  - Related: #2573, #2492, #2435, #2266, #2539.
