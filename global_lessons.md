@@ -11065,3 +11065,20 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - when a person links a wiki page as the answer, read the content, the latest commits AND the comments before replying;
     - an answer in a comment is a real answer: quote it in the status page and link the page.
   - Corrects #2680's "stale wording" reading and #2673. Related: #2675.
+
+2682. **Before trusting an offline "who can do X" model, check it against the server's own per-person masks and against the documented editors BY NAME; a label such as LOCKED hides the exceptions.**
+  - **Evidence:** 9 Nov 2026, DevOps, wiki comment-access sweep over all 33 projects (21 wikis; `Wiki Comment Access Audit 2026-11-09\`). The model unioned group masks per person (project + wiki ACLs; the collection `repoV2` ACL was 403). Three independent checks made it trustworthy:
+    - the caller's strict self-form check agreed on 21 of 21 wikis;
+    - for every named user ACE on a wiki, the server's own `extendedInfo` effective mask agreed with the model, 0 mismatches. That mask already includes group-derived allow and deny: Semir Worku's effective allow 491314 equals the collection-admin mask 491382 minus his own Deny 68;
+    - the exact editor sets in the change records reproduced (HUB: Mahmoud and Ahmed Lakosha; Pearl Pixels: those two plus Semir Worku).
+  - My first known-lock test demanded the label LOCKED and failed for HUB and Pearl Pixels, which are locked with named exceptions (label PARTIAL). The fix was to compare names, not to change the measurement, and the report says so.
+  - The saved note said the collection-admin group had 8 members; the live group has 2 direct members (Semir Worku plus the service-accounts group), and the model matched the live group, not the note.
+  - "13 projects have no wiki" rested on an empty list, so it was checked twice: the hidden-repo listing was first proven on a positive control (it shows `Afriqat.wiki`), then the organization-wide wiki list (21 wikis in 20 projects) matched the per-project result.
+  - Two earlier lessons recurred in the same run and were caught by the run itself: the identity lookup returned the collection groups under different descriptors than the ACL keys (#1744; fixed by keying people on the identity `id` with a single-lookup fallback), and the loop variable `$h` overwrote the headers hashtable `$H` (#1601; it failed loudly: "Cannot bind parameter 'Headers'").
+  - **How to apply:**
+    - For any permission sweep, compare the model with the server's per-ACE effective mask for every named user and fail the run (exit 1) on any mismatch; add the caller's strict self-form as a second control.
+    - Assert known cases as exact sets of names taken from the records. Never assert only a label, and never loosen a test after a failure without saying what changed and why the measurement is untouched.
+    - Before relying on an "absent" or "none" result, run the same check on a case known to be present, and confirm it with a second source.
+    - Treat a saved headcount (group size, editor list) as a hypothesis; read the live group first.
+    - Name loop variables and header variables differently, and run the script on one project before the full sweep.
+  - Related: #1744 (canonical descriptors), #1601 (case-insensitive variables), #1396-#1402 (ACL measurement).
