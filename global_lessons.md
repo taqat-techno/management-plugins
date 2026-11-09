@@ -11113,3 +11113,17 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Build the Today/meetings section around the card being the daily ritual itself.
     - Before coding a layout change, put the reading back to the owner as a tiny mock when the word could mean two layouts.
     - When a Python heredoc writes a regex backreference into a file, `'\\1'` in a non-raw string becomes chr(1): read the written line back (`cat -A`) before trusting it.
+
+2686. **To lock a resource for "everyone except role X", measure the overlap between X and the group you would deny first: a Deny on the broad group blocks the overlap too. Strip the bit from the group instead, write every other holder's effective rights explicitly, turn inheritance off, and prove by a per-person diff that only that bit changed.**
+  - **Evidence:** 9 Nov 2026, DevOps, 14 project wikis locked so team members cannot comment or edit while Project Administrators keep access (`Wiki Team Lock 14 Projects 2026-11-09\`).
+    - The overlap was large: Mahmoud was in the team in 8 of the 14 wikis, Mariem in 3, and Semir, Hatem, Walid, Muram and Syed Taher in others. In Afriqat and Water for Mosques the only project administrator was also a team member, so a plain Deny on Contributors would have locked out everyone, including the administrator.
+    - Method (the Pearl Pixels lock of 5 Oct): per wiki, the team groups lose Contribute (82038 to 82034), every other holder's current effective allow is written explicitly, and inheritance goes off in the same POST as the full ACE dictionary. A sandbox proof, a pilot on one wiki, a rollback script and a baseline snapshot with SHA-256 came first.
+    - The server answers per person even for someone with no personal entry: the ACL call with `descriptors=` returned a synthesized entry (own 0/0, effective 82038) for a Contributors-only member. That made it possible to measure every person before and after.
+    - Gate on every wiki: no one's effective mask differs except Contribute for people outside the exempt set; effective deny unchanged; ACE set unchanged; nobody loses Read; the caller keeps Manage-permissions so the change can be undone. 14 of 14 passed. 88 people-slots (34 people) lost edit; no one gained it; the 7 other wikis were identical.
+    - Two of my own figures were wrong and were caught by measuring: the plan listed Ahmed Lakosha as an editor on KhairGate (BMS), where he had never had access ("keep" preserves, it never grants), and I quoted "about 125 people" blocked, which was the total team size before exceptions; the measured number is 88.
+  - **How to apply:**
+    - Before choosing Deny, list who is in both the exempt role and the group; if the overlap is not empty, use the strip-the-bit method.
+    - Define two sets: exempt people (the lock must not change them) and expected editors (exempt people who can edit today). Verify against the second, protect with the first.
+    - Quote the size of an impact only from a measured baseline, never from a headcount.
+    - Pilot on one resource, verify with the model and with an independent measurement, then batch with automatic rollback of the first failure.
+  - Related: #2682 (validate a permission model by name), #1744 (canonical descriptors), #1396-#1402 (ACL measurement).
