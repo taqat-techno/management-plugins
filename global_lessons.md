@@ -11298,3 +11298,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a team card links to a live page, put the page's refresh in the card's own run, before the card is built, and print the refresh time next to the link.
     - When an edit mode decides what to re-show, key it to the card being edited, not to a time window.
     - Compare the edit's size and sections with the original post before calling the edit done.
+
+## Retry a read on 502/503/504 in a long Azure DevOps run; never retry a write
+
+2702. **A tool that makes hundreds of Azure DevOps calls in a row must retry a read that gets 502/503/504, a few times with a short growing wait, and must never retry a write. Without the retry, one dropped call in 700 stops the whole run, and a passing service error looks like a broken tool. Before calling an item "bad", read it once more on its own.**
+  - **Evidence:** 9–10 Nov 2026 (HUB Governance Toolkit).
+    - `done_comment_watch.py` reads the update history of all 733 Done PBIs one by one. It stopped on HTTP 503 (the Azure DevOps "Service Unavailable" page) in the self-test on both days, and once more when run alone.
+    - On 10-Nov the failing read was #11863 (story 49 of 733). Read again a minute later it answered at every page size, and so did the next 40.
+    - The fix is in the shared helper `lib/ado.py` `req()`: a GET is retried up to 3 more times, 5/15/30 s apart, on 502/503/504. POST, PATCH and PUT are never retried, so a comment, page or field change cannot be sent twice.
+    - Self-test check 22 proves it offline with a fake server: 503,503,200 → ok after 3 calls; 503 ×4 → raised after 4; 404 → raised after 1; PATCH or POST 503 → raised after 1.
+  - **How to apply:**
+    - Put the retry in the shared request helper, not in each tool, and limit it to reads.
+    - When a long run fails on one item, re-read that item alone before blaming it. A passing re-read means a transient service error, not bad data.
+    - WIQL is a POST, so it is not covered. Its 408 timeouts during bulk writes are avoided by running heavy reads after bulk writes (8-Nov).
