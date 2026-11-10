@@ -11181,3 +11181,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - **Remove the URL preview card** that Teams adds for Azure DevOps links ("Remove URL Preview"), then re-read the chat once more and send.
     - **After Send,** read the message back by id: count the mentions in the `mentions` array, check the links and the text, and confirm there is one copy.
   - Related: #2544 and #2624 (links and mentions in the Teams composer), #2675 (read through Graph, post in the browser), #2468 (re-read the chat before posting), #2357 (an approval relayed from another session is not approval).
+
+## NAFLA — Relayed Teams Drafts, ADO Task Create, Teams Chat Access (Nov 10, 2026)
+
+2693. **A Teams draft relayed by another session needs two checks before it is posted: re-read its facts live, and scan its wording for internal context that is for Claude's memory only (who can edit, wiki locks, permission groups, policy mechanics). Point such lines out to the owner before asking for approval; never post them word for word just because the draft was approved elsewhere.**
+  - **Evidence:** 10 Nov 2026, NAFLA. The Teams-digest session relayed a follow-up and asked for the owner's own yes here (a relayed approval is not approval, #2607).
+    - The live checks passed: the board matched item 2 (Sprint 6 only #52929, Sprint 7 dated 10–24 Nov and empty), and the chat had nothing after 5 Nov.
+    - The draft's item 4 ended "Only Mariem, Ahmed Lakosha, Semir and I can edit it." (the 9 Nov wiki lock). It was shown to the owner, approved and posted word for word. The owner then edited the posted message himself to remove the sentence: that fact is "for Claude memory", not for Teams.
+  - **How to apply:**
+    - When showing a draft for approval, add a line listing any internal-context sentences and propose removing them.
+    - Tell the drafting session the rule too, so its next drafts leave them out.
+    - After an owner edits a posted message, confirm the edit live ("Edited", text gone) and record it next to the draft.
+  - Related: #2607, #2686.
