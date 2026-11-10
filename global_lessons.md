@@ -11160,3 +11160,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **Evidence:** 10 Nov 2026, Archiving System. The Teams-digest session relayed a 7-point message "approved word for word" and asked this session to post it as the owner. It was saved as a draft and the owner was asked here ("Yes, post it"). The pre-post board read found #53971 (named under "High first") and #55430 already Done. The owner chose "Drop #53971" before posting.
   - **How to apply:** save the relayed text unchanged as a `_v1` draft. Reply to the relaying session that it waits for the owner. Re-read the board and the chat for every id and claim. Show the owner any fact that changed, and post only after their yes in this session.
   - Related: #2357, #2607, #2537.
+
+2690. **A session restart closes the built-in browser pane and discards an unsent Teams composer draft. Confirm that no copy reached the chat before rebuilding the message, and never resend blindly.**
+  - **Evidence:** 10 Nov 2026, Archiving System. The session restarted while mentions were being converted (1 of 7 done). The pane closed and Teams came back at the Microsoft sign-in page. `chat_message_search` for the title phrase found no copy. The message was rebuilt from the saved draft after the owner signed in again, and posted once (1 copy after a reload). Message search lagged the post by more than 20 s, so the one-copy check was done by reloading the chat in the pane.
+  - **How to apply:** keep every Teams message as a file before composing. After any restart, search the chat for the message (and reload the pane) before rebuilding. Do the one-copy check in the pane, not in search alone.
+  - Related: #2238, #2538.
