@@ -11155,3 +11155,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - State a recurring task's time in the machine's local zone (the zone the cron uses), with other zones in brackets.
     - "Was it sent?" is answered from Sent Items. The project folder holds only the copies the owner saves.
   - Related: #2343 (KhairStore sign-off), #2559 (Teams delivery only on "Sent"), #2093.
+
+2689. **A message relayed from another session as "the owner approved it" is a draft until the owner says yes in the posting session; re-check every quoted fact just before posting.**
+  - **Evidence:** 10 Nov 2026, Archiving System. The Teams-digest session relayed a 7-point message "approved word for word" and asked this session to post it as the owner. It was saved as a draft and the owner was asked here ("Yes, post it"). The pre-post board read found #53971 (named under "High first") and #55430 already Done. The owner chose "Drop #53971" before posting.
+  - **How to apply:** save the relayed text unchanged as a `_v1` draft. Reply to the relaying session that it waits for the owner. Re-read the board and the chat for every id and claim. Show the owner any fact that changed, and post only after their yes in this session.
+  - Related: #2357, #2607, #2537.
