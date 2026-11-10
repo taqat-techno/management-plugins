@@ -11132,3 +11132,26 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **Evidence:** 04 Nov 2026, Archiving System. The owner asked when to open the "Can't Re-Open Done PBI" rule so Mostafa's 18 PBIs could move Done → Ready For QC. `board_check_state.json` already held a `reopen_2026_11_04` record: rule window 11:15–11:28 Doha, the 18 moves at 11:18, a comment on each, the team note sent 11:43. The board confirmed all of it (18/18 Ready For QC, 18/18 comments, rule enabled). Planning a new window would have repeated finished work on a rule shared by 29 projects.
   - **How to apply:** for any action request, grep the project's state files and `HISTORY.md` for the item ids, and list today's scheduled-task runs and linked sessions. Then report what is already done, verified live, before proposing anything new.
   - Related: #2093, #2541.
+
+2688. **When the owner changes the format of a recurring post in a one-off send, update the recurring job the same day. Its format often lives in more than one place: the task prompt and the script that writes the draft. A recurring task's clock is the machine's local zone, so record its time in that zone.**
+  - **Evidence:** 9–10 Nov 2026, KhairStore weekly readiness report (task `khairstore-readiness-weekly`, `Readiness Report\khairstore_readiness.py`).
+    - **The drift:**
+      - On 9 Nov the owner approved posting the 4 Nov draft with a new sign-off, "— Mahmoud ElShahed, IT Projects Manager". Only that one message changed.
+      - On 10 Nov, hours before the next scheduled run, the task prompt still said "— Mahmoud Elshahed, IT PM".
+      - The task still told the run to @mention Semir Worku, who the 4 Nov run had found is not a member of the chat.
+    - **The second copy:**
+      - The sign-off was also hard-coded in the script's Teams draft (`L += ['', '— Mahmoud Elshahed, IT PM']`), and the run posts that draft as written.
+      - Fixing only the prompt would have left the old sign-off in the post.
+    - **The fix:**
+      - I updated both copies before the run, with a backup of the prompt outside OneDrive, and the secret gate was CLEAN.
+      - The memory, the standing rule in the notes file, and the sign-off memory were updated in the same turn.
+    - **The time change:**
+      - The owner then moved the run from "Tue 4 PM Doha" to "Tue 1 PM Egypt" in the app (cron `0 13 * * 2`).
+      - The cron runs on the machine's Egypt clock: `0 15` was 4 PM Doha only while Egypt is UTC+2. Writing the time in the machine's zone, and giving the other zone in brackets, keeps it right across Egypt's summer-time switch.
+    - Also this session: "the email was sent, check the folder" was answered from Outlook Sent Items (sent 1 Nov 14:09:39), not from the project's `Email\` folder, which held no copy.
+  - **How to apply:**
+    - When an owner-approved one-off post changes wording, a sign-off, mentions or the channel, grep for the old string in the task prompt and in every script or template the task runs. Update all of them before the next run, and record the change in memory.
+    - Before a scheduled post, check the people it mentions against the chat's member list. Name non-members in plain text in the task prompt itself, not only in the run log.
+    - State a recurring task's time in the machine's local zone (the zone the cron uses), with other zones in brackets.
+    - "Was it sent?" is answered from Sent Items. The project folder holds only the copies the owner saves.
+  - Related: #2343 (KhairStore sign-off), #2559 (Teams delivery only on "Sent"), #2093.
