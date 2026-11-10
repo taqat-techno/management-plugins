@@ -11214,3 +11214,17 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Read back the composer (paragraphs, distinct mention ids, no plain "@") before sending, and confirm "Sent" and one copy after.
     - Keep each project's chat id in its notes; use it when the name search fails.
   - Related: #2447.
+
+2696. **When another session relays an owner-approved Teams post and this session cannot send, save the exact text as a draft and ask the owner to sign in to the browser pane. Before posting, re-read the chat back to the last message the text cites. Recurrence of #2668 and #2140.**
+  - **Evidence:** 10 Nov 2026, Maein. The Teams-digest session relayed a 7-point message that Mahmoud had approved word for word, to be posted in *MAEIN - Internal Channel*.
+    - The browser pane looped on "Trying to sign you in".
+    - The M365 connector holds read scopes only (no `ChatMessage.Send`, no `People.Read`). Its `teams_send_chat_message` would also append the mentions at the end of the body, not on the first line.
+    - The text went into a draft file in the project folder, unchanged. The owner was asked to sign in to the pane; once he did, the post went out with the 4 mentions on the first line.
+    - Before posting, the chat was read back to the cited "Monday 13:56" message: nothing newer, so the text was still current.
+    - Read back after a reload: 4 mentions, 9 bold parts, 7 points.
+    - In the narrow pane the mention picker did not open on typed text. It opened after a Backspace and retyping the last letter, then Enter picked the `aria-selected` person.
+  - **How to apply:**
+    - Never reword or reflow an approved relay to fit a tool; a draft file plus "sign in and I will post" keeps the owner's wording.
+    - Re-read the chat up to the message the draft cites before sending, and stop if anything newer changes a point.
+    - Report back to the relaying session both times: not posted, then posted (with the link).
+  - Related: #2668, #2140, #2679.
