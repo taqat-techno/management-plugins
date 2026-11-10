@@ -11326,3 +11326,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do not hide a replied row (a reply is not always an answer), but write "replied <date>" on the line.
     - Say "no board item linked", not "no item yet". Name every source the card reads in its footer, and say that it is on trial and how to correct it.
     - When a person asks "what is your criterion?", answer from the code (`standup_data.py` line 228), not from a guess.
+
+2704. **A tracker copied by hand from a source file goes stale the day a newer file is posted: reload it every time, and never let a Done linked item close a row the source keeps open.**
+  - **Evidence:** 10 Nov 2026 (KhairGate HUB, the daily stand-up's QA tracker `standup\tracked.json`).
+    - The tracker was filled by hand from QA's file of 8 Nov (`SPRINT6_20_AGENTS_FULL_NEEDS.md`). QA's file of 9 Nov (`SPRINT6_FULL_QA_NEEDS.md`, "replaces the file of 8 Nov") was never loaded, so the card said "6 of 16 blockers cleared"; per the new file it was 4 of 19.
+    - QA-06 (#44729) and QA-07 (#45912) were closed automatically because their bugs are Done, but QA's file kept both open: the re-tests were still blocked (upload answers 409; Mailpit answers 401). A Done bug is not the same as the QA need being met.
+    - Three rows (19 in the new file) were missing, and "test fast" needs read 11 instead of 15.
+    - The same rule would have closed the Business Owner's roles row the moment QC set #11192 Done, though no comment named the roles.
+  - **How to apply:**
+    - Treat the newest file the owner of the need posted as the source; when a new one arrives, reconcile the tracker with it (rows, owners, counts, the date in the header) in the same session.
+    - Give a row a `hold` flag when the source says it stays open although a linked item is Done: only an explicit mark with evidence closes it.
+    - Show the source and its date in the card header ("Mostafa's list of 9-Nov").
+    - Before linking a decision row to a story, ask what closes it: the story's state or a written decision.
