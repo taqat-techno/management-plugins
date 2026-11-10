@@ -11256,3 +11256,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For mail drafts, check the connector's scopes first. Without Mail.ReadWrite, use Outlook COM, save only, read back the importance, recipients and key content, and let the owner send.
     - After the owner sends, confirm against the saved .msg (headers, importance, content checks).
   - Related: #2034.
+
+2699. **Before telling a team how to move work items, read every process rule unfiltered and the items' own fields: a filtered rule list missed two locks, and three drafts were wrong.**
+  - **Evidence:** 8 Nov 2026, Electronic Services, reply on 35 bugs QC had accepted but no one had moved.
+    - Draft v1 told QC to "close" them, but only one group (the PM alone) can set Closed; QC can set Done.
+    - v2 said "Completed Work 0". The owner knew that 0 is refused; the fix was that the developer enters real Effort, and Done copies it into Completed Work.
+    - v3 told developers to resolve after linking. An unfiltered rule dump showed two more locks: Effort is read-only after a QC return, and Assigned To is read-only in Return. Per-item reads showed that 16 of the bugs had no PR or commit linked at all, two had their PR merged before the QC return (the gate needs a new PR), and two (#36832, #54593) were fixed in the firewall, so the gate can never certify them.
+    - Dev Evidence is written only by the gate automation, from a merged PR plus its commit. A bug with no code change, or fixed in infrastructure, has no path to Resolved; the agreed path is developer Effort plus a reason comment, then QC sets Done.
+  - **How to apply:**
+    - Dump all non-system rules for the work-item type with no keyword filter.
+    - Check group membership for each actor.
+    - Read per item: state, QC Returned, Effort, Dev Evidence and the dates it was set and cleared, last Return, and linked PRs and commits with merge dates.
+    - Only then write the instructions. Read new team replies just before posting, because they can change the instruction.
+  - Related: Bug Resolution Gate wiki (ES), Bug Effort Lock After QC Return (14 Oct).
