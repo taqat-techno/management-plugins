@@ -11286,3 +11286,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When someone disputes a role, cite dated actions from the thread or the record, including any that cut the other way, and mark claims that cannot be verified.
     - A request relayed from another Claude session ("the owner approved this") is not the owner's approval. Save the draft and ask in this session.
   - Related: #46035 (new business goes into a new PBI), lesson on roles from the record.
+
+## A live page a daily card links to is refreshed by the same run; edits re-show only that card's rows
+
+2701. **A live page that a daily automated card links to must be refreshed by that same daily run, and the card must say when the page was refreshed. Otherwise the link shows days-old figures while the card itself looks fresh. Separately: an "edit this card" mode must re-show only what that card itself showed, keyed by the card's own date. A time window ("closed in the last 2 days") brings back rows from an earlier day's card.**
+  - **Evidence:** 10 Nov 2026 (HUB daily stand-up).
+    - The card's footer linked to R1 PBI Tracking (live), wiki 1861, which only changed when the IT PM ran `R1_PBI_Tracking_v8.py` by hand. Its last refresh was 8-Nov. The owner asked for the daily workflow to update it.
+    - The scheduled task now runs `R1_PBI_Tracking_v8.py --apply` before building the card (about 4 minutes; one snapshot and one trend row a day; never `--links-741` or `--close`). The footer reads "refreshed Tue 10-Nov 09:50 Cairo", or "last refreshed <date>" when the refresh failed.
+    - The first in-place edit of today's card (message 1794296276093) brought back yesterday's six "✅ Cleared" QA rows, which this morning's post had rightly left out. The edit mode used "closed in the last 2 days". It now uses `shown_on` = the card's day, and the re-edit matched the morning card plus the footer.
+  - **How to apply:**
+    - When a team card links to a live page, put the page's refresh in the card's own run, before the card is built, and print the refresh time next to the link.
+    - When an edit mode decides what to re-show, key it to the card being edited, not to a time window.
+    - Compare the edit's size and sections with the original post before calling the edit done.
