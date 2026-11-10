@@ -11311,3 +11311,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Put the retry in the shared request helper, not in each tool, and limit it to reads.
     - When a long run fails on one item, re-read that item alone before blaming it. A passing re-read means a transient service error, not bad data.
     - WIQL is a POST, so it is not covered. Its 408 timeouts during bulk writes are avoided by running heavy reads after bulk writes (8-Nov).
+
+## Daily team cards: registers, replies and cut text
+
+2703. **A team card built from a register lists the register's rows, not the facts: close a row the day the answer arrives, show on the line that a reply was seen, cut text at a word, and write "no board item linked" instead of "no item yet".**
+  - **Evidence:** 10 Nov 2026 (KhairGate HUB, the daily stand-up card).
+    - The Business Owner asked in a 1:1 chat why the card still listed #24197 ("Overdue ask, due 8 Nov") under him when he had answered on 8 Nov (comment 21415729, recorded in DR-077). The card lists every open-asks register row past its due date that the register still carries as open; it reads no replies, item state, Blocked flag or assignee. The row had not been closed.
+    - The line ended "…sends a Deferred PBI to t": `asks_check.py` cut each ask to 90 characters for its table and the card reused the table. The cut was in the toolkit, not in the Power Automate workflow, which only posts what it receives.
+    - "No item yet" on three QA rows only meant the tracker row had no work item linked; he read it as "nothing is asked, so why my name".
+    - The card footer named two sources (Azure DevOps and the HUB chat) while the card also used the asks register, Mostafa's QA list, the pull requests, the DEV builds and the calendar.
+  - **How to apply:**
+    - Close a register row in the same step that records the answer, before the next card runs.
+    - Keep the full text in the data and cut only at display time, at a word boundary with an ellipsis. Never feed a display table to another tool; give it a JSON (`asks_check.py --json`).
+    - Do not hide a replied row (a reply is not always an answer), but write "replied <date>" on the line.
+    - Say "no board item linked", not "no item yet". Name every source the card reads in its footer, and say that it is on trial and how to correct it.
+    - When a person asks "what is your criterion?", answer from the code (`standup_data.py` line 228), not from a guess.
