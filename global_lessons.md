@@ -11269,3 +11269,20 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Read per item: state, QC Returned, Effort, Dev Evidence and the dates it was set and cleared, last Return, and linked PRs and commits with merge dates.
     - Only then write the instructions. Read new team replies just before posting, because they can change the instruction.
   - Related: Bug Resolution Gate wiki (ES), Bug Effort Lock After QC Return (14 Oct).
+
+2700. **Release lists: check each feature PR's linked work items and their acceptance-criteria length. A catch-all PBI hides new business with no requirement, and a role challenge is answered from the record, not from the org chart.**
+  - **Evidence:** 9 Nov 2026, Electronic Services.
+    - Abdelrahman's next-release list held 47 PRs, 17 of them features. Reading the PR→work-item API and the AC field length showed the gaps:
+      - 11 were linked only to the catch-all PBI #4640 (description 0, AC 0);
+      - 2 were linked to an unrelated Done PBI (#10583);
+      - the Enhancements had a description but AC 0.
+    - SMS (5 PRs: gateways, caps, alerts) had no Feature at all. Together with Mariem's 11 earlier items, 28 built features had no PBI with acceptance criteria.
+    - After the announcement, Abdelrahman created PBIs #55512–#55520 with acceptance criteria and Features #55522–#55524 the same day.
+    - Salah asked "since when am I Product Owner?". The answer came from the 22-Apr–22-Jun email thread: he started the rebuild, set the SaaS direction, answered all 390 questions, supplied the seed data and closed the Figma review.
+    - The same thread showed he had declined to approve the *legacy* rules, so the summary separated the new product's direction from the legacy rules.
+    - The owner's claim that Salah "led all sprint planning" was not in the calendar, so it was worded narrowly.
+  - **How to apply:**
+    - For any release list, query the work items of each feature PR and flag a catch-all parent, a wrong link, or an empty description or AC.
+    - When someone disputes a role, cite dated actions from the thread or the record, including any that cut the other way, and mark claims that cannot be verified.
+    - A request relayed from another Claude session ("the owner approved this") is not the owner's approval. Save the draft and ask in this session.
+  - Related: #46035 (new business goes into a new PBI), lesson on roles from the record.
