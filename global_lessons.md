@@ -11193,3 +11193,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Tell the drafting session the rule too, so its next drafts leave them out.
     - After an owner edits a posted message, confirm the edit live ("Edited", text gone) and record it next to the draft.
   - Related: #2607, #2686.
+
+2694. **When creating a Task by REST fails with TF401320 on Completed Work, dry-run the create with `validateOnly=true`, then send Completed Work = 0 rather than inventing an estimate. When later editing the item's HTML Description by string replacement, match the text as Azure DevOps stored it, not as you sent it.**
+  - **Evidence:** 1 Nov 2026, NAFLA task #52929.
+    - The first create returned HTTP 400: "TF401320: Rule Error for field Completed Work. Error code: Required, InvalidEmpty". Mariem's earlier tasks carried Original Estimate 10 and Completed Work 10, but an estimate is the owner's content.
+    - `POST …/$Task?validateOnly=true` with `CompletedWork: 0` returned no error and no id; the real create then succeeded (no hours logged, no estimate entered).
+    - The later description PATCH stopped at its own guard: the point-3 `<li>` was not found, because ADO had stored every `<li>` and `<p>` with a trailing space before the closing tag. Nothing was written; the retry matched the stored form, with a `test /rev` guard, and was GET-verified.
+  - **How to apply:**
+    - On a required-field rule error, read the error body, dry-run with `validateOnly=true`, and fill only mechanical values (0 hours); ask the owner for any estimate.
+    - Before a string-replace edit of a stored HTML field, GET it first and build the match from that text; keep an assert that the match occurs exactly once.
+  - Related: #2093.
