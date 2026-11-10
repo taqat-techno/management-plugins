@@ -11338,3 +11338,17 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Give a row a `hold` flag when the source says it stays open although a linked item is Done: only an explicit mark with evidence closes it.
     - Show the source and its date in the card header ("Mostafa's list of 9-Nov").
     - Before linking a decision row to a story, ask what closes it: the story's state or a written decision.
+
+## On an unstable Azure DevOps, narrow a full-history scan by date instead of re-running it
+
+2705. **When Azure DevOps is unstable, do not keep re-running a full-history scan: narrow it by date first. A full scan of hundreds of items fails in a new way each time (503, a connection timeout, a page that is not JSON), and a retry cannot rescue a run that is that long. A date-bounded run of the same tool reaches the answer in minutes.**
+  - **Evidence:** 10 Nov 2026 (HUB, the Done-story comment the owner approved). Three full runs of `done_comment_watch.py` over 733 Done PBIs failed in the afternoon:
+    1. a connection timeout (WinError 10060), on code that predated the connection retry;
+    2. a 200 response whose body was not JSON, after 5 connection retries;
+    3. `--since 2026-11-02`, which timed out at 10 minutes, because the Sprint 5 close had touched many Done stories.
+
+    `--since 2026-11-08` finished and found the same single comment as the morning self-test: #10583, Abdelrahman Samir, 9-Nov 10:52 UTC, a link correction. The guide comment 21426125 was posted with `--apply --since 2026-11-08`, and the read-back showed Mostafa, Abdelrahman and Salah mentioned.
+  - **How to apply:**
+    - For a targeted follow-up on a known finding, run the tool with the narrowest date bound that still covers it.
+    - Keep full scans for the scheduled runs.
+    - A 200 response with an HTML body is still not retried by `lib/ado.py`. Treat it like a 503.
