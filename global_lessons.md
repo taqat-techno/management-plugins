@@ -11352,3 +11352,26 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a targeted follow-up on a known finding, run the tool with the narrowest date bound that still covers it.
     - Keep full scans for the scheduled runs.
     - A 200 response with an HTML body is still not retried by `lib/ado.py`. Treat it like a 503.
+
+2706. **When the owner says "I edited the message you sent, consider the notes", ask which message(s) by date and time before searching. Then read each edited message through Graph and compare it with the draft that was posted. Turn the differences into proposed rules and confirm them with the owner before changing a recurring task: what the owner edited is evidence, not a rule.**
+  - **Evidence:** 10 Nov 2026, KhairStore weekly readiness post (KhairGate BMS and Wallet, `19:2bcdb20f…`).
+    - **The search:**
+      - "The last message you sent" was ambiguous. I searched for a 9 Nov post that does not exist in that chat's Graph history.
+      - `chat_message_search` by sender since 8 Nov returned about 40 messages from other projects and none of the edited ones. The search filters by sent date, and both edited messages were sent on 29 Oct and 1 Nov.
+      - The owner then named them: "01/11 10:40 AM" and "29/10 12:53 PM".
+      - `read_resource teams:///chats/<id>/messages/<id>` returned the full HTML with `lastEditedDateTime` 10 Nov 10:33 / 10:36 UTC, which proved both were edited today.
+    - **What I read from the edits:** no chart images, one paragraph per owner, Semir still @mentioned, and the sign-off still "IT PM".
+    - **What the owner confirmed (multi-select):**
+      - Keep the charts.
+      - New rule: "color the Red as long as is red, use color with the important and effective words".
+      - One paragraph per owner, and a blank line before the sign-off.
+      - The sign-off stays "IT Projects Manager".
+      - Two of my four readings were wrong. Applying them unconfirmed would have dropped the charts and changed the sign-off back.
+    - **Membership conflict:** both edited posts still @mention Semir Worku. That contradicts the 4 Nov run's note that he is not a member, which I had turned into a plain-text rule earlier the same day. The 28 Oct record said he was a member of both chats.
+    - **Timing:** this was done 30 minutes before the 13:10 Egypt run. The task prompt carries the colour rules (#C4314B red, #C19C00 amber, #237B4B green), and `teams_draft()` puts a blank line after each owner. I checked the layout on sample data, not live.
+  - **How to apply:**
+    - For "the message I edited", ask for the date and time, or find edits with `lastEditedDateTime` on the chat's own messages. Never use a sender search alone; it filters by sent date.
+    - Compare the edited HTML with the posted draft, list each difference as a proposed rule, confirm with a multi-select, and only then change the task, the script and memory.
+    - A membership claim from one run is weak evidence. Before turning it into a standing rule, check it against Graph (the chat member list, or whether a mention resolves).
+    - Rendering rules that only exist at paste time (colours) belong in the task prompt. Layout belongs in the draft generator, so both stay in step (#2688).
+  - Related: #2688, #2559, #2343.
