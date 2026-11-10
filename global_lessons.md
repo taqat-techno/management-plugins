@@ -11375,3 +11375,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A membership claim from one run is weak evidence. Before turning it into a standing rule, check it against Graph (the chat member list, or whether a mention resolves).
     - Rendering rules that only exist at paste time (colours) belong in the task prompt. Layout belongs in the draft generator, so both stay in step (#2688).
   - Related: #2688, #2559, #2343.
+
+## Python text-mode edits on Windows turn LF files into CRLF; use newline=''
+
+2707. **On Windows, a Python edit script that reads and writes a file in text mode (`open(p, encoding='utf-8')` then `.write()`) silently turns an LF file into CRLF, and so rewrites every line. Open with `newline=''` on both read and write to keep the file's own line endings. After an edit, check with `diff --strip-trailing-cr` against the backup, and again with a plain `diff`: if the plain one shows the whole file changed, the line endings were converted.**
+  - **Evidence:** 10 Nov 2026 (HUB Governance Toolkit, the retry for read-only POST queries).
+    - The plain `diff` of `lib/ado.py` against its pre-change backup showed all 191 lines changed; `diff --strip-trailing-cr` showed only the 3 intended edits.
+    - The backups held the truth: `lib/ado.py`, `r2_deferrals.py`, `query_window.py` and `standup_card.py` were LF, and all four had become CRLF through this session's edit scripts. `selftest.py` had been CRLF since 8-Nov.
+    - The four were converted back to LF byte-wise. The plain diff then showed only the 7 changed lines, and all files still parsed.
+  - **How to apply:**
+    - In every scratch edit script, use `open(path, encoding='utf-8', newline='')` for both the read and the write.
+    - Or prefer the Edit tool, which keeps line endings.
+    - Before calling an edit done, compare with a plain diff against the backup.
