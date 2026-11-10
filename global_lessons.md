@@ -11387,3 +11387,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In every scratch edit script, use `open(path, encoding='utf-8', newline='')` for both the read and the write.
     - Or prefer the Edit tool, which keeps line endings.
     - Before calling an edit done, compare with a plain diff against the backup.
+
+2708. **Every Azure DevOps reference in a team message is a hyperlink: work items, pull requests and wiki pages. Before posting, the count of IDs must match the count of links.**
+  - **Evidence:** 10 Nov 2026, Electronic Services internal chat, message 1794309166353 (14:12 Doha).
+    - The update named 22 work items, 1 pull request and 3 wiki pages as plain text; the 09:34 and 12:51 posts did the same.
+    - The owner asked why the wiki pages were not linked: "anything have devops url should add hyperlink".
+    - The posted message was edited in Teams to add 26 links (14:18 Doha). The fix was to select each `#N`, `!N` or page name in edit mode and paste `<a href>` over it.
+    - Two technical traps: the search helper did not escape brackets, so "(2049)" was not found; and one loop of 21 awaited pastes timed out at 45 s. Short calls worked, and the earlier timed-out call had in fact applied its links.
+  - **How to apply:**
+    - Build the message HTML with the links already in it:
+      - work item: `/_workitems/edit/N`;
+      - PR: `/_git/<Repo>/pullrequest/N`, with the repo taken from the PR API;
+      - wiki page: `/_wiki/wikis/<Wiki>.wiki/<pageId>`, linking the page name.
+    - Before Send, count the `#N` and `!N` and the page names against the `<a>` tags.
+    - After Send, confirm the links in the Graph body.
+  - Related: #2697 (Teams mentions from a script), #2698 (Teams and Outlook limits).
