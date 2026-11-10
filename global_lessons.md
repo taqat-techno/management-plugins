@@ -11228,3 +11228,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Re-read the chat up to the message the draft cites before sending, and stop if anything newer changes a point.
     - Report back to the relaying session both times: not posted, then posted (with the link).
   - Related: #2668, #2140, #2679.
+
+## Electronic Services — Teams posting, release governance and work-item rules (Nov 8–10, 2026)
+
+2697. **Teams web mentions from a script: delete the placeholder, then type "@" alone, wait, then the name; verify every pick.**
+  - **Evidence:** 8–10 Nov 2026, Electronic Services internal chat, 6 messages with 4–10 mentions each.
+    - Typing "@Name" in one go failed often: at the start of a paragraph or list item, and right after a previous pick, no picker opened. The text stayed as plain "@Name", or the caret jumped and left "Basha@" behind.
+    - Reliable sequence: select the placeholder with a DOM range, press Delete, wait 1 s, type "@", wait 3 s, type a fragment, wait 2 s, type the last letter, wait 3 s, then click the `[role=option]` whose text contains the person's email, and wait 3 s.
+    - A pasted HTML body with unique placeholders (QQMA, QQMB…) keeps the text exact. "Select all + paste" does not replace the content: it duplicated it once.
+    - A Send can be cut off (the session ended mid-click). The repost was safe only because the chat DOM and Graph were checked first and showed no copy.
+  - **How to apply:**
+    - After each mention, check the editor: mention count, no placeholders left, no stray "@".
+    - Before Send, compare the full editor text with the approved draft.
+    - After Send, confirm one copy in the DOM and read it back through Graph (mention list and body).
+    - If a send was interrupted, check the DOM and Graph before posting again.
+  - Related: #2034 (draft stays unsent until approved).
