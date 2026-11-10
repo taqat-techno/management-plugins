@@ -11127,3 +11127,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Quote the size of an impact only from a measured baseline, never from a headcount.
     - Pilot on one resource, verify with the model and with an independent measurement, then batch with automatic rollback of the first failure.
   - Related: #2682 (validate a permission model by name), #1744 (canonical descriptors), #1396-#1402 (ACL measurement).
+
+2687. **Before answering "when should I do X" on a project, check whether another session already did it today: read the state file, the scheduled-task runs and the work items first.**
+  - **Evidence:** 04 Nov 2026, Archiving System. The owner asked when to open the "Can't Re-Open Done PBI" rule so Mostafa's 18 PBIs could move Done → Ready For QC. `board_check_state.json` already held a `reopen_2026_11_04` record: rule window 11:15–11:28 Doha, the 18 moves at 11:18, a comment on each, the team note sent 11:43. The board confirmed all of it (18/18 Ready For QC, 18/18 comments, rule enabled). Planning a new window would have repeated finished work on a rule shared by 29 projects.
+  - **How to apply:** for any action request, grep the project's state files and `HISTORY.md` for the item ids, and list today's scheduled-task runs and linked sessions. Then report what is already done, verified live, before proposing anything new.
+  - Related: #2093, #2541.
