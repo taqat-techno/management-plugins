@@ -11243,3 +11243,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After Send, confirm one copy in the DOM and read it back through Graph (mention list and body).
     - If a send was interrupted, check the DOM and Graph before posting again.
   - Related: #2034 (draft stays unsent until approved).
+
+2698. **Teams and Outlook limits: an edited Teams message cannot become Urgent, Graph hides its colours, and a connector without Mail.ReadWrite cannot draft mail.**
+  - **Evidence:** 9 Nov 2026, Electronic Services announcement and email.
+    - Teams edit mode offers formatting, Cancel and Done only. Delivery priority (Important or Urgent) is set only when composing, so the owner's "make it urgent" became a red "🔴 URGENT:" label.
+    - Colour pasted as `<span style="color:…">` is kept by Teams; it maps the colour to its palette and adds a dark-mode variant. The Graph message body strips the styles, so colours must be checked in the page DOM, not through Graph.
+    - The Microsoft 365 connector had Mail.Read only. `outlook_create_draft` failed with "Missing scope Mail.ReadWrite", and its HTML allowlist also rejects table attributes such as `border`.
+    - Classic Outlook over COM worked: `CreateItem(0)`, set To and CC, set HTMLBody, `Importance = 2`, `Save()` (never `Send`). The same item was found again by subject in Drafts (folder 16) and updated twice.
+  - **How to apply:**
+    - When the owner may want Urgent, ask before the first post.
+    - Verify colours in the DOM.
+    - For mail drafts, check the connector's scopes first. Without Mail.ReadWrite, use Outlook COM, save only, read back the importance, recipients and key content, and let the owner send.
+    - After the owner sends, confirm against the saved .msg (headers, importance, content checks).
+  - Related: #2034.
