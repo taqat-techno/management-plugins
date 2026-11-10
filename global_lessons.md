@@ -11203,3 +11203,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - On a required-field rule error, read the error body, dry-run with `validateOnly=true`, and fill only mechanical values (0 hours); ask the owner for any estimate.
     - Before a string-replace edit of a stored HTML field, GET it first and build the match from that text; keep an assert that the match occurs exactly once.
   - Related: #2093.
+
+2695. **Teams web composer in the in-app browser: take a fresh picker ref for every mention, and when a chat cannot be found in the chat list, open it by its chat id instead of searching by name.**
+  - **Evidence:**
+    - 1 Nov 2026, NAFLA: a picker ref taken before the list refreshed inserted an "@Everyone" mention into a draft. The read-back caught it and the draft was rebuilt; nothing wrong was sent.
+    - 10 Nov 2026, NAFLA: after SSO the chat list did not contain "NAFLA Website Internal Channel" because the chat had been renamed "NAFLA Website (Internal Channel)". Opening `https://teams.cloud.microsoft/l/chat/<chatId>/conversations` showed a launcher page; clicking "Use the web app instead" opened the chat.
+    - On both days the picker often did not open after a line break; deleting the "@" text and typing "@" again with a 2-second wait opened it.
+  - **How to apply:**
+    - For each mention: type "@", wait, type a distinctive part of the name, list the `[role=option]` items, then `find` the option by the person's email and click that ref at once.
+    - Read back the composer (paragraphs, distinct mention ids, no plain "@") before sending, and confirm "Sent" and one copy after.
+    - Keep each project's chat id in its notes; use it when the name search fails.
+  - Related: #2447.
