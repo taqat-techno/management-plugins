@@ -11448,3 +11448,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Run `Get-Date -Format o` and read the timestamps of the backup or log files before using a stated time; report the discrepancy.
     - Before accepting an empty result, run one search that must hit (an earlier date returned results) to prove the tool and the filter work.
   - Related: none.
+
+2714. **The Azure DevOps link rule failed a third time, in the same chat as the second: two follow-ups went out with plain `#id` and "page 1878" text. A rule that only sits in the lessons file does not stop a draft; put the ID-to-link check in the drafting step and in CLAUDE.md.**
+  - **Evidence:** 11 Nov 2026, Electronic Services internal chat (11:19 Doha) and Archiving internal chat (11:23 Doha).
+    - Two follow-ups were drafted, shown, approved ("Post both") and posted with 14 and 17 plain work item numbers and wiki page numbers.
+    - The owner: "i said many times any id's or wiki pages should be hyperlinked in all teams message". The same rule is #2543 (29 Oct) and #2708 (10 Nov, the same chat).
+    - The session that drafted them (the morning Teams digest) did not search the lessons before drafting, and the draft rules in the `teams-digest-morning` task file have no link rule.
+    - Both posts were edited the same day: 14 and 17 links added.
+  - **How to apply:**
+    - Before showing any Teams draft for approval, check that every `#N`, `!N` and wiki page named in the text sits inside an `<a href>`. Show the draft with the links in and say "N IDs, N links".
+    - Build the draft as HTML with the links from the start (`/_workitems/edit/N`, `/_wiki/wikis/<Wiki>.wiki/<pageId>`). Look up a wiki page ID (wiki_list_pages or search_wiki) instead of writing "the rules page".
+    - A rule broken three times needs a control, not a fourth note: add one line to the global CLAUDE.md "Rules for every project" and to the draft section of the `teams-digest-morning` and project-check task files (owner decision).
+  - Related: #2543, #2708, #2544.
