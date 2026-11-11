@@ -11519,3 +11519,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Ask for a daily update in plain words, and say what to do when it is missed (tell the PM the same day, with the reason and the new time).
     - Mention Mariem. Never write who can edit a wiki. Check the team's plan against the whole open list, not only the newest work.
   - Related: #2543, #2708, #2714.
+
+2721. **The link rule applies to plans and drafts shown for approval, not only to the final post: run the ID and wiki-page check on the plan text before asking for approval.**
+  - **Evidence:** 11 Nov 2026, the plan for the Maein and NAFLA posts had plain "#44755" and an unlinked wiki page. The owner rejected it and repeated the rule (the fourth time after #2543, #2708 and #2714), and added that wiki pages count too.
+  - **How to apply:**
+    - Before any plan, draft or approval request, search the text for `#\d+` and for wiki page names outside a link. Look up wiki page IDs first (`wiki_list_pages`).
+    - Put the ID count and the link count in the plan, and check them again after posting.
+    - The control belongs in the draft step. It is in the global CLAUDE.md and nine task files since 11 Nov; it must also run when the draft is a plan.
+  - Related: #2543, #2708, #2714, #2715.
