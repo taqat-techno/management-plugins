@@ -11470,3 +11470,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - To fix the last posted message: focus the compose box, press Up (edit mode), run the model call, then click the button with aria-label "Done" (`data-tid` `newMessageCommands-send`) through JS. Check the saved message: link count, mention count, text length.
     - Use an `<a>` paste only for one short selection at a time (#2544, #2708). Use the model call for many links; it avoids the 45 s timeout of #2708's loop.
   - Related: #2544, #2624, #2708.
+
+2716. **A scheduled task's stored prompt can be older than its task file. At the start of a run, read the task file named in the task header and follow it; where the prompt is silent on a section, do the section.**
+  - **Evidence:** 11 Nov 2026, `teams-digest-morning`.
+    - The run's prompt described Teams only. The task file `scheduled-tasks\teams-digest-morning\SKILL.md` already had the 11 Nov mail part: read mail by Outlook category, uncategorized project mail, calendar, and section 4b.
+    - The digest went out without mail or calendar. The owner: "you missed our goal". The newer text only showed up when the instruction files were re-read after the session started.
+    - The mail part was then done: 12 category searches, 12 "word NOT category" searches for uncategorized mail, 3 days of calendar.
+  - **How to apply:**
+    - First step of every scheduled run: read the task file path from the `<scheduled-task ... file=...>` header, list its numbered output items, and compare them with the prompt. Where they differ, the file wins; say in the digest which parts came from the file.
+    - Before sending the digest, tick each numbered output item of the task file against what was produced.
+  - Related: none found.
