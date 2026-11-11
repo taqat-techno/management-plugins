@@ -11510,3 +11510,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Live client project with no messages: a finding with a named owner and a corrective action. Design or waiting phase: name the dependency, who owes what and the follow-up. "No new messages" stays only for on-hold or closed projects.
     - Check the board for movement (ageing bugs, sprint end date) before writing "nothing to do".
   - Related: #2671, #2716.
+
+2720. **A Project Management corrective-action post gives each assignee, by role, an action with item links and a deadline, marks every item with its status colour, and ends with the PM's own commitment. Use plain words.**
+  - **Evidence:** 11 Nov 2026, the Maein and NAFLA posts. The owner asked for corrective actions from Project Management to each assignee by responsibility, and for the colour of each status (green Done, red Blocker, blue In Progress, gray New). He did not know the word "rhythm".
+    - The Maein plan covered only the new memo work and left out 10 bugs open for 6 days, 4 of them Critical or High.
+  - **How to apply:**
+    - Layout: stage line, "Where we stand" with a colour mark at the start of each item, one block per person named by role (developer, coordinator, Business Owner and client channel, QC), each action with a deadline and a time zone (Cairo and Doha), and the PM block last.
+    - Ask for a daily update in plain words, and say what to do when it is missed (tell the PM the same day, with the reason and the new time).
+    - Mention Mariem. Never write who can edit a wiki. Check the team's plan against the whole open list, not only the newest work.
+  - Related: #2543, #2708, #2714.
