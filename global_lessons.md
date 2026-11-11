@@ -11412,3 +11412,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before a report lists an open-asks row as closable, check it against the same run's `asks_check.py` output (a row absent from it is already closed) and the register's closed table.
     - `notes_update.py` and `wiki_edit.py` match anchors on LF text even for a CRLF file: write multi-line anchors with `\n`, never `\r\n`.
   - Related: #2304, #2212, #2411.
+
+2710. **When a ruling cites rules or answers by label (R11, Q14), look for their text before recording it; if it cannot be found, record by reference, say so in the row, and ask the owner of the ruling where it is. One label can carry two meanings.**
+  - **Evidence:** 10 and 11 Nov 2026 (KhairGate HUB, DR-079).
+    - Salah's HUB chat message of 10-Nov answered the stand-up points and cited "rule R11", "rules R1 to R12" and his "9 and 10 Nov answers Q1, Q3, Q7 and Q14". The register holds only R1 to R7 (DR-074). The text of R8 to R12 and of those answers was not in the HUB chat, the register, the Sprint 6 wiki pages, the local Sprint 6 files or the other sessions' transcripts.
+    - R11 appears twice in the same message with different content: "no new role codes in Release 1" and "a reviewed pull request or package file counts as the sign-off".
+    - The message also said "as I ruled on #24210 on 13 Oct"; the rulings on that item are of 11-Oct and 13-Oct, and the item is still In Progress.
+    - The Teams connector's `chat_message_search` returns messages from every chat the owner belongs to, private and other projects included; the HUB chat reader (`teams_read.js`) shows only the HUB chat.
+  - **How to apply:**
+    - Before drafting a DR from a message, list every label it cites (R-numbers, Q-numbers, DR numbers, work-item ids) and find each one's text; the register is the record of the standing rules.
+    - A cited item that is not found, or that reads two ways, goes into the row's source field as a READING FLAGGED, and the IT PM asks the person who wrote it; the recorder never composes the missing text.
+    - Search the HUB chat with the HUB reader, not the all-chats connector search; do not use private or other-project content.
+  - Related: #2212, #2304, #2709.
