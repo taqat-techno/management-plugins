@@ -11432,3 +11432,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do not combine `NOT` with `folderName` (it returned unrelated mail); search all folders. Mahmoud's sent mail is in the same index.
     - Treat plain word counts as inflated and say so in the report.
   - Related: #1844.
+
+2712. **Do not match project names in the body of mail: a category rule on "subject or body" tags multi-project and HR mail with up to ten categories; use "subject" (plus separate sender and recipient rules) and measure the newly-taggable set before creating the rule.**
+  - **Evidence:** 11 Nov 2026, 35 `Cat - ` Outlook rules created about 10:00 Doha. The review of 1 Oct to 11 Nov showed the body-word rules would newly tag Maein 11 mails (0 on topic), Electronic Services about 33 (3), Archiving 33 (2), NAFLA 19 (0), Apiary 29 (0), Relief Center 22 (0), Cattle 9 (0) and Textile 22 (1): status reports, Claude Code usage reports, probation and performance evaluations (HR-confidential), the Textile branch-policy thread and the monthly-hours mails. Mahmoud approved "Apply all 20"; the 20 rules were switched to subject only and read back by position (54 untouched rules identical, 20 edited rules correct). No on-topic human mail would have been lost.
+  - **How to apply:**
+    - For project-name words use the Subject condition only; keep a body match only where the field is proven to hold the phrase (#1844, Azure DevOps mentions).
+    - Make sender and recipient rules separate rules (different condition types in one rule are ANDed).
+    - The daily checks and Teams digests read mail by category, so a wrong category also leaks confidential mail into project digests: check HR mail against the rule words before activating.
+    - Before editing a shared rule list, take a fresh backup and use a script that stops when the rule count is not what it expects (it caught a 74th rule that another session had added), then compare by position, not by name.
+  - Related: #1844.
