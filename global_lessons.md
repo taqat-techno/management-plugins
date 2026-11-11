@@ -11480,3 +11480,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - First step of every scheduled run: read the task file path from the `<scheduled-task ... file=...>` header, list its numbered output items, and compare them with the prompt. Where they differ, the file wins; say in the digest which parts came from the file.
     - Before sending the digest, tick each numbered output item of the task file against what was produced.
   - Related: none found.
+
+2717. **In the Teams web composer driven through the browser pane, compute each click point from the element's rectangle just before the click, and click Cancel, Done and Send through JS. Screenshot frames change size between calls, and a click that lands on an avatar opens a profile card that takes the typing.**
+  - **Evidence:** 11 Nov 2026, Electronic Services and Archiving chats.
+    - The screenshot frame was 445x299, then 588x395, then 800x538 within minutes, so a remembered (x, y) missed.
+    - A click meant for a mention option hit Mostafa's avatar; his profile card opened and the next typing went into its "Send a quick message" box. Escape closed it and nothing was sent.
+    - Another click aimed at the edit box's cancel "X" hit the Copilot "Rewrite" pop-up that appears when text is selected in the edit box. That pop-up has a "Replace" button that would overwrite the text.
+    - The mention list opened on the 2nd or 3rd Backspace-and-retype of the last letter, not the first.
+  - **How to apply:**
+    - Before a click, read the target's `getBoundingClientRect()` and scale it by (frame width / viewport width) from the last screenshot, or call `button.click()` on the control found by aria-label.
+    - Click a mention option on its name text, not its avatar. After each pick, read the composer's `<mention>` count.
+    - After selecting text in an edit box, close the Copilot pop-up with its Close button first; never click "Replace".
+  - Related: #2539, #2573, #2602.
