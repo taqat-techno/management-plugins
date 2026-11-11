@@ -11441,3 +11441,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - The daily checks and Teams digests read mail by category, so a wrong category also leaks confidential mail into project digests: check HR mail against the rule words before activating.
     - Before editing a shared rule list, take a fresh backup and use a script that stops when the rule count is not what it expects (it caught a 74th rule that another session had added), then compare by position, not by name.
   - Related: #1844.
+
+2713. **Check a time cut-off given in a brief against the machine clock and the file times before using it: a cut-off in the future returns empty results that look like "no mail".**
+  - **Evidence:** 11 Nov 2026, Outlook category rules review. The brief said the rules took effect "~12:00 Doha"; all 12 `category:` searches with `afterDateTime 2026-11-11T12:00:00+03:00` returned nothing. `Get-Date` read 09:08 Cairo (10:08 Doha) and the rule dumps were written 08:58 to 09:02 Cairo, so the rules went live about 10:00 Doha. Searching from 07:02:30 UTC found the two mails that had arrived since.
+  - **How to apply:**
+    - Run `Get-Date -Format o` and read the timestamps of the backup or log files before using a stated time; report the discrepancy.
+    - Before accepting an empty result, run one search that must hit (an earlier date returned results) to prove the tool and the filter work.
+  - Related: none.
