@@ -11501,3 +11501,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Guard the payload: Teams takes about 28 KB for a card, so the tool stops with a message over about 26 KB, and the source is shortened by a person.
     - Test it: a self-test check that no card line ends in an ellipsis and that every title and ask in the data file appears whole in the card text (after removing link markup and escapes).
     - When the owner reports a defect for the second time, look for the same fault in the neighbouring fields, not only in the one line he pointed at.
+
+2719. **A digest line of "no activity" for a project is not neutral: read the project's stage first, and turn silence into a finding or a dependency to chase.**
+  - **Evidence:** 11 Nov 2026, the reissued Teams digest wrote "no activity" for Maein and NAFLA. The owner corrected it. Maein is live with a client and needs a daily update, so silence is a finding. NAFLA is in the design phase and waits on Mariem and Mohamed Chtioui, so the follow-up between them is the work.
+    - The board confirmed it: Maein had 10 bugs New for 6 days, nothing moved in 25 hours and Sprint 1 ended the next day. NAFLA had no change since 5 Nov, a design sign-off 13 days late and an empty Sprint 7.
+  - **How to apply:**
+    - Before writing a project's digest or action line, read the status line of its notes file for the stage (live with a client, design phase, on hold, closed) and its open dependencies.
+    - Live client project with no messages: a finding with a named owner and a corrective action. Design or waiting phase: name the dependency, who owes what and the follow-up. "No new messages" stays only for on-hold or closed projects.
+    - Check the board for movement (ageing bugs, sprint end date) before writing "nothing to do".
+  - Related: #2671, #2716.
