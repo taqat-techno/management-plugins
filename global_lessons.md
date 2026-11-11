@@ -11424,3 +11424,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A cited item that is not found, or that reads two ways, goes into the row's source field as a READING FLAGGED, and the IT PM asks the person who wrote it; the recorder never composes the missing text.
     - Search the HUB chat with the HUB reader, not the all-chats connector search; do not use private or other-project content.
   - Related: #2212, #2304, #2709.
+
+2711. **The Microsoft 365 mail search matches the Outlook category label as text, so a plain search for a project word also returns every mail that already carries that category; measure what a keyword rule would newly tag with `word NOT category:"<name>"`.**
+  - **Evidence:** 11 Nov 2026, Outlook category rules review (`Projects\Project Management\Outlook\Email Category Rules v1 - Review.md`). A plain search for `Textile` returned Azure DevOps items 44438, 11809, 44439 and 44619 whose bodies hold no such word, only the category "Sewing & Textile"; `DigiPay` and `Redeem` returned identical sets for the same reason. With `NOT category:` the sets became the mail a rule would really newly tag (Textile: 22 mails, 1 on topic), and the false-positive rate finally showed.
+  - **How to apply:**
+    - Before judging a keyword rule's precision, search `W NOT category:"<its category>"` from a start date, page to the end, and sort the hits TRUE / PASSING / UNSURE (Azure DevOps and Teams notification mail counted, not listed).
+    - Do not combine `NOT` with `folderName` (it returned unrelated mail); search all folders. Mahmoud's sent mail is in the same index.
+    - Treat plain word counts as inflated and say so in the report.
+  - Related: #1844.
