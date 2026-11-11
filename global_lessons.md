@@ -11460,3 +11460,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Build the draft as HTML with the links from the start (`/_workitems/edit/N`, `/_wiki/wikis/<Wiki>.wiki/<pageId>`). Look up a wiki page ID (wiki_list_pages or search_wiki) instead of writing "the rules page".
     - A rule broken three times needs a control, not a fourth note: add one line to the global CLAUDE.md "Rules for every project" and to the draft section of the `teams-digest-morning` and project-check task files (owner decision).
   - Related: #2543, #2708, #2544.
+
+2715. **To add links to a composed or posted Teams message, set `href` on the text ranges through the editor model in one call. Pasting a multi-paragraph HTML with links over a selection turns the whole selection into one link.**
+  - **Evidence:** 11 Nov 2026, Archiving internal chat.
+    - Selecting paragraphs 2 to 9 of the edit box and pasting the whole body as HTML with 16 `<a href>` tags gave one hyperlink on all the text, an Azure Boards link card and a Copilot "Rewrite" pop-up. The posted message was untouched; Cancel, then "Discard" in the "Discard draft" dialog, dropped only the edit.
+    - The method that worked: `const ck = document.querySelector('[data-tid="ckeditor"]').ckeditorInstance`; collect ranges with a regex over `ck.model.createRangeIn(ck.model.document.getRoot()).getItems()` (text proxies; position = `startOffset` + match index); then one `ck.model.change(w => w.setAttribute('href', url, range))`, also setting `target`, `rel` and `itemtype`.
+    - 17 links (Archiving) and 14 links (Electronic Services) were set that way, with the 7 and 6 mentions and the text length unchanged.
+  - **How to apply:**
+    - To fix the last posted message: focus the compose box, press Up (edit mode), run the model call, then click the button with aria-label "Done" (`data-tid` `newMessageCommands-send`) through JS. Check the saved message: link count, mention count, text length.
+    - Use an `<a>` paste only for one short selection at a time (#2544, #2708). Use the model call for many links; it avoids the 45 s timeout of #2708's loop.
+  - Related: #2544, #2624, #2708.
