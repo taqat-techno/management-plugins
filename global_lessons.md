@@ -11535,3 +11535,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After a clipboard warning, tell the owner to check the clipboard before pasting.
     - A deep link can take two passes through the launcher; wait for the chat title before typing.
   - Related: #2717, #2538, #2539.
+
+2723. **When a standing team rule has a deadline, schedule its checker after the deadline plus the task's start delay, make the run read the chat directly, and send its dated records to HISTORY.md once it goes daily.**
+  - **Evidence:** 11 Nov 2026, the owner made `maein-check` daily for the 09:00 Cairo daily-update rule.
+    - The app starts a recurring task a few minutes after its cron time (7 minutes for this task), so a 09:00 cron runs about 09:07, just after the deadline.
+    - The connector search lags about 35 minutes, so a run that trusts the search would write "did not post" for a line posted at 09:00.
+    - The old task appended a dated section to `Maein.md` on every run; the owner rule of 5 Nov keeps dated sections in `HISTORY.md`, and a daily run would fill the notes file.
+  - **How to apply:**
+    - Set the cron after the rule's deadline, adding the app's start delay; read the delay in the task list (`jitterSeconds`).
+    - Tell the run to read the chat directly (`read_resource` on the chat) before it writes that someone missed a line or did not reply.
+    - Point the run's dated records to `HISTORY.md`, and keep only the top status line in the notes file.
+    - Keep the checker report-only unless the owner approves a fixed-wording post. Write the old and new cron in `HISTORY.md` for rollback.
+  - Related: #2671, #2678, #2716.
