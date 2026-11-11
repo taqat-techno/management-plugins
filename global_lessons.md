@@ -11527,3 +11527,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Put the ID count and the link count in the plan, and check them again after posting.
     - The control belongs in the draft step. It is in the global CLAUDE.md and nine task files since 11 Nov; it must also run when the draft is a plan.
   - Related: #2543, #2708, #2714, #2715.
+
+2722. **On the Teams deep-link launcher page, click the "Use the web app instead" button through JS pointer events. A ref or coordinate click on a scaled frame can hit another element, and the page can write to the OS clipboard.**
+  - **Evidence:** 11 Nov 2026, opening the NAFLA chat. The click on the ref landed at (754, 520) in a frame of 800x538 and did not open the chat; the harness warned that the page wrote to the user's clipboard. A text search for the button first returned a SCRIPT node.
+  - **How to apply:**
+    - Find the element with `body *` without SCRIPT and STYLE and with no children, read its rectangle, then dispatch pointerdown, mousedown, pointerup, mouseup and click on `elementFromPoint`. Or switch chats from the sidebar.
+    - After a clipboard warning, tell the owner to check the clipboard before pasting.
+    - A deep link can take two passes through the launcher; wait for the chat title before typing.
+  - Related: #2717, #2538, #2539.
