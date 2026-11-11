@@ -11547,3 +11547,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Point the run's dated records to `HISTORY.md`, and keep only the top status line in the notes file.
     - Keep the checker report-only unless the owner approves a fixed-wording post. Write the old and new cron in `HISTORY.md` for rollback.
   - Related: #2671, #2678, #2716.
+
+2724. **After the owner edits a posted message, read the edited text from the server, compare it with what was posted, and re-align the notes file, task files and memory to the posted text. When the reason is unclear, ask; do not guess.**
+  - **Evidence:** 11 Nov 2026, 12:43 Doha. The owner edited the Maein corrective-action post (sent 12:18). He removed the "Daily update (9 AM to 9 AM)" paragraph and changed Mariem's first action to "Don't miss to move to Sprint 2 ...".
+    - The notes file, HISTORY, memory and the `maein-check` task (step 1c) still said the rule had been posted to the team, and the check was set to call people "missed".
+  - **How to apply:**
+    - When the owner says he edited a post, read the message with `read_resource` and compare it paragraph by paragraph with the draft. Record the edit with its time.
+    - Fix every record that says the old text was posted. A rule the owner removed from a post is not "posted": make the checker report the facts and write "rule not restated" until he restates it.
+    - Put the unclear reason into one open question for the owner. Note his wording preference (a direct reminder such as "Don't miss to ...").
+  - Related: #2678, #2716, #2723.
