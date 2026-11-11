@@ -11492,3 +11492,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Click a mention option on its name text, not its avatar. After each pick, read the composer's `<mention>` count.
     - After selecting text in an edit box, close the Copilot pop-up with its Close button first; never click "Replace".
   - Related: #2539, #2573, #2602.
+
+2718. **A team-facing card or message never cuts a line: every title, ask and sentence is shown whole, and a size guard stops the post when it is too big - never a truncation to make it fit.**
+  - **Evidence:** 2026-11-10 and 2026-11-11, KhairGate (HUB) daily stand-up card (`HUB Governance Toolkit\standup_card.py`, `standup_data.py`). The 10-Nov card ended a line "...sends a Deferred PBI to t"; the first fix only moved the cut to a word boundary, so on 11-Nov the overdue ask on #9846 still ended "...(the owner's rule...", and the owner wrote "this is the second time you repeat the issue". The same fault sat in the data tool: titles were stored as `title[:90]` / `[:80]`, so the card showed "...Third-Par" and "...per-tenan".
+  - **How to apply:**
+    - Show a title, an ask or a reply excerpt whole. Where a line must be short, choose the sentence to show or reword it; a character limit that ends in an ellipsis is a defect, not a format.
+    - Store source text whole (no `[:N]` in the data file); the limit belongs at the output, as a guard.
+    - Guard the payload: Teams takes about 28 KB for a card, so the tool stops with a message over about 26 KB, and the source is shortened by a person.
+    - Test it: a self-test check that no card line ends in an ellipsis and that every title and ask in the data file appears whole in the card text (after removing link markup and escapes).
+    - When the owner reports a defect for the second time, look for the same fault in the neighbouring fields, not only in the one line he pointed at.
