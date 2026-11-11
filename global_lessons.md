@@ -11402,3 +11402,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before Send, count the `#N` and `!N` and the page names against the `<a>` tags.
     - After Send, confirm the links in the Graph body.
   - Related: #2697 (Teams mentions from a script), #2698 (Teams and Outlook limits).
+
+2709. **A rule the IT PM set himself can be overruled by the Business Owner's later words: on recording, find every place that states the old rule, and before calling a register row "closable", find it in the current `asks_check.py` output.**
+  - **Evidence:** 10 and 11 Nov 2026 (KhairGate HUB, the 15:00 Cairo triage and the DR-077 record).
+    - Salah's HUB chat message of 10-Nov 13:18 Cairo asked the IT PM to record that a Deferred story stays in its sprint, never in the backlog. That overruled the IT PM's own rule of 25-Oct (backlog at the close). The old rule was written in six places: wiki 160 (3), wiki 475 (4 lines and the footer), the DR-077 record page 2219 (an open "reading to confirm"), the notes file's *Root check* exception, and OPEN_DECISIONS.
+    - The triage report recommended closing the register row "Salah, #24197, DR-077 reading". That row had been closed earlier on 10-Nov (it was in the closed table, and the 15:11 `asks_check.py` output did not list it). The report took it from the 10:38 report instead of the current output.
+  - **How to apply:**
+    - When the owner of a decision overrules a rule, grep the wiki pages (160, 475, the record page), the notes file and OPEN_DECISIONS for the old wording and change each place in one pass; the toolkit's tools need no change unless they apply the rule.
+    - Before a report lists an open-asks row as closable, check it against the same run's `asks_check.py` output (a row absent from it is already closed) and the register's closed table.
+    - `notes_update.py` and `wiki_edit.py` match anchors on LF text even for a CRLF file: write multi-line anchors with `\n`, never `\r\n`.
+  - Related: #2304, #2212, #2411.
