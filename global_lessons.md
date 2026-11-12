@@ -11825,3 +11825,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If a project convention points elsewhere (a Teams record or a report in `02_Executive_Reporting\`), ask once and write the answer into the notes file as a rule.
     - If two copies exist, name the master in the notes and ask before moving or deleting the other.
   - Related: #803, #2745.
+
+2751. **Before building a bulk download from SharePoint, ask whether the owner can download the folder as one zip. The Azure CLI sign-in can list SharePoint files but cannot read them. Check a zip against the SharePoint file list (name and byte size) before calling the download complete.**
+  - **Evidence:** 12 Nov 2026, Odoo Certification Tracker, 105 course files (103 MP4 + 2 PDF, 9.4 GB) on the Odoo Academy SharePoint site.
+    - The tracker artifact keeps its links in the page's shared database (`links/videos`), not in the page text, so the notes file showed no URLs.
+    - The Azure CLI Graph token listed every file (through `Group.ReadWrite.All`). Every content request returned 401: SharePoint REST `GetFileById`, `@microsoft.graph.downloadUrl` with and without the bearer token, `downloadUrlNoAuth`, and `/content`. The tenant has not given that app access to file content, so this is a control to respect, not something to work around.
+    - Downloads in the built-in browser pane wait for the user to confirm each file (`Unconfirmed N.crdownload` / GUID `.tmp` in Downloads), so 105 files would mean 105 prompts.
+    - Meanwhile the owner selected the folder in SharePoint and clicked Download: one 10.09 GB zip, which `zipfile` showed held all 105 files, with names and sizes matching the Graph list.
+  - **How to apply:**
+    - For a bulk download from a SharePoint folder, first ask: "Can you select the folder and click Download?" Build tooling only if that is impossible.
+    - Use the Azure CLI Graph token only to list files and get their sizes, which is the reference to check against.
+    - Read the zip's central directory before trusting an extraction that is still running: a part-extracted folder looks like missing files.
+    - Big media in `_Workspace` syncs to corporate OneDrive. Ask where to save it, and say how many GB will upload.
