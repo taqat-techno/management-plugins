@@ -11704,3 +11704,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Save with the check button; discard with X, then Discard. Never press Return or Enter: on 12 Nov a Return meant to choose a picker entry sent the half-typed text "@Mariem Helmy@Mariem" as a message in the internal chat (a recurrence of #2492). Check Graph `deletedDateTime` before deleting a stray message; this one was already gone.
     - Name people who are not chat members (the client side, Hichem) in plain text and tell the owner; do not add them to an internal chat to mention them.
   - Related: #2730, #2715, #2623, #2725, #2492.
+
+2739. **A fix is on an environment only when the deployment run was built from the fix's merge commit: compare the pull request's `lastMergeCommit` with the run's `sourceVersion` before writing "it is on DEV" or "not yet".**
+  - **Evidence:** 12 Nov 2026, Electronic Services. The client's retest note (relayed by Salah, 10:07 Doha) still said TC-19-8 waited for DEV. Pull request !1773 completed 11-Nov 22:10 with merge commit `77efdb47`; CD run 20261111.1 (build 4135, started 22:32, finished 22:59, succeeded) had `sourceVersion` `77efdb47`. The fix had been on DEV since 22:59, so the team post asked Salah to tell Emad he can retest, instead of waiting.
+  - **How to apply:**
+    - Read `_apis/git/pullrequests/<id>` for `closedDate` and `lastMergeCommit.commitId`, then `_apis/build/builds/<id>` (or the latest successful run of the deployment pipeline) for `sourceVersion`, `startTime`, `finishTime` and `result`. Equal ids on a succeeded run mean deployed.
+    - A later run with a different `sourceVersion` includes the merge only if the branch history says so: check the commit list before claiming it.
+    - Name the run and the time in the message, and say who must tell the tester and by when.
+  - Related: none found.
