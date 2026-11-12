@@ -11751,3 +11751,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Keep two fields per row: the row's own items (shown in the cell) and related items (detail only).
     - After rendering, count the cells behind each headline figure with a small script and compare them with the headline; do this for every figure that is stated in words.
   - Related: #2731.
+
+2744. **To attach a file to a Teams chat from the signed-in automation profile, use "Attach files" then "Upload from this device" with a Playwright file chooser; tell the owner before sending that the card is shared as "Anyone with the link can view", because the sharing dialog stays on "Loading..." in automation and the scope cannot be narrowed from a script.**
+  - **Evidence:** 12 Nov 2026, KhairGate HUB Project: the 30 KB QA comparison page, sent at 09:30:58 UTC after the summary post.
+    - Selectors that worked: `sendMessageCommands-FilePicker`, the menu item "Upload from this device", the `filechooser` event with `setFiles`; the composer then shows the file name and "Anyone with the link can view".
+    - A probe that clicked the scope label opened a dialog that stayed "Loading..." for 20 s and blocked the script's own discard. That left a draft holding the file; the next run found it at its start and discarded it.
+    - The upload reaches the owner's OneDrive (`Microsoft Teams Chat Files`) when the file is attached, not when the message is sent. Only one copy remained after two dry runs.
+    - Before the send, the composer showed "Mohamed Salah Basha is typing", and his reply landed four minutes after the summary. Reading the chat again first meant the file went out after his answer was read.
+  - **How to apply:**
+    - Say the link scope in the draft or the reply to the owner before you send; if the scope matters, the owner sets it in Teams afterwards (Manage access).
+    - Start every attach run by reading the composer area and discarding a left-over draft that holds the file; never click the scope label in a script.
+    - Keep the newest-message guard on the attach run and re-read the chat after any "is typing" sign.
+    - A dry run uploads too: run it once, not per attempt.
+  - Related: #2730, #2732.
