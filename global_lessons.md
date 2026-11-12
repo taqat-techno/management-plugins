@@ -11731,3 +11731,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If a new rule seems to override an older one, name both cases in the question (here: "a PBI added mid-sprint" and "a blocker QC finds mid-sprint") and ask about each one.
     - Write "replaces" only with the owner's own words for that case; otherwise write "does not change <old rule>".
   - Related: #2733, #2736.
+
+2742. **Correction to #2733: in KhairGate (HUB) the 21-Oct-2026 rule stands — a PBI the Business Owner adds during a sprint is tasked at once. The "tasks at Sprint Planning only" rule of 12-Nov applies to QA blockers only: QC's blockers become Bugs or tasks under their PBI, placed by the Business Owner with Mostafa and created by Mostafa, never by the IT PM. When a lesson records a rule change that is reversed later, add a correction lesson that names the earlier number; never edit the earlier lesson.**
+  - **Evidence:** 12 Nov 2026.
+    - #2733 records that the owner chose to replace the 21-Oct rule ("a PBI added to the running sprint is tasked at once") with "tasks at Sprint Planning only", and that the HUB notes, the `hub-governance-triage` skill and memory were changed to match.
+    - Later the same day the owner corrected it in another session: the 21-Oct rule stands; only the QA-blocker part is new. That session restored the HUB notes and the skill (now one entry, *Who creates tasks and QA blockers*, HUB `CLAUDE.md` and wiki 160) and marked the memory note as corrected.
+    - The two HUB chat replies of 12-Nov (the 7 and the 5 QA readiness items) were about QA blockers, so their content stays right; the HUB `HISTORY.md` got a dated correction line for their "Planning only" wording.
+  - **How to apply:**
+    - Read #2733's "replace the 21-Oct rule" part through this correction; its other points (check for a parallel session's work first; validate what the items are; write a rule change to every copy) stand.
+    - Before relying on a rule change recorded the same day, re-read the HUB notes file and memory: another session may have corrected it since.
+  - Related: #2733, #2541, #2737.
