@@ -11599,3 +11599,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Keep a log with the entry id, the old value and the new value, so the change can be undone. Tell the owner when the count differs from the one he approved, and why.
     - Re-read the state before acting on a finding from earlier in the session: the owner acts on reports while you work.
   - Related: #2093, #2713, #2727.
+
+2729. **To categorise Azure DevOps mail by the work-item title pattern, measure the pattern in Azure DevOps first (WIQL over all projects) and choose the words so that no other project matches; a rule only adds a category, so count the existing mail and offer a one-off script.**
+  - **Evidence:** 12 Nov 2026. The rule `US-SP-` missed the HUB stories titled `US-<n>.<n>-<n>` (PBI 10457 "US-0.5-07", PBIs 11809 and 13664). Two WIQL queries over the whole organisation found no item outside KhairGate (HUB) with a title containing `US-0.` to `US-25.`, so one rule with 26 words (`US-0.` ... `US-25.`) was safe. A bare `US-` would have caught the Electronic Services and Archiving stories (`US-E4.4.2`). `TC-` also occurs in other projects, so no rule was made for the Electronic Services test tasks. The new rule only adds KhairGate-HUB: 192 existing mails needed a one-off script (141 uncategorised plus 24 with a wrong tag, after 27 were corrected by hand).
+  - **How to apply:**
+    - Run `[System.Title] CONTAINS '<word>'` with `[System.TeamProject] <> '<the project>'`: an empty result means no collision. An Outlook "subject includes" word is a substring, so `US-1.` does not match `US-13.`: list every prefix as its own word.
+    - The WIQL tool returns ids only, and the URL in each result carries the project of the query, not of the item: read `System.TeamProject` with the batch tool before saying which project an item is in.
+    - After creating the rule, count the existing mail it would have tagged (through Outlook COM, #2727) and offer the one-off re-categorisation; list the mails that carry another category separately and ask what to do with them.
+    - Write the words, the collision check and the backup in the project's HISTORY and the rule sheet; add the next number to the rule when a new series appears.
+  - Related: #2711, #2712, #2727.
