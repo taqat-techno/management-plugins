@@ -11639,3 +11639,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before showing a Teams draft: read the chat's newest messages since the last read (DOM or `chat_message_search`), and fold any change into the draft.
     - Before Send: check the newest message is still the one seen at approval; if a new one arrived, show it and ask before sending.
   - Related: #2539, #2717, #2725, #2726, #2730.
+
+2733. **Before acting on an owner request in KhairGate (HUB), check two things first: whether a parallel session already did it (re-read the chat and the target page), and what the items really are against the recorded agreements. When a new owner rule conflicts with a standing rule in the notes or a skill, ask which one stands, then update every copy.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB).
+    - "Add the 11 HUB team rules to the wiki": the HUB chat showed a post from another session at 09:49 Cairo saying they were already recorded on wiki 160 *Development SOPs* under *Build pipeline team rules*; the page read back with all 11 rules. Nothing was written twice.
+    - Salah asked the IT PM to create tasks for 7 items in the stand-up card's "No board item yet" section ("we agreed before"). The check showed they were QA readiness blockers from Mostafa's 10-Nov file, not new PBIs; none on the board (WIQL since 9-Nov); the card had already asked Mostafa to create them; the earlier agreement (21-Oct) covered tasks for new PBIs only.
+    - The owner set the rule "PBI tasks only at Sprint Planning; mid-sprint blockers are Bugs or tasks under their PBI, placed by the Business Owner with Mostafa". It conflicted with the 21-Oct line in the HUB notes and the `hub-governance-triage` skill ("a PBI added to the running sprint is tasked at once"); the owner chose to replace it, and the notes, the skill and memory were updated together.
+  - **How to apply:**
+    - First step of any HUB write: read the HUB chat since the last session and the target page or item; if the work is done, report it and stop.
+    - For a "create tasks / items" request: name what each item is (new PBI, blocker, defect), check the board and the notes file's standing rules, then draft the reply.
+    - A rule change is written to every place that holds the rule (the notes file, the skill, memory, and the wiki rule page when it is team-facing), in one go.
+  - Related: #2093, #2541, #2726, #2732.
