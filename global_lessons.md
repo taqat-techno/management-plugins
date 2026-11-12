@@ -11556,3 +11556,17 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Fix every record that says the old text was posted. A rule the owner removed from a post is not "posted": make the checker report the facts and write "rule not restated" until he restates it.
     - Put the unclear reason into one open question for the owner. Note his wording preference (a direct reminder such as "Don't miss to ...").
   - Related: #2678, #2716, #2723.
+
+2725. **In every Teams post Claude writes for the owner, @mention each person the post names, addresses or thanks (a real Teams mention, full name), and end with a blank line and the bold signature "— Mahmoud Elshahed, IT Projects Manager". The owner had to edit all three posts of 12 Nov by hand to add both.**
+  - **Evidence:** 12 Nov 2026, three approved posts sent from the built-in browser (KhairGate HUB Project 10:29, Apiary and Honey 10:30, Relief Center Internal Channel about 10:35 Doha).
+    - The drafts mentioned only Mariem Helmy and wrote everyone else as plain first names ("Hatem,", "Eslam:", "Shehab:", "Ahmed:", "Salah:", "Thank you Mostafa").
+    - Within minutes the owner edited all three: HUB "Hatem" became a mention of Hatem Abdelaziz Mohamed; Apiary got mentions of Mariem Helmy, Mohamed Salah Basha and Eslam Hafez Mohamed in the thank-you line and of each action owner (Eslam Hafez Mohamed, Shehab Gamal, Ahmed Abdelkhaleq Lakosha, Mohamed Salah Basha); Relief got mentions of Mostafa Ahmed and Amr Mohamed Shabara in the thank-you line.
+    - In all three he added an empty line before the signature and made the signature bold.
+    - In the HUB reply, which asks Hatem a question, he removed the deadline on the PM's own commitment ("by Sun 15 Nov, 12:00 Doha (11:00 Cairo)").
+    - The owner: every edit costs him tokens, time and effort; do not repeat it.
+  - **How to apply:**
+    - When drafting, list every person the text names; make each one a mention (full display name) at least once, in the thank-you line and at each action owner's label. Show the draft with "N people, N mentions" next to "N IDs, N links", and check both again before Send.
+    - Close every post with an empty paragraph, then `<p><strong>— Mahmoud Elshahed, IT Projects Manager</strong></p>`.
+    - In a reply that only asks someone a question, do not put a deadline on the PM's own follow-up.
+    - In the browser composer: after `ck.setData(html)`, add each mention by putting the caret at the name's place and typing `@` plus the start of the email (for example `@mhelm`, `@hmoha`, `@mbash`, `@ehafe`, `@sgama`, `@alako`, `@mahme`, `@ashab`), then pick the option; count `readonly` mentions before Send.
+  - Related: #2543, #2624, #2708, #2714, #2715, #2717, #2721.
