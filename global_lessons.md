@@ -11684,3 +11684,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After writing, grep once more. If a second entry has appeared, stop and ask the owner which wording holds; do not pick one yourself.
     - Claim the notes file with the live sessions before a rule edit (lesson #2495), and release it when done.
   - Related: #2733, #2735, #2495.
+
+2737. **In a Teams post, refer to items already listed elsewhere (a stand-up card, a QA file) by their number only; do not repeat each item's text. And make every safety guard read the whole thing it checks: a guard on a slice stops good work, and an append guard on a shared file must fall back to a separate section, not a forced write.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB), routing the other 5 QA readiness items.
+    - The first draft listed each item with its full text from the stand-up card. The owner: "just keep the number like (QA-1, QA-2) and so on, no need to write the full question again". The posted version named QA-01, QA-02, QA-19, QA-11 and QA-20 by number, with the people and the deadline only.
+    - The pre-compose guard checked that the chat's newest message was still the IT PM's last post, but read only the first 80 characters of it; the key phrase sat later in the text, so the guard aborted and the following mention typing went into the empty box (cleared, then recomposed; nothing was sent).
+    - The HUB `HISTORY.md` append guard checked that the file's last section was this session's; a parallel session had added a section after it, so the guard stopped the write. The record went in as its own dated section at the end instead.
+  - **How to apply:**
+    - Draft with item numbers (and links when they are work items); add a short status only where it changes the ask (for example "Hatem answered QA-01 and QA-02").
+    - A guard compares full text (`includes` over the whole message), and a stopped guard is reported, then resolved by a safe alternative, never by removing the guard.
+    - On a shared history file, append a new dated section when the last section is not yours.
+  - Related: #2541, #2725, #2730, #2732, #2733.
