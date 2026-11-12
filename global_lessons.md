@@ -11580,3 +11580,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For each chat ask that names a person and a deliverable, run one `outlook_email_search` on that person (sender or recipient) since the ask; if the deliverable was sent, mark it done.
     - Add the thread words of recurring project threads to the category rules (here: "SAST", "DAST", "secure CI/CD" for Relief Center), or list them as uncategorized in the digest.
   - Related: #2671, #2716.
+
+## Outlook mail categories: count exactly, verify hits, change in bulk safely (Nov 12, 2026)
+
+2727. **When a mail count or a "missing category" list drives a decision, count exactly through desktop Outlook COM and verify each hit with `read_resource` (`categories`): the connector search gives no total, and a long `NOT category:` chain returns mails that do carry the category.**
+  - **Evidence:** 12 Nov 2026, Outlook category rules. A list of Azure DevOps mail with no project category, built with a chain of twelve `NOT category:"<name>"` clauses, returned 15 mails; three of them (Bugs 45900 and 45903, Task 60670) carry Relief Center (read back for 45903 and 60670). A first estimate of the HUB gap ("hundreds of mails, at least 200 items") came from an Azure DevOps list that stops at the 200 cap and from search pages that show no total. A read-only walk through Outlook COM (all folders except Deleted Items, Junk Email, Drafts, Outbox, Archive; sorted by `ReceivedTime`, stop at the start date) gave the exact figure: 4,663 mails with the subject pattern, 192 without KhairGate-HUB.
+  - **How to apply:**
+    - Use the connector search to find candidates. Treat a long `NOT` chain as a superset, not an answer: read each hit's `categories` before reporting it, and say "not verified" for the rest.
+    - For any number that is quoted or acted on (a gap, a bulk change), count through COM: walk the folders, match the subject with a regex, group by category and by day. It is read-only and takes minutes for about 10,000 mails.
+    - Never extrapolate from a capped list (WIQL `top`, a search page); say that the list was capped and measure the real size before sizing the work.
+  - Related: #2711, #2712.
