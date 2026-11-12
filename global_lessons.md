@@ -11764,3 +11764,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Keep the newest-message guard on the attach run and re-read the chat after any "is typing" sign.
     - A dry run uploads too: run it once, not per attempt.
   - Related: #2730, #2732.
+
+2745. **When two files from two people disagree, put their dates side by side first: a "status today" column inside a file is a snapshot of that file's own date. Then re-read the board, and only then say who is right.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB). Salah said the 7 QA items "were already defined in the sprint file" (his file of 8 Nov); Mostafa's QA file was of 9 and 10 Nov.
+    - 20 of the 25 QA rows were in both files. The other 5 (QA-17 to QA-21) came from tests of 9 and 10 Nov and could not be in the older one.
+    - His "On the board today" column was already behind the board: #9845 Return → Ready For QC, #53905 New → Resolved, #45858 and #11192 New → Ready For QC, #44729 and #45912 Closed; row 1 read build 3551 where Mostafa's file read 3867.
+    - Neither file gave a board ID for 12 rows. "Defined with an owner and a done-when" and "tracked on the board" are two different claims, and the dispute came from reading them as one.
+  - **How to apply:**
+    - Date both sources first. Split the rows into: in both, only in the newer file, answered.
+    - Re-read every item the files cite on the live board, and give the board state with its read time.
+    - Keep two questions apart: has an owner and a "done when" (a file can say that) against has a work item (only the board can).
+  - Related: #1366, #1367, #2735, #2743.
