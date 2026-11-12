@@ -11741,3 +11741,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Read #2733's "replace the 21-Oct rule" part through this correction; its other points (check for a parallel session's work first; validate what the items are; write a rule change to every copy) stand.
     - Before relying on a rule change recorded the same day, re-read the HUB notes file and memory: another session may have corrected it since.
   - Related: #2733, #2541, #2737.
+
+2743. **In a status table, put an item in the "on the board" cell only if it is that row's own work item; show a related item in the detail. Check each headline count on the rendered page, not only in the data.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB), the one-page QA comparison (25 rows: Mostafa's file, Salah's file, the board).
+    - The first build gave QA-01 the related item #9845 and QA-18 the related Bug #54083 in the board cell. Both rows then looked tracked.
+    - The page's headline said "12 rows have no work item"; the render check counted 10 cells reading "No item".
+    - Fix: a separate `related` list shown only in the popup. The rebuilt page counted 12, and the generator now asserts it.
+  - **How to apply:**
+    - Keep two fields per row: the row's own items (shown in the cell) and related items (detail only).
+    - After rendering, count the cells behind each headline figure with a small script and compare them with the headline; do this for every figure that is stated in words.
+  - Related: #2731.
