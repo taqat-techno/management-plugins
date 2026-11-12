@@ -11608,3 +11608,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After creating the rule, count the existing mail it would have tagged (through Outlook COM, #2727) and offer the one-off re-categorisation; list the mails that carry another category separately and ask what to do with them.
     - Write the words, the collision check and the backup in the project's HISTORY and the rule sheet; add the next number to the rule when a new series appears.
   - Related: #2711, #2712, #2727.
+
+2730. **To compose a new Teams message with many links from the in-app browser, load the whole approved HTML with `ckeditorInstance.setData(html)` (links already in it), then add each @mention by typing, remove the Azure Boards preview card, and click Send through JS. One call puts every link in place; no per-link paste.**
+  - **Evidence:** 12 Nov 2026, three approved posts (KhairGate HUB Project, Apiary and Honey, Relief Center Internal Channel).
+    - The Microsoft 365 connector still had read scopes only after the owner signed in again (`get_granted_scopes`, checked three times); `reconnect_session_connector` refuses a connected server; Claude in Chrome was not connected. The built-in browser pane opened Teams already signed in.
+    - `setData` with 13 `<a href>` links (Relief) and 5 (Apiary) gave 13 of 13 and 5 of 5 links in the posted messages; no link ran into the next text.
+    - Traps: focusing the editor moves the caret to the start, so the typed mention lands before the first word and needs a space inserted after it through `ck.model`; each post with a work-item link got an "Azure Boards - Sign in to view card content" preview (`data-tid="app-based-link-preview-permission"`), removed with its "Remove URL Preview" button; a draft left in one chat survives a switch to another chat; the just-sent message may not be the last `chat-pane-message` in the DOM, so find it by its text before judging the send.
+  - **How to apply:**
+    - Switch chats by clicking the sidebar `[role="treeitem"]` whose first line is the chat title; check `[data-tid="chat-title"]` and an empty editor before `setData`.
+    - After `setData`: add the mentions (lesson #2725), count links, IDs and `readonly` mentions, remove the preview card, re-check the chat title, then click `[data-tid="newMessageCommands-send"]`.
+    - After Send: read the sent message back (links, mentions, key lines) and confirm it through `chat_message_search` when the index catches up.
+  - Related: #2544, #2624, #2715, #2717, #2725.
