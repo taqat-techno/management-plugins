@@ -11845,3 +11845,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Use LastModificationTime minus ReceivedTime to tell a rule (seconds) from a hand action or another process (minutes). Opening a mail can change LastModificationTime, so use mail that is still unread or that nobody has opened; and say what the check cannot tell (who or what tagged it).
     - Before proposing a rule for a "gap", count the untagged mail over the whole history (here 0 of 10,816), not only the newest burst.
   - Related: #2727, #2731.
+
+2753. **Azure DevOps notification mail names its project only in the message header `X-VSS-Scope`, not in the body: build and measure a project rule on that header (Outlook property 0x007D001E), after reading one real mail of the kind.**
+  - **Evidence:** 12 Nov 2026, Outlook categories. An "area-path body rule" for Archiving System was proposed by analogy with the older rule that tags Pearl Pixels by area path. Reading the body of PBI 6753 (a state change) showed only Changed By, State, Reason and Board Column: no project name, so that rule could never have matched. The message header held `X-VSS-Scope: TaqaTechno/Archiving System`; the older HUB rule already matches header text. Reading the header of all 10,816 Azure DevOps mails received since 1 Oct through COM gave an exact project for every mail (HUB 6,216; Electronic Services 1,854; Archiving System 1,612; KhairGate BMS and Wallet 589; Maein 196) and showed that 97% of the Archiving System mails already carried their category.
+  - **How to apply:**
+    - Before designing a mail rule, read the body and the header of one real mail of that kind through read-only COM (`PropertyAccessor.GetProperty("http://schemas.microsoft.com/mapi/proptag/0x007D001E")`), not a notification remembered from elsewhere.
+    - Match the whole header line `X-VSS-Scope: TaqaTechno/<project>`, not the bare project name, which other header lines (such as the subject) can contain. The header cannot split one project that holds two products (BMS and Wallet sit in "KhairGate BMS and Wallet").
+    - When a result table shows only the largest groups, say "top N shown" and reconcile to the total before quoting a sum: the first write-up said 18 Khair Store combinations where the true figure was 15, because 3 mails sat in sets that were not listed.
+  - Related: #2711, #2729, #2731.
