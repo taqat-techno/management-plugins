@@ -11837,3 +11837,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Use the Azure CLI Graph token only to list files and get their sizes, which is the reference to check against.
     - Read the zip's central directory before trusting an extraction that is still running: a part-extracted folder looks like missing files.
     - Big media in `_Workspace` syncs to corporate OneDrive. Ask where to save it, and say how many GB will upload.
+
+2752. **Before reporting a mail as untagged, or a rule as failing, read the mail again after a few minutes and compare its LastModificationTime with its ReceivedTime: mail that is only minutes old may simply not be tagged yet.**
+  - **Evidence:** 12 Nov 2026, Outlook category recheck at 12:07 Cairo. 10 Azure DevOps mails of the Archiving System project (PBIs 6664, 6690, 6753, 6778, 6836, 6997 and QC Test Execution tasks 27034, 27088, 27211, 27352), received 12:04-12:06, had no category and were reported MISSING. A second read at 12:15 showed all 10 tagged, with LastModificationTime 12:13:46-12:14:08: about 9 minutes after arrival, in a burst of 22 seconds. The 14 HUB mails of 10:52 had been tagged 10-80 seconds after arrival, the speed of a rule. No rule of the 76 can produce that tag from those titles, so it was set by hand or by another process (not known). The follow-up measurement found 0 untagged mails among 10,816 Azure DevOps mails received since 1 Oct, so the premise "a rule is needed to close a gap" was false. The proposal to add a rule was stopped only because the owner asked to measure first.
+  - **How to apply:**
+    - Treat mail younger than about 15 minutes as "not yet tagged", not "missing", and read it again before it enters a report or a rule proposal.
+    - Use LastModificationTime minus ReceivedTime to tell a rule (seconds) from a hand action or another process (minutes). Opening a mail can change LastModificationTime, so use mail that is still unread or that nobody has opened; and say what the check cannot tell (who or what tagged it).
+    - Before proposing a rule for a "gap", count the untagged mail over the whole history (here 0 of 10,816), not only the newest burst.
+  - Related: #2727, #2731.
