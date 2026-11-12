@@ -11590,3 +11590,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For any number that is quoted or acted on (a gap, a bulk change), count through COM: walk the folders, match the subject with a regex, group by category and by day. It is read-only and takes minutes for about 10,000 mails.
     - Never extrapolate from a capped list (WIQL `top`, a search page); say that the list was capped and measure the real size before sizing the work.
   - Related: #2711, #2712.
+
+2728. **Before a bulk change to existing mail, re-measure right before the run, stop on "more than expected" (not on "different"), re-check each item just before writing it, and log entry ids with the old values: the owner may be correcting the same mail by hand while you work.**
+  - **Evidence:** 12 Nov 2026. The measurement found 168 uncategorised HUB mails and Mahmoud approved "the 168". The dry run, a few minutes later, found 141: 27 had been tagged KhairGate-HUB meanwhile (the HUB total went from 4,471 to 4,498 with no action of mine). The script's exact-count guard stopped the first dry run, which was the right outcome. After checking that the difference was all in the intended direction (the other categories were unchanged), the guard was changed to "stop if more than 168", and the script re-read each mail's category right before setting it. 141 changed, 0 overwritten. The same morning, the 6 mails of PBI 10457 and the 2 of Task 60821, reported as missing at 08:41, were already corrected by hand at the next count.
+  - **How to apply:**
+    - Run the dry run immediately before the apply, and print "expected N, found M". If M is lower, find out why before going on (here: someone else did part of the work); if M is higher, stop.
+    - Let the apply step skip any item that no longer matches (here: still has no category). Never write over a category set by someone else.
+    - Keep a log with the entry id, the old value and the new value, so the change can be undone. Tell the owner when the count differs from the one he approved, and why.
+    - Re-read the state before acting on a finding from earlier in the session: the owner acts on reports while you work.
+  - Related: #2093, #2713, #2727.
