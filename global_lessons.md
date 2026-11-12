@@ -11815,3 +11815,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a file, prefer a short file; verify every transfer with a hash before attaching, and locate a bad character by prefix hashes, not by eye.
     - Say the link scope to the owner before sending.
   - Related: #2730, #2732, #2744.
+
+2750. **When the owner saves an artifact in a folder, create every later version and every file made for the same work in that folder, and give each file's full path in the reply. Do not start a second home for it.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB), the QA comparison page.
+    - Versions 1 and 2 were written to `02_Executive_Reporting\Reports\` and the Teams record to `02_Executive_Reporting\`. The owner saved both versions in `xhatem-Github\Hub - Business Knowledge\Sprint 6\`, next to Mostafa's and Salah's Sprint 6 files, then asked that any file created go in the same folder path.
+    - The result was two byte-identical copies of each version in two folders (`cmp` equal), with no stated master.
+  - **How to apply:**
+    - Before creating a file for work that has a home (the folder with its source files, or where the owner saved the last version), create it there.
+    - If a project convention points elsewhere (a Teams record or a report in `02_Executive_Reporting\`), ask once and write the answer into the notes file as a rule.
+    - If two copies exist, name the master in the notes and ask before moving or deleting the other.
+  - Related: #803, #2745.
