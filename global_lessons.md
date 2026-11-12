@@ -11619,3 +11619,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After `setData`: add the mentions (lesson #2725), count links, IDs and `readonly` mentions, remove the preview card, re-check the chat title, then click `[data-tid="newMessageCommands-send"]`.
     - After Send: read the sent message back (links, mentions, key lines) and confirm it through `chat_message_search` when the index catches up.
   - Related: #2544, #2624, #2715, #2717, #2725.
+
+2731. **Before the owner approves a rule or a fix for an "untagged" set, check with an exact source (an Outlook COM count) that the set really is untagged, and name the source of each figure: a search that matches category labels finds the tagged mails too.**
+  - **Evidence:** 12 Nov 2026, Teams-chat rule. The measurement, written to the HISTORY and told to the owner, said the 49 Teams notices of the "KhairGate HUB Project" chat had no category. The plain search for the chat name also matches mails that already carry the category KhairGate-HUB (#2711), and only 5 mails of 11 to 12 Nov had been seen without it, through a `NOT category:` query. After the owner said "Create the Teams-chat rule", the COM count showed 50 mails with the chat name in the body, all 50 already carrying KhairGate-HUB (18 of them also another category). The rule was still useful for new mail, but the premise that existing mail needed tagging was wrong, the owner had decided on it, and a correction section had to be added to the HISTORY.
+  - **How to apply:**
+    - When a measurement goes to the owner for a decision, run the COM count first and give the source of each number ("search, label-biased" or "COM, exact"), above all when the figure says "none" or "all".
+    - Do not write a negative claim ("none are tagged") from a search that showed a few untagged hits: count the tagged part with `category:` or through COM.
+    - If a figure proves wrong after the decision, say so first in the reply, append a correction section to the HISTORY (do not rewrite the earlier section), and state what the decision still achieves (here: new mail only).
+    - Add up grouped counts again before writing them: the notes first said 10 for a group of 18.
+  - Related: #2711, #2727, #2728.
