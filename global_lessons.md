@@ -11662,3 +11662,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If (1) or (2) conflicts with the ask, write the conflict first and give "route to the owner of the verb" as an option beside "do it".
     - A recommendation in a scheduled report is read as the default; a wrong default costs the owner a correction.
   - Related: #2411, #2304.
+
+2735. **Before giving a verdict on a team post or a draft against the project's standing rules, re-read the live notes file and the end of HISTORY.md. A parallel session can change a rule minutes earlier, and the copy loaded at session start is then stale. Take a post's time from the chat read itself, not from another session's record.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB).
+    - Asked to "check the last team message" (the IT PM's 10:10 Cairo reply to Salah), I checked it against the CLAUDE.md loaded at session start. I flagged its line "Tasks for PBIs are created at Sprint Planning" as broader than the rule "a PBI added to the running sprint is tasked at once" (21-Oct).
+    - That morning a parallel session had already replaced the 21-Oct rule with the owner's new rule, "Tasks are created at Sprint Planning only" (CLAUDE.md Key Standing Rules and HISTORY.md). My flag was wrong and had to be withdrawn.
+    - The same parallel record gave the post's time as "about 10:21 Cairo". The chat read shows 08:10:00 UTC (10:10 Cairo, 11:10 Doha).
+  - **How to apply:**
+    - Before a validation verdict, grep the live notes file for the rule and read the last sections of HISTORY.md; name the copy used ("live, read at hh:mm").
+    - When another session posted in the same chat that day, assume it may also have changed a rule.
+    - Take the times of chat posts from the chat read (the DOM timestamp, or the message id in epoch milliseconds), and record a correction when a record differs.
+  - Related: #2732, #2495, #2093.
