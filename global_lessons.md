@@ -11628,3 +11628,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If a figure proves wrong after the decision, say so first in the reply, append a correction section to the HISTORY (do not rewrite the earlier section), and state what the decision still achieves (here: new mail only).
     - Add up grouped counts again before writing them: the notes first said 10 for a group of 18.
   - Related: #2711, #2727, #2728.
+
+2732. **Re-read the target chat right before drafting and again right before Send: a message posted since the last read can change the draft. Put each @mention mid-sentence with a placeholder token selected by a DOM range.**
+  - **Evidence:** 12 Nov 2026, Relief Center Internal Channel.
+    - A note confirming "Done counts as delivered" for four bugs was drafted from the morning's reads. The owner said "before post, read the last message on Teams and consider it".
+    - The chat had a newer message: Mohamed Salah Basha, 10:39 Doha, said the production e-mail issue (#45899) was already fixed by IT Support and could be closed with their response as evidence, with no retest. That changed the note (a #45899 line, a third mention) and replaced the PM's own Sunday follow-up.
+    - The revised draft was approved; just before Send the newest message was checked again (still Basha's), then posted with 3 mentions and 6 links.
+    - Placing mentions: `setData` with tokens `QQ1`, `QQ2`, `QQ3` where each mention goes; select a token with a DOM range (`createRange` on the text node, `getSelection().addRange`), type `@` + the start of the email, which replaces the token. The list often does not open or draws at the top-left: Backspace and retype the last letter until the options sit under the caret, then click the option by name. Check no token or `@xxx` text is left.
+  - **How to apply:**
+    - Before showing a Teams draft: read the chat's newest messages since the last read (DOM or `chat_message_search`), and fold any change into the draft.
+    - Before Send: check the newest message is still the one seen at approval; if a new one arrived, show it and ask before sending.
+  - Related: #2539, #2717, #2725, #2726, #2730.
