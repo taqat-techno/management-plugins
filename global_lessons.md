@@ -11793,3 +11793,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Never close, unlock or overwrite a file the owner has open (#800). Copy it with the shared-read stream, read the copy, and say the original was locked.
     - Read a `.docx` as a zip: take `word/document.xml`, turn `</w:p>` into line breaks, strip the tags. Check the body length before calling the file a record; tables need the structured walk of #488.
   - Related: #800, #488, #2746.
+
+2748. **When the ask is "DevOps is the source of truth", count every row without an ID as a gap, answered or not. A row is not "fine" because it is answered; mark an answered row without an ID in its own colour and count.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB), the QA comparison page and its chat summary.
+    - Version 1 and the 11:23 summary said "12 rows have no work item" and "the other 13 are fine: 8 have a board item and 5 are answered".
+    - The owner pointed out that the answered rows have no ID either. Four of the five (QA-14, QA-15, QA-16, QA-21) exist only as words in a file or a chat message; only QA-13 has an item. The true count is 16 of 25 rows without an ID.
+    - Version 2 shows the four in red under their own filter ("Answered, no ID"); version 1 stays as issued; the correction goes to the chat as an addition to the summary.
+  - **How to apply:**
+    - Before writing "fine", "closed" or "answered" in a status table, check that the row has an ID. Give two counts: open rows without an ID, answered rows without an ID.
+    - Use a distinct colour and filter for answered-without-ID, and say where the answer lives (a file, a chat message).
+    - After an owner correction to an issued page: new `_vN` file, never an overwrite; a chat correction that adds the missing count instead of retelling the first post.
+  - Related: #2743, #2745.
