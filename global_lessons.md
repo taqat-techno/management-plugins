@@ -11712,3 +11712,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A later run with a different `sourceVersion` includes the merge only if the branch history says so: check the commit list before claiming it.
     - Name the run and the time in the message, and say who must tell the tester and by when.
   - Related: none found.
+
+2740. **Never write an Azure DevOps access token to a file, not even in the scratchpad: fetch it inside each call into a variable and let it end with the call. The permission check refuses a script that saves it.**
+  - **Evidence:** 12 Nov 2026, scheduled `es-check`. A read-only REST script ended with a line that saved the token to a scratchpad file so a second script could reuse it. The permission classifier blocked the call as credential materialization and the script did not run. Rewritten with the token fetched in memory at the top of each script (the script files hold only code), the read worked and no token was saved anywhere; the secret gate on the project folder was CLEAN.
+  - **How to apply:**
+    - Start every script that calls `dev.azure.com` with `az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv` into a variable; pass only IDs and JSON results between scripts, never an `Authorization` value.
+    - Keep reusable scripts as code-only files in the scratchpad, and re-run the OneDrive secret gate on any project folder written to.
+  - Related: none found (OneDrive security policy: no tokens in a synced location).
