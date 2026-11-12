@@ -11650,3 +11650,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a "create tasks / items" request: name what each item is (new PBI, blocker, defect), check the board and the notes file's standing rules, then draft the reply.
     - A rule change is written to every place that holds the rule (the notes file, the skill, memory, and the wiki rule page when it is team-facing), in one go.
   - Related: #2093, #2541, #2726, #2732.
+
+2734. **When a Business Owner asks the IT PM to do something "as we agreed before", check two things before recommending it: which standing rule or card rule already names who does it, and what the earlier agreement actually covered (its date and words). Recommend "do it" only if neither one conflicts; if one does, lead with the conflict and offer "route it" beside "do it".**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB), the 10:02 Cairo scheduled triage.
+    - At 09:53 Cairo Mohamed Salah Basha asked the IT PM in the HUB chat to create tasks for the 7 "No board item yet" QA rows on the stand-up card ("we agreed before I'm not creating tasks, better to be managed by you as usual").
+    - The triage recommended creating 7 `[Dev]` tasks under #1733 for Abdelrahman Samir. It checked only "task creation is the IT PM's routine" and "Sprint 6 has started".
+    - It missed two things. Card format v4 (11-Nov) already sends rows that have no board item to Mostafa. The 21-Oct agreement covered tasks for new PBIs, not blockers that QC finds.
+    - The owner answered "no". A parallel session posted the reply at 10:10 Cairo (11:10 Doha): Salah and Mostafa place each item and Mostafa creates it, by Sun 15-Nov 12:00 Cairo. The owner then made it a standing rule: tasks only at Sprint Planning; a blocker QC finds mid-sprint becomes a Bug or a task under its PBI.
+  - **How to apply:**
+    - For every "please create / do X" addressed to the IT PM, list in the report: (1) the rule or card line that names who does X; (2) the scope of the agreement the asker cites, with its date and words; (3) only then the recommendation.
+    - If (1) or (2) conflicts with the ask, write the conflict first and give "route to the owner of the verb" as an option beside "do it".
+    - A recommendation in a scheduled report is read as the default; a wrong default costs the owner a correction.
+  - Related: #2411, #2304.
