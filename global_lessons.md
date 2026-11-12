@@ -11673,3 +11673,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When another session posted in the same chat that day, assume it may also have changed a rule.
     - Take the times of chat posts from the chat read (the DOM timestamp, or the message id in epoch milliseconds), and record a correction when a record differs.
   - Related: #2732, #2495, #2093.
+
+2736. **Before writing a standing rule into a notes file, grep it for the same subject (the rule's name, its first case, the item IDs) and edit the existing entry instead of adding a second one. Grep again after writing. Two sessions recording the same owner decision in parallel can leave two rules that contradict each other.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB) `CLAUDE.md`, both entries written on the same morning for the same event (Salah's ask to create tasks for the QA rows).
+    - One session added "Tasks are created at Sprint Planning only" (line 153). It replaces the 21-Oct rule: a PBI added mid-sprint waits for the next Planning. It counts 7 rows and says the 10:10 Cairo reply routed them to Salah and Mostafa.
+    - Another session added "Who creates tasks and QA blockers" (line 72). It keeps the 21-Oct rule: a PBI added mid-sprint is tasked when it is added. It counts 12 rows and says "no reply was posted in the channel".
+    - The chat read shows the reply was posted at 08:10:00 UTC (10:10 Cairo, 11:10 Doha). The two entries disagree on the rule and on the facts, and a later session would apply whichever one it reads first.
+  - **How to apply:**
+    - Before adding a rule, grep the notes file, the skill and memory for the subject words and the first case's IDs. If an entry exists, merge into it.
+    - After writing, grep once more. If a second entry has appeared, stop and ask the owner which wording holds; do not pick one yourself.
+    - Claim the notes file with the live sessions before a rule edit (lesson #2495), and release it when done.
+  - Related: #2733, #2735, #2495.
