@@ -11866,3 +11866,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A "not checked" note in one version of a deliverable is checked, or stays "not checked", in the next.
     - When a check shows an earlier post overstated, tell the owner, and offer a corrected version and a one-line correction.
   - Related: #2748, #2743, #2745, #2742.
+
+## Check the sprint folder for the meeting summary before writing 'not recorded'; keep an AI summary apart from the board
+
+2755. **Before a record says a meeting "is not recorded", look in the sprint folder for the meeting's summary file. Re-check later the same day, because the owner often saves the summary after the meeting. Record an AI meeting summary apart from the board: keep what the summary says separate from what the board shows at the meeting's time, turn its vague points into ids from the board, and never record a number or a decision the summary itself cannot confirm.**
+  - **Evidence:** 12 Nov 2026 (HUB, Sprint 6 Stand-up 11:00 Cairo).
+    - The notes, HISTORY and memory said the stand-up "is not recorded" because the Teams recap was empty and the transcript unreadable.
+    - At 11:47 Cairo the owner saved `KhairGate-HUB - Sprint 6 Stand-up - 12-11-2026.docx` in the Sprint 6 folder: an Arabic AI summary with no item ids and no confirmed decision. He pointed to it in the afternoon.
+    - Checked against the board as of 09:00 UTC: "Ready for QC" = 277 PBIs; "still blocked" = 8 items, all Hatem's; 13 Bugs Resolved waiting for QC, of which the card shows only the 3 High ones.
+    - "Seven items" was left unsettled.
+  - **How to apply:**
+    - At the end of a meeting day, list the sprint folder for a new meeting file before closing the record.
+    - When one appears, correct every record that said "not recorded" in the same pass: notes, HISTORY and memory.
