@@ -11804,3 +11804,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Use a distinct colour and filter for answered-without-ID, and say where the answer lives (a file, a chat message).
     - After an owner correction to an issued page: new `_vN` file, never an overwrite; a chat correction that adds the missing count instead of retelling the first post.
   - Related: #2743, #2745.
+
+2749. **To post in Teams from the built-in browser pane, compose with `ckeditorInstance.setData` and placeholders for the mentions, and add a file by decoding it inside the page: the pane has no upload tool, Teams blocks requests to localhost, and a long base64 string typed by hand loses characters unless it is checked by hash.**
+  - **Evidence:** 12 Nov 2026, KhairGate HUB Project: a text post with 2 mentions (09:54:26 UTC) and the version 2 page as a second post (10:01:57 UTC). The owner had asked for the built-in browser instead of the separate Chrome window.
+    - Mentions: `setData` with `QQ1 QQ2` at the start, a DOM range on each placeholder, real keys for `@Mohamed` then ` Sa` (two people share a first name), then pick the option. The `find` tool closed the open picker; Backspace and the last letter reopened it, and a JS `.click()` on `[data-tid="autocomplete-picker-item-<Full Name>"]` picked it. Never press Enter.
+    - File: `fetch('http://127.0.0.1:...')` from the Teams page failed ("Failed to fetch") even with CORS headers. The gzip and base64 of the 31,879-byte page (13,312 characters) went in through the tool call; my copy came out one character short (`O0364` for `O07264`). SHA-256 of prefixes (every 1000, then 100 characters) found the spot; after the fix the whole string and the decoded bytes matched the local hashes. `new Response(stream)` failed in the page; reading `DecompressionStream` with a reader worked.
+    - Attach: arm a patch of `HTMLInputElement.prototype.click` that puts the `File` into the next file input and fires `input` and `change`, press `newMessageCommands-FilePicker`, then the menu item "Upload from this device"; restore the original `click` before sending. The card is shared as "Anyone with the link can view".
+  - **How to apply:**
+    - Use the built-in browser for Teams posts; keep the guard (newest message, empty composer, title) and read the sent post back (`[itemtype*="Mention"]`, the colour of the call to action).
+    - For a file, prefer a short file; verify every transfer with a hash before attaching, and locate a bad character by prefix hashes, not by eye.
+    - Say the link scope to the owner before sending.
+  - Related: #2730, #2732, #2744.
