@@ -11786,3 +11786,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After a meeting, check a recap file's body length and read the transcript before calling either a record. If neither is readable, say so and take decisions from the chat or from the participants.
     - To reach a transcript without opening Teams: `outlook_calendar_search` for the event, then `read_resource` on its `meetingTranscriptUrl`.
   - Related: #726, #833.
+
+2747. **When a Word file the owner has open returns "Permission denied" to Python or `cp`, copy it with a shared-read stream in PowerShell, read the copy from the scratchpad, and leave the original alone.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB): the stand-up recap `.docx` (12,718 bytes) raised `PermissionError` from `zipfile`. `[System.IO.File]::Open($src, 'Open', 'Read', 'ReadWrite,Delete')` copied it at once to the scratchpad (same size). Python `zipfile` then read `word/document.xml`; stripping the tags left only the title line, so the file was an empty recap.
+  - **How to apply:**
+    - Never close, unlock or overwrite a file the owner has open (#800). Copy it with the shared-read stream, read the copy, and say the original was locked.
+    - Read a `.docx` as a zip: take `word/document.xml`, turn `</w:p>` into line breaks, strip the tags. Check the body length before calling the file a record; tables need the structured walk of #488.
+  - Related: #800, #488, #2746.
