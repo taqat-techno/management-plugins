@@ -11878,3 +11878,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - At the end of a meeting day, list the sprint folder for a new meeting file before closing the record.
     - When one appears, correct every record that said "not recorded" in the same pass: notes, HISTORY and memory.
+
+## Edit a posted card only after an in-memory diff against it; read late data as of the card's time; list everyone's waiting items, not a severity subset
+
+2756. **Before editing a posted team card, rebuild it in memory and diff it line by line against the card as posted. Send the edit only when the diff shows nothing but the intended change. Do not use the tool's dry run for this when it overwrites the saved copy of the posted card. For a late edit, read any new data as of the card's own time, not now, so the card stays one consistent snapshot. Leave the day's state snapshot alone, because the next card's "since" line depends on it. A status line that names who must act (here "waiting for QC") lists every item waiting for that person, not a severity subset.**
+  - **Evidence:** 12 Nov 2026 (HUB stand-up card, message 1794469364145).
+    - The card's "Fixed, waiting for QC" line showed only High bugs: 3 of 13 Resolved. The owner said "list all", then "update today's card too".
+    - `standup_card.py`'s dry run writes `card_<date>.json`, which is the copy of what was posted, so the check was done in memory instead.
+    - The diff against the posted card showed only the bug lines and the footer.
+    - The 13 bugs were read `ASOF` the card's read time (07:40:43 UTC). They were added to the day's data file (backup kept), and `state_<date>.json` was not touched.
+    - The edit read back as "Fixed, waiting for QC (13)" (flow run Succeeded 11:38 UTC).
+  - **How to apply:**
+    - For any in-place edit: back up the data file; add only the missing field, `ASOF` the card time; build in memory; diff against the saved posted card; send `--update` with a `--reason`; read the message back.
+    - When a list exists to prompt one person to act, filter by owner or state, never by severity, unless the owner asks for it.
