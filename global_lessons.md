@@ -11775,3 +11775,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Re-read every item the files cite on the live board, and give the board state with its read time.
     - Keep two questions apart: has an owner and a "done when" (a file can say that) against has a work item (only the board can).
   - Related: #1366, #1367, #2735, #2743.
+
+2746. **Before relying on a Teams recap or transcript of an Arabic-speaking meeting, read the transcript's text first: with the transcription language not set to Arabic, Teams turns Arabic speech into English-looking nonsense, and the recap file can hold only its title. Never reconstruct decisions from the readable fragments.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB) *Sprint 6 Stand-up* (11:00 to 11:21 Cairo, 12:00 to 12:21 Doha).
+    - The owner saved `KhairGate-HUB - Sprint 6 Stand-up - 12-11-2026.docx` (12.7 KB, 11:22 Cairo). Its body text was only its title.
+    - The transcript, read through the calendar event's `meetingTranscriptUrl` with `read_resource`, had five speakers (Salah, Abdelrahman, Al Sum, Mahmoud, Mostafa) and phrases such as "I made a hug" and "The fable versus the fable". Only a few words were usable ("ready for QC", "blockers", "seven items"). From the output, the cause is the transcription language, not the audio.
+    - Nothing could be recorded as said in the meeting, and nothing was.
+  - **How to apply:**
+    - Before the meeting starts, set the transcription language in Teams to the language spoken (Arabic here).
+    - After a meeting, check a recap file's body length and read the transcript before calling either a record. If neither is readable, say so and take decisions from the chat or from the participants.
+    - To reach a transcript without opening Teams: `outlook_calendar_search` for the event, then `read_resource` on its `meetingTranscriptUrl`.
+  - Related: #726, #833.
