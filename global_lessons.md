@@ -11853,3 +11853,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Match the whole header line `X-VSS-Scope: TaqaTechno/<project>`, not the bare project name, which other header lines (such as the subject) can contain. The header cannot split one project that holds two products (BMS and Wallet sit in "KhairGate BMS and Wallet").
     - When a result table shows only the largest groups, say "top N shown" and reconcile to the total before quoting a sum: the first write-up said 18 Khair Store combinations where the true figure was 15, because 3 mails sat in sets that were not listed.
   - Related: #2711, #2729, #2731.
+
+2754. **Correction to #2748: before saying an answered row "has no ID", look for where its answer is recorded: the comments on the stories it concerns, and the decision register. A work item of its own is not the only ID. Carry a "not checked" note forward until it is checked.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB). #2748, the page version 2 and the 11:54 post said the four answered rows (QA-14, QA-15, QA-16, QA-21) "exist only as words in a file or the chat" and that "nothing on the board shows them as decided". Read on the board afterwards, none of that held:
+    - QA-15 is the Business Owner's comment of 8 Nov on #11045 (comment 21417555); QA-16 is his comments on its six stories (for example #9994, 21416613); QA-13 is his comment on #45856 (21417554).
+    - QA-14 and QA-21 are decisions in the register, H2 DR-079 (wiki 2229).
+    - Only a work item of their own was missing. Salah's file said so first, and the reply of 12:48 Cairo corrected it.
+    - Version 1 of the page had marked the QA-16 follow-through "not checked"; version 2 and the post turned that into a claim without checking.
+  - **How to apply:**
+    - For a status row, search three places: a work item for it; comments on the stories it concerns (by the answer's author, on the day it was given); the decision register.
+    - Write "no work item of its own" when that is all that is known; write "no ID" only after the three searches.
+    - A "not checked" note in one version of a deliverable is checked, or stays "not checked", in the next.
+    - When a check shows an earlier post overstated, tell the owner, and offer a corrected version and a one-line correction.
+  - Related: #2748, #2743, #2745, #2742.
