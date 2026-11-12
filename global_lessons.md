@@ -11570,3 +11570,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In a reply that only asks someone a question, do not put a deadline on the PM's own follow-up.
     - In the browser composer: after `ck.setData(html)`, add each mention by putting the caret at the name's place and typing `@` plus the start of the email (for example `@mhelm`, `@hmoha`, `@mbash`, `@ehafe`, `@sgama`, `@alako`, `@mahme`, `@ashab`), then pick the option; count `readonly` mentions before Send.
   - Related: #2543, #2624, #2708, #2714, #2715, #2717, #2721.
+
+2726. **A project mail whose subject lacks the project's name gets no Outlook category under the subject-only rules, and the digest's word search can miss it too. Before an action list or a Teams draft cites a chat ask as open, search mail for the same people and topic since the ask.**
+  - **Evidence:** 12 Nov 2026, Relief Center.
+    - The morning digest listed "Lakosha: generate fresh security artifacts and share them with Hicham" as open (Mohamed Salah Basha in the Relief chat, 13:14 Doha 11 Nov) and the approved Teams draft repeated it.
+    - Basha himself had already sent the updated report to Hichem Mansour at 16:28 Doha the same day, by email "Re: Action needed: run the new secure CI/CD pipeline and send SAST + DAST reports" (owner, Lakosha and the client on copy).
+    - The subject has no "Relief Center", so the subject-only category rules (tightened 11 Nov) did not tag it; the digest's `"Relief Center" NOT "Azure DevOps"` search did not return it either. The owner pointed to the saved .msg; the post was held and the line corrected before sending.
+  - **How to apply:**
+    - For each chat ask that names a person and a deliverable, run one `outlook_email_search` on that person (sender or recipient) since the ask; if the deliverable was sent, mark it done.
+    - Add the thread words of recurring project threads to the category rules (here: "SAST", "DAST", "secure CI/CD" for Relief Center), or list them as uncategorized in the digest.
+  - Related: #2671, #2716.
