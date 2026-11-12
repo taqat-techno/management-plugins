@@ -11719,3 +11719,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Start every script that calls `dev.azure.com` with `az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv` into a variable; pass only IDs and JSON results between scripts, never an `Authorization` value.
     - Keep reusable scripts as code-only files in the scratchpad, and re-run the OneDrive secret gate on any project folder written to.
   - Related: none found (OneDrive security policy: no tokens in a synced location).
+
+2741. **When a new owner rule touches an older one, ask about each case separately before writing "replaces". On 12 Nov "QA blockers are not the IT PM's" was recorded as replacing "a PBI added mid-sprint is tasked at once"; the owner meant only the blockers.**
+  - **Evidence:** 12 Nov 2026, KhairGate (HUB).
+    - The owner's new rule covered blockers QC finds mid-sprint (Mostafa creates them as a Bug or a task under their PBI).
+    - One session recorded that it "replaces the 21-Oct rule", so a PBI added mid-sprint would wait for the next Planning. It wrote this into the notes file, the `hub-governance-triage` skill and memory.
+    - Another session kept the 21-Oct rule (wiki 160 rule 1), and the notes file ended up with two entries that contradicted each other.
+    - Asked directly, the owner chose "Yes, task at once" and added "if pbi's added during sprint". Only the blocker part was new.
+    - Fixed: the two entries merged into one; the skill and both memories corrected; wiki 160 needed no edit.
+  - **How to apply:**
+    - If a new rule seems to override an older one, name both cases in the question (here: "a PBI added mid-sprint" and "a blocker QC finds mid-sprint") and ask about each one.
+    - Write "replaces" only with the owner's own words for that case; otherwise write "does not change <old rule>".
+  - Related: #2733, #2736.
