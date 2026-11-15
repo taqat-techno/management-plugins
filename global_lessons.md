@@ -12147,3 +12147,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Drop `.md`, turn hyphens into spaces in every segment, and call `wiki_get_page` (`wikiIdentifier` = `<Project>.wiki`). If a real hyphen is part of a page name, `gitItemPath` in the result shows it.
     - Build the link as `https://dev.azure.com/TaqaTechno/<Project%20Name>/_wiki/wikis/<Wiki>.wiki/<id>/<Page-Name>` with the page name as link text.
   - Related: #2543, #2715.
+
+2787. **When a chat message adds people to the next sprint ("they will run S7 along with Abdelrahman"), check their access to the project the same day. Do not wait for the sprint set-up, when work has to be assigned to them. Check three things: the licence (the `vsaex…/userentitlements` list; its detail GET needs Users ReadExtended and returns 403 to a project admin), the project groups (Graph `Memberships/{user}?direction=up`), and a named teammate who already works there, to copy his access. Then read the change back the way #1858 says: list the member's groups (`direction=up`), never GET the membership pair.**
+  - **Evidence:** 15 Nov 2026 (KhairGate HUB).
+    - Salah's HUB chat message of 14:50 Cairo put Aya Ashraf and Yussef Hussein on Sprint 7, sharing Abdelrahman's capacity (his last day is 3-Dec).
+    - A same-day check found Yussef in `[KhairGate (HUB)]\Contributors`, but Aya in no HUB group, although she had an active Basic licence. Abdelrahman, like Yussef, is in Contributors.
+    - The owner approved adding Aya to Contributors. The PUT succeeded. The GET on the membership pair right after it answered 404 (VS403328, "could not be found"); her `direction=up` list a moment later showed Contributors. That is #1858 again: I did not search the lessons before the write.
+    - The team-members API returned 0 members for the HUB default team, so it is no evidence of who has access.
+  - **How to apply:**
+    - When a staffing change is announced, run the read-only access check that day and bring the owner one prepared change: the group and the teammate it copies.
+    - Search the global lessons for the API before any security write.
+    - Read back by listing the member's groups. A 404 on the pair right after a PUT is lag, not failure.
