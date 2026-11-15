@@ -12158,3 +12158,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a staffing change is announced, run the read-only access check that day and bring the owner one prepared change: the group and the teammate it copies.
     - Search the global lessons for the API before any security write.
     - Read back by listing the member's groups. A 404 on the pair right after a PUT is lag, not failure.
+
+2788. **A leaver's access removal is conditional while any retention or part-time offer is open: ask the decider for the decision date first, plan both branches, and keep the successor additions separate so a hold does not freeze the handover.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover (last day Thu 3 Dec 2026).
+    - Basha accepted the resignation at 09:56 and was "still considering" Abdelrahman's part-time offer. The notes recorded that offer as open, but the plan still fixed every removal (Entra account, licence, organization group, a PAT valid to Sep 2027, GitHub, project groups, AWS, approver and reviewer roles) for the end of 3 Dec. A note with ready text for Imran and Semir was drafted, re-drafted and reworded.
+    - The owner sent the note at 14:39. Salah replied at 14:46: keep his access active until the part-time decision, due by Mon 30 Nov; disable it only if the idea is refused. Every removal went on hold. Adding Basha to the HUB approvals and Senior Reviewers by Thu 19 Nov was unaffected because it had been planned as a separate step.
+    - The owner reported "mail was sent" with the path of a `.msg` that was Salah's reply, not the sent note. Reading the file before recording surfaced the hold. The sent note was saved from Sent Items under its own name.
+  - **How to apply:**
+    - When a leaver's record shows an open retention or part-time offer, ask the decider for its date before scheduling removals. Mark each removal row "conditional on <decision> by <date>".
+    - Write both branches. If refused, remove at the end of the last day. If retained, review each access before keeping it, starting with long-lived tokens and approver or reviewer roles.
+    - Plan successor additions as their own steps with their own dates, so a hold on removals does not stop them.
+    - When the owner says a mail was sent and gives a path, read the file first. It may be the reply. Save the sent item from Sent Items under a distinct name.
+  - Related: #2773, #2764, #2779, #2781.
