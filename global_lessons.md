@@ -12188,3 +12188,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Label any quoted text as suggested and adjustable, so the decision stays with the manager.
     - Avoid "should come from you", "ready to send" and "for you to send".
   - Related: #2771, #2764.
+
+2790. **In a Teams post, write a step that depends on someone else as a future step, with its trigger, its date and the current state. Never word it so it reads as done or under way. Never post a "correction" of something the board already shows.**
+  - **Evidence:** 15 Nov 2026, Electronic Services, owner-account post at 16:09 Doha (1794748165798).
+    - The post said "Abdelrahman sends Mariem the final rules … by Thu 19 Nov, and Mariem adds them to the Business Rules Catalogue". The owner read it as Mariem editing the wiki. The page history shows no edit by her: the last edits were by Salah on 27 Sep, and her step cannot start until Abdelrahman sends the rules.
+    - The same post told the team to "read it with 30 Nov instead" for Sprint 6, although Mariem had already extended the sprint on the board as Salah asked. That line only added noise.
+    - When the owner asked "did you check this is correct?", the check confirmed that the link opened the page, but not what the sentence claimed about the page.
+  - **How to apply:**
+    - For a dependent step, write: "After <trigger>, <person> will <action> by <date>; <artefact> is not updated yet (last change <date>)." Give each person in the chain their own date.
+    - Before posting a correction, check whether the system of record (board, wiki, PR) already shows the right state. If it does, do not post it.
+    - When fact-checking a post, check each sentence's claim against its source (for a wiki page, its git history), not only that the link opens.
+  - Related: #2770, #2772, #2732.
