@@ -11903,3 +11903,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Any Python that writes text containing a backslash goes in a scratchpad `.py` file (Write tool), run with `python -I`.
     - Treat any "invalid escape sequence" warning from a heredoc as a corrupted write: check and fix the file at once.
+
+2758. **Teams web compose: load the body with `setData` as in #2730, never with a synthetic paste event; a paste fired before the editor is active is applied late and duplicates the body. Type `@` as text, not as a shift+2 key press. Before the first mention, check the body is in exactly once (link count, placeholder count).**
+  - **Evidence:** 15 Nov 2026, Relief Center Internal Channel post (message 1794727920841). The first paste into `[data-tid="ckeditor"]` returned length 1 and seemed lost. After a click and a second paste, the editor held 6 links and 8 placeholders, so the first paste had landed late. The draft was cleared with Ctrl+A, Delete and pasted once (3 links, 4 placeholders) before Send. The `key` action "shift+2" typed nothing, so "Mari" replaced the placeholder without opening the picker; `type "@"` worked for all 4 mentions. Read back: 4 mentions with the right IDs, 3 links, one copy.
+  - **How to apply:** follow #2730 (`setData`). After loading, assert the expected counts once. If they are doubled, clear the editor and reload before any mention. Select each placeholder with a DOM range (#2732), `type` "@" and 4 letters, then click the picker option.
+  - Related: #2730, #2732, #2725.
