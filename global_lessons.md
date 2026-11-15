@@ -12055,3 +12055,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Flag concentration on one approver (availability and timeouts) as a consideration, not a blocker; the ruling stands.
     - Confirm the reading back on the same thread, with the other owners (Hatem, Lakosha) still copied.
   - Related: #2118, #2773.
+
+2776. **A PowerShell guard must fail closed: with $ErrorActionPreference not set to Stop, a broken check evaluates to $false and the risky step after it runs anyway. Recurrence of #2356 (alias shadowing) and #1090 ($pid).**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir report versions. A script defined `function H($p) { Get-FileHash ... }` to check that the existing `_v1.html` held the expected bytes before renaming it to `_v5.html`. `H` is the built-in alias for Get-History, so every call failed; `$ErrorActionPreference` was not Stop, both sides of `if ((H a) -ne (H b)) { throw }` were $null, `$null -ne $null` is False, the throw never fired, and the rename and copies ran. The outcome happened to be right (hash re-check afterwards: all 6 versions matched), but the guard had not protected anything. The same session also hit `$pid` (read-only automatic variable) when naming a project id.
+  - **How to apply:**
+    - Start every state-changing PowerShell script with `$ErrorActionPreference = 'Stop'`.
+    - Never name a function or variable with one letter or an automatic name (`H`, `R`, `$pid`, `$host`, `$input`); use `Get-Sha256`, `$projectId`.
+    - Write guards so that an error or $null fails closed: compute the values first, `if (-not $a -or -not $b -or $a -ne $b) { throw }`.
+    - Print the guard's inputs before the risky step, so a silent $null shows in the output.
+  - Related: #2356, #1090.
