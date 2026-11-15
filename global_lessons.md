@@ -12088,3 +12088,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When asked to "record" a sent message, read its sender and time first; if the file holds a different message than its name suggests, restore the overwritten one from Inbox or Sent Items as a new file and say so.
     - Never cite a default-named `.msg` as evidence in notes; cite the distinct-named copy.
   - Related: #2585, #2056, #2037.
+
+2780. **The Microsoft 365 connector's read of a Teams message (`read_resource` on `teams:///chats/.../messages/<id>`) drops colour: its body keeps `<strong>` but strips the `<span style="color: ...">` around it. Use it to check the author, mentions and text of a post, never its colours. Check colour in the live chat DOM (the computed colour of the element), and never report "the colour was lost" from the connector alone.**
+  - **Evidence:** 15 Nov 2026 (HUB chat, message 1794740616592, posted 13:03 Cairo).
+    - The connector read back the call to action as bold only, so I told the owner "the red colour is not in the stored body" and wrote that into two records.
+    - A read-only check of the live chat in the signed-in browser profile found the same element inside `<span style="color: rgb(182, 66, 76);">`, with computed colour `rgb(182, 66, 76)`, which is the owner's Teams red.
+    - The 12 Nov post 1794475381614 also reads back with no colour through the connector.
+    - The two records and the owner's report were corrected the same day.
+  - **How to apply:**
+    - After a post, verify it in two places: the connector (it reached the server, the mentions, the text) and the live DOM (formatting: colour, lists, links).
+    - When the two disagree on formatting, the live DOM wins.
+    - A connector field that is missing is a limit of the reader until the live view confirms the loss.
