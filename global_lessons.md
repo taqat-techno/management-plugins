@@ -12107,3 +12107,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Make the dependent step part of the ruled step where you can (the successor runs the release with the leaver alongside), so the handover happens through real work.
     - Put the re-sequenced dates in the record and on the next meeting agenda, not only in chat.
   - Related: #2775, #2773.
+
+2782. **To pick one message out of a mail thread, select by sent/received time or by the top of the body only; a phrase from an earlier message is also quoted in every later reply, so a newest-first text match returns the wrong message.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. To restore the owner's 12:54 confirming reply (overwritten on disk, the #2779 pattern again, by his 14:11 reply), a script picked the first Sent Items message whose body matched "One point to confirm". The 14:11 reply quotes the 12:54 text, came first in newest-first order, and was saved under the name "SENT confirm ruling 12-54". A read-back of the new file (sender, time, opening words) caught it at once; the file was replaced with the message whose SentOn is 12:54:43, guarded by a check that its body starts "Dear Salah, Thank you. To confirm what I have recorded". A final pass listed every saved file on the thread with its real sender, time and first words.
+  - **How to apply:**
+    - Select thread messages by `SentOn`/`ReceivedTime` (a one-minute window) and require exactly one hit; use body text only on the part above the first quoted header.
+    - After saving any `.msg`, read it back (sender, date, first 80 characters) before naming it in a record.
+    - When the owner keeps saving replies under Outlook's default name, keep a distinct-named copy of every message on the thread so the default-named file is only ever a duplicate.
+  - Related: #2779, #2585, #2776.
