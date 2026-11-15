@@ -12035,3 +12035,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Successors for approval chains are the business owner's ruling (change request); access removal is split: project groups by the PM, Entra/licence/org groups by the IT Lead, tokens and org ownership by the organization owner, AWS by the infrastructure lead, all at the end of the last day, never before.
     - Re-read any fact quoted in a draft (PR state, counts) right before the draft is finalised.
   - Related: #2764, #2771, #298.
+
+2774. **When you check whether someone created the work items they were asked for by a deadline, search two ways: the whole project by creation date since the ask, and the links on each named parent. Do not search only under the named parents. If the creator may pick a parent, the new item can land anywhere. Record the time of the read, and leave the follow-up to the owner.**
+  - **Evidence:** 15 Nov 2026 (HUB, Sprint 6 QA blocker items).
+    - Mostafa Ahmed was to create 5 items under #9864, #9916, #45838 and #45839 by 12:00 Cairo, plus one for Bug #45892 under "a parent of his choice" from its 13 related items (Salah, 12 Nov).
+    - A check under the four parents alone could not have seen the free-choice item.
+    - The 12:05 Cairo check ran both searches: a project-wide WIQL for Bugs and Tasks with `CreatedDate >= 2026-11-12` (0 found), and the hierarchy and related links of all five named items (0 new).
+    - The "none created" result was therefore complete. It was recorded with its time, and nothing was posted, so the follow-up stayed the owner's call.
+  - **How to apply:**
+    - Scope the creation-date search to the ask's date and the item types, not to a title prefix such as `[QA Blocker]`: the creator may title the item differently.
+    - Treat an empty chat search from the connector as weak evidence of silence, never as proof.
