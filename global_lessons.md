@@ -11947,3 +11947,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Closure follow-up by the PM or coordinator is status only (state, ClosureDate, deployed on the target environment); technical content stays with the technical lead.
     - After any ruling, rebuild the report, the composing aid and the unsent draft from one source and hash-compare the three copies.
   - Related: #1491, #1533.
+
+2765. **Take a person's job title from HR's welcome email, not from a manager's evaluation or a DevOps habit; the owner's own title is "IT Projects Manager".**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. Mohammed Agha's welcome email (Sun 14 Jun 2026, 12:15 PM) says "welcome you to our team as a Senior Backend Engineer", and Abdelrahman's reply repeats it. Ahmed Lakosha's 3 Oct 2026 evaluation calls him "Senior Backend Django Developer". My first report header read "Senior Backend Engineer (Django & Python)" (the email subject's wording) and signed the owner as "IT Project Manager"; the owner corrected both ("Senior Backend Engineer"; "IT Projects Manager", as in the email signature and the Teams rule).
+  - **How to apply:**
+    - Source order for a person's title: the HR welcome or appointment email, then the signature, then the roster. An evaluation email or a DevOps profile never overrides them.
+    - When a source disagrees with the HR title, use the HR title everywhere and record the mismatch only in the person's notes file, unless the owner asks to mention it.
+    - Write the owner's title as "IT Projects Manager" in every deliverable. Older lessons that say "IT Project Manager" are superseded by this.
+    - Before issuing, grep every file (header, footer, meta, composing aid) for the old spelling.
+  - Related: #283, #133, #227.
