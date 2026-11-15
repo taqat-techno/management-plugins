@@ -12115,3 +12115,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After saving any `.msg`, read it back (sender, date, first 80 characters) before naming it in a record.
     - When the owner keeps saving replies under Outlook's default name, keep a distinct-named copy of every message on the thread so the default-named file is only ever a duplicate.
   - Related: #2779, #2585, #2776.
+
+2783. **An Outlook COM edit is not verified until it is read back from the mailbox server; re-reading the same COM object (or saving a .msg from it) shows the edit even when the stored draft never changed.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. A held draft to Basha was reworded in place through COM ("As agreed," to "Following your reply on the Azure DevOps handover request,"). Every check passed: the visible text, "no 'As agreed' left", and a `.msg` copy saved with `SaveAs` from the re-fetched item all showed the new wording. Later the owner had the draft deleted; when it was needed again, the copy in Deleted Items still opened "As agreed", so the stored draft had never taken the edit. Outlook runs in cached Exchange mode (ExchangeConnectionMode 700). The fix: move the item back, apply the edit, `Save()`, release the COM object, then read the draft through Microsoft Graph (the Outlook connector), which showed the new wording, To Basha only, isDraft true.
+  - **How to apply:**
+    - After any COM edit to a draft the owner will send, release the object and verify through a second channel: the Graph connector (`outlook_email_search` with `folderName: Drafts`, then `read_resource`), or a fresh Outlook session.
+    - Do not treat a `.msg` saved from the same COM object as proof of what is stored.
+    - In cached mode, call `Namespace.SendAndReceive($false)` and allow for sync delay before the server check; a draft missing from the server listing means not yet synced, not done.
+  - Related: #2776, #2778, #2033.
