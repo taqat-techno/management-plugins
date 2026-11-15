@@ -12199,3 +12199,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before posting a correction, check whether the system of record (board, wiki, PR) already shows the right state. If it does, do not post it.
     - When fact-checking a post, check each sentence's claim against its source (for a wiki page, its git history), not only that the link opens.
   - Related: #2770, #2772, #2732.
+
+2791. **Before correcting a posted message, re-check every fact in the new wording against live sources, including whether each step's trigger has already happened. Read the replies to the request message and the project state file; do not rely only on the owner's point and the old text.**
+  - **Evidence:** 15 Nov 2026, Electronic Services, owner-account post 1794748165798 (16:09 Doha).
+    - The owner pointed out that Mariem had not edited the wiki. The edit at 16:44 rewrote the line as "Abdelrahman sends Mariem the final rules … by Thu 19 Nov. After that, Mariem will add them".
+    - Abdelrahman had already sent the rules at 11:31 Doha: message 1794731480843, a quoted reply to Salah's 11:03 request, linking a page marked "Prepared for: Mariem (wiki update)".
+    - The ES state file already recorded "rules delivered to Mariem 11:31 Doha".
+    - The mistake was found only during the next review, and a second edit was needed at 17:08 Doha.
+  - **How to apply:**
+    - For each person and step in the corrected sentence, find the request message and read every reply that quotes it. Search the chat for the request's message id in attachments, not only by keyword.
+    - Read the project's state file entry for the item before writing its status.
+    - If the trigger has happened, write it in the past with its time ("sent at 11:31 Doha"), and make the next owner's step the open one, with a date.
+    - Do one full fact-check of the replacement text before showing it to the owner, so that one edit is enough.
+  - Related: #2790, #2772, #2770.
