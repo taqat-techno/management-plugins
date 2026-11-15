@@ -11938,3 +11938,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Read a filtered split from the other facets (project, type). For counts by state, run one call per state filter; do not sum the State facet of a state-filtered call.
     - Use search for orientation only. Confirm every figure that goes into a report with WIQL plus a batch fetch, and quote the asOf time.
   - Related: none found (searched 15 Nov 2026).
+
+2764. **A resignation handover is built from the owner's per-project rulings: ask who receives what before proposing leads, and do not call the owner's closure target a "gap".**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir (last day Thu 3 Dec). My plan made Shehab Gamal lead on Electronic Services and called "close all his items" a gap (851 open: 46 in flight, 439 Ready For QC, 366 New). The owner rejected both: "it's not a gap, he can do it"; Shehab is not engaged on Electronic Services and is the backup on HUB and on BMS and Wallet; Mariem Helmy follows Electronic Services with him; the owner follows HUB on DevOps and in the system (status only); Basha follows the business side. Basha's own email had named only Mohamed Al Sum.
+  - **How to apply:**
+    - Start from the receiver the manager named, add only what the owner adds, and show a per-project table (receiver, backup, who follows closure, business follower, technical sign-off) for the owner to correct before anything is drafted.
+    - Treat "close everything under his name" as the target. Define closed per type (Task Done or Closed, PBI Done, Bug or Enhancement Closed), order the work (in flight, Ready For QC, New), add a mid-point gate, and name the one real dependency (QC throughput) instead of a red gap banner.
+    - Closure follow-up by the PM or coordinator is status only (state, ClosureDate, deployed on the target environment); technical content stays with the technical lead.
+    - After any ruling, rebuild the report, the composing aid and the unsent draft from one source and hash-compare the three copies.
+  - Related: #1491, #1533.
