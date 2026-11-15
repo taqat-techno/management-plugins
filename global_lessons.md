@@ -12099,3 +12099,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After a post, verify it in two places: the connector (it reached the server, the mentions, the text) and the live DOM (formatting: colour, lists, links).
     - When the two disagree on formatting, the live DOM wins.
     - A connector field that is missing is a limit of the reader until the live view confirms the loss.
+
+2781. **When a ruling sets a date for a later step, recompute the dates of the steps it depends on the same day; a plan that was right before the ruling can now run backwards.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. The plan had the Electronic Services staging release rehearsal (Abdelrahman with Al Sum) "by Thu 26 Nov", with production left to Basha and Lakosha. At 13:12 Basha answered: "new ES release will go for sure, maybe this week, max next week". Production could now come before the staging rehearsal's own deadline, which would make the rehearsal pointless and send the first release since June out without the successor having practised it. Caught when recording the answer; the dates were set to be fixed together at the Tue 17 Nov kickoff, staging first.
+  - **How to apply:**
+    - On every ruling that sets or moves a date, list the steps that must happen before it (here: staging rehearsal, handover notes, the successor shadowing) and move their deadlines ahead of it.
+    - Make the dependent step part of the ruled step where you can (the successor runs the release with the leaver alongside), so the handover happens through real work.
+    - Put the re-sequenced dates in the record and on the next meeting agenda, not only in chat.
+  - Related: #2775, #2773.
