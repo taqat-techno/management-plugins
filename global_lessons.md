@@ -12123,3 +12123,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do not treat a `.msg` saved from the same COM object as proof of what is stored.
     - In cached mode, call `Namespace.SendAndReceive($false)` and allow for sync delay before the server check; a draft missing from the server listing means not yet synced, not done.
   - Related: #2776, #2778, #2033.
+
+2784. **Before recommending or drafting on a cross-project topic (a resignation, a release, a person), check whether another session already owns it today: grep `global_lessons.md` and the person's or project's notes for today's date. On 15 Nov 2026 the digest session posted a question to Salah that he had already answered by email three hours earlier.**
+  - **Evidence:** 15 Nov 2026, midday Teams digest session. The digest found Abdelrahman Samir's resignation (last day 3 Dec) from mail and recommended "agree with Salah who takes over". On the owner's "Post 1, 3, 4, 5" it posted a one-to-one to Salah (16:08 Doha) asking who takes over Electronic Services and his HUB work, and proposing handover items for Tuesday's meeting. A parallel HR session had already run the whole handover that day: the owner's thank-you email with the handover plan (#2771), Basha's email rulings on the successors and approvals (#2775, #2781), and the kickoff meeting moved to Tue 17 Nov (#2778). The posted point 1 asked a settled question; the held draft to Abdelrahman (draft 2) duplicated the thank-you email and was cancelled. Found only when saving lessons, after the post.
+  - **How to apply:**
+    - Before recommending actions on a person or a cross-project event, grep `global_lessons.md` for the person's name and today's date, and read the notes file of the session that owns it (HR person folder, project `HISTORY.md`).
+    - If another session owns the topic, the digest reports it as "handled in the <topic> session" and drafts nothing on it.
+    - Between a recommendation and its drafts, re-read the live board and chats: on the same day three of six planned asks had already moved (Sprint 6 already dated to 30 Nov on the board; the credentials point answered by the owner's own 14:03 post; SI3 closed by Salah at 13:33).
+    - When a posted message turns out to duplicate settled work, tell the owner at once and offer a short follow-up; never edit or delete it without his yes.
+  - Related: #2764, #2771, #2732, #2766, #2772.
