@@ -11891,3 +11891,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - For any in-place edit: back up the data file; add only the missing field, `ASOF` the card time; build in memory; diff against the saved posted card; send `--update` with a `--reason`; read the message back.
     - When a list exists to prompt one person to act, filter by owner or state, never by severity, unless the owner asks for it.
+
+## No Windows paths or regex backreferences in a Bash-heredoc Python script; write the script to a file
+
+2757. **Never put Windows paths or regex backreferences inside a Python program passed to the Bash tool as a heredoc. On this machine the backslashes reach Python already unescaped: `\\2026` became octal `\202` (one control character), and `\\1` became chr(1). The written file is silently wrong, and Python's SyntaxWarnings are the only sign. Write the edit script to a file with the Write tool and run it, or build backslashes with `chr(92)`. After any scripted record edit, read the changed line back with `cat -A`.**
+  - **Evidence:**
+    - 9 Nov 2026: a self-test check's backreference was written as chr(1), so the check never fired.
+    - 10 Nov 2026: a HISTORY backup path became `hub-claude-md` + control character + `6-11-…`.
+    - 15 Nov 2026: the same HISTORY path break. Python printed "invalid escape sequence '\H', '\F', '\B'"; `cat -A` showed `M-BM-^B6-11-15`. It was fixed by a script file that builds the backslash with `chr(92)`.
+    - Each time the warning appeared and was not acted on before the write.
+  - **How to apply:**
+    - Any Python that writes text containing a backslash goes in a scratchpad `.py` file (Write tool), run with `python -I`.
+    - Treat any "invalid escape sequence" warning from a heredoc as a corrupted write: check and fix the file at once.
