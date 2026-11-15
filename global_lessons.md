@@ -12132,3 +12132,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Between a recommendation and its drafts, re-read the live board and chats: on the same day three of six planned asks had already moved (Sprint 6 already dated to 30 Nov on the board; the credentials point answered by the owner's own 14:03 post; SI3 closed by Salah at 13:33).
     - When a posted message turns out to duplicate settled work, tell the owner at once and offer a short follow-up; never edit or delete it without his yes.
   - Related: #2764, #2771, #2732, #2766, #2772.
+
+2785. **The Teams digest's mail section must also run one unfiltered search of the window (`afterDateTime` only): personnel and HR mail carries no project word or category, so the category and keyword searches miss it.**
+  - **Evidence:** 15 Nov 2026, midday digest. The 12 category searches found one mail (Electronic Services). The keyword search for the project words found two. Only the unfiltered window search returned the two "Formal Resignation Notice" replies (Basha 10:56 Doha accepting Abdelrahman Samir's resignation, last day 3 Dec; HR's Mohammed Agha confirming at 11:14 Doha), the most important item of the day for Electronic Services and HUB.
+  - **How to apply:**
+    - After the per-category and keyword passes, run `outlook_email_search` with only `afterDateTime` (page to the end) and list anything not already found under "Uncategorized project mail", with the projects it affects.
+    - Treat resignation, leave, onboarding and contract mail about a project member as a project event: name the projects in the digest and point to the session that owns the handover (see the lesson before this one).
+    - Never open an HR attachment; summarise from the subject and preview only.
+  - Related: #2726.
