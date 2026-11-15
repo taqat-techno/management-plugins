@@ -12140,3 +12140,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Treat resignation, leave, onboarding and contract mail about a project member as a project event: name the projects in the digest and point to the session that owns the handover (see the lesson before this one).
     - Never open an HR attachment; summarise from the subject and preview only.
   - Related: #2726.
+
+2786. **To link a wiki page by ID, take its path from `search_wiki`, change the hyphens back to spaces, and read it with `wiki_get_page`: the hyphenated git path returns 404, the spaced page path returns the `id`.**
+  - **Evidence:** 15 Nov 2026, Electronic Services. `search_wiki` returned `/Product-Specification/Rules-Audit-and-Governance/Business-Rules-Catalogue.md`. `wiki_get_page` with that path (no `.md`) gave 404 WikiPageNotFoundException; with `/Product Specification/Rules Audit and Governance/Business Rules Catalogue` it returned id 76. The link `.../_wiki/wikis/Electronic-Services.wiki/76/Business-Rules-Catalogue` then went into two Teams posts and was read back from Graph.
+  - **How to apply:**
+    - Drop `.md`, turn hyphens into spaces in every segment, and call `wiki_get_page` (`wikiIdentifier` = `<Project>.wiki`). If a real hyphen is part of a page name, `gitItemPath` in the result shows it.
+    - Build the link as `https://dev.azure.com/TaqaTechno/<Project%20Name>/_wiki/wikis/<Wiki>.wiki/<id>/<Page-Name>` with the page name as link text.
+  - Related: #2543, #2715.
