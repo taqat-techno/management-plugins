@@ -11921,3 +11921,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
 2761. **When a scheduled-task file predates a newer global rule, follow the global rule, say so in the run's report, and propose the matching edit to the task file; otherwise every scheduled run repeats the old behaviour.**
   - **Evidence:** 15 Nov 2026, relief-center-check run by the owner. Step 6 of the task file (written 11 Nov) says to append a dated "Check <date>" section to `CLAUDE.md`. The global rule of 5 Nov puts dated sections in `HISTORY.md`, with only the status line in `CLAUDE.md`. The run wrote the section to `HISTORY.md`, updated the status line, kept backups outside the project, and reported the conflict. The task file itself was not edited during the run.
   - **How to apply:** at the start of every scheduled-task run, compare its "Records" step with the current global `CLAUDE.md` rules. Where they differ, follow the global rule, name the difference in the report, and offer the task-file edit to the owner. A run must not edit its own scripts or task file.
+
+## The decision owner's later chat answer is the record; a lagging file is not an open ask
+
+2762. **When the decision owner's later written answer in the chat differs from his own planning file, the later answer is the record. Note the difference once, and do not chase him to update the file unless the owner asks for it. A file that lags a chat answer is not an open ask.**
+  - **Evidence:** 15 Nov 2026 (HUB, Sprint 6 QA blocker items).
+    - Salah's file `Sprint6_Scope_Rationale_final 2.html` (12-Nov 12:26 Cairo) still says "The IT PM or Mostafa creates the items", and gives item E (QA-03) "No parent, Related to Bug #45892".
+    - His chat answer 30 minutes later (12:55 Cairo) says Mostafa creates the items, and lets him pick a parent from the bug's 13 related items.
+    - Asked whether to follow up, the owner said: "not need to follow to ask Salah to update the file". The chat answer was recorded as the word, with no new register row.
+  - **How to apply:** compare a file with the later chat answers before calling something open. Record which source is newer and which one stands. Raise an update request only on the owner's word.
