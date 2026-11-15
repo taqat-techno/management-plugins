@@ -12072,3 +12072,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a builder adds a global text transform, exclude component regions or re-check each component: count elements per component (e.g. one headline per tile) and measure font sizes, not just presence.
     - Keep earlier issued versions as they are; fix in the next version and note which versions carry the defect.
   - Related: #1338.
+
+2778. **To prepare a meeting the owner sends, save it UNSENT through Outlook COM with StartUTC/EndUTC (never local times), then let the owner add the Teams link and send.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover kickoff. The connector's create-event sends invitations at once, and the owner wanted the invite to go only after his thank-you email. Outlook COM `CreateItem(1)` with `MeetingStatus = 1`, recipients typed Required/Optional, `.Save()` (no `.Send()`) left an unsent meeting in his calendar. The machine runs on Egypt Standard Time while the owner plans in Doha time; setting `StartUTC = 08:30` gave 11:30 Doha / 10:30 Cairo correctly. COM cannot add a Teams link; the owner clicked Teams Meeting, added Basha as optional, sent it, and later moved it to Tue 17 Nov when Abdelrahman was absent. Availability was checked first with the connector's find-available-time for all attendees.
+  - **How to apply:**
+    - Check availability for every attendee first, and the owner's own calendar for clashes.
+    - Create the meeting unsent via COM with `StartUTC`/`EndUTC`, verify the times by reading them back in both zones, and save a `.msg` copy.
+    - Tell the owner to click Teams Meeting before Send; after he sends, re-read the calendar item (it may have been moved or changed) before recording it.
+  - Related: #2033, #2773.
