@@ -12020,3 +12020,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a file path the owner gave earlier, compare its modified time with when it was last read. If it is newer, read it again before writing anything about it.
     - Write future-tense steps ("X will reply") only after this check shows they have not happened yet. Give the time of the check.
   - Related: #2770, #2766, #2732.
+
+2773. **A leaver's handover must sweep everything in Azure DevOps that runs or is gated through their account — approvals, environments, reviewer groups, tokens, unmerged branches, AWS — not only their work items and open PRs.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir (last day Thu 3 Dec). The first handover plan covered only his work items (851 open) and active PRs. The owner asked "did you check the pipelines or anything related to DevOps?". Three read-only sweeps (pipelines, code, access) found:
+    - HUB approval check 39 on AWS-STAGING-APPLY needs 2 of 3 (Hatem, Al Sum, him) with the requester excluded, so it can never pass without him;
+    - he is the ONLY Administrator of the HUB DEV environment, so only he (or the collection admin) can add a successor;
+    - 97% of Electronic Services CD runs come from his merges, and ES production/staging have not been released since 24 Jun (about 1,700 commits behind dev);
+    - a PAT valid to 2 Sep 2027, ES Build and Release Administrators, HUB Senior Reviewers, two unmerged branches, and AWS access in the Terraform docs.
+    The two blockers were re-checked live (checks API, environment role assignments). PR 1822, quoted as "open" in the draft email, had been completed one minute after the first PR query, so the email and report carried a stale fact.
+  - **How to apply:**
+    - On any resignation, run the sweep in the first session: pipeline definitions and runs requested for the person; environment role assignments and approval checks (approvers, minimum count, requester exclusion); service connections; variable groups; branch policies and reviewer groups; group memberships; personal access tokens in the audit log; unmerged branches; GitHub org role; AWS items from infrastructure docs.
+    - Flag the blockers: a person who is the only admin, or whose removal leaves an approval unpassable (min approvers vs remaining approvers minus the requester).
+    - Anything only the leaver can hand over (the sole admin of an environment) goes on the leaver's own list, first week.
+    - Successors for approval chains are the business owner's ruling (change request); access removal is split: project groups by the PM, Entra/licence/org groups by the IT Lead, tokens and org ownership by the organization owner, AWS by the infrastructure lead, all at the end of the last day, never before.
+    - Re-read any fact quoted in a draft (PR state, counts) right before the draft is finalised.
+  - Related: #2764, #2771, #298.
