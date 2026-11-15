@@ -12080,3 +12080,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Create the meeting unsent via COM with `StartUTC`/`EndUTC`, verify the times by reading them back in both zones, and save a `.msg` copy.
     - Tell the owner to click Teams Meeting before Send; after he sends, re-read the calendar item (it may have been moved or changed) before recording it.
   - Related: #2033, #2773.
+
+2779. **Recurrence of #2585 / #2056 / #2037: the sent reply's default `.msg` name overwrote the saved ruling it answered. Prevent it at the moment a received message is filed, and check the sender of every "record it" file before trusting its name.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. The owner saved Basha's 12:40 ruling as `Re Abdelrahman Samir handover Azure DevOps settings ... (your ruling needed).msg`. At 12:54 he sent the confirming reply and saved it into the same folder under Outlook's default name, which on Windows is the same file (RE/Re differs only in case), so the ruling copy was overwritten. It was caught because the "record it" check read the file's sender (Mahmoud, 12:54), not just its name; the ruling was re-saved from the Inbox with `MailItem.SaveAs(path, 3)` as `... - Basha ruling 15-11-2026 12-40.msg`. Fourth occurrence of this pattern (#2037, #2056, #2585).
+  - **How to apply:**
+    - When the owner hands over a received message saved under its default name, immediately save a second copy under a distinct name (`<subject> - <Sender> <dd-mm-yyyy hh-mm>.msg`) before any reply on that thread goes out.
+    - When asked to "record" a sent message, read its sender and time first; if the file holds a different message than its name suggests, restore the overwritten one from Inbox or Sent Items as a new file and say so.
+    - Never cite a default-named `.msg` as evidence in notes; cite the distinct-named copy.
+  - Related: #2585, #2056, #2037.
