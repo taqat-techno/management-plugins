@@ -12170,3 +12170,21 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Plan successor additions as their own steps with their own dates, so a hold on removals does not stop them.
     - When the owner says a mail was sent and gives a path, read the file first. It may be the reply. Save the sent item from Sent Items under a distinct name.
   - Related: #2773, #2764, #2779, #2781.
+
+2789. **When the PM asks a senior manager to act, write it as the PM's own recommendation with the reason and a "Suggested text, which you can use as it is or adjust" block, not as a ready-to-send instruction for the manager to forward.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover, note to Basha (Salah) about the IT access-removal request.
+    - The first wording read as a hand-off: the subject was "For you to send to Imran: …", the body said the request "should come from you" and that "The text below is ready to send to Imran".
+    - The owner asked for "guidance and recommendation from his side". The note was reworded:
+      - subject "Recommendation: closing Abdelrahman Samir's access on Thursday 3 December";
+      - "here is my recommendation for closing Abdelrahman's access";
+      - "I recommend that the request to IT comes from you as his manager, and that nothing is removed before the end of Thursday 3 December, so he can complete the handover", followed by who receives what and why;
+      - "Suggested text, which you can use as it is or adjust:".
+    - The text of the request itself was left byte-identical.
+    - The owner confirmed "voice is right" and sent it unchanged at 14:39. Salah replied within 7 minutes, thanking him for the note and adding a decision of his own.
+  - **How to apply:**
+    - Open the subject with "Recommendation:".
+    - In the first lines, give the recommendation in the first person, with the reason.
+    - Name the routing (who receives it, who is in CC, and why) as guidance.
+    - Label any quoted text as suggested and adjustable, so the decision stays with the manager.
+    - Avoid "should come from you", "ready to send" and "for you to send".
+  - Related: #2771, #2764.
