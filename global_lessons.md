@@ -12045,3 +12045,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Scope the creation-date search to the ask's date and the item types, not to a title prefix such as `[QA Blocker]`: the creator may title the item differently.
     - Treat an empty chat search from the connector as weak evidence of silence, never as proof.
+
+2775. **Map a one-line ruling item by item: an "OK" to a recommendation that itself deferred a decision does not make that decision, and "replace X with me" where the ruler is already on the list means remove only.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. Basha replied to a 4-item change request in one line: "For the four items, your recommendations are OK, just replace Shahab with Me in first two items and for point 3, Me & AlSum is enough." Item 4 had proposed "a staging release rehearsal ... and production too if you and Ahmed agree"; the "OK" covered the staging rehearsal but did not say yes or no to production. In item 1, Basha was already one of the four approvers on EMERGENCY-RELEASE (check 36), so "replace with me" there only means removing the leaver (3 left, 2 needed, no slack). The ruling also concentrates three approvals and two reviewer groups on one senior manager; a staging apply started by Hatem now needs both Al Sum and Basha within a 24 h timeout.
+  - **How to apply:**
+    - Before recording a short ruling, put each requested item in a table: proposal, ruling words, what it means in practice, and anything still open.
+    - Treat a decision the proposal itself deferred ("if X and Y agree") as still open until X and Y say yes or no explicitly; ask in the confirming reply.
+    - Check whether the person ruling is already in the list they are "added" to; then the change is a removal, and recount min-approvers vs approvers minus the requester.
+    - Flag concentration on one approver (availability and timeouts) as a consideration, not a blocker; the ruling stands.
+    - Confirm the reading back on the same thread, with the other owners (Hatem, Lakosha) still copied.
+  - Related: #2118, #2773.
