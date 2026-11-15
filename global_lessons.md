@@ -11956,3 +11956,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Write the owner's title as "IT Projects Manager" in every deliverable. Older lessons that say "IT Project Manager" are superseded by this.
     - Before issuing, grep every file (header, footer, meta, composing aid) for the old spelling.
   - Related: #283, #133, #227.
+
+2766. **The last check before Send must read the chat itself (`read_resource` on the chat, or the page), never `chat_message_search`: on 15 Nov 2026 the search missed a message from the owner's own account that was four minutes old, and v7 went out repeating its ask.**
+  - **Evidence:** 15 Nov 2026, Electronic Services internal chat, note v7 (6 people, 28 links).
+    - Before Send the guard used `chat_message_search` with `afterDateTime` 07:30Z and found no message in this chat. The direct read after Send showed the owner's 10:48 Doha message to Salah (who confirms the Semgrep result to Hichem on the email thread), already in the chat for four minutes. v7 point 5 then asked Salah to chase Hichem.
+    - The owner approved an edit of point 5 ("Yes, edit v7"). Before touching it the live page showed Salah's replies at 10:59 and 11:03 Doha (Abdelrahman replies to Hichem; Abdelrahman opens the missing items; Sprint 6 extended two weeks, no Sprint 7). They quote the posted text, so the edit was moot and was not made; the owner then said "Leave v7 as is".
+  - **How to apply:**
+    - The pre-Send guard is a direct read of the chat, read in full (`read_resource` on `teams:///chats/<chatId>/messages`, or the newest `chat-pane-item` entries in the page). Use the search only for sweeps and history.
+    - A message from the owner's own account can come from another session or from the owner: check the author and the time against the draft, not only whether something is new.
+    - Re-read the live chat again before an approved edit. If replies now quote the post, the edit may be moot: show them and ask first.
+  - Related: #2678, #2732, #2730.
