@@ -11984,3 +11984,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A later time also makes earlier promises wrong (the posted note still said 10:30): list every text that quotes the time (post, notes file, the task's own prompt) and fix it or tell the owner.
     - Update the first line of the task's `SKILL.md` so the prompt's time matches the cron, and keep the title and description in step.
   - Related: #2604.
+
+2769. **Before drafting a message that confirms a team-owned result, read the project's Roles (RACI) page: if the PM is only Informed, do not author or send it; ask the Accountable owner who sends it.**
+  - **Evidence:** 15 Nov 2026, Electronic Services. The PM drafted, and created in Outlook, a reply-all to Hichem confirming that the two Semgrep findings were suppressed (0 active), so his A02/A03 approval would not be held up. The owner asked who should send it according to the wiki. Roles page 2067 v16: row 24 security review R Hichem, A Salah (Hatem/Ahmed C, PM I); row 24a scan triage R Abdelrahman, A Ahmed. The email was put on hold, unsent (`Electronic Services\Email_Semgrep-A02-A03_Reply_Draft_v1.md`). Instead the PM asked Salah in the ES internal chat to decide who confirms it: Abdelrahman or Salah (message 1794728935190, 15-Nov 10:48 Doha).
+  - **How to apply:**
+    - Before drafting any confirmation, approval or technical statement to a reviewer or client, find the row for that activity on the project's Roles page and note R / A / C / I.
+    - If the PM is R or A, draft it. If the PM is C or I, the PM's move is a short ask to the Accountable owner naming the candidate senders, with the evidence attached; never the message itself.
+    - Prefer the owner whose thread it is: here Hatem sent the last email, so the owner chose to ask Salah (A) rather than reply over Hatem.
+    - If the role check finds rule conflicts in passing (for example a self-merged PR with no reviewer, or a PBI Removed by someone other than the Product Owner), record them and leave raising them to the owner.
+  - Related: #1165; Operating discipline 4 (the PM orchestrates and never authors team-owned artefacts).
