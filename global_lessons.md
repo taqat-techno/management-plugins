@@ -11976,3 +11976,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do every edit in one script: load, change, check the mtime is unchanged (abort if it changed), write a temp file, reload it, then `os.replace`. Never write back a copy read earlier in the run.
     - Treat the other sessions' changes as current: merge by key, keep their items, and say in the run note that another session wrote the file.
   - Related: #502.
+
+2768. **After you move a recurring task's cron to a later time, read `nextRunAt` again: if the new slot today has not passed yet, the scheduler adds an extra run today, and the owner must be told.**
+  - **Evidence:** 15 Nov 2026, `es-check`. At 11:53 Doha the cron went from `30 9 * * 0,2,4` (10:30 Doha; the machine runs on Cairo time) to `0 11 * * 0,2,4` (12:00 Doha / 11:00 Cairo), as the owner chose ("make it later", every run). `list_scheduled_tasks` then showed `nextRunAt` 2026-11-15T09:12:21Z, today at 12:12 Doha with the scheduler's 741-second delay, although today's check had already run at 10:30. The owner was told and chose to keep the extra run.
+  - **How to apply:**
+    - After `update_scheduled_task`, list the tasks, convert `nextRunAt` to Doha, and say so when it falls today; offer to disable it.
+    - A later time also makes earlier promises wrong (the posted note still said 10:30): list every text that quotes the time (post, notes file, the task's own prompt) and fix it or tell the owner.
+    - Update the first line of the task's `SKILL.md` so the prompt's time matches the cron, and keep the title and description in step.
+  - Related: #2604.
