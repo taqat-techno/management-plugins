@@ -12012,3 +12012,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - End with an invitation for the managers on CC to add points on the same thread.
     - Save every edited attachment as a new `_vN` in the person's folder, and keep the attached-name copy beside it. Before any rebuild, save the outgoing version from the draft, so nothing is ever only in the scratchpad.
   - Related: #2764, #2765, #1533.
+
+2772. **Before saving lessons or a status line, re-read the live sources once more: the mailbox and every file the owner pointed to (check its modified time, because the same file name can now hold a newer email).**
+  - **Evidence:** 15 Nov 2026, Electronic Services. This is a recurrence of #2770, in the same session. Before saving lessons #2769 and #2770, the PM side did not re-check the inbox or re-read `Electronic Services\Security\RE Security review requirements for Electronic Services before Production.msg`. The owner had replaced that file at 11:09 Cairo, under the same name, with Abdelrahman's reply-all to Hichem (sent 11:36 Doha / 10:36 Cairo). That reply confirmed 0 active Semgrep findings and nothing open for A02 and A03. The status line, HISTORY and both draft files were saved saying Abdelrahman "will reply". The owner asked "did you check this email in inbox?", and the notes were corrected.
+  - **How to apply:**
+    - Treat "save lessons" and "update the status" as a last read of live state. Search the thread in Inbox and Sent by subject, sorted newest first, and read anything newer than the last read.
+    - For a file path the owner gave earlier, compare its modified time with when it was last read. If it is newer, read it again before writing anything about it.
+    - Write future-tense steps ("X will reply") only after this check shows they have not happened yet. Give the time of the check.
+  - Related: #2770, #2766, #2732.
