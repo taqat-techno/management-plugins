@@ -12064,3 +12064,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Write guards so that an error or $null fails closed: compute the values first, `if (-not $a -or -not $b -or $a -ne $b) { throw }`.
     - Print the guard's inputs before the risky step, so a silent $null shows in the output.
   - Related: #2356, #1090.
+
+2777. **A global text pass that adds markup (auto-bold dates, names) can be captured by a component's descendant selector; scope component styles with child selectors and render-check every component after adding such a pass.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir participation report. Round 2 added a pass that wraps every date in `<b>`. The KPI tile caption "still open under your name, to close by 3 Dec" gained `<b>3 Dec</b>`, and the tile CSS `.kpi b{display:block;font-size:26px}` (meant for the headline number) turned "3 Dec" into a second big number. It shipped unnoticed in v3–v6 because the render checks counted links, sections and scrolling, not each tile's look; it was found in v7 only because the KPI text list showed five values for four tiles. Fixed with `.kpi > b`.
+  - **How to apply:**
+    - Style component headlines with child selectors (`.kpi > b`) or a class (`.kpi-num`), never a bare descendant tag selector.
+    - When a builder adds a global text transform, exclude component regions or re-check each component: count elements per component (e.g. one headline per tile) and measure font sizes, not just presence.
+    - Keep earlier issued versions as they are; fix in the next version and note which versions carry the defect.
+  - Related: #1338.
