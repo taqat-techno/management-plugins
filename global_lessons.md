@@ -11930,3 +11930,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - His chat answer 30 minutes later (12:55 Cairo) says Mostafa creates the items, and lets him pick a parent from the bug's 13 related items.
     - Asked whether to follow up, the owner said: "not need to follow to ask Salah to update the file". The chat answer was recorded as the word, with no new register row.
   - **How to apply:** compare a file with the later chat answers before calling something open. Record which source is newer and which one stands. Raise an update request only on the owner's word.
+
+2763. **Azure DevOps `search_workitem` facets ignore their own filter and need the `Name <email>` form, so confirm every number that goes into a deliverable with WIQL.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir handover. `search_workitem` with `assignedTo` "Abdelrahman Samir" returned 0; the form `Abdelrahman Samir <asamir@pearlpixels.com>` returned 2,871. A wildcard `*` as `searchText` returned 0. With `state=[To Do, New, Return, Resolved, Ready For QC]` and one project, the Project and Type facets were filtered (HUB 475, ES 376) but the State facet still listed Closed and Done, because each facet ignores its own filter. The 46 in-flight items were then confirmed with WIQL (`State IN ('To Do','Return','Resolved','In Progress')`: 8 in HUB and 38 in Electronic Services, asOf 08:10 and again 08:27 UTC).
+  - **How to apply:**
+    - Pass `assignedTo` as `Display Name <email>` and a real word as `searchText`, never `*`.
+    - Read a filtered split from the other facets (project, type). For counts by state, run one call per state filter; do not sum the State facet of a state-filtered call.
+    - Use search for orientation only. Confirm every figure that goes into a report with WIQL plus a batch fetch, and quote the asOf time.
+  - Related: none found (searched 15 Nov 2026).
