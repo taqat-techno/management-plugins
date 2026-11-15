@@ -12002,3 +12002,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Re-read the PR, work-item or pipeline state live before repeating a teammate's status words; if they differ, report the live state with its time.
     - Say plainly when a check was partial; do not present a partial check as complete.
   - Related: #1165, #2732.
+
+2771. **A thank-you to someone who is leaving carries the handover as a suggested plan built on their own offer, in prose; never as a "What we ask" list copied to HR. Keep a saved copy of every attached version.**
+  - **Evidence:** 15 Nov 2026, HR / Abdelrahman Samir (last day Thu 3 Dec). The first draft thanked him in two paragraphs, then listed "What we ask before your last day" with three bold numbered demands, deadlines and "851 items are open". HR (Agha, Salwa Osama) was copied, and the attachment was titled "handover recommendations". The owner judged it a mandatory process order, not a thank-you. He kept one email but rewritten as flowing prose: thanks; "In your resignation email you offered to make the transition smooth ... a suggested plan that we can agree at a kickoff"; the targets as "we aim for"; follow-up owners; a closing line asking Salah and Ahmed Lakosha to add points on the thread. CC cut to Basha, Lakosha, Agha. Report labels changed to "handover plan", "The goal.", "Handover by project", "Suggested next step:". The owner also ruled that every edited attachment is saved in the person's folder as its own `_vN`, plus the attached copy under its attached name. v1 to v5 were back-filled from copies saved out of the draft; the very first build had been overwritten and was lost.
+  - **How to apply:**
+    - Read the leaver's resignation email first and quote their own commitment; frame the handover asks as a plan built on it, agreed at a kickoff.
+    - Keep the thanks and the asks in one flow: no "What we ask" heading, no numbered demand list, no bold imperative sentences, no big open-item counts in the body (counts live in the attachment).
+    - Copy HR only where HR has a role; task lists go to the people who act on them. If a named follower is not copied, plan to loop them in another way.
+    - End with an invitation for the managers on CC to add points on the same thread.
+    - Save every edited attachment as a new `_vN` in the person's folder, and keep the attached-name copy beside it. Before any rebuild, save the outgoing version from the draft, so nothing is ever only in the scratchpad.
+  - Related: #2764, #2765, #1533.
