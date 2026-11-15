@@ -11966,3 +11966,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A message from the owner's own account can come from another session or from the owner: check the author and the time against the draft, not only whether something is new.
     - Re-read the live chat again before an approved edit. If replies now quote the post, the edit may be moot: show them and ask first.
   - Related: #2678, #2732, #2730.
+
+2767. **A state file that other sessions also write must be re-read right before every write, and its items must be shown from their last `UPDATE`: on 15 Nov 2026 two other sessions changed `es_check_state.json` during one scheduled run, and a 600-character print had hidden their notes.**
+  - **Evidence:** 15 Nov 2026, Electronic Services check (`es-check`).
+    - The first read printed the first 600 characters of each of 38 open items, which cut off the later `UPDATE` sentences. About ten minutes later the same file held 45 items: the Teams digest session had added seven (07:38Z) and the ES main session had written 15-Nov notes on others; the file grew from 50,226 to 50,923 bytes before the run's own backup.
+    - The run re-read the whole JSON, merged by key, and wrote through one script that loaded the file, changed it, compared the modification time, wrote a temp file, reloaded it as JSON and replaced the original. The same pattern served three later writes the same day.
+  - **How to apply:**
+    - Note the file's modification time and size at the start; print each item from its last `UPDATE`, or its last 600 characters, never its first.
+    - Do every edit in one script: load, change, check the mtime is unchanged (abort if it changed), write a temp file, reload it, then `os.replace`. Never write back a copy read earlier in the run.
+    - Treat the other sessions' changes as current: merge by key, keep their items, and say in the run note that another session wrote the file.
+  - Related: #502.
