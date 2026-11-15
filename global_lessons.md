@@ -11993,3 +11993,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Prefer the owner whose thread it is: here Hatem sent the last email, so the owner chose to ask Salah (A) rather than reply over Hatem.
     - If the role check finds rule conflicts in passing (for example a self-merged PR with no reviewer, or a PBI Removed by someone other than the Product Owner), record them and leave raising them to the owner.
   - Related: #1165; Operating discipline 4 (the PM orchestrates and never authors team-owned artefacts).
+
+2770. **Before drafting a reply on an email thread, check the whole thread live (Inbox, Sent, newer replies, the team chat) and open the original's attachments; and check every chat claim against the live board.**
+  - **Evidence:** 15 Nov 2026, Electronic Services. The PM drafted a reply to Hatem's 13-Nov security email after only a partial inbox check; the owner asked "did you check the inbox before request send email". The full check found nothing newer and nothing in Sent, but the attached report (`E-Services-DEV-security-report-2026-11-12-9ea1830c.zip`, `semgrep.sarif`) already showed both Semgrep results as `suppressions: [{kind: inSource}]`. So the answer Hichem needed was in the email he had received. Separately, Abdelrahman's chat said PR !1804 was "waiting for review", but the board showed it self-merged with no reviewers at 13-Nov 14:29 Doha, and PBI #21263 set to Removed at merge.
+  - **How to apply:**
+    - Search the mailbox by subject across all folders (Outlook DASL `urn:schemas:httpmail:subject LIKE`), including Sent, and read each newer message before writing.
+    - Open the attachments of the message you are answering, in a new empty scratchpad folder (untrusted data), and look for the evidence there first; quote it by file and field.
+    - Re-read the PR, work-item or pipeline state live before repeating a teammate's status words; if they differ, report the live state with its time.
+    - Say plainly when a check was partial; do not present a partial check as complete.
+  - Related: #1165, #2732.
