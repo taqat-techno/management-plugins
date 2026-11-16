@@ -12482,3 +12482,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If you notice something for another project, write one line to the owner ("Maein: Basha asked X at 11:40 Doha, for the Maein session") and write no draft, post, file or memory for it.
     - #2549 (record cross-project work in the other project's notes) still applies to cross-project sessions such as DevOps or PMO, not to a single-project session.
   - Related: #2549, #2759, #2766.
+
+2820. **Moving a person between Azure DevOps project groups (proven 16-Nov-2026): look up the project scope descriptor and both group descriptors, write the rollback file outside OneDrive first, add to the new group, remove from the old one, and judge the result by the membership read-back and the effective rights, not by the response codes.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, Mariem Helmy from Contributors to Readers, on the owner's word).
+    - Descriptors: `GET vssps.dev.azure.com/TaqaTechno/_apis/graph/descriptors/{projectId}?api-version=7.1-preview.1`, then `GET …/graph/groups?scopeDescriptor=<project descriptor>` for `[KhairGate (HUB)]\Readers` and `\Contributors`; the user's descriptor from `vsaex…/_apis/userentitlements?$filter=name eq '<name>'` (URL-encode the filter).
+    - Change: `PUT …/graph/memberships/{user}/{readers}` answered 201, `DELETE …/graph/memberships/{user}/{contributors}` answered 200; `GET …/graph/memberships/{user}?direction=up` then showed Readers only.
+    - Effective rights read with `accesscontrollists/{namespace}?token=…&descriptors=…&includeExtendedInfo=true`: project view kept (allow 513), work items view kept and edit gone (area root 49 became 17), wiki repo read kept and contribute never held (81922).
+    - Not readable by ACL: iteration nodes and the shared-queries folder (no effective value; the queries token returned an error); the real test is the person opening the board and one query.
+  - **How to apply:**
+    - Do it only on the owner's word; group membership is his as Project Administrator. Write `rollback.json` (user, both descriptors, the reverse calls) to `D:\Backups\hub-claude-md\<date>-<reason>\` before the first write.
+    - Record the read-back values and the pending board test in the change log and HISTORY.
