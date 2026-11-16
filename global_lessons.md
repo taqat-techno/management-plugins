@@ -12588,3 +12588,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before Send, run one check on the composer text for QQ and for a stray "@" followed by a letter; both must return nothing.
     - After Send, read the message with `read_resource` and compare the mention count with the draft.
   - Related: #2730, #2732, #2799.
+
+2831. **Before changing a Mermaid chart on the wiki, read the reference memory on Mermaid for that wiki: a pie title wider than the pie is clipped, so keep the title short and put the description in the bold line above the chart. Then render-check the live page in the signed-in browser profile, not by reading the Mermaid text.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, R1 PBI Tracking v9, Removed in the charts of sections A and B).
+    - I first put "4592 in scope, plus 157 Removed apart" into the two pie titles and published; the memory `reference-mermaid-on-ado-wiki` (19-Oct) already says long pie titles clip. I shortened the titles to the original ones, moved the Removed wording to the bold line above each pie, and republished.
+    - The render check (playwright-core with the owner's signed-in `ms-playwright-mcp` profile, the page's own `svg[aria-roledescription]`) showed 3 pies, 1 gantt and 1 flowchart, 0 error icons, the Removed slice in both pies and the Removed node in the pipeline, with screenshots read back. Loading Mermaid from a CDN into a blank browser tab to parse the text was refused by the auto-mode classifier and was not needed.
+  - **How to apply:**
+    - Chart title unchanged in length; extra meaning goes in the line above or a legend.
+    - Render check = count the SVGs by type, search the node and slice labels in the text, count `.error-icon`, take one screenshot per changed chart.
