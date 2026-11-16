@@ -12376,3 +12376,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - When handing over a reply draft whose thread has a saved source `.msg`, add one line: "save the sent copy as `… _SENT.msg`".
     - Check the folder by modification time after the owner says "sent" (#1404).
+
+2808. **Record a report's send date from the sent message (Sent Items, or the saved .msg header), never from its data-cut date or period label. Keep "data cut" and "sent" as two separate fields.**
+  - **Evidence:** 16 Nov 2026, Monthly Reports. The Q3 FINAL pair was recorded as "sent 30 Aug 2026" in the folder CLAUDE.md, the memory file, `Q3_Baseline_Lock_v5_FINAL.md` and the Q3 history. The thread `RE اصدار التقارير الشهرية للعام 2026م .msg` shows the message went out on Mon 31 Aug 2026 at 14:56 Doha; 30 Aug is the data cut and the report date printed in both files. The error sat in four places for 11 weeks and surfaced only when the thread was opened to prepare Q4.
+  - **How to apply:**
+    - When closing a send, read `SentOn` from Sent Items (or the header Date of the saved .msg) and write that value, with the .msg path as the source.
+    - Write "data cut D1 · report dated D2 · sent D3" instead of one date; a deadline check (such as Agha's 15-days-before-period-end rule) needs the sent date.
+    - When a note says "sent" and a .msg of that send exists, check the header once before quoting the date again.
+  - Related: #2565 (a claim checked against the primary source, not a summary of it).
