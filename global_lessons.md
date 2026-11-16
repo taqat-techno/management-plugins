@@ -12333,3 +12333,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After `ResolveAll()` (True) and `Save()`, the server listing showed the display names and addresses for A, B and D.
   - **How to apply:** add `ResolveAll()` + `Save()` to every COM draft script. Verify on the server (Drafts listing `namedRecipients`), not on the COM object (#2783).
   - Related: #2783.
+
+2804. **Before reporting that a question "has not been answered", read the chat's message list after the question's time. Reading the question message itself, or relying on `chat_message_search`, is not enough. If an owner decision was made on that wrong report, say so plainly.**
+  - **Evidence:** 16 Nov 2026, Electronic Services client chat.
+    - Ibrahim asked at 11:02 Doha (1794816157482) whether the org-chart print fix was live.
+    - At the 11:45 check I read his message by id and ran `chat_message_search`. The search had not yet indexed Salah's reply of 11:04 Doha (1794816288092: "not yet, everything is on test only…"). I reported "not answered yet".
+    - The owner then decided "Leave it to Salah" on that premise.
+    - The miss was found only at the next check, when `read_resource` on `teams:///chats/<id>/messages` listed Salah's reply above Ibrahim's. Notes corrected the same day.
+  - **How to apply:**
+    - For "answered or not", read the chat list. Take every message created after the question, including quoted replies (an `attachment` of type `messageReference` that points to the question).
+    - Treat an empty search result within an hour of the question as "not indexed yet", not as "no reply".
+    - When a correction changes the basis of an owner decision, state that in the first line of the answer.
+  - Related: #2759 (a repeat), #2766, #2772.
