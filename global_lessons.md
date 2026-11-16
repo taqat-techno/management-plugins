@@ -12449,3 +12449,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - When a task names one person's responsibilities, write the team-facing text without them and put them in the 1:1 text.
     - Also check the team pages you edit for the same lines, and say so when one exists.
+
+2817. **When the owner edits a sent message and the edit changes a fact, not just wording, find every record that states the same fact and flag the mismatch to him in the same turn. Diff the live text against what was sent (#2562) and then ask "does this answer an open point?"**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, the 1:1 to Mariem).
+    - The owner edited the 1:1 at 15:09 Cairo and added Mohamed Al Sum to the sentence about who set out the shared Sprint 7 capacity. Wiki 475, the analysis, the readiness file and OPEN_DECISIONS all said the split of Abdelrahman's load was open between Salah's Aya + Yussef arrangement and the handover plan (Al Sum, Shehab).
+    - The diff showed the change; nothing in it said whether it was a decision or a wording choice. I recorded the diff, left wiki 475 as it was, and told the owner that his text now names Al Sum.
+  - **How to apply:**
+    - After reading back an edited post, list the facts it states and grep the project records (wiki page, analysis, open decisions) for the same fact.
+    - Do not rewrite a record from an edit alone; say what changed and ask whether it is a decision.
