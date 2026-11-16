@@ -12566,3 +12566,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In the saved notes, state what was not re-read and why, so a later reader does not take the status as freshly verified.
     - Put the deferred check in `HISTORY.md` as the first action for the next working day, with the deadlines due that day.
   - Related: #2772, #2804, #2827.
+
+2829. **When a report tool is copied from one project to another, run it once on the new data and read the status it gives to every case the first project never had, before the page is published. The Archiving tracker (copied from Electronic Services) labelled a finding that has no work item as "Closed - Evidence Verified".**
+  - **Evidence:** 16 Nov 2026, Archiving System, wiki page 2233 (build 2026-11-16_1833).
+    - Emad had closed TC-02-1 on 13 Nov. No work item exists for it (items list empty) and QA/QC never tested it.
+    - The tool's status rule gave it "Closed - Evidence Verified", the only row with that status among 12, while the same page's gap row says "no Azure DevOps item".
+    - The page was published with `push approved` and the Teams message was sent before this was noticed; the wording is still on the page.
+  - **How to apply:**
+    - After the first build for a new project, print the status of every row that has zero items and every row the client closed, and check each against the evidence the status word promises.
+    - A status that says "verified" needs a QA/QC result or a named check; a finding with no item is "Closed by client - no item yet".
+    - Fix the rule in the project's copy of the tool, then rebuild and show the owner the changed rows before asking for `push approved` again.
+  - Related: #2827, #2818, #2772.
