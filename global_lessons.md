@@ -12433,3 +12433,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Inline mention inside a sentence: `text` segment, `mention` segment, `text` segment (no leading space after a mention, the script types one).
     - Never start a typed line with "- " (the editor turns it into a bullet); use "•" or "1-".
     - Fold the patch into the toolkit script when the owner asks for a 1:1 post again.
+
+2815. **Before reporting that someone is not invited or not in a list, expand any group or distribution list on the invite or the list. A group address stands for its members.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, Sprint Planning 7).
+    - The invite listed `KhairHub@taqatechno.com`, Semir, Mariem and (from 14:06 Cairo) Salah. I reported "Aya and Yussef are not invited" in the analysis, the readiness file, the open decisions and the notes.
+    - The owner corrected it: both are in the KhairHub group. A directory read (`GET /groups?$filter=mail eq …` then `/members`) lists Aya Ashraf and Yussef Hussein Hussein among its 10 members.
+  - **How to apply:**
+    - For every attendee list that contains a group address, read the group's members from Microsoft Graph (the az Graph token works) and report people by name, not the address.
+    - Before calling a gap a finding, ask what else could cover it (group, delegate, series, shared mailbox).
