@@ -12525,3 +12525,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Before `--apply`, print three samples per class with the matched snippet.
     - Read the structured fields first (`Custom.RemovedReason`, `Custom.DeferralReason`), then the comments.
+
+2825. **A daily task that calls a page script by version name will silently undo a newer version's change. When a page script gets a new version, change every caller in the same turn (the scheduled task prompt, the toolkit notes), and give a link-WIQL the project filter.**
+  - **Evidence:** 16 Nov 2026 (R1 PBI Tracking v8 to v9, wiki 1861).
+    - The scheduled task `hub-daily-standup` runs `R1_PBI_Tracking_v8.py --apply` before each card. Publishing v9 (section I, Removed PBIs) by hand would have been overwritten by the v8 page at the next run (Tue 17-Nov about 09:35 Cairo). The task's `SKILL.md` (2 places) and the toolkit notes were changed to v9 right after the publish; a backup of the task file is in `D:\Backups\hub-claude-md\2026-11-16-v9-switch\`.
+    - A link query (`WorkItemLinks`) without `[Source].[System.TeamProject] = @project` returned other projects' PBIs and tasks (Property Management, Electronic Services, KhairStore): one run showed 30 and more relations against 13 for HUB.
+  - **How to apply:**
+    - `grep` the scheduled tasks and the toolkit for the old script name before the first `--apply` of a new version.
+    - Every `WorkItemLinks` WIQL carries the project in the source filter, and the result is checked against the expected project.
