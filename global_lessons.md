@@ -12596,3 +12596,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Chart title unchanged in length; extra meaning goes in the line above or a legend.
     - Render check = count the SVGs by type, search the node and slice labels in the text, count `.error-icon`, take one screenshot per changed chart.
+
+2832. **Before offering the next step of an escalation (the one-week email), read the asks register row and the HUB chat of the same day: the step may already have been taken in another form. The owner prefers the escalation of an overdue ask as a HUB chat post; the email follows only after that post's due time passes without an answer.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, task #45779 under Removed PBI #9847).
+    - I told the owner "your one-week rule says I email Mostafa, CC Salah", from the 22-Oct ask alone. The register row and the HUB chat showed that the escalation had gone into the chat at 10:46 Cairo that morning (Draft B, due Wed 18-Nov 12:00 Cairo), as the owner prefers; an email the same day would have been a second ask on the same item before its due time.
+    - I drafted the email on request (unsent), said it repeated the chat post, and the owner chose "Hold until Wed".
+  - **How to apply:**
+    - Read the register row's "Asked" cell (it lists the chat post and its date) and the newest HUB chat messages before proposing any ask, reminder or email.
+    - State the due time of the existing ask and offer the email as the step after it; draft it unsent, never send it.
