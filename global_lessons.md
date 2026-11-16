@@ -12267,3 +12267,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Check the well again before Send, and reset the viewport afterwards.
     - Choose "Anyone" only on the owner's explicit word.
   - Related: #2744, #2749, #2758.
+
+2798. **Before telling someone where to publish rules on a wiki, read the source author's instructions and the target page's own purpose. A catalogue or registry page lists rules by ID; the full rules go on the owner pages it links to.**
+  - **Evidence:** 15–16 Nov 2026, Electronic Services.
+    - Two PM posts (15-Nov 16:09, 16-Nov 11:09) told Mariem to "add the rules to the Business Rules Catalogue".
+    - Abdelrahman's page for her (15-Nov 11:31) named the target of each section: Service Catalogue and Form Blueprints (page 74), Workflow Runtime (100) and Tenant Administration (97).
+    - The Catalogue (page 76) says it is "the single, ID-addressable catalogue" with columns Rule ID | Area | Rule | Source | Rebuild Decision.
+    - Correction posted 16-Nov 11:26 (1794817610974), with a paste-ready file of 13 new N.11 rows, one out-of-scope row, notes on 3 existing rules and the summary change from 238 to 252.
+  - **How to apply:**
+    - Open the source document and note the target page it names for each section.
+    - Read the target page's purpose block and table columns before assigning work on it.
+    - For a registry page, prepare the rows (next free IDs checked against the live page, links to the owner pages, summary counts). Leave supersession questions to the Product Owner.
+    - Resolve wiki pages by path. The MCP lookup by page id returned a false "not found" for pages 76 and 2049, and the path read worked.
+  - Related: #2790, #2791.
