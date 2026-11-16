@@ -12457,3 +12457,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - After reading back an edited post, list the facts it states and grep the project records (wiki page, analysis, open decisions) for the same fact.
     - Do not rewrite a record from an edit alone; say what changed and ask whether it is a decision.
+
+2818. **When recording changes to a release's state (approvals, gates, scope), also check the PM-owned wiki page that tracks that state: its last published version and date. Then tell the owner whether it is stale and when to update it. Do not leave the owner to ask.**
+  - **Evidence:** 16 Nov 2026, Electronic Services.
+    - Salah approved items 44-67 (until Hichem replies) and item 43 at 12:58 Doha, and sent item 42 (!1419) to Mostafa. Imad had approved items 1-41 the day before.
+    - At the owner's "record them", the updates went into CLAUDE.md, HISTORY.md and memory only.
+    - The owner then asked "did we need to update wiki pages?". Production Readiness page 2049, which the PM owns and which tracks exactly this, was last published as v23 on 10 Nov (`Production Readiness\publish_log_2026-11-10_v23.json`), six days out of date.
+    - The owner chose to prepare v24 on Tue 17 Nov after the build is confirmed, together with the new release page.
+  - **How to apply:**
+    - Before closing a "record it" or check turn, list the wiki pages that track the changed facts and their owners. For ES: 2049 readiness (PM), 1878 feedback (Thursday auto-run), 2067 roles (PM, only for standing rules), the Business Rules Catalogue and feature pages (Mariem).
+    - For each PM-owned page, read the newest publish log and say "vN, date, stale by X".
+    - Recommend a timing. Update now only if no gate is due within a day; otherwise batch with the next milestone. Publishing still waits for "push approved".
+  - Related: #2770, #2798, #2804.
