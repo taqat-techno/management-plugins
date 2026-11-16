@@ -12533,3 +12533,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - `grep` the scheduled tasks and the toolkit for the old script name before the first `--apply` of a new version.
     - Every `WorkItemLinks` WIQL carries the project in the source filter, and the result is checked against the expected project.
+
+2826. **Read who removed an item from its history; do not take the remover from the owner's assumption or from "Changed By". Before calling a removal "no reason", read the sprint's Close-Out: it may explain it at sprint level.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, 16 Removed PBIs with no reason).
+    - The owner said "if Salah removed them, no need to ask". The state-change revisions (and `updates`) show all 16 were set to Removed by Mahmoud El-Afify (BA, exited 31-Aug) on 28-Jul, 30-Jul and 11-Aug-2026, not by Salah; the last change on ten of them (5-Aug) was Salah's, which is a later edit.
+    - The Sprint 1 Close-Out (wiki 735) already says "16 stories belonging to Mahmoud El-Afify were set Removed", so the 14 without a written reason have their reason at sprint level. Wiki 2095 (PBI Deferral) says removals before 25-Oct-2026 are not reclassified and only the Business Owner removes or defers from then on.
+  - **How to apply:**
+    - Show "removed by, date" from the revision that entered `Removed`, and the date rule (before or after 25-Oct-2026), next to every removal count.
+    - Check the Close-Out of that sprint for the removal before reporting a gap; the Close-Out is not edited, the gap is closed on 1861 section I or 2053 section F.
