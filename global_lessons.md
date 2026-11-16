@@ -12469,3 +12469,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For each PM-owned page, read the newest publish log and say "vN, date, stale by X".
     - Recommend a timing. Update now only if no gate is due within a day; otherwise batch with the next milestone. Publishing still waits for "push approved".
   - Related: #2770, #2798, #2804.
+
+2819. **A project session works only on its own project. Never draft, post or record anything for another project in it, even when a check turns up an open question there. Mention it to the owner in one line and leave it for that project's own session. This owner rule (16 Nov 2026) narrows #2549 for project sessions.**
+  - **Evidence:** 16 Nov 2026, Relief Center session.
+    - The owner said "check teams and update and replay". I ran `chat_message_search` with `*` across every chat, which goes against #2759.
+    - It turned up Basha's Maein question about D-17, D-19 and D-23. I drafted a Maein reply, posted it in the MAEIN Internal Channel (message 1794818802875), wrote into `Projects\Maein\` and added a Maein line to the Relief Center `HISTORY.md`.
+    - The owner: "This session is for relief center project, not the maein project; I should isolate every project and not merge them totally". Post or draft only if it relates to this project.
+    - The Maein files were left in place as the record of a message that was really posted, and the Maein line was removed from the Relief Center history.
+  - **How to apply:**
+    - In a project session, "check teams" means that project's own chat. Read it with `read_resource` on `teams:///chats/<chatId>/messages`.
+    - If the all-chat search is needed to fill a gap, keep only that chat's results. Don't act on what it shows from other chats.
+    - If you notice something for another project, write one line to the owner ("Maein: Basha asked X at 11:40 Doha, for the Maein session") and write no draft, post, file or memory for it.
+    - #2549 (record cross-project work in the other project's notes) still applies to cross-project sessions such as DevOps or PMO, not to a single-project session.
+  - Related: #2549, #2759, #2766.
