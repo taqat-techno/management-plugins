@@ -12555,3 +12555,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Check that the scheduled run actually ran (log folder), not only that it is scheduled.
     - Before any manual publish, refresh the hand-read inputs from every source chat.
   - Related: #2352, #2818, #2772.
+
+2828. **When the owner says a check is for tomorrow and not today, that overrides the standing "re-read live sources before saving" rule for the rest of the day. Do not read the chats or the inbox. Save the lesson and notes from what is already known, say plainly that no re-read was done, and write the next-day first action into the notes.**
+  - **Evidence:** 16 Nov 2026, Electronic Services.
+    - After a long session the owner said "check last update in teams first tomorrow not today". Minutes later they asked "save lesson learn and update project md file".
+    - Lesson #2772 normally makes me re-read both chats and the inbox before saving, so it pointed the other way from the owner's instruction.
+    - The owner's explicit word wins: the save went ahead with no Teams or inbox read. The notes carry the sentence "not re-read, per the owner's instruction" and the first action for Tue 17-Nov (both chats newest first, then the inbox, then the 12:00 and 16:00 Cairo deadlines).
+  - **How to apply:**
+    - Treat "not today" or "tomorrow" on a check as a pause on that check for the day, including the pre-save re-read.
+    - In the saved notes, state what was not re-read and why, so a later reader does not take the status as freshly verified.
+    - Put the deferred check in `HISTORY.md` as the first action for the next working day, with the deadlines due that day.
+  - Related: #2772, #2804, #2827.
