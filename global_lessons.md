@@ -12423,3 +12423,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Never write a meeting time from a chat message; write it from `StartUTC` and show Cairo with Doha.
     - Before the final report, re-read the events the report depends on and update the analysis with the read time ("re-read at 14:50 Cairo").
+
+2814. **Posting to Teams with `teams_post_normal.js`: a pasted HTML block merges its first paragraph into the line before it, and a mention renders with a word joiner and non-breaking spaces. Put a blank-line break before a block that must stand apart, check inline mention text by the fragments around the mention, and run a dry run and read the composer HTML before any send. The script is tied to the HUB chat; copy it and give it `chatUrl` and `titleRe` to post in a 1:1.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB welcome and the 1:1 with Mariem).
+    - First dry run: the bold red call-to-action merged into the last line of the links list (the first pasted paragraph joins the line it follows). A `breaks 2` segment before it fixed it.
+    - The expected text "1- As Mohamed Salah Basha set out" failed because the composer text is `Mohamed Salah Basha` after a `⁠` word joiner; the check passed on the fragments "set out on 15-Nov, you run Sprint 7 together with" and "under the shared-capacity arrangement".
+    - The patched copy (`text` segments typed inline, `chatUrl`, `titleRe`, composer HTML in the output) sent both messages; both were found by the Microsoft 365 connector afterwards.
+  - **How to apply:**
+    - Inline mention inside a sentence: `text` segment, `mention` segment, `text` segment (no leading space after a mention, the script types one).
+    - Never start a typed line with "- " (the editor turns it into a bullet); use "•" or "1-".
+    - Fold the patch into the toolkit script when the owner asks for a 1:1 post again.
