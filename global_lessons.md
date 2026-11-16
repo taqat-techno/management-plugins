@@ -12313,3 +12313,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - The ops used full-line anchors, so both edits survived. That was luck, not the guard.
   - **How to apply:** keep the dry run's sha for `--expect-sha`. On a STOP, re-read the file, diff it, and check whether the new content touches anything you drafted today (emails, posts, comments) before going on.
   - Related: #2784, #2795.
+
+2802. **Before drafting the one-week escalation emails, re-check every overdue row live: the board can have answered it, and a Sprint 0 row cannot be escalated with Salah in CC. "N overdue asks" is not N emails.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB). `asks_check.py` listed 11 overdue rows with no reply on the item.
+    - Two were answered by the board: pipeline 9 (Ready For QC Gate) had passed its last 8 runs, so "who maintains `readyforqc_gate.py`" no longer mattered; and 0 of Al Sum's 52 `[Dev]` tasks of 8-Nov were still open. Both rows were closed on the owner's word.
+    - Three rows were Sprint 0 items (#19485, #19460, #35365–#35371). The escalation rule CCs the manager, Salah, but Sprint 0 is not his (owner's rule, 20-Oct), so they were held for the owner.
+    - One ask was also live in a newer thread (the AWS key in the 15-Nov handover email), so the email pointed to that thread instead of opening a new question.
+    - In the end, 4 emails covered 7 rows, and then 3 after draft C was overtaken.
+  - **How to apply:**
+    - For each row, read its items (state, sprint), the related pipeline or board query, and the person's mail and chat since the ask.
+    - Classify each row: email, closable (with evidence), or held (rule conflict).
+    - Show the table to the owner before any draft.
+  - Related: #2784, #2734.
