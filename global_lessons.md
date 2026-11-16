@@ -12345,3 +12345,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Treat an empty search result within an hour of the question as "not indexed yet", not as "no reply".
     - When a correction changes the basis of an owner decision, state that in the first line of the answer.
   - Related: #2759 (a repeat), #2766, #2772.
+
+2805. **Azure DevOps `DELETE _apis/accesscontrolentries/{namespace}?token=…&descriptors=…` can answer `false` although the ACE is removed. Never judge a permission removal by the response body. Judge it by the read-back: the same token with `descriptors=` and `includeExtendedInfo=true` (explicit allow and deny 0, the effective value from groups), repeated, plus a recursive read of the repository. This is the delete-side twin of #1858 and #2094, where the read straight after a write lied.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, Salah's ruling in H2 DR-080).
+    - Ahmed Lakosha's explicit ACEs were removed from `refs/heads/dev` (allow 14348) and `refs/heads/staging` (allow 12300) in one run.
+    - The `dev` DELETE returned `true` and the `staging` DELETE returned `false`.
+    - Three read-backs, the last one recursive over the repository with his descriptor, all showed explicit 0/0 and effective 82038 on both branches. The `false` was wrong.
+    - A drift-guarded dry run (exactly the expected allow values) and a rollback file written before the DELETE (`rollback_aces.json`: token, descriptor, allow) made a retry unnecessary and kept the change reversible.
+  - **How to apply:**
+    - Before the write: snapshot the ACLs and write the rollback ACEs outside OneDrive.
+    - After the write: ignore the boolean, poll the read-back, and report the read-back values (explicit and effective) as the evidence.
+    - Never re-send a DELETE because it answered `false`; read first.
