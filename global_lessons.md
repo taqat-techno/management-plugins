@@ -12236,3 +12236,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **Evidence:** 16 Nov 2026 (KhairGate HUB). After posting three ADO comments (21448626, 21448627, 21448629), the reply to the owner and the first follow-ups file said "about 10:35 Cairo (11:35 Doha)". Their `createdDate` was 08:10 UTC = 10:10 Cairo. It was caught only when the register edit read the comments, and both records were corrected the same turn.
   - **How to apply:** after `comment.py --apply`, read each comment's `createdDate` (`.../comments/<id>`) and use it for every time written about the post.
   - Related: provenance discipline (operating disciplines §2).
+
+2795. **HUB toolkit `notes_update.py` on the open-asks register: pass `--expect-sha` as a lowercase prefix, and use `--no-backup` with a copy in `D:\Backups\hub-claude-md\<date>-<reason>\` (its own backup lands next to the file, inside the project folder, which the owner forbade). When an ask row gets new items, its Asked cell's newest comment id becomes the reply cut-off, so `asks_check.py` shows earlier answers as "no reply".**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB).
+    - `--expect-sha 46E90189` (from `Get-FileHash`, uppercase) stopped: "is 46e9018918d85ffd, not 46E90189"; the lowercase prefix worked.
+    - Before the edit, Al Sum's Done-story row showed "replied #9890"; after #10409, #10413, #10415 and their comment ids were added, it showed "no reply on the item", although he had answered on the first five.
+  - **How to apply:** `$h = (Get-FileHash $f).Hash.ToLower()`; copy the file to `D:\Backups` first; after extending a row, note in the row and the record that earlier items were answered, so the "no reply" status is not misread.
+  - Related: #2093.
