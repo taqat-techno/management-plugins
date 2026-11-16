@@ -12356,3 +12356,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before the write: snapshot the ACLs and write the rollback ACEs outside OneDrive.
     - After the write: ignore the boolean, poll the read-back, and report the read-back values (explicit and effective) as the evidence.
     - Never re-send a DELETE because it answered `false`; read first.
+
+2806. **When a decision names a person by first name only ("Semir, Me & Jassim"), resolve the full identity before recording it, and never pick between namesakes yourself. The Microsoft 365 connector's `search_people` needs `People.Read`, which is not granted here. The `az` Graph token can search the directory: `GET /v1.0/users?$search="displayName:<name>"` with the `ConsistencyLevel: eventual` header, `$select=displayName,jobTitle,department,mail`. Cross-check the HUB records (wiki access lists, control registers) for which match works on the project. When more than one person matches, ask the owner with each candidate's mail, title and project footprint, and record the full name he confirms.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, H2 DR-080 point 4).
+    - Salah named "Jassim" as a third owner of the AI-tools question. The roster reference has no Jassim, and `search_people` returned 403 (`People.Read` missing).
+    - The directory search found two: Jassim Mohamed (`jassim@taqatechno.com`, no title or department) and Jassim Mohd Al-Emadi (Tayf Project Manager). Neither has a department or manager set.
+    - The workspace records placed Jassim Mohamed on the HUB project: wiki access lists and the HUB push-bypass list in the Deployment Approval Control Register v4. The owner confirmed him, and DR-080 records the full name.
+  - **How to apply:**
+    - Run the directory search and a workspace grep together.
+    - Ask the owner when there are two or more matches, or when there is one match with no project footprint.
+    - Write the full name and its source ("identified by the owner, <date>") into the record.
