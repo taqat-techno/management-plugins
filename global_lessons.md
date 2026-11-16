@@ -12604,3 +12604,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Read the register row's "Asked" cell (it lists the chat post and its date) and the newest HUB chat messages before proposing any ask, reminder or email.
     - State the due time of the existing ask and offer the email as the step after it; draft it unsent, never send it.
+
+2833. **After sending a message that sets a due date, an owner or an ask, re-read the PM-owned pages published earlier in the same session for absence claims it has just made false ("no due date is recorded in any source"), and correct them in the next version. Never write a predicted publish time into a change note; use the read time, or fill the time after the publish.**
+  - **Evidence:** 16 Nov 2026, Archiving System, wiki page 2065.
+    - v16 was published at 18:32 Doha with the line "No due dates are shown: none is recorded in any source". At 18:42 my Teams message (1794843738303) set Wed 18-Nov 12:00 Doha for the gap items, so the page was wrong 10 minutes after its publish. It was corrected in v17 only because the owner asked for a change to the opening block.
+    - The v17 change note was written before the publish and says "about 18:31 to about 19:10 Doha"; the publish was at 18:57. The small error is on the live page, because fixing it would need another publish.
+  - **How to apply:**
+    - After each send, search the session's published pages for "no ", "none", "not set" and "not recorded" lines about what the message covers; list any that are now false and fix them in the next version, or say so in the report.
+    - In a change note, give the read time ("read 18:31 Doha") or write the end time after the publish with the read-back.
+  - Related: #1904, #1943, #2818.
