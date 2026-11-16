@@ -12304,3 +12304,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Fetch to the session scratchpad or `D:\Backups`, never into OneDrive, and extract and gate it there (#2796).
     - Hash every copy before scanning, and report the matching copies as one version.
     - Download only files the owner asked to fetch or scan.
+
+2801. **With `notes_update.py --apply`, pass the sha the dry run printed, never a hash computed fresh at apply time: a fresh hash silences the guard against a parallel session's edit. If the file changed, diff it against your last copy before applying. The other session's change can overtake your own work.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, open-asks register).
+    - The dry run read sha 8806a356. The apply step computed the hash again (943db235) and applied without stopping.
+    - A diff of the backups afterwards showed that another session had added a row in between: the owner's 10:33 Cairo HUB chat post to Abdelrahman about three tokens in his Sprints 1–6 guide, due 17-Nov.
+    - That post overtook Outlook draft C, created at 10:32 Cairo, which said the 1–6 guide "should also have no such links". The owner deleted draft C.
+    - The ops used full-line anchors, so both edits survived. That was luck, not the guard.
+  - **How to apply:** keep the dry run's sha for `--expect-sha`. On a STOP, re-read the file, diff it, and check whether the new content touches anything you drafted today (emails, posts, comments) before going on.
+  - Related: #2784, #2795.
