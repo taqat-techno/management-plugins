@@ -12255,3 +12255,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Read the gate's `Limits` line: a compressed-file count above 0 means the verdict does not cover those files.
     - In any classifier output, replace every secret-shaped value with its length and fingerprint, in the context too.
     - Screenshots of sign-in, reset and credential screens need an eye check; the gate cannot read images.
+
+2797. **Correction to #2744 and #2749: the Teams attachment link can be narrowed from the browser pane. Before Send, change "Anyone with the link can view" to "People currently in this chat".**
+  - **Evidence:** 16 Nov 2026, Electronic Services internal chat, message 1794817610974.
+    - The file `Wiki_Business-Rules-Catalogue_Stage8-Rows_Draft_v1.md` was attached through the `HTMLInputElement.prototype.click` patch and "Upload from this device" (#2749).
+    - The file well showed "Anyone with the link can view".
+    - At the pane's default width (334 px) the sharing dialog only dimmed the page. At a 1280x900 viewport it rendered: "Link settings", with Anyone, People in Taqat, People currently in this chat, Only people with existing access, and People you choose.
+    - Choosing "People currently in this chat" and Apply changed the well to "People currently in this chat with the link can view". Graph read-back shows the attachment.
+  - **How to apply:**
+    - After attaching, read `[data-tid="file-well"]`. If it says "Anyone with the link", set the viewport to 1280x900, click the link-scope button in the well, choose "People currently in this chat" and Apply.
+    - Check the well again before Send, and reset the viewport afterwards.
+    - Choose "Anyone" only on the owner's explicit word.
+  - Related: #2744, #2749, #2758.
