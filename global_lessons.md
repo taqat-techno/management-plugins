@@ -12222,3 +12222,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - List the work items in "A link was added" mails of the window; for each Done one, read `updates` and report new PR or commit links as a Done-story item (the rule *Comments on a Done story*, wiki 160).
     - Route as before: the developer says new work or fix; the Business Owner says Bug or new PBI; QC informed. Batch later findings into the same deadline.
   - Related: #2774.
+
+2793. **The HUB triage's stale-chat test ("every profile's newest message is older than the newest mention") cannot fire when there are no new mentions. Test the browser reader against a known recent post instead: the stand-up card's `last_post.json` time or the newest HUB message from a direct `read_resource` on the chat. If the reader is older, read the chat directly with the connector.**
+  - **Evidence:** 16 Nov 2026, 10:02 Cairo scheduled triage (KhairGate HUB).
+    - `teams_read.js` (profile `mcp-chrome-2f2896d`) returned 0 messages since the cursor; its newest message was 15-Nov 15:01 Cairo.
+    - Step 3 found 0 mentions, so the prompt's stale test had nothing to compare with.
+    - The connector showed HUB messages up to 10:04 Cairo today: Al Sum and Abdelrahman (15-Nov 15:18–15:40), six Done-story cards, two bug lists from Mostafa, and the stand-up card posted at 10:04 Cairo.
+    - The run used `chat_message_search`, which mixes every chat the owner is in and can lag (#2678, #2759, #2766).
+  - **How to apply:** compare the reader's newest message with `standup\last_post.json` (a card is posted every working day); on a gap, read `teams:///chats/<HUB chat id>/messages` directly and name the reader as stale under "What could not be checked".
+  - Related: #2678, #2759, #2766.
