@@ -12441,3 +12441,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - For every attendee list that contains a group address, read the group's members from Microsoft Graph (the az Graph token works) and report people by name, not the address.
     - Before calling a gap a finding, ask what else could cover it (group, delegate, series, shared mailbox).
+
+2816. **A team chat or team page gets the welcome and the common rules only. One person's role limits or boundaries ("only follow up, do not create…") are explained in a 1:1 message. Ask before putting them on a surface the whole team reads.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB welcome post).
+    - My draft of the HUB welcome had a section for Mariem Helmy: her role is to follow up and monitor, and I would send her the details privately. The owner approved the texts, then edited the sent post 96 seconds later and removed that section: "this info not need to announce it on channel and handle one to one".
+    - The wiki page 475 (read by the whole team) carries a Mariem row with the same limits. That row is now an open question to the owner.
+  - **How to apply:**
+    - When a task names one person's responsibilities, write the team-facing text without them and put them in the 1:1 text.
+    - Also check the team pages you edit for the same lines, and say so when one exists.
