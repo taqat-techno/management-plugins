@@ -12384,3 +12384,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Write "data cut D1 · report dated D2 · sent D3" instead of one date; a deadline check (such as Agha's 15-days-before-period-end rule) needs the sent date.
     - When a note says "sent" and a .msg of that send exists, check the header once before quoting the date again.
   - Related: #2565 (a claim checked against the primary source, not a summary of it).
+
+2809. **When the rule is "no names", assert it on the rendered text of the built file. A generator can print names from a data field that the reviewed narrative never mentions.**
+  - **Evidence:** 16 Nov 2026, Q4 board report. The narrative content had been written without names, but the "Reporting coverage" paragraph was built in code from the list of contributors outside the Azure DevOps reporting groups, and it printed three roster names. A browser check that counted roster names in `document.body.innerText` found them (1 occurrence each); the fix was to print a count ("6 contributors"). The internal report's evidence file was checked the same way and held 0 names and 0 e-mails.
+  - **How to apply:**
+    - For any deliverable under a no-names rule, scan the built output (and any data file it ships with) for every roster name, English and Arabic, and fail the build on a hit.
+    - In generator f-strings prefer counts and roles; join a list of people into text only when the owner has decided to name them.
+    - Run the scan on the rendered page, not only on the content file, because code-built sentences never pass through the content file.
