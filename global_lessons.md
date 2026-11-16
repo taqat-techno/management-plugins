@@ -12231,3 +12231,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - The run used `chat_message_search`, which mixes every chat the owner is in and can lag (#2678, #2759, #2766).
   - **How to apply:** compare the reader's newest message with `standup\last_post.json` (a card is posted every working day); on a gap, read `teams:///chats/<HUB chat id>/messages` directly and name the reader as stale under "What could not be checked".
   - Related: #2678, #2759, #2766.
+
+2794. **Never report the time of a post from memory or an estimate: read the posted item's `createdDate` (ADO comment, chat message) and convert it before writing it to the owner or any record.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB). After posting three ADO comments (21448626, 21448627, 21448629), the reply to the owner and the first follow-ups file said "about 10:35 Cairo (11:35 Doha)". Their `createdDate` was 08:10 UTC = 10:10 Cairo. It was caught only when the register edit read the comments, and both records were corrected the same turn.
+  - **How to apply:** after `comment.py --apply`, read each comment's `createdDate` (`.../comments/<id>`) and use it for every time written about the post.
+  - Related: provenance discipline (operating disciplines §2).
