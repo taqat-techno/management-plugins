@@ -12492,3 +12492,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Do it only on the owner's word; group membership is his as Project Administrator. Write `rollback.json` (user, both descriptors, the reverse calls) to `D:\Backups\hub-claude-md\<date>-<reason>\` before the first write.
     - Record the read-back values and the pending board test in the change log and HISTORY.
+
+2821. **When you measure whether a mail rule is needed, count the wrong categories and the delay as well as the missing ones: "0 untagged" does not mean "tagged correctly".**
+  - **Evidence:** 12 Nov 2026 and 16 Nov 2026, Outlook categories. The measurement of 12 Nov (10,816 Azure DevOps mails since 1 Oct) found 0 untagged and led to the recommendation "no Archiving System rule needed", although the same table showed 50 of 1,612 Archiving System mails (3%) carrying another category and a delay of about 9 minutes. On 16 Nov Mahmoud wrote that the Maein category was not set automatically. An exact COM count showed 161 of 163 Maein mails fine; the 2 exceptions were Azure DevOps Tasks 56900 and 56947, tagged Electronic Services (the wrong category, not none) at 12:23 by a tagging process that none of the 76 rules explains. The owner's report was true, but my earlier measure could not have shown it because it only counted missing tags.
+  - **How to apply:**
+    - For each project report three numbers from an exact count (COM): mails with no category, mails whose category differs from the project (the header `X-VSS-Scope` gives the project), and the delay between arrival and tagging.
+    - When the tagger is not a rule you can read and 1% to 3% of the mail is wrong, recommend a deterministic rule on the header, not "not needed"; when the owner reports a miss, first count what the mail carries (wrong, none or late) and say which it is.
+    - Say plainly when an earlier recommendation was too narrow, and name the number it left out.
+  - Related: #2727, #2731, #2752, #2753.
