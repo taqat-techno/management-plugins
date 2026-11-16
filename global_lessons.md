@@ -12541,3 +12541,17 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - Show "removed by, date" from the revision that entered `Removed`, and the date rule (before or after 25-Oct-2026), next to every removal count.
     - Check the Close-Out of that sprint for the removal before reporting a gap; the Close-Out is not edited, the gap is closed on 1861 section I or 2053 section F.
+
+2827. **When asked "is this report page complete and current?", audit its sources, not only its newest row. Compare the last build time with when the newest input arrived, list which channels the evidence actually reads, and check when each hand-read input was last refreshed.**
+  - **Evidence:** 16 Nov 2026, ES wiki page 1878 (Stakeholder Feedback and Resolution Tracking).
+    - The owner asked whether the page holds all of Emad's comments from the client Teams chat and why the weekly table ended at 08-Nov.
+    - The 08-Nov row was correct for the last build (15-Nov 09:22 Doha). The real gaps were elsewhere: the 14-Nov and 15-Nov files reached the folder after that build, so TC-24-8 was missing and six Stage 8 cases showed old statuses.
+    - `data\teams_evidence.json` had been hand-read on 20-Oct from the internal chat only. Nothing read the client chat, where Emad posts his own messages (83 between 29-Oct and 15-Nov, plus the 16-Nov certificates thread).
+    - The Thursday 12-Nov auto-run had not happened (catch-up run on Sun 15-Nov), so the page was also a week behind its schedule.
+    - Fixed the same day: client chat added as a source, 24 file posts added, rebuild, `check` PASS, secret gate CLEAN, published and read back identical.
+  - **How to apply:**
+    - For each report page, keep a one-line source map: which files, which chats, which live systems, and the date each hand-read input was last refreshed.
+    - On "is it complete / current?": compare the last build stamp with the modified time of the newest input file and the newest message in every source chat. Say which sources are not read at all.
+    - Check that the scheduled run actually ran (log folder), not only that it is scheduled.
+    - Before any manual publish, refresh the hand-read inputs from every source chat.
+  - Related: #2352, #2818, #2772.
