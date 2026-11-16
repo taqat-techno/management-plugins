@@ -12243,3 +12243,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before the edit, Al Sum's Done-story row showed "replied #9890"; after #10409, #10413, #10415 and their comment ids were added, it showed "no reply on the item", although he had answered on the first five.
   - **How to apply:** `$h = (Get-FileHash $f).Hash.ToLower()`; copy the file to `D:\Backups` first; after extending a row, note in the row and the record that earlier items were answered, so the "no reply" status is not misread.
   - Related: #2093.
+
+2796. **The OneDrive secret gate does not open archives: a `.zip` saved into a synced folder is never text-scanned, and the gate still reports the folder's verdict. When a team file arrives as a zip, extract it to a local, non-synced folder and run the gate on the extracted tree before the zip is saved to OneDrive. When you classify the matches yourself, mask the values in every printed field, including the context around each match, not only the matched value.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB).
+    - Abdelrahman's guide, `KhairHub Sprints 1–6 Guide.zip` (134 MB: one `index.html` and 482 screenshots), had sat in the owner's synced `Sprint 6` folder since 15-Nov 09:15 Cairo. The gate's coverage line reports compressed files as "NOT text-scanned", so the folder looked clean.
+    - Extracted to the local scratchpad, it was NOT CLEAN: 3 distinct `token=` values in captured `/reset-password` and `/unlock` links, which the guide keeps as screenshot metadata.
+    - My classifier masked each matched value but printed 200 characters of context before it. Because the matches sat close together, two token values from neighbouring matches appeared in full in the session output. They stayed out of every file and record.
+    - The screenshots are not text-scanned either. The sign-in and credential screens were checked by eye.
+  - **How to apply:**
+    - Before saving a team zip into OneDrive: extract it locally, run the gate on the tree, then decide.
+    - Read the gate's `Limits` line: a compressed-file count above 0 means the verdict does not cover those files.
+    - In any classifier output, replace every secret-shaped value with its length and fingerprint, in the context too.
+    - Screenshots of sign-in, reset and credential screens need an eye check; the gate cannot read images.
