@@ -12391,3 +12391,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For any deliverable under a no-names rule, scan the built output (and any data file it ships with) for every roster name, English and Arabic, and fail the build on a hit.
     - In generator f-strings prefer counts and roles; join a list of people into text only when the owner has decided to name them.
     - Run the scan on the rendered page, not only on the content file, because code-built sentences never pass through the content file.
+
+2810. **A fix recommended only inside a baseline-lock file does not get applied. Turn the top fix into a tracked item with an owner and a date on the day it is written, and make "was it applied?" step 0 of the next build.**
+  - **Evidence:** 16 Nov 2026, Q4 reports. `Q3_Baseline_Lock_v5_FINAL.md` (30 Aug) called adding five people to their Azure DevOps reporting groups "the single highest-value fix for Q4". At the Q4 cut nothing had changed: the approved saved queries saw only 3,425 of 5,866 delivered items (42.6% of hours, against 83.6% in Q3), and two backend engineers accounted for 94.5% of the 2,441 items outside the queries. The Q4 board report had to disclose the gap a second time and list the fix as an improvement opportunity again.
+  - **How to apply:**
+    - When a lock, close-out or analysis names a "top fix", create a work item or a decision on the next review agenda the same day, with an owner and a due date; a line in the lock file is a record, not a plan.
+    - In the next quarter's pipeline, make "did last quarter's top fix land?" the first check, by measuring the symptom (share of delivered work visible to the approved queries), not by asking.
+    - Report an unapplied fix to the owner as open, with the cost of leaving it (here, 2,441 items outside the headline).
