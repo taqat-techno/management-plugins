@@ -12407,3 +12407,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Treat "missing from Drafts" as "send in progress"; do not conclude "deleted" or "unsent" until Sent Items has been polled.
     - Restrict an Inbox or Sent search by date (`Items.Restrict("[ReceivedTime] >= ...")`); sorting a whole mailbox timed out at 120 s.
   - Related: #2243.
+
+2812. **Before showing a draft message to a person, read the newest messages of the owner's 1:1 chat with that person (and the target chat), including the owner's own messages to them from the same day. The owner may already have said part of it, in other words and another language; fold it in, say so, and keep the draft consistent with what was already told.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, the Mariem Helmy role message).
+    - I listed the 1:1 chat and verified the identity, but did not read its messages before drafting. After the owner said "Send both", the pre-send read showed that at 13:40 to 13:41 Cairo he had told Mariem, in Arabic, to cancel the HUB Sprint Planning meeting, that he handles all meetings and creates the tasks, and that her role is only to follow up the team. She had answered "ok".
+    - The draft already matched the role, but it lacked "meetings" and did not acknowledge the earlier note. I added "following my short note earlier today" and "meetings", sent, and told the owner.
+  - **How to apply:**
+    - A chat listing (members, topic) is not a read of the chat. Read the last day of messages with `read_resource` on the chat before drafting, and again just before the send.
+    - If the new messages change the draft, show the change; here it was one clause fully inside the owner's own words, so it was folded in and reported.
