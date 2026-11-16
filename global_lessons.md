@@ -12325,3 +12325,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Classify each row: email, closable (with evidence), or held (rule conflict).
     - Show the table to the owner before any draft.
   - Related: #2784, #2734.
+
+2803. **An Outlook COM draft whose To/CC were set as address strings is stored on the server with unresolved recipients (name = address, address null). Call `Recipients.ResolveAll()` and `Save()` before treating the draft as ready, then read it back from the server.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB escalation drafts A–D).
+    - The drafts were created with `CreateItem(0)`, `GetInspector` for the signature "M", `.To`/`.CC` as addresses, then `Save()`.
+    - The connector's `read_resource` showed `toRecipients: [{name: "mahmed@...", address: null}]`, and the Drafts listing showed no recipients.
+    - After `ResolveAll()` (True) and `Save()`, the server listing showed the display names and addresses for A, B and D.
+  - **How to apply:** add `ResolveAll()` + `Save()` to every COM draft script. Verify on the server (Drafts listing `namedRecipients`), not on the COM object (#2783).
+  - Related: #2783.
