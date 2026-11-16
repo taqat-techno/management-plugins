@@ -12366,3 +12366,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Run the directory search and a workspace grep together.
     - Ask the owner when there are two or more matches, or when there is one match with no project footprint.
     - Write the full name and its source ("identified by the owner, <date>") into the record.
+
+2807. **#2056 again: a sent reply saved as `Re <subject>.msg` replaced the received `Re <subject>.msg` that a decision record cites as its source. When a record's source is a saved `.msg` and a reply to it is drafted, say in the same turn that saving the sent copy under the default name will replace the source, and suggest a `_SENT` suffix. When it happens anyway, read the new file at once: if it quotes the source in full, note on the record that the saved copy now holds the reply with the quote. If it does not quote it in full, ask the owner to save the original again.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, H2 DR-080).
+    - DR-080 cited `Re KhairGate (HUB) four decisions waiting since October.msg`, Salah's inline answers of 10:59 Cairo.
+    - The owner sent the reply-all I drafted at 11:56 Cairo and saved it at 11:57 under the same name in the same folder. The file now holds the reply.
+    - Read at once: the reply quotes all five of Salah's answers word for word, and his original is still in the Inbox. A dated note on DR-080 says what the saved copy now holds.
+    - #2056 (the same failure with an approval email) did not prevent it, because my draft hand-off did not mention the file name.
+  - **How to apply:**
+    - When handing over a reply draft whose thread has a saved source `.msg`, add one line: "save the sent copy as `… _SENT.msg`".
+    - Check the folder by modification time after the owner says "sent" (#1404).
