@@ -12517,3 +12517,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Bound it: a cap on the number of re-arms, a fixed end message, and a local-time cron with a minute other than :00 or :30.
     - Tell the owner that the job is session-only, fires only while the session is idle and is lost when the session closes; a persistent scheduled task needs the owner's approval, and an earlier request for one was refused.
   - Related: #2752, #2822.
+
+2824. **When a script classifies a reason from free text, classify on the phrase that states the act ("deferred TO Release 2", "covered by", "duplicate"), not on a keyword, and print a sample of every class before publishing. A passing mention of a word about another item is not a reason.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, R1 PBI Tracking v9 section I).
+    - The first version marked a Removed PBI as a deferral when its comment held "defer" or "release 2" anywhere. The dry run showed 14 deferrals; reading the matched text showed passing mentions ("explicitly deferred to US-0.3-06" about another story, "Release 2 accounting item #53680" in a coverage note). Only one PBI (#16479, Sprint 0) was a real deferral.
+    - The fix: a deferral needs "deferred to (release 2 / a later sprint / the next sprint)" or "postponed to" or "moved to release 2"; "covered / duplicate / not needed" is checked next. The page was published only after the second dry run (0 deferrals in Sprints 1 to 20).
+  - **How to apply:**
+    - Before `--apply`, print three samples per class with the matched snippet.
+    - Read the structured fields first (`Custom.RemovedReason`, `Custom.DeferralReason`), then the comments.
