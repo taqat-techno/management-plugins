@@ -12508,3 +12508,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Before naming a tagger, list the scheduled tasks (read-only) and search the scripts for code that sets `Categories`; if both come back empty, write "not identified", not a guess.
     - After creating a rule next to an unidentified tagger, write the overwrite risk into the HISTORY and the rule sheet, and at the next live mail compare received time, LastModificationTime and category; tell the owner when that check could not be done yet.
   - Related: #2752, #2753.
+
+2823. **When a check depends on an event that may not happen soon (the next mail of a project), check once now, then arm it as a bounded, self-contained job with its script in a durable folder, and tell the owner the job dies with the session.**
+  - **Evidence:** 16 Nov 2026, Outlook. After the Maein header rule was created at 15:33, Mahmoud asked "Check later the next Maein mail". A COM check at 15:39 showed no Azure DevOps mail since the rule, so the rule was untested. A session-only reminder (job 47ed9cc0) was set for 17:07 Cairo with the full procedure inside the prompt: the script path, the cut-off time, the verdict criteria (rule holds, overwritten or added, cannot tell), a re-arm to 11:07 on the next workday up to check 3 (Wed 18 Nov), and a stop message ("no Maein mail in three checks, rule still untested"). The check script had first been written to the session scratchpad, which is not durable, so it was copied to the backup folder `tools\check_maein_after_rule.ps1`.
+  - **How to apply:**
+    - Run the check once now and report what it shows, so "later" starts from a known state, not from a promise.
+    - Write the check as a read-only script in a durable folder, and put everything the job needs into its prompt (path, cut-off, criteria, what to append to the HISTORY): the job runs without this conversation.
+    - Bound it: a cap on the number of re-arms, a fixed end message, and a local-time cron with a minute other than :00 or :30.
+    - Tell the owner that the job is session-only, fires only while the session is idle and is lost when the session closes; a persistent scheduled task needs the owner's approval, and an earlier request for one was refused.
+  - Related: #2752, #2822.
