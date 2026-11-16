@@ -12398,3 +12398,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a lock, close-out or analysis names a "top fix", create a work item or a decision on the next review agenda the same day, with an owner and a due date; a line in the lock file is a record, not a plan.
     - In the next quarter's pipeline, make "did last quarter's top fix land?" the first check, by measuring the symptom (share of delivered work visible to the approved queries), not by asking.
     - Report an unapplied fix to the owner as open, with the cost of leaving it (here, 2,441 items outside the headline).
+
+2811. **Recurrence of #2243: I read the Subject, recipients and attachments of a queued Outbox item through the Outlook object model while checking the owner's send. It sent anyway, but only because Outlook's normal latency covered it. A draft that has left Drafts means a send was started, not that it was lost or deleted.**
+  - **Evidence:** 16 Nov 2026, 13:30–13:32. The owner clicked Send on the reply to Agha (1.9 MB of attachments). The draft vanished from Drafts, and I searched Drafts, Deleted Items, the Outbox and Sent Items, opening the Outbox item to read To/CC at 13:31 and again about 20 s later. It was still queued, then reached Sent Items at 13:32:34 with no re-send. #2243 already says never to open an Outbox item to check a send.
+  - **How to apply:**
+    - After "I sent it", poll Sent Items only (restricted by SentOn) for 2–3 minutes; large attachments make 100 s normal.
+    - To see whether something is still queued, use `Outbox.Items.Count` and do not open or read the item.
+    - Treat "missing from Drafts" as "send in progress"; do not conclude "deleted" or "unsent" until Sent Items has been polled.
+    - Restrict an Inbox or Sent search by date (`Items.Restrict("[ReceivedTime] >= ...")`); sorting a whole mailbox timed out at 120 s.
+  - Related: #2243.
