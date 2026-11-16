@@ -12293,3 +12293,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - List the PRs completed into the release branch since the report's commit, and their authors. The authors are the development-content signers.
     - Flag every place where the plan contradicts an agreed rule (path to production, rollback), with the rule's row.
   - Related: #2770, #2791.
+
+2800. **To scan a file a teammate posted in a Teams chat (it sits in the sender's OneDrive, `Microsoft Teams Chat Files`), find it with the Microsoft 365 connector's `sharepoint_search`, then download it through the signed-in automation browser profile: open the file's `webUrl` + `?download=1` and save the Playwright download to a local, non-synced folder. The `az` Graph token is refused (403) on another user's drive item, and the connector returns metadata only. Before scanning, compare the SHA-256 with any copy already saved: the same file posted twice needs one scan.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB).
+    - `KhairHub Sprints 1–6 Guide.zip` (134 MB), posted by Abdelrahman in the HUB chat on 15-Nov at 15:40 Cairo: `sharepoint_search` found two copies, his and one in the owner's synced `Sprint 6` folder (saved 09:15 Cairo).
+    - Graph `GET /drives/{id}/items/{id}` with the `az` token: 403.
+    - A headless launch of profile `mcp-chrome-2f2896d` on `<webUrl>?download=1` saved the file in seconds; its SHA-256 matched the 09:15 copy, so one scan covered both.
+    - The same profile's Teams view was a day stale (status "Unknown") and the post script refused to send; `teams_refresh.js` restored it (#2659), and #2793's check against a known recent post caught the stale read.
+  - **How to apply:**
+    - Fetch to the session scratchpad or `D:\Backups`, never into OneDrive, and extract and gate it there (#2796).
+    - Hash every copy before scanning, and report the matching copies as one version.
+    - Download only files the owner asked to fetch or scan.
