@@ -12280,3 +12280,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a registry page, prepare the rows (next free IDs checked against the live page, links to the owner pages, summary counts). Leave supersession questions to the Product Owner.
     - Resolve wiki pages by path. The MCP lookup by page id returned a false "not found" for pages 76 and 2049, and the path read worked.
   - Related: #2790, #2791.
+
+2799. **Check a developer's production-readiness plan against the project's agreed release gates, not only on its technical merits, and re-read the branch head: the candidate build can move after the report is written.**
+  - **Evidence:** 16 Nov 2026, Electronic Services.
+    - Abdelrahman's `2026-11-production-readiness.md` (candidate `b55304b5`, 66 PRs, 18 migrations) was technically thorough. It covered only the deployment part of the gates on Roles page 2067 section 3: no QA/QC sign-off, no security approval (Hichem; the client left items 44 to 67 to cyber security), no Teams sign-off thread or release page.
+    - It proposed promotion through staging and an application rollback, while row 7a says Hatem deploys the matching DEV images and that "after new enum values, problems are fixed by a new release".
+    - Three PRs (!1832, !1833, !1834) were merged after the report, each completed by its author in about a minute.
+    - My own draft also claimed Al Sum had PRs in the release; the PR list (68 Abdelrahman, 1 Hatem) showed he had none. It was fixed before showing it to the owner.
+    - The release-gates post went out 16-Nov 11:09 (1794816586743).
+  - **How to apply:**
+    - Map each gate (who signs, what they confirm, where) to the plan, row by row, and mark covered, partial or missing.
+    - List the PRs completed into the release branch since the report's commit, and their authors. The authors are the development-content signers.
+    - Flag every place where the plan contradicts an agreed rule (path to production, rollback), with the rule's row.
+  - Related: #2770, #2791.
