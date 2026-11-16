@@ -12415,3 +12415,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - A chat listing (members, topic) is not a read of the chat. Read the last day of messages with `read_resource` on the chat before drafting, and again just before the send.
     - If the new messages change the draft, show the change; here it was one clause fully inside the owner's own words, so it was folded in and reported.
+
+2813. **A meeting time recorded from a chat relay can be wrong by the time-zone offset, and a calendar changes while you work. Read StartUTC and the attendee list from Outlook for every meeting named in a deliverable, convert to Cairo, and read the key events again at the end of the task.**
+  - **Evidence:** 16 Nov 2026 (KhairGate HUB, Sprint 7 structure).
+    - The notes file, memory and the 15-Nov follow-up recorded the Sprint 7 Grooming as "Mon 16-Nov 11:00 Cairo (12:00 Doha)". The calendar's StartUTC is 11:00, which is 13:00 Cairo (14:00 Doha); the docx header says 1:00 PM and the meeting chat was last active 13:41 Cairo. The relay (Salah: "11 instead of 9") had been read as Cairo.
+    - Sprint Planning 7 had Semir and Mariem only when first read (about 13:55 Cairo); Salah was added and accepted at 14:06 Cairo. A first read goes stale within the hour.
+  - **How to apply:**
+    - Never write a meeting time from a chat message; write it from `StartUTC` and show Cairo with Doha.
+    - Before the final report, re-read the events the report depends on and update the analysis with the read time ("re-read at 14:50 Cairo").
