@@ -12577,3 +12577,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A status that says "verified" needs a QA/QC result or a named check; a finding with no item is "Closed by client - no item yet".
     - Fix the rule in the project's copy of the tool, then rebuild and show the owner the changed rows before asking for `push approved` again.
   - Related: #2827, #2818, #2772.
+
+2830. **When a Teams message is built from placeholders written as QQMnQQ, select the whole token (both QQ ends) before typing the @mention; selecting only QQMn leaves a visible "QQ" after the mention.**
+  - **Evidence:** 16 Nov 2026, Archiving internal chat, message 1794843738303 (9 mentions, 6 links).
+    - Three mentions (Mariem, Yussef and Mostafa on the action labels) were converted with a range on QQMn only. The text then read "Mariem HelmyQQ (project coordinator)".
+    - A regex over the composer text for QQ found them; each was selected as a range and removed with the Delete key before Send. The Graph read-back showed 9 mentions and clean text.
+    - The picker for Mostafa did not open after the last letter; Backspace and retyping that letter opened it.
+  - **How to apply:**
+    - Select the full token with a regex such as QQM\dQQ, not a shorter string, and re-count mentions after every pick.
+    - Before Send, run one check on the composer text for QQ and for a stray "@" followed by a letter; both must return nothing.
+    - After Send, read the message with `read_resource` and compare the mention count with the draft.
+  - Related: #2730, #2732, #2799.
