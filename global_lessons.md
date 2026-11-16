@@ -12212,3 +12212,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If the trigger has happened, write it in the past with its time ("sent at 11:31 Doha"), and make the next owner's step the open one, with a date.
     - Do one full fact-check of the replacement text before showing it to the owner, so that one edit is enough.
   - Related: #2790, #2772, #2770.
+
+2792. **A code link added to a Done story with no comment is invisible to both Done-story checks (the instant chat card and `done_comment_watch.py` both read comments only). In each HUB triage, also read the Done stories named in "A link was added" notification mails, and the `updates` of each (`relations.added`: Pull Request, Fixed in Commit) since the cursor.**
+  - **Evidence:** 15–16 Nov 2026 (KhairGate HUB).
+    - Mohamed Al Sum linked PRs !1828/!1829 to five Done Sprint 1 stories on 15-Nov and PR !1838 to three more (#10409, #10413, #10415) on 16-Nov at 09:55 Cairo, with no state change and no comment. No card fired and the dry run listed only his later comments.
+    - The three were found only from the ADO "A link was added" mails and the item `updates`.
+    - His answer on the first five: each "was closed on 27 Sep with no code behind it; this PR is its first implementation". All eight show Done at the same minute (27-Sep 07:13 UTC), so Sprint 1's delivered count included stories with no code.
+  - **How to apply:**
+    - List the work items in "A link was added" mails of the window; for each Done one, read `updates` and report new PR or commit links as a Done-story item (the rule *Comments on a Done story*, wiki 160).
+    - Route as before: the developer says new work or fix; the Business Owner says Bug or new PBI; QC informed. Batch later findings into the same deadline.
+  - Related: #2774.
