@@ -12686,3 +12686,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - State the limits in the same answer: client-only (Outlook must be running), new mail only, rules not yet seen on live mail, non-Azure DevOps mail covered only by subject words, senders and recipients.
     - Answer "not all", name what is missing, and list the next steps; do not describe a zero-untagged count as automation.
   - Related: #2821, #2822, #2838, #2839.
+
+2841. **When you verify a new mail rule on live mail, count only mail received after that rule was saved, with its own cut-off time per rule: older mail proves nothing, because it was tagged by something else.**
+  - **Evidence:** 17 Nov 2026, "Check the next live mail for all nine rules". The nine Azure DevOps header rules were created at three different times (Maein 16 Nov 15:33, HUB 17 Nov 08:58, the other seven 17 Nov 09:07). A check at 09:28 listed 34 Azure DevOps mails since 16 Nov 15:34, all already tagged, which looked like evidence that tagging worked; every one of them had arrived before its project's rule existed, so the true count of live mails per rule was 0 of 9. The check script `tools\check_header_rules.ps1` therefore holds one cut-off per rule and a flag per mail (OK, EXTRA, MISSING), and lists the rules that have not met a live mail.
+  - **How to apply:**
+    - Write down the creation time of each rule when it is saved (the HISTORY entry and the backup file name give it) and put it into the check as that rule's cut-off; a rule is verified only by mail received after its cut-off.
+    - Report "n of N rules have met a live mail" first, and name the ones that have not, instead of a total of tagged mails.
+    - Judge each live mail by category (OK, EXTRA, MISSING) and by delay (seconds look like the rule, minutes look like another tagger), and say when the two cannot be told apart.
+  - Related: #2822, #2823, #2840.
