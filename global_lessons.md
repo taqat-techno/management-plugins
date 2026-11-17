@@ -12669,3 +12669,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Tell the owner what it means: mail received while Outlook is closed is tagged only at the next start, so a rule is no guarantee for a digest that runs earlier.
     - When a rule sheet states a platform fact, add the evidence and the date, and correct a wrong one with a dated line, not silently.
   - Related: #2752, #2822.
+
+2839. **To explain why mail was not tagged, test each condition of the candidate rules against one real untagged mail, header and body, with the exact text: a rule can look relevant and never match (older rule 45 needs a text with a trailing space in both body and header).**
+  - **Evidence:** 17 Nov 2026, 30 KhairGate (HUB) Bug mails (61954 to 62068) in the folder "Azure Devops" without a category. The HUB rules by title (`US-SP-`, `US-<n>.`) could not match Bug titles, but older rule 45 ("KhairGate (HUB) " in the body AND in the header) looked as if it covered HUB mail. Testing Bug 61960 showed that the header holds `X-VSS-Scope: TaqaTechno/KhairGate (HUB)` without a trailing space and that a state-change body has no project name, so rule 45 could never match. The gap had been hidden because 1,275 earlier HUB mails without `US-` titles were tagged by something else (median delay 588 seconds) until that process did not tag these 30.
+  - **How to apply:**
+    - Take one untagged mail, read its header (property 0x007D001E) and its body, and check every condition of every rule that could cover it with the exact text, spaces included; report which condition fails.
+    - Treat a rule that needs the project name in the body, or that ends in a space, as suspect: a state-change notification carries the project only in the header `X-VSS-Scope`.
+    - Do not conclude "the rules cover this" from a rule's name or purpose, and when many mails of a kind are tagged, check who tagged them (LastModificationTime) before crediting the rules.
+  - Related: #2753, #2821, #2822.
