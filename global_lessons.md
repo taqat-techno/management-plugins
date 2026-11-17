@@ -12737,3 +12737,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - On the day of a meeting, treat its time as a moving field: re-read it at the moment you use it, not from a record made earlier the same morning.
     - When attendees were added, a later update that resets all replies and shows `4501-01-01` for them closes the "did they get the invite" check.
   - Related: #2844, #2783.
+
+2846. **When a position-by-position read-back says every rule differs, suspect the comparison before the rules: prove it on a known-equal pair, and in Windows PowerShell 5.1 write `Select-Object * -ExcludeProperty order`, because `-ExcludeProperty` alone excludes nothing.**
+  - **Evidence:** 17 Nov 2026, "Add header rules for SP-Pilot-Sandbox too" (Outlook rules, 90 to 91). The read-back of the before and after rule dumps printed 90 of 90 rules different, right after the rule had been created correctly. The cause was my comparison, not Outlook: `Select-Object -ExcludeProperty order` without `-Property *` leaves the `order` field in place, and every old rule's order moves by one when a new rule is inserted at position 1. With `Select-Object * -ExcludeProperty order` the same two dumps gave 0 differences, and the new rule's header text, sender and category matched the config. The read-backs of the earlier steps of the same stretch (Pearl Pixels, TAQAT-Refactor and others) had given 0 differences, which is why the 90 looked wrong at once; without that history it could have led to an undo of a correct rule.
+  - **How to apply:**
+    - Before reading "all N differ" or "all N equal" as a fact about the data, run the same comparison on a known-equal pair (a dump against itself) and on a pair known to differ; a comparison that cannot tell them apart is broken.
+    - Compare rule dumps by position with the field that shifts on insert (`order`) removed, using `Select-Object * -ExcludeProperty order` in PowerShell 5.1, and name that exclusion in the HISTORY entry.
+    - Do not delete or re-create a rule because of an unproven diff; read the rule back first (header text, sender, category, enabled flag) and compare it with the config.
+  - Related: #2752, #2841.
