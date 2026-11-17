@@ -12613,3 +12613,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - After each send, search the session's published pages for "no ", "none", "not set" and "not recorded" lines about what the message covers; list any that are now false and fix them in the next version, or say so in the report.
     - In a change note, give the read time ("read 18:31 Doha") or write the end time after the publish with the read-back.
   - Related: #1904, #1943, #2818.
+
+2834. **On the Azure DevOps wiki, a `::: mermaid` block whose first line is a `%%{init: ...}%%` directive shows "Unsupported diagram type", although the page's own `window.mermaid.render` draws the same text without error. A test that calls the chart library directly does not prove the wiki will draw the chart: change chart syntax only with forms already proven on that wiki, and keep the previous version ready to republish.**
+  - **Evidence:** 17 Nov 2026, Archiving System, wiki page 2065 v18.
+    - To stop the third-largest pie slice being drawn bright green, I added a colour directive as the first line of both pie blocks. In the page I ran `window.mermaid.render` with the exact v18 blocks: both drew with the new colours, no error. The wiki runs Mermaid 11 with `securityLevel: strict`, and theme variables are not in its `secure` list.
+    - After the publish (09:25 Doha) both charts showed "Unsupported diagram type." The wiki checks the block before it calls Mermaid, and a block that does not start with a diagram keyword fails that check.
+    - v19 (09:29 Doha, owner "push approved") removed the directive; the chart blocks were again identical to v17's and drew correctly. The page was broken for about 4 minutes.
+    - Pie colours on this wiki follow slice size, not slice name (the default third colour is bright green); there is no proven way to set them here yet.
+  - **How to apply:**
+    - Before publishing a chart change, compare each `::: mermaid` block with a form already rendered on that wiki (`graph LR`, `pie title`, `classDef`/`class`); anything new is untested, whatever the library says.
+    - If an untested form is needed, try it in the wiki editor's preview without saving, or on a scratch page the owner approves, before the real page.
+    - Render-check straight after every publish and have the previous version's text and ETag ready for a guarded republish.
+  - Related: #1063, #1931, #2831.
