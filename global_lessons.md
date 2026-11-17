@@ -12711,3 +12711,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
   - **How to apply:**
     - When a reply is read, close the register row at once (strike it, quote the reply and its comment id, add a log line); do not wait for a sweep.
     - Open for the owner: a replied item shows once, names no one in bold, and ends with "information only, nothing needed from <name>".
+
+2844. **When the owner says "I updated the meeting", read the event live and compare every field with the record: time, required and optional attendees, and the agenda text. The change that matters can be a decision written into the agenda, not the date.**
+  - **Evidence:** 17 Nov 2026, HR / Abdelrahman Samir handover. The owner wrote "I updated the meeting to today" about "Handover kickoff: Abdelrahman Samir (last day Thursday 3 December)".
+    - The Graph event (lastModifiedDateTime 09:25 UTC) showed the slot unchanged: it had already been moved to Tue 17 Nov on 15 Nov.
+    - The real changes were two new required attendees (Aya Ashraf, Yussef Hussein) and a rewritten agenda item 1. That item changed the handover receivers: HUB now goes to Al Sum, Aya and Yussef, and Shehab is backup on Wallet and BMS only, no longer on HUB.
+    - The receivers line appeared in five records (notes file, checklist v2, HR CLAUDE.md, memory file, and the report v7 already issued). All but the issued report were updated, and the report's difference was noted.
+    - No meeting update appeared in Sent Items. The two new attendees showed responseTime `0001-01-01`, like the organizer, while the invitees who already had the invite showed `4501-01-01`. That is a signal, not proof, that the change was saved without "Send update". It was flagged to the owner, and nothing was resent.
+  - **How to apply:**
+    - Read the event (`outlook_calendar_search`, then `read_resource`). Diff start/end, required/optional attendees, the body text and lastModifiedDateTime against the notes file.
+    - Treat an agenda edit that names who does what as an owner decision. Find every record that holds the old wording (grep) and update them all, except issued versions, which only get a note.
+    - When attendees were added, check Sent Items for a meeting update after the modification time. If none is found, ask the owner to confirm the new people received it. Do not send it yourself.
+    - Save the updated meeting as a new `.msg` (`…_UPDATED_<date>.msg`), never over the earlier copies.
+  - Related: #2778, #2781, #2783.
