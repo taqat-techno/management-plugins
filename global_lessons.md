@@ -12703,3 +12703,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Choose the design with the fewest questionable tags in all, tell the owner first what cannot be decided and then the weak spots with numbers, and say that the current categories are only an approximation of the truth.
     - Split an OR across condition types into separate rules, and use exceptions for the default case.
   - Related: #2821, #2839, #2753, #2840.
+
+2843. **Close an open-asks register row the day the reply is read: the stand-up card repeats a replied ask every day until the row is closed, and it names the person who replied, so he reads it as a new request to him.**
+  - **Evidence:** 17 Nov 2026 (KhairGate HUB, #9851 / Bug #53388).
+    - Salah answered on 12-Nov at 10:57 Cairo ("Bug #53388 stays with Hatem"), but register row #9851 stayed open. The line "Replied since the ask, the IT PM checks" went into the card on 15, 16 and 17 Nov, with his name in bold at the start. On 17-Nov at 10:46 Cairo he pasted it to the owner and asked "what does he need from me, information only?".
+    - Cause: the line says "the IT PM checks" but does not say that nothing is needed from the named person. He then wrote the same answer on the bug itself (comment 21453931), and the row was closed.
+  - **How to apply:**
+    - When a reply is read, close the register row at once (strike it, quote the reply and its comment id, add a log line); do not wait for a sweep.
+    - Open for the owner: a replied item shows once, names no one in bold, and ends with "information only, nothing needed from <name>".
