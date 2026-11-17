@@ -12724,3 +12724,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When attendees were added, check Sent Items for a meeting update after the modification time. If none is found, ask the owner to confirm the new people received it. Do not send it yourself.
     - Save the updated meeting as a new `.msg` (`…_UPDATED_<date>.msg`), never over the earlier copies.
   - Related: #2778, #2781, #2783.
+
+2845. **Before reading a meeting transcript or recording outcomes, re-read the event live and compare its end time (UTC) with the current time. A meeting the owner is still editing can move minutes after you recorded it, and "no transcripts" before the end proves nothing.**
+  - **Evidence:** 17 Nov 2026, HR / Abdelrahman Samir handover kickoff.
+    - At 11:25 Cairo the event was recorded as "same slot, today 11:30–12:15 Cairo", with a flag that the two new attendees might not have the invite.
+    - At 11:37 Cairo the owner moved it one hour, to 12:30–13:15 Cairo / 13:30–14:15 Doha.
+    - At 11:47 Cairo the owner asked for the transcript to be read. Graph returned "no transcripts … may not have been … held yet", and a fresh read of the event showed the new time. The meeting had not started.
+    - The fresh read also settled the earlier flag. After the re-timing update, every attendee's responseTime showed `4501-01-01` (sent, no reply), Aya and Yussef included, and all replies were reset. That confirms `0001-01-01` on an attendee had meant "invite not yet sent" (#2844).
+    - The stale "same slot" wording had reached five records, and all five were corrected the same turn.
+  - **How to apply:**
+    - Before any transcript read or outcome record, get the current UTC time (`Get-Date`) and re-read the event (`read_resource`). If now is before the end time, say the meeting has not been held, correct any stale time in the records, and remind the owner that a transcript exists only if transcription is started in Teams.
+    - On the day of a meeting, treat its time as a moving field: re-read it at the moment you use it, not from a record made earlier the same morning.
+    - When attendees were added, a later update that resets all replies and shows `4501-01-01` for them closes the "did they get the invite" check.
+  - Related: #2844, #2783.
