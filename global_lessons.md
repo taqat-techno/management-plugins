@@ -12649,7 +12649,7 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If the claim was already made and turns out wrong, say so plainly and correct every record that repeated it.
   - Related: #1415, #1673, #1904, #2835.
 
-2837. **Azure DevOps wiki charts draw only while the page reports `document.visibilityState` = `visible`. In a hidden built-in browser pane they can stay empty (no SVG in the Mermaid containers), whether or not the session is open in a window, so check `visibilityState` first. Do the text checks, compare each chart block with the last version you saw drawn, and report the charts as "not seen".**
+2837. **Azure DevOps wiki charts draw only while the page reports `document.visibilityState` = `visible`. In a hidden built-in browser pane they can stay empty (no SVG in the Mermaid containers), whether or not the session is open in a window, so check `visibilityState` first; if it is `hidden`, do the text checks, compare each chart block with the last version you saw drawn, and report the charts as "not seen".**
   - **Evidence:** 17 Nov 2026, Archiving System, wiki pages 2065 v20 and 2233 (build 2026-11-17_0936), published 09:41 Doha.
     - `show_pane` answered that the session is not open in any window. Scrolling to the charts and waiting left both `div.mermaid` containers empty (no SVG, no error); a long script with waits timed out because timers run slowly in a hidden page.
     - Text checks still worked: tables, collapsed blocks, the new lines, raw pipes and literal `**`.
