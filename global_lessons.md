@@ -12625,3 +12625,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If an untested form is needed, try it in the wiki editor's preview without saving, or on a scratch page the owner approves, before the real page.
     - Render-check straight after every publish and have the previous version's text and ETag ready for a guarded republish.
   - Related: #1063, #1931, #2831.
+
+2835. **Before publishing any new version of a status page the morning after, read the team chat since the last publish as well as the board, even for a display-only version: an answer that arrived overnight can make the page's open asks wrong.**
+  - **Evidence:** 17 Nov 2026, Archiving System, wiki page 2065 v18 and v19.
+    - At 09:11 Doha I checked the live page and the board (no new item with a TC number, none of the 13 items changed) and published v18 and v19 as display fixes "with the 16-Nov figures".
+    - I did not read the internal chat. Salah had answered the PM's 18:42 message at 19:42 Doha on 16-Nov (message 1794847376483): the criteria and priorities of Yussef's items are confirmed, and TC-07-1 point 6 is not a new feature but is linked to the current "My assignments" feature.
+    - So v19 still lists "Salah decides" on point 6 and asks him to confirm criteria he had already confirmed. I found the reply only when the owner asked to save lessons.
+  - **How to apply:**
+    - Before every publish, read the project chat newest-first back to the previous publish time, then the board; fold in any answer or record it as "answered after this version's read".
+    - A display-only version still restates the asks: if one is answered, either update it or add one line saying it was answered and when.
+    - Record the chat cursor with each publish so the next version knows where to start.
+  - Related: #2732, #2772, #2833.
