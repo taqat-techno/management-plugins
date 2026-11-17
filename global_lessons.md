@@ -12637,3 +12637,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A display-only version still restates the asks: if one is answered, either update it or add one line saying it was answered and when.
     - Record the chat cursor with each publish so the next version knows where to start.
   - Related: #2732, #2772, #2833.
+
+2836. **Before telling the owner what a published page says or does not say, search the page's read-back and print each match in full. A statement made from memory, or from a search whose output was cut to a fixed width, can be wrong in either direction.**
+  - **Evidence:** 17 Nov 2026, Archiving System, wiki pages 2065 v19 and 2233.
+    - First I told the owner that both pages "still show point 6 as Salah decides and ask him to confirm criteria". I had not searched either page; I wrote it from the Teams message and the register.
+    - Asked to update the pages, I searched with `grep ... | cut -c1-220`. The match on 2065 was at the end of a long line, past the cut, so I told the owner neither page said it.
+    - Reading the line in full showed the truth: only 2065 said Salah decides on point 6; 2233 never mentioned it; no page asked him to confirm criteria. The lesson record and four notes files had to be corrected.
+  - **How to apply:**
+    - For any claim about page content, run the search on the latest read-back first and quote the matching words.
+    - Print the match with context (`grep -o '.\{80\}TEXT.\{80\}'`), not a fixed-width cut of the line.
+    - If the claim was already made and turns out wrong, say so plainly and correct every record that repeated it.
+  - Related: #1415, #1673, #1904, #2835.
