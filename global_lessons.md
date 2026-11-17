@@ -12677,3 +12677,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Treat a rule that needs the project name in the body, or that ends in a space, as suspect: a state-change notification carries the project only in the header `X-VSS-Scope`.
     - Do not conclude "the rules cover this" from a rule's name or purpose, and when many mails of a kind are tagged, check who tagged them (LastModificationTime) before crediting the rules.
   - Related: #2753, #2821, #2822.
+
+2840. **When the owner asks whether everything is now automated, answer with a measured coverage statement (the share of mail each rule covers, what still depends on another process, and the conditions that limit the rules), not with "yes" derived from "0 untagged".**
+  - **Evidence:** 17 Nov 2026, after seven project header rules were added, Mahmoud asked "did all category will assigned automated?". The count of untagged Azure DevOps mails was 0 of 11,628, which would have suggested "yes", but a replay by project scope showed: 10,882 mails (93.6%) belong to the 11 scopes now covered by a header rule, 746 (6.4%) do not (KhairGate BMS and Wallet 610, SP-Pilot-Sandbox 90, Pearl Pixels 26, and small scopes). The share of mails tagged within 2 minutes of arrival, an indicator of rule-speed tagging, was 12% for Electronic Services and Archiving System, 22% for HUB and 31% for Maein, against 73% for BMS and Wallet, so most project tagging until then had come from the unidentified slower process. In addition all 47 `Cat - ` rules are client-only, act on new mail only, and the nine header rules had not met a live mail; mail that is not from Azure DevOps is tagged only by subject words, senders and recipients.
+  - **How to apply:**
+    - Compute coverage from the exact table by project scope: mails of scopes that have a rule, mails that do not, and why each excluded scope is excluded (here the header cannot split BMS from Wallet).
+    - Use the share of mails tagged within about 2 minutes of arrival as an indicator of which projects still depend on another process; call it indicative, because reading or moving a mail also changes the modification time.
+    - State the limits in the same answer: client-only (Outlook must be running), new mail only, rules not yet seen on live mail, non-Azure DevOps mail covered only by subject words, senders and recipients.
+    - Answer "not all", name what is missing, and list the next steps; do not describe a zero-untagged count as automation.
+  - Related: #2821, #2822, #2838, #2839.
