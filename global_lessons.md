@@ -12660,3 +12660,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Never call a chart render-checked unless its SVG was seen; byte-identity with a checked version is evidence, not a check, and must be worded that way.
     - Ask the owner to open the session window when a chart itself changed.
   - Related: #2492, #2831, #2834.
+
+2838. **Before you write when an Outlook rule runs, read `Rule.IsLocalRule` and the modification times of mail that arrived while Outlook was closed: all 39 `Cat - ` rules were client-only, so the sentence "incoming rules work even when Outlook is closed" in the rule sheet was wrong for six days.**
+  - **Evidence:** 17 Nov 2026. The rule sheet written on 11 Nov said incoming rules run in the mailbox and only the sent-mail rules are client-side. On 17 Nov `IsLocalRule` read True for all 39 `Cat - ` rules (and for 62 of the 77 rules). Three KhairGate (HUB) mails with `US-SP-` and `US-<n>.` titles, received 16 Nov at 18:26, 23:38 and 03:47, had a LastModificationTime between 08:11:46 and 08:11:49 on 17 Nov, when the computer came back (Outlook had been running since 16 Nov 16:01). So the rules tagged them at the next processing, not on arrival. The sentence was corrected with a dated line in `Email Category Rules v1.md`.
+  - **How to apply:**
+    - Read `IsLocalRule` through COM (`$ns.DefaultStore.GetRules()`) for the rules in question before you describe when they run; say "client-only" when it is True.
+    - To check what happens while the machine is off or asleep, compare ReceivedTime with LastModificationTime of mail that arrived overnight: a gap of hours that ends when the machine woke is client-side processing.
+    - Tell the owner what it means: mail received while Outlook is closed is tagged only at the next start, so a rule is no guarantee for a digest that runs earlier.
+    - When a rule sheet states a platform fact, add the evidence and the date, and correct a wrong one with a dated line, not silently.
+  - Related: #2752, #2822.
