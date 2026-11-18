@@ -12888,3 +12888,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When the evidence conflicts, colour the item red, ask the developer in the internal channel what is deployed now and when the fixes go back, and hold the QC retest until he answers. Flag any client message that relied on the earlier evidence to the owner; do not correct it with the client yourself.
     - The code host was outside Azure DevOps here, so the revert was reported as "per Amr's note, not checked against the repository".
   - Related: #2739.
+
+2864. **Any session that reads a project chat for a scheduled check's project (an owner-requested check, a follow-up post) must advance that check's `chat_cursor_utc` in the state file when it writes there. A stale cursor makes the next scheduled run re-page every chat since then.**
+  - **Evidence:** 18 Nov 2026, Relief Center scheduled check.
+    - The state file read `last_check_doha` = 16 Nov 14:00 and `last_posted_utc` = 16 Nov 08:30 UTC, but `chat_cursor_utc` was still 15 Nov 11:07 UTC. The 16 Nov owner-requested checks and posts (v7, v8) had updated the open items without moving the cursor.
+    - The run therefore paged `chat_message_search` with "*" over three days of every chat: 274 results in 11 pages, of which 7 were in the Relief Center chat and 4 were already recorded.
+  - **How to apply:**
+    - Whenever a session writes a check's state file after reading its chat, set `chat_cursor_utc` (and `mail_cursor_utc` if mail was read) to the newest message time it read, in the same write.
+    - At the start of a scheduled run, compare `chat_cursor_utc` with `last_check_doha` and `last_posted_utc`; if the cursor is older, still page from the cursor, but say in the report that the cursor was stale and why.
+  - Related: #2767.
