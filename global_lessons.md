@@ -12745,3 +12745,8 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Compare rule dumps by position with the field that shifts on insert (`order`) removed, using `Select-Object * -ExcludeProperty order` in PowerShell 5.1, and name that exclusion in the HISTORY entry.
     - Do not delete or re-create a rule because of an unproven diff; read the rule back first (header text, sender, category, enabled flag) and compare it with the config.
   - Related: #2752, #2841.
+
+2847. **Check chat membership in the roster before writing a "not a member" rule: a wrong note can silently remove a stakeholder's @mention for weeks.**
+  - **Evidence:** KhairStore, 4 to 18 Nov 2026. The 4 Nov run recorded "Semir Worku is NOT a member of KhairGate BMS and Wallet", and the weekly task wrote him in plain text from then on. On 18 Nov the owner edited the post to @mention him, and the chat roster (People, 31) listed Semir Worku. Earlier records (28 Oct, 29 Oct, 1 Nov posts) had @mentioned him, and the conflict sat as "open, verify" in the notes file for two weeks.
+  - **How to apply:** before recording that someone is not in a Teams chat, open "View and add participants" and scroll the whole roster (the list is virtualised: the first render shows only about 17 of 31). A picker that does not list someone is a hint, not proof. When a membership claim conflicts with older records, verify it in the same session instead of carrying "verify" forward. When the owner edits a posted message, diff it against what was sent: the edit is a format rule.
+  - Related: #2559, #2725.
