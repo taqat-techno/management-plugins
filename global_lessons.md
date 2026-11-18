@@ -12929,3 +12929,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Ask only for what is missing, naming the point and the item.
     - Also read each item's delivery or "not included" lines; they show what the board state does not.
   - Related: #2829, #2853, #2854.
+
+2868. **Teams web editor, two more traps when sending through the browser:**
+  1. **A double-click on a placeholder token also selects the trailing space.** Read `getSelection()` and drop the space with Shift+Left before typing the mention, or the space is lost.
+  2. **A pasted Azure DevOps work-item link adds an "Azure Boards — Sign in to view card content" preview card under the draft.** Remove it with its X before Send, or the message carries a card that most readers cannot open.
+  - **Evidence:** 18 Nov 2026, Archiving internal chat, message 1794994857648.
+    - Both traps appeared and were handled before Send.
+    - The read-back showed 3 numbered points, 2 action lines, 4 mentions and 3 links, the same as the draft.
+    - A token's screen position is its range rectangle times the viewport-to-screenshot ratio (here 1024 → 800, 0.78125), measured after scrolling it into view.
+  - **How to apply:** add both checks to the pre-Send check of lesson #2862: list items, mentions, links, no placeholders, no preview card.
+  - Related: #2830, #2862.
