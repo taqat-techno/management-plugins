@@ -12947,3 +12947,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Expand nested groups before reading a query's filter as a team.
     - Keep the raw capture of the run (batches and per-query id counts); it, not the live saved query, is the evidence for what a past report counted. Re-run the report's own classifier on it and compare by item ID.
   - Related: #852, #2810.
+
+2870. **Before listing a person as "ambiguous" or asking the owner about them, search memory, the leavers register and the Know Your Team transcription, and list only what those do not settle.**
+  - **Evidence:** 18 Nov 2026, Q4 Egypt Team audit v3. The page listed four people as ambiguous and asked the owner to decide each. All four were already settled: Ahmed Abdelaleem (left about Feb 2026, in the leavers register and memory), Hacene Meziani (Qatar team, Digital Transformation, in Know Your Team v2 and the Semir-folder transcription), Afthab P A (Qatar team on the BMS & Wallet project, a fact the owner expected me to hold) and Sameh Abdlal Yussef Btaih (owner: no leaving date agreed, so nothing to ask). The owner answered with "you should know all information about him in your memory, so no need to appear him".
+  - **How to apply:**
+    - Grep memory and `roster-and-leavers.md` for every name before a page or question treats it as unknown; read the Know Your Team v2 image (render with PyMuPDF; its text layer holds no names) rather than quoting a tag from memory.
+    - Put a person on a page as open only when the records disagree with each other, and say which records.
+    - When memory and the owner's new statement conflict (here Sameh's 21 Jun date against "no leaving date agreed"), record both and ask how to show it; do not pick one.
+  - Related: #2853, #1302.
