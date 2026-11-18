@@ -12979,3 +12979,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do not re-label a row without evidence read that turn; rows that cannot be evidenced stay in the dated block.
     - After building, measure the open size, check that the `<details>` blocks balance and that table rows keep their column counts, then publish with the ETag guard.
   - Related: #2818, #2827, #2855.
+
+2873. **Posting a long Teams message from the browser pane: open `teams.cloud.microsoft/v2/`, not the chat deep link. Find the chat by its list entry's `id` or by its tree item, add the mentions by surname, then paste the whole body as HTML in one go. One paste replaces about 50 typed steps, and the 25-action batch limit (#2692) no longer matters.** — Apiary and Honey, 18 Nov 2026: the sprint-dates message (3 mentions, 3 links, 9 bold items) was posted and read back as identical, at 15:16 Doha. On the way:
+- the `/l/chat/…` deep link stopped at a "Join conversation" launcher page;
+- a `data-tid="title-chat-list-item_…"` selector matched nothing, because it is the element's `id`, as #2327 already says. The fallback click opened a different chat (Senior Django), which was caught by checking the chat title;
+- a click by coordinates missed the message box, but the `find` ref "Type a message" worked;
+- `@mbasha` (email prefix) did not open the mention list, but `@Basha` (surname) did.
+  - **How to apply:**
+    - **Open the app:** navigate to `https://teams.cloud.microsoft/v2/` and wait until the chat list loads. The owner signs in if the Microsoft sign-in page appears.
+    - **Open the chat:** click `#title-chat-list-item_<thread id>`, or the `[role="treeitem"]` whose text is the chat name. Before typing anything, check that `[data-tid="chat-title"]` shows the chat name and that the message box is empty.
+    - **Focus the box** with the `find` ref for "Type a message", never by coordinates.
+    - **Mentions:** type `@`, wait about 1 s, then type the surname. Check the option shows the right email, then press Enter. Repeat for each person, then press Shift+Enter.
+    - **Body:** build the approved text as HTML: one `<p>` per line, `<strong>` for bold, `<a href>` for every ID and wiki page. Paste it in one `ClipboardEvent('paste')` with `text/html` set. Each empty `<p></p>` becomes a blank line in the post.
+    - **Before Send:** in the message box, count the mention chips, the `a` links and the `strong` parts, and compare the text with the approved file. Remove the "Remove URL Preview" card. Re-read the chat through Graph, then click Send by its ref.
+    - **After Send:** read the message back by id through Graph and compare the `mentions` array, the links and the text.
+  - Related: #2692 (resuming an interrupted post; it still applies), #2327 (open a chat by its list id), #2544 (mention search by surname), #2675 (read through Graph, post in the browser).
