@@ -12967,3 +12967,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If the Product Owner already posted it, record his post (time, message id, what he asked) and offer only the difference: owners, dates, links, gaps.
     - Use the same read to catch decisions that change earlier notes, and correct the notes in the same turn.
   - Related: #2670, #2759, #2804.
+
+2872. **When asked to update a long wiki page, audit every section's "as read" date before building the new version. Refresh each stale section with evidence read in the same turn, or collapse it under its own date. Never publish a version that refreshes only the top.**
+  - **Evidence:** 18 Nov 2026, Electronic Services wiki page 2049 (Production Readiness).
+    - After the owner's request to update the page, v24 refreshed the header, the change block, the findings table, the open actions and the dashboard, and was published.
+    - The owner then asked to make sure the full page was updated and to collapse the big sections. A section audit showed Sections 3, 5, 6, 7 and 8 still carried the 27-Oct to 1-Nov position ("29 Critical/High bugs", "NO-GO for 01-Nov by Thu 29-Oct", an action status column dated 27-Oct), and about 67 KB of the page was open outside the appendix.
+    - v25 refreshed Sections 3, 5, 7 and 8 with facts read that turn (144 open bugs, work item states, Hichem's plan), collapsed Sections 5, 6, 8 and the 18-row findings table under dated labels, and cut the open part to 29 KB. Published with a guard that the live page equalled v24, a PRE-EDIT copy and an identical read-back.
+  - **How to apply:**
+    - Before a new version, run a section audit: each heading, its size, whether it is open or collapsed, and the dates inside it. Anything dated before the previous version is stale.
+    - Keep the current position open (overall status, open actions by owner). Collapse old registers and action tables with a label such as "as read on 27-Oct".
+    - Do not re-label a row without evidence read that turn; rows that cannot be evidenced stay in the dated block.
+    - After building, measure the open size, check that the `<details>` blocks balance and that table rows keep their column counts, then publish with the ETag guard.
+  - Related: #2818, #2827, #2855.
