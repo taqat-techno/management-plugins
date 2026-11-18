@@ -12876,3 +12876,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - To move to the start of a line in a list item, use Left arrows and check the cursor offset by JS before Backspace; never Home.
     - Read the posted message back by its id (Graph) and check list items, mentions and links.
   - Related: #2830, #2857.
+
+2863. **Before reporting bugs as "Resolved with Staging PASS", read every comment written since the cursor on all items in the project, not only on the tracked bugs, and order the evidence by time. A developer's later note on another item (here a revert of the whole sprint from dev and stage) can cancel the Staging evidence on all the others.**
+  - **Evidence:** 18 Nov 2026, Relief Center check, post v9 (message 1794993534536).
+    - On 17 Nov Amr moved #45904 back to Resolved (11:17 Doha) and wrote Staging PASS comments on #45907, #61926 and the 19 website bugs under #61915 (11:17 to 13:51 Doha). His channel status at 13:47 Doha read "20/21 Bugs fixed and tested successfully on Staging".
+    - At 15:52 Doha his comments on two Enhancements, #61935 and #61937, said two pull requests "reverted all Sprint 5 commits from dev and stage", so "the earlier Sprint 5 fixes are no longer on Staging". None of the bugs carried that note.
+    - At 17:35 Doha Basha told the client by mail that almost all 48 points were finished on staging. The check found the note only because it read the comments on every item changed since the cursor and searched them for "revert".
+  - **How to apply:**
+    - After reading the tracked items, list every item changed since the cursor and read its comments since the cursor; search them for revert, rollback, reset, "no longer on" and similar.
+    - Put each piece of Staging or Production evidence on one timeline; a later revert or redeploy note outranks an earlier PASS.
+    - When the evidence conflicts, colour the item red, ask the developer in the internal channel what is deployed now and when the fixes go back, and hold the QC retest until he answers. Flag any client message that relied on the earlier evidence to the owner; do not correct it with the client yourself.
+    - The code host was outside Azure DevOps here, so the revert was reported as "per Amr's note, not checked against the repository".
+  - Related: #2739.
