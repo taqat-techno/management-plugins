@@ -12905,3 +12905,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If any item changed after the draft was written, do not send: update the line, show the owner the change, and get a new yes.
     - Count the board read in the pre-Send checks next to "N people, N mentions" and "N IDs, N links".
   - Related: #2537, #2732, #2766.
+
+2866. **When a team member reports "sent to the client" and there is no trace of it in the client chat or the PM's mail, do not ask where it went or call the claim false. Report "channel not seen". The owner's way to fix the process: guide the person one-to-one, thanking them first, then post the same practice in the team chat as a rule for everyone, in a different tone: public thanks plus team-wide rules, with nobody singled out.**
+  - **Evidence:** 18 Nov 2026, Maein. Basha replied to v10 at 12:13 Doha that the five client questions and the D-35 list had gone to the client (file attached). The client Teams chat showed nothing since 11 Nov, and Mahmoud's mailbox had no copy. Owner: don't ask Salah; guide him one-to-one (thank him first; the client chat for client questions so the team can see whether an item waits on us or on the client; email only with Mahmoud in copy; one item, one place, no duplicates); then "send the thank message in team channel also", "with another tone", "as rules guide for all team". Posted: the one-to-one at 12:38 Doha (1794994694809) and the team rules at 12:40 Doha (1794994804875). The owner approved both.
+  - **How to apply:**
+    - In checks, a "sent" claim with no visible trace is "channel not seen", never "not sent".
+    - Draft the process correction as two messages: (1) one-to-one, thanks first, short guidance, no question about the past; (2) team chat, thanks plus rules addressed to everyone, written so the person is not singled out. Show both before posting.
+    - When the owner adds tone or audience instructions mid-turn ("another tone", "for all team"), confirm which message they apply to before posting either one.
+    - Record the result as a standing rule in the project notes file and the check's state file, so later checks apply it.
+  - Related: #2861.
