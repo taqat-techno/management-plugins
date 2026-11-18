@@ -12808,3 +12808,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Group created-after items by sprint, and say when many sit in a sprint that closed before they were created.
     - Keep the list in a versioned file and refresh it each time the client sends issues.
   - Related: #2827, #2818, #2352.
+
+2856. **Before acting on "proceed with the next action for each project" from a digest, list which project checks already ran today or will run before the actions fall due. Do only the projects that have no run in time, and leave the rest to their own checks; otherwise the same chat gets two posts.**
+  - **Evidence:** 18 Nov 2026, morning digest session. The owner wrote "procced with next action for each project".
+    - `list_scheduled_tasks` and `list_task_runs` showed that `archiving-board-check-sun-wed` had already run at 09:02 Doha. A board note from the owner's account had gone out at 09:21, and that session planned a re-check at 12:05.
+    - `maein-check` (10:37), `hub-governance-triage` (11:10) and `relief-center-check` (12:07) were due later that morning. `es-check` was not due until Thu 19-Nov.
+    - The owner chose "ES here, rest in sessions". Only Electronic Services got a post from this session (v10, 11:17 Doha).
+  - **How to apply:**
+    - Read `nextRunAt` (UTC, converted to Doha) and today's `lastRunAt` for every project check.
+    - For a check that already ran today, read the end of its transcript (`list_events`, limit 6) to learn what it posted and what it will do next.
+    - Ask the owner where each project is handled, recommending this split. After the sessions run, compare their drafts with the digest's action list and report the gaps; never post for them.
+  - Related: #2670, #2766, #2768.
