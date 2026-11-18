@@ -12838,3 +12838,10 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Leave that row out of every total, so the other people's sums are not pulled down by hundreds of hours.
     - Split positive and negative deltas in the data file (`pos`, `neg`, `net`) so a correction is never confused with time entered.
   - Related: #2286.
+
+2859. **Take an Egyptian public holiday's date from the Cabinet decision, not from a holiday calendar: holidays that fall mid-week are moved to a Thursday by decree, and calendar sites keep the nominal date.**
+  - **Evidence:** 18 Nov 2026, Q4 Egypt working-hours audit. Calendar sites list Armed Forces Day on Tue 6 Oct 2026 (one aggregator guessed Thu 8 Oct without a source). The Cabinet decision 2898/2026, with a matching Labour Minister decision for private-sector staff, set **Thu 8 Oct** (Masrawy and Alkhaleej, 29 Sep–8 Oct). Mawlid was likewise moved from Tue 25 Aug to Thu 27 Aug. A Sunday–Thursday working-day count is the same either way for 6 or 8 Oct, but a Thursday holiday changes any per-window count (for a part-time person with fixed availability weeks it removed a working day) and the date shown on the page must be the decreed one.
+  - **How to apply:**
+    - Search the Cabinet or Ministry of Labour announcement for the exact date and the substitute day; cite the decision number and two news sources.
+    - Count only holidays that fall inside the window, and check each against the person's own working days and availability windows.
+    - If no decision can be found, stop and ask the owner; do not assume the nominal date.
