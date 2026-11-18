@@ -12783,3 +12783,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For every "decide" ask, read the item's last comments first; an answer from the story owner closes it unless it changes scope, priority or adds a feature.
     - Record a delegation in each place the recurring job reads, and close the open item with the answer and its time.
   - Related: #2769, #2835.
+
+2854. **"Check replies" on a project means the Teams chats AND the comments on its Azure DevOps items since the last read. Developers and QA often answer only on the item, so a chat-only check reports "no reply" while the work moved.**
+  - **Evidence:** 18 Nov 2026, Archiving System.
+    - My replies check read both Archiving chats, a cross-chat search and the board's states, and reported three chat messages. The owner pointed out the item comments.
+    - Since 16-Nov 18:30 Doha there were 50 comments on 38 items (25 by Aya, 25 by Yussef), none in the chat: Aya's QA answers, Yussef's own acceptance-criteria decisions (#6725, #6743, #13129, #6987, #6657) and 15 stories moved to Ready For QC whose last cases wait on unapproved DEV windows.
+    - The scheduled board check already read item comments before naming anyone; my manual checks did not.
+  - **How to apply:**
+    - In every replies or status check, list comments created since a stored cursor on all items changed since then (WIQL on ChangedDate, then the comments API); group by author and say who answered what.
+    - Keep the cursor beside the chat cursor and move both at the end of the check; report any read that failed.
+  - Related: #2772, #2835, #2853.
