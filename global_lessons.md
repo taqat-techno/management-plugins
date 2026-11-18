@@ -12773,3 +12773,13 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
 2852. **When verifying an Outlook rules change against a backup, compare the rules as a set, not keyed by name: rule names are not unique.**
   - **Evidence:** Outlook rules, 18 Nov 2026 (91 → 93 rules for the Abdelrahman handover threads). A before/after diff keyed by rule name flagged two old rules, "Changed By " and "'Area Path ", as changed. Each name belongs to two different rules, so the hashtable kept only one of each pair. Comparing all 91 old rules as a sorted set of their serialized conditions, exceptions and actions showed them identical, and only the 2 new rules differed.
   - **How to apply:** in read-back checks of Outlook rules (or any list where names can repeat), compare by position or as a multiset of the full serialized rule. Before reporting "changed", check name collisions (count per name before and after). Never "fix" a rule on the strength of a name-keyed diff.
+
+2853. **Before asking the Product Owner for a decision, read the item's newest comments: if the person the decision is delegated to has already answered there, record the answer and close the ask instead of escalating. When the owner says a kind of decision is delegated, put that rule where the recurring check reads it, not only in the notes.**
+  - **Evidence:** 18 Nov 2026, Archiving System, story #6725 and Enhancement #54601.
+    - Aya asked on 17-Nov 11:46 Doha whether #54601 replaces AC3; Yussef answered on the item at 13:36 Doha ("Decision: Enhancement 54601 replaces AC3"). The state file's open item even quoted his answer, but kept Salah as owner ("AC change = PO call").
+    - The 18-Nov 09:21 Doha board-check post asked Salah to decide. Salah replied at 09:50: "Yussef already replied ... I'm OK with his reply." The owner then said the decision is delegated to Yussef and must not reach Salah again.
+    - The scheduled board check reads `open_items` and its own rule list, not CLAUDE.md, so the rule had to go into the state (`standing_rules`, item closed) and the task's rules (item 8) as well.
+  - **How to apply:**
+    - For every "decide" ask, read the item's last comments first; an answer from the story owner closes it unless it changes scope, priority or adds a feature.
+    - Record a delegation in each place the recurring job reads, and close the open item with the answer and its time.
+  - Related: #2769, #2835.
