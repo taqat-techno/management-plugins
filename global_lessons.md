@@ -12864,3 +12864,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Do the same for every open state-file item with an owner other than the PM.
     - When a message says a file or list is attached, read the message with `read_resource` and check `attachments` before writing "see the attached list".
   - Related: #2732, #2737.
+
+2862. **In the Teams web editor, send with the Send button, never Enter, and check the editor's list structure (number of `li`, each item's text) just before sending. An Enter pressed after a mention-picker Tab can land in the editor as a line break, which splits a numbered action into two items.**
+  - **Evidence:** 18 Nov 2026, Archiving System, internal chat message 1794993065987.
+    - I pasted the approved follow-up with placeholders, turned 6 placeholders into mentions with the picker (type "@Name", Backspace, retype, Tab), and checked the text, mentions and link: all matched.
+    - Enter did not send. The Send button then posted a message in which action 3 had become "3. Mostafa Ahmed" and "4. : validate them once created." My pre-send check compared innerText, which hid the extra list item.
+    - Fixed by editing at 12:12 Doha (owner's yes). During the edit, Home did not reach the start of the list line, and Backspace deleted a letter; it was restored before saving.
+  - **How to apply:**
+    - Before Send, compare the editor's `li` count and texts with the draft, not only innerText; click the Send (or Done) button by its ref.
+    - Selecting a placeholder with a JS Range does not reach the CKEditor model: double-click the token at its measured screen position (scale the viewport coordinates to the screenshot frame) or select it with Shift+Arrow, and read `getSelection()` before typing.
+    - To move to the start of a line in a list item, use Left arrows and check the cursor offset by JS before Backspace; never Home.
+    - Read the posted message back by its id (Graph) and check list items, mentions and links.
+  - Related: #2830, #2857.
