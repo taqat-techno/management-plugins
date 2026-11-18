@@ -12853,3 +12853,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In the team draft, ask the developer for Story Points on exactly those IDs before QC closes them, and tell QC to hold the move to Done until the field is set, if the owner agrees.
     - For stories already Done without Story Points, give the owner the choice (reopen, a change request, or accept) and keep it out of the team post.
   - Related: #1935.
+
+2861. **Before showing a team draft, compare it item by item with the latest open-items list a team member posted in the chat and with the state file's open items: every item that needs a person must be in the draft or knowingly left out. Also check a "see attached" claim against the message's Graph `attachments` before relaying it.**
+  - **Evidence:** 18 Nov 2026, Maein check, draft v10.
+    - Mostafa's "Open items in Maein" post (17 Nov 16:25 Doha) listed #38898 "In Progress: General (no assignee)"; the state file also held it. The draft covered the other items of that list but not #38898.
+    - The morning-digest session compared the held draft with its own action list and caught it; the board read confirmed In Progress, no assignee, unchanged since 28 Oct. The line was added before the owner approved the post.
+    - The same post's companion message (16:22 Doha) said the D-35 list of English texts was attached; Graph returned `attachments: []`, so the draft asked Mostafa to share the list instead of pointing people to it.
+  - **How to apply:**
+    - Take the newest open-items or status list any team member posted in the chat, and tick each of its IDs against the draft; add a line or note "left out on purpose" for each one missing.
+    - Do the same for every open state-file item with an owner other than the PM.
+    - When a message says a file or list is attached, read the message with `read_resource` and check `attachments` before writing "see the attached list".
+  - Related: #2732, #2737.
