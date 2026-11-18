@@ -12830,3 +12830,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Compare the result with the draft's checks ("N people, N mentions", "N IDs, N links") and record the id in the draft header and the state file.
     - The id is the send time in epoch milliseconds, so it also gives the exact post time.
   - Related: #2678, #2738, #2766.
+
+2858. **When hours are credited to the person who typed them, a shared tool account shows a large NEGATIVE total. Flag it "not comparable" and keep it out of the totals; never read it as hours worked.**
+  - **Evidence:** 18 Nov 2026, Q4 Egypt working-hours audit. Revision deltas of Completed Work credited to `ChangedBy` gave the PM account −550.35 h net (+15.15 h entered, −565.50 h of reductions over 354 entries). The reductions were enforcement edits made under that account on other people's items, not time the PM worked. Every PM tool and Claude session writes under this account, so no revision can say which one made a change.
+  - **How to apply:**
+    - Before comparing per-person hours, name the shared accounts (here `melshahed@`) and show their row as "not comparable — shared tool account", with the positive and negative parts stated.
+    - Leave that row out of every total, so the other people's sums are not pulled down by hundreds of hours.
+    - Split positive and negative deltas in the data file (`pos`, `neg`, `net`) so a correction is never confused with time entered.
+  - Related: #2286.
