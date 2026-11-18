@@ -12914,3 +12914,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When the owner adds tone or audience instructions mid-turn ("another tone", "for all team"), confirm which message they apply to before posting either one.
     - Record the result as a standing rule in the project notes file and the check's state file, so later checks apply it.
   - Related: #2861.
+
+2867. **A team's "every finding now has an item" table is a mapping, not coverage. Before reporting a client's findings as covered, compare each point the client raised with the text of the item that claims it.**
+  - **Evidence:** 18 Nov 2026, Archiving System.
+    - After a follow-up, Yussef created six items in 4 minutes and Mariem posted a table mapping all 14 of Emad's findings to items.
+    - A point-by-point check of the register's 21 retest points against the item descriptions found:
+      - 18 points fully in an item.
+      - 1 point in part: the TC-11-1 table tools leave out merge/split cells, shading, typed column width and vertical alignment.
+      - 2 points in no item: the TC-09-1 account activation on DEV, whose mapped item covers something else, and a TC-07-1 standing note.
+    - The item text also showed that all three retest items are built on a feature branch not yet on DEV, while the board says Committed.
+  - **How to apply:**
+    - Keep the client's points numbered in a register.
+    - When items appear, read each item's description and acceptance text and mark every point as in, in part, or not in.
+    - Ask only for what is missing, naming the point and the item.
+    - Also read each item's delivery or "not included" lines; they show what the board state does not.
+  - Related: #2829, #2853, #2854.
