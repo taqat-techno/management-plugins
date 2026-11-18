@@ -12939,3 +12939,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - A token's screen position is its range rectangle times the viewport-to-screenshot ratio (here 1024 → 800, 0.78125), measured after scrolling it into view.
   - **How to apply:** add both checks to the pre-Send check of lesson #2862: list items, mentions, links, no placeholders, no preview card.
   - Related: #2830, #2862.
+
+2869. **Before analysing "the X team", find where the label is defined. A report's team label can be a hand-kept roster in code with no matching Azure DevOps team, and a saved query named after a team can nest other teams.**
+  - **Evidence:** 18 Nov 2026, Q4 Egypt Team working-hours audit v3. The 16 Nov reports tag 5,342 items as "Egypt" from the `EGYPT` list in `build_q4_json.py`. Azure DevOps has no team or group named Egypt (only a Shared Queries folder). The "Egypt Team" saved query filters six groups, and one of them (All Developer) nests Mobile Team, Qatar team and Infrastructure, so the query is not Egypt-only. Two people on the roster had conflicting group evidence (Afthab P A is in QA-QC and Qatar team; Hacene Meziani in Backend Developer and Qatar team). The query was also edited on 17 Nov, a day after the capture (5,365 ids on 16 Nov, 9,496 later), and its 16 Nov text is not kept.
+  - **How to apply:**
+    - Search the build code for the label's source, then list Azure DevOps group membership (Graph, GET only) and show it per person as evidence; flag conflicts and ask, do not pick.
+    - Expand nested groups before reading a query's filter as a team.
+    - Keep the raw capture of the run (batches and per-query id counts); it, not the live saved query, is the evidence for what a past report counted. Re-run the report's own classifier on it and compare by item ID.
+  - Related: #852, #2810.
