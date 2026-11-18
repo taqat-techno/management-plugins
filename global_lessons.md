@@ -12819,3 +12819,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - For a check that already ran today, read the end of its transcript (`list_events`, limit 6) to learn what it posted and what it will do next.
     - Ask the owner where each project is handled, recommending this split. After the sessions run, compare their drafts with the digest's action list and report the gaps; never post for them.
   - Related: #2670, #2766, #2768.
+
+2857. **When the chat search has not yet indexed a message you just posted, read it back by id: the Teams web chat pane gives each message an element id equal to its Graph message id. Then read `teams:///chats/<chatId>/messages/<id>` to check mentions, links and attachments at once.**
+  - **Evidence:** 18 Nov 2026, Electronic Services, v10.
+    - Posted at 08:17:12Z. A minute later `chat_message_search` for a phrase from the post returned nothing.
+    - In the `chat-pane-item` that held the post's text, elements had the ids `1794989832850`, `content-1794989832850` and `timestamp-1794989832850`.
+    - `read_resource` on that message id returned the full body, 19 `mentions` with the right user ids for 6 people, 11 links and no attachment, so the read-back was complete without waiting for the index.
+  - **How to apply:**
+    - After Send, find the item by a unique phrase, take the 13-digit id, and read the message by id.
+    - Compare the result with the draft's checks ("N people, N mentions", "N IDs, N links") and record the id in the draft header and the state file.
+    - The id is the send time in epoch milliseconds, so it also gives the exact post time.
+  - Related: #2678, #2738, #2766.
