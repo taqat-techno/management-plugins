@@ -12793,3 +12793,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In every replies or status check, list comments created since a stored cursor on all items changed since then (WIQL on ChangedDate, then the comments API); group by author and say who answered what.
     - Keep the cursor beside the chat cursor and move both at the end of the check; report any read that failed.
   - Related: #2772, #2835, #2853.
+
+2855. **To count "issues raised after a sign-off", fix the sign-off event and its exact time from the wiki first, then report each source as its own number. Never merge UAT cases, client-chat issues and tracker items into one count.**
+  - **Evidence:** 18 Nov 2026, Electronic Services.
+    - The owner asked how many issues were published after Emad's UAT sign-off and wanted the figure kept current on pages 2049 and 1878 and in the Sprint 6 close-out.
+    - Page 2049 v23 gave the event: Emad's final update, 27-Oct 12:52 Doha, forwarded by Salah at 13:01 as the official UAT signoff (condition 8, #45955).
+    - Three sources gave three different numbers: Emad's TC cases in the register (27), Ibrahim's and Shahad's messages in the client chat (12, no TC id), and Azure DevOps items created after the cut-off (127, mostly the QA lead's own findings, 102 of them placed in Sprint 5 which had already ended).
+    - The register's counting rules gave 253 comments on sign-off day and 280 now; Emad's own report said 255 notes.
+    - A WIQL call through the MCP returns ids only; `az boards query` returned the fields needed to group by type, creator and sprint.
+  - **How to apply:**
+    - Quote the sign-off time in UTC and the local zone, and count strictly after it. Cases dated on the sign-off day belong to the signed-off report.
+    - Report the sources apart, with the as-of time and a footnote where two rules count differently.
+    - Match each client-chat issue to a work item by title and say "no item found by title" instead of "no item", then ask the QA lead to confirm.
+    - Group created-after items by sprint, and say when many sit in a sprint that closed before they were created.
+    - Keep the list in a versioned file and refresh it each time the client sends issues.
+  - Related: #2827, #2818, #2352.
