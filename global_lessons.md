@@ -12955,3 +12955,15 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Put a person on a page as open only when the records disagree with each other, and say which records.
     - When memory and the owner's new statement conflict (here Sameh's 21 Jun date against "no leaving date agreed"), record both and ask how to show it; do not pick one.
   - Related: #2853, #1302.
+
+2871. **Before offering a team post about a new external email, read the team chat since the email's arrival. The Product Owner often forwards it within minutes, and a draft that repeats his post wastes the owner's decision. (Recurrence of #2670, new case: someone else, not the project's own session, had already sent it.)**
+  - **Evidence:** 18 Nov 2026, Electronic Services.
+    - Hichem Mansour's security reply reached the mailbox at 13:32 Cairo. At about 13:55 my wrap-up offered to draft a Teams message to the team about it.
+    - The owner answered "not now, because Salah sent it to Teams". Salah had posted the email with the plan attached at 13:38 Cairo (14:38 Doha), six minutes after receipt, asking Abdelrahman and Hatem to align and close the items.
+    - I had read the chat earlier that hour for another reason, so the post was not in my last read; I did not re-read before offering.
+    - The same check showed a second correction: Salah had waived TC-27-8 (17-Nov and 18-Nov), while my notes still said "deferred".
+  - **How to apply:**
+    - After any new email from outside the project, search the internal chat for its sender, subject words or attachment name since the receipt time, and read the newest messages, before proposing a post.
+    - If the Product Owner already posted it, record his post (time, message id, what he asked) and offer only the difference: owners, dates, links, gaps.
+    - Use the same read to catch decisions that change earlier notes, and correct the notes in the same turn.
+  - Related: #2670, #2759, #2804.
