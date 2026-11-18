@@ -12897,3 +12897,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Whenever a session writes a check's state file after reading its chat, set `chat_cursor_utc` (and `mail_cursor_utc` if mail was read) to the newest message time it read, in the same write.
     - At the start of a scheduled run, compare `chat_cursor_utc` with `last_check_doha` and `last_posted_utc`; if the cursor is older, still page from the cursor, but say in the report that the cursor was stale and why.
   - Related: #2767.
+
+2865. **The last check before Send must re-read the board for every work item the draft names and compare each state with its status colour, not only re-read the chat. A developer can change items minutes before Send, and the post then states something false.**
+  - **Evidence:** 18 Nov 2026, Maein v10 (a repeat of #2537). The draft was written at 10:50 Doha and posted at 12:10 Doha after a chat-only re-read (no new messages). Amr had set #62160, #62162 and #62163 to Resolved at 11:59 Doha, so the post's "⚪ New … the three new bugs" was out of date at Send. #56668 and #56898 went back to Ready For QC at 12:10-12:11. The board read after Basha's reply showed it.
+  - **How to apply:**
+    - Just before Send, batch-read every ID in the draft (`workitemsbatch`: State, AssignedTo, ChangedDate) and check that each state still matches its colour and wording.
+    - If any item changed after the draft was written, do not send: update the line, show the owner the change, and get a new yes.
+    - Count the board read in the pre-Send checks next to "N people, N mentions" and "N IDs, N links".
+  - Related: #2537, #2732, #2766.
