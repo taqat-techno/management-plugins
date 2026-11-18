@@ -12845,3 +12845,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Search the Cabinet or Ministry of Labour announcement for the exact date and the substitute day; cite the decision number and two news sources.
     - Count only holidays that fall inside the window, and check each against the person's own working days and availability windows.
     - If no decision can be found, stop and ask the owner; do not assume the nominal date.
+
+2860. **When an overdue Story Points ask meets a story that has entered QC, the daily check must flag it as urgent that day: once QC sets the story Done, Story Points are read-only, and the gap can be fixed only by a reopen or a change request.**
+  - **Evidence:** 18 Nov 2026, Maein check. Story Points on the 8 memo PBIs had been asked for by 12 Nov and asked again on 15 and 16 Nov. The checks of 15 to 17 Nov listed this as "OVERDUE" among other items, while the stories sat in Ready For QC. On 17 Nov, between 13:57 and 14:56 Doha, QC passed and closed 4 of them (#56599, #56624, #56642, #56896) with no Story Points, so the value can no longer be added to them in the normal way.
+  - **How to apply:**
+    - In a daily check, list every story that is Ready For QC (or Resolved) with empty Story Points as its own line, marked "closes without SP if QC passes", not folded into a general overdue item.
+    - In the team draft, ask the developer for Story Points on exactly those IDs before QC closes them, and tell QC to hold the move to Done until the field is set, if the owner agrees.
+    - For stories already Done without Story Points, give the owner the choice (reopen, a change request, or accept) and keep it out of the team post.
+  - Related: #1935.
