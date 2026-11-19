@@ -13418,3 +13418,18 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - To get the picture itself, run an in-page `fetch` (credentials included) of the chat-list `img` source, `…/threads/<chatId>/properties/pictureV2?…documentUrl=…/views/imgo`. Opening that URL directly in a tab returns 401.
     - What Teams keeps is a re-encoded 432 px JPEG with no metadata. It is a copy, not the source file.
   - Related: #2367.
+
+2910. **When tracing where an image came from in an Azure DevOps project, include the project's wiki repository. Wiki repositories are hidden, so a plain repository listing skips them.**
+  - **Evidence:** 19 Nov 2026, Apiary and Honey, Cattle Fattening and Textile Factory. The three new Teams chat pictures matched none of these:
+    - the code repos' Odoo icons (`static/description/icon.png`, all different pictures);
+    - the Azure DevOps project pictures (still the initials);
+    - the staging login logo (Odoo's "Your logo" placeholder);
+    - Basha's OneDrive "Microsoft Teams Chat Files".
+
+    `repo_list_repos_by_project` returned only the code repos. `_apis/git/repositories?includeHidden=true` also listed the `<Project>.wiki` repos. Their `/.attachments/mark-<project>-256.png` files (uploaded by Basha on 9 and 14 Sep for the "Project Mark" wiki pages 747, 775 and 749) were the exact originals of the Teams pictures.
+  - **How to apply:**
+    - Call `_apis/git/repositories?includeHidden=true` and list every repository's images. Check the wikis first for brand material.
+    - Run `search_wiki` on the file name to find the page that uses it.
+    - Give the owner full URLs, the page link and `…/items?path=/.attachments/<file>&download=true`, each checked for HTTP 200. The owner asked for full URLs, not paths.
+    - List the attachments rather than quoting the page. Here each page said "1024 px … and as vector SVG", but only the 256 and 64 px PNGs were attached.
+  - Related: #2494, #2452.
