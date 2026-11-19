@@ -13043,3 +13043,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - **Shared or per-project:** check `list_sessions`. If other project sessions are running, edit only your own project's scheduled task, notes and memory. Name the others in the report as their own sessions' work.
     - **Recurring checks never write:** the sync step drafts one batch file per run, and the owner approves it in a live session.
   - Related: #2093 (other sessions append concurrently), #2873, #2875.
+
+2880. **When the owner gives the same global rule to several project sessions at once, each session changes only its own project's files; before writing any shared global file (`~\.claude\CLAUDE.md`, `~\.claude\reference\`), list the files and their modification times and read what other sessions already wrote, so a third copy of the rule is never added.**
+  - **Evidence:** 19 Nov 2026, the owner pasted "Mandatory Project Information Synchronization & Governance" into many project sessions. Within about one minute (07:53-07:54 Cairo) three sessions wrote three reference files for the same rule: `project-sync-ssot.md` (NAFLA), `sync-governance.md` and `project-sync-governance.md` (Relief Center), and two bullets went into the global `CLAUDE.md`. The Relief Center session found the duplicates only after its own write. It restored `CLAUDE.md` from its backup and moved its file to `backups\sync-rule-2026-11-19\` (withdrawn duplicate). A Python heredoc edit had also turned `\r` in a Windows path into a carriage return, and the whole file into CRLF. The restore removed that too.
+  - **How to apply:**
+    - Before editing a global file: `ls -la --time-style=full-iso` on it and on `reference\`, grep for the rule's key words, and run `ListAgents`. If another session wrote it in the last hour, extend that version or report it, never add a parallel one.
+    - In a project session, edit only that project's scheduled task and records (#2819). Global wording is consolidated once, by one session, on the owner's word.
+    - For edits by script, use raw strings for Windows paths, open with `newline=""` to keep line endings, and `diff` against the backup. A diff that shows the whole file changed means line endings or escapes broke.
+  - Related: #2819.
