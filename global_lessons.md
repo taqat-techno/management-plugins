@@ -13581,3 +13581,12 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Write "as read at HH:MM Cairo" next to each figure, and when it changes add a dated update line; never rewrite the earlier statement silently.
     - Treat "the evidence is not in the tool" as a finding about the tool, and ask where else it lives before calling the work untested.
   - Related: #1366, #1367 (Sync → Generate → Validate → Present), #2762 (a later answer beats the file).
+
+2926. **In the Teams web composer (CKEditor), changes made directly to the box's HTML look right but are not sent: the editor rebuilds the message from its own model. Make line breaks, colour, moved mentions and emoji through `el.ckeditorInstance.model.change(...)`, and read the sent message back on the server.**
+  - **Evidence:** 19 Nov 2026, HUB chat. Before sending message 1795096823074 I split a paragraph and set `style.color` on the call to action in the DOM; the server copy came back with "Mostafa Ahmed1- Sprint Review 6…" on one line and no red. Editing the sent message through the model (`w.insertElement('softBreak', pos)`, `w.setAttribute('fontColor', 'rgb(182, 66, 76)', range)`) fixed both. For the next post, a mention typed after a paste landed before the title; `w.move(w.createRangeOn(mention), position)` put it on the second line, and the new-feature title and item emoji were inserted the same way; the server copy matched.
+  - **How to apply:**
+    - Paste the text as HTML, then do every structural change (line break, colour, moving a mention, inserting text) with the model API; never edit the composer's DOM.
+    - Set the selection through the model (`w.setSelection(root, 'end')`) before typing an @mention.
+    - After sending, read the message from the server (Graph read_resource) for text, mentions and links; colour does not show there, so check it in the live chat view.
+    - Edit mode: `[data-tid="message-actions-edit"]`, then the button with aria-label "Done".
+  - Related: #2162 (mentions first, then paste), #2559 (check delivery), #2780 (colour only in the live DOM).
