@@ -13246,3 +13246,15 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Write the claim with the build number and time.
     - Where the item text disagrees, report the disagreement and ask the item's owner to update it; never copy the item text.
   - Related: #2867, #2862.
+
+2897. **When the owner adopts a rule that changes how project channels are read or recorded, update every scheduled task that runs that routine for each project in the same change, not only the generic ones. Then list which tasks were changed and which were not.**
+  - **Evidence:** 19 Nov 2026.
+    - The owner's sync rule (Teams, mail, items, wiki; DevOps as the single source of truth) went into `reference\sync-governance.md`, the global CLAUDE.md and the two Teams digests.
+    - The owner had to ask whether the Archiving board check (Sun + Wed 09:00 Doha) had been updated first. It had not.
+    - That task also still described the project as of 09-Nov: Sprint 6 to 15-Nov, page 2065 at v11.
+    - It was updated with a sync step (3d), an item-comment read, a `yes comments` gate and a current-state block.
+  - **How to apply:**
+    - `grep` all `~\.claude\scheduled-tasks\*\SKILL.md` for the routine the rule touches (chat reads, wiki drafts, item checks).
+    - Update each, or name it as not updated and say why.
+    - Refresh any "current state" block in the task from a live read while you are in it.
+  - Related: #2856.
