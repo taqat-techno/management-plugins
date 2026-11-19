@@ -13148,3 +13148,25 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Treat state claims in your own notes or memory as dated; re-read them before they enter a page.
     - After building a page, grep the new text for the paraphrase pairs (`Done` for Closed, `Resolved` for Done) and for bare IDs.
   - Related: #28, #2855, #2872.
+
+2888. **A sync comment that carries a Teams fact into Azure DevOps follows one path: draft batch → owner's "yes" → re-read the chat and the item's comments just before posting → post with mentions built from DevOps identity IDs → read back by comment id and check the `mentions` array. The Teams (Graph) user ID and the DevOps identity ID of the same person are different GUIDs, and only the DevOps one makes a mention.**
+  - **Evidence:** 19 Nov 2026, KhairStore, the first sync batch under the "Azure DevOps is the single source of truth" rule.
+    - **The content:**
+      - Syed's 9 Nov chat update ("we will try to wrap up Khairstore by end of this week") existed only in Teams.
+      - The 18 Nov board showed 10 of 29 PBIs Done.
+      - On the owner's "yes" it became comment 21462617 on Feature #45921, labelled "discussed".
+    - **Before posting:** the chat had nothing newer than the 18 Nov report, and the Feature had 0 comments, so nothing was missed or duplicated.
+    - **The identity IDs:**
+      - Syed's ID in the Teams message (Graph `mentions[].mentioned.id`) is `8b7d855c-…`. His DevOps identity (`core_get_identity_ids` / `System.AssignedTo.id`) is `2e573df9-…`.
+      - Basha: Graph `6e4908e0-…`, DevOps `e97a954e-…`. Mahmoud: Graph `61e149cc-…`, DevOps `5849d7a6-…`; his DevOps display name is "Mahmoud. Elshahed".
+      - A `data-vss-mention` link with the Graph ID would render as text and notify nobody.
+    - **Read-back:** `wit_list_work_item_comments` returned the comment with a `mentions` array of 3 `Person` entries matching the 3 DevOps IDs. That is the proof the mentions resolved. The comment text alone does not prove it.
+    - **Recurrences of known lessons:**
+      - #1259: real mentions need the identity GUID in `data-vss-mention`.
+      - #1583: a quoted heredoc mangled `\r` in `~\.claude\reference` into a carriage return inside the notes file and a memory file. It was found with `od -c` and repaired with `chr(92)` / `chr(13)`.
+  - **How to apply:**
+    - Never copy a person's ID from a Teams/Graph payload into a DevOps mention. Resolve each person with `core_get_identity_ids` (email first), or take it from a work-item identity field.
+    - Format=Html, `<a href="#" data-vss-mention="version:2.0,<ado-id>">@Full Name</a>`. After posting, list the comments and check that `mentions` holds one `Person` entry per mentioned person.
+    - Re-read the source chat and the item's comments between the owner's "yes" and the post, and stop if anything changed.
+    - Write file content that contains backslash paths with the Write tool or `chr()`, never through a heredoc into Python string literals.
+  - Related: #1259, #1736, #1583, #2881.
