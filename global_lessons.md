@@ -13116,3 +13116,23 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Compare `html.unescape(stored)` with what you sent, and count the expected link ids.
     - Before creating a wiki page, check the path does not exist, so the PUT creates rather than overwrites; record the page id and ETag for rollback.
   - Related: #2694, #2686.
+
+2886. **On the first run of the sync rule, read the record in Azure DevOps before you draft anything. When the owner settles an item marked "to confirm", remove the label from every record in the same turn: the wiki page, the state file and the notes.** — Apiary and Honey, 19 Nov 2026. A one-time check was due at 12:30 to see whether Mariem had dated the sprints. The live read at 05:55 already showed Sprint 2 to 26 Nov and Sprint 3 from 29 Nov to 14 Dec. So the real gaps were elsewhere:
+- no comment on #35402;
+- page 2171 still said "Sprint 3 not dated";
+- a Closure Date in the future on #50028, set by the automation at closure.
+
+The batch ran in three approvals:
+1. "Yes, run batch": comment 21462562, read back with 2 mentions and 3 links.
+2. `push approved`: page v11, byte-identical.
+3. "Accept Salah's message", then `push approved`: page v12, which removes "end date to confirm".
+
+Mahmoud chose "Leave it" for the #50028 date, so nothing was changed there.
+
+A slip: the generator's "pre-v12" copy was taken after the edits, so it was deleted as a false backup. Page rollback still works through `before_v12.md`.
+  - **How to apply:**
+    - **Read the source first.** A scheduled "did they do it?" check may already be answered. Report the live state, and put the real gaps in the batch: missing comments, a stale wiki and conflicting fields.
+    - **A business owner's message counts as the decision once the PM owner accepts it.** The dates in Azure DevOps stand, even when they differ from our rule (here 14 Dec, a Monday, against Thu 10 Dec). Record the acceptance, then drop "to confirm" from the wiki in a small follow-up version, with its own `push approved`.
+    - **Field anomalies go to the owner as options.** For example, a Closure Date in the future after an automatic closure. Never correct them unasked; record "leave it" as a decision.
+    - **Back up before the first edit.** Copy the script first, then edit. A copy taken after the edits is not a backup: delete it and say so.
+  - Related: #2875 (record the owner's actual choice), #2879 (one sync rule, parallel sessions), #2873.
