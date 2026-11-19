@@ -13027,3 +13027,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - When a lesson on a slip has already been written twice and the slip came back, stop adding lessons and build the check; take the traps from the evidence, and give each rule a planted bad case that must fire and a clean case that must stay silent.
     - Inside a checker for case traps use case-sensitive tools (`-cne`, `-ceq`, `Dictionary[string,...]`, not `@{}` or `-ne`), and read a hit in an old script as a finding to fix and record, not as noise.
   - Related: #1337, #1853, #2526, #2846.
+
+2878. **Before you call a mail "expected untagged", look at how the owner's mail from the same sender is already categorised and which rule does it: if that sender's mail carries a category, an untagged one is a gap, and if no rule sets it, the category depends on something else that can be late.**
+  - **Evidence:** 19 Nov 2026, Outlook categories. A census found one mail without a category outside Outlook's Sync Issues folder: a ClickUp mail of 18 Nov 17:05 (team@mail.clickup.com, "Starting soon: a better way to set up projects"). I reported it twice as "marketing, not project mail: expected untagged". The owner replied that it should have a category automatically. A read-only look showed all 61 mails in the Inbox\ClickUp folder carry the category ClickUp (53 from the same address), and none of the 95 Outlook rules mentions ClickUp: the category and the move came from an unidentified process outside the rules, 2.5 hours to 2.5 days after arrival, so this mail was simply still waiting. A rule on the sender address (clickup.com -> ClickUp) fixed it.
+  - **How to apply:**
+    - For each untagged mail, count the owner's mail from the same sender address or domain by category (all folders, including the folder it is usually moved to) before judging it; the owner's existing categories, not my view of the content, decide whether it should have one.
+    - Then list the rules that would tag it (sender, from, subject, body); if none does, say that the category comes from another process and how late it usually is, and offer a rule.
+    - Write "expected untagged" only for mail whose sender has no category history and no matching rule, and name that basis.
+  - Related: #2840, #2752, #2851.
