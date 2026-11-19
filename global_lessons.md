@@ -13107,3 +13107,12 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Keep each project's chat id in its notes (NAFLA: `19:299d3eea63d0439e913374b18ee31a92@thread.v2`).
     - For "any reply since X", read the list and compare `createdDateTime`; use search only for older periods, keeping results whose chat id matches.
   - Related: #2759, #2804, #2695.
+
+2885. **Verify an Azure DevOps comment or wiki page you wrote by its stored content after HTML-unescaping, plus its key phrases and link targets; a raw string comparison reports a false mismatch because ADO stores `"` as `&quot;`. For a new wiki page, check strict Contribute and a 404 on the path first, then PUT, read back and check the page order.**
+  - **Evidence:** 19 Nov 2026, NAFLA.
+    - Comments 21462560 (#44681) and 21462561 (#52929) read back "match False" on a whitespace-stripped comparison. The stored text had `&quot;` for the quotes; the key phrases and all 2 and 3 Teams links were present, so both were correct.
+    - The wiki page `/Project Status`: strict Contribute on the wiki repo was True (the 9 Nov lock), the path returned 404, the PUT returned 201 (id 2235), the read-back was identical with 27 work-item links, and it landed at top-level order 1, after the design pack and before Sprint Execution, so no move was needed.
+  - **How to apply:**
+    - Compare `html.unescape(stored)` with what you sent, and count the expected link ids.
+    - Before creating a wiki page, check the path does not exist, so the PUT creates rather than overwrites; record the page id and ETag for rollback.
+  - Related: #2694, #2686.
