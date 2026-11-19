@@ -13468,3 +13468,13 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Write the manifest first (dry run, nothing changed), show it, then run with `-Execute`; keep the manifest in the destination as the rollback list.
     - Verify: every destination exists, no moved source remains, then run the secret gate on the destination folders and report findings without editing the source.
     - Fix the references you find (notes, scheduled tasks) in the same task, or list them for the owner; record both in `HISTORY.md`.
+
+## Azure DevOps wiki: images and concurrent sessions (Nov 19, 2026)
+
+2914. **In an Azure DevOps wiki page, a raw HTML `<img src="/.attachments/x.png">` does NOT load: the wiki rewrites only markdown image paths. For an image that needs HTML (right-aligned, fixed width), use the attachment's full git-items URL in the tag.**
+  - **Evidence:** 19 Nov 2026. The project logos were added top-right on 14 status pages. The pilot (Herbal Gardens 2107) rendered the tag with `src` resolved to `https://dev.azure.com/.attachments/…` and `naturalWidth` 0. Markdown images on the same wiki render as `https://dev.azure.com/TaqaTechno/<projectId>/_apis/git/repositories/<wikiId>/Items?path=/.attachments/<file>&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&versionDescriptor.version=wikiMaster`. The same URL in the HTML tag (with `&amp;`) loaded, and `align="right"` and `width="120"` survived the sanitiser.
+  - **How to apply:**
+    - Pilot one page first and check the image in a signed-in browser (`naturalWidth` > 0, a screenshot) before rolling out.
+    - For a project wiki, the repository id equals the wiki id.
+    - Read a project's DevOps picture with `GET _apis/GraphProfile/MemberAvatars/<defaultTeamId>?size=2`, using `defaultTeam.id` from `_apis/projects/<id>`. A 220 px, 33-colour PNG is the default initials.
+  - Related: #2911, #2367.
