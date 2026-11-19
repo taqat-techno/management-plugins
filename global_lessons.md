@@ -13185,3 +13185,10 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Before posting, assert the counts: links = approved link count, `data-vss-mention` = mentioned people.
     - After posting, `GET …/comments/{id}`. Strip the tags and compare the text with the approved text. List the hrefs and the mention ids.
     - Report "text identical; N links; N mentions", and say which links were re-encoded.
+
+2891. **When the same action list goes out on two channels (a Teams post now, an email draft for the owner to send later), re-read the first channel's replies before the second one goes. An answer in Teams can make lines of the email stale or wrong.**
+  - **Evidence:** 4 Nov 2026, Textile Factory hold. The Teams action list was posted at 10:46 Doha. The reply-all email draft was waiting for the owner. Basha answered in the chat at 10:51: #20393 already Deferred, no Odoo.sh for Textile, the 2 Nov asks on hold. That made four lines of the draft obsolete: the Odoo.sh clause, the 2 Nov question, Basha's #20393 ask and Semir's Odoo.sh question. The owner asked to "check teams message before decided". The draft was updated, after checking it for owner edits, before he sent it at 11:15.
+  - **How to apply:**
+    - Before telling the owner a parallel email draft is ready, read the chat from the post's time onward. Verify each answer at its source (ADO state, etc.).
+    - Propose exact replacement lines, then re-read the draft for owner edits before changing it.
+    - Update the status page with the same answers, so the email, Teams and the wiki agree (sync rule, 19 Nov 2026).
