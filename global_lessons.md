@@ -13498,3 +13498,16 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Patch the generator, edit the live page, then update the guard copy.
     - A page whose writer belongs to someone else (Basha's TaqatWorks sync) cannot be kept in step from here: tell the owner the change is temporary.
   - Related: #2915, #2914.
+
+2917. **Before building the next version of a shared wiki page file, list the folder and read the newest file and its changes note. Several sessions now prepare versions of the same page, so base the build on the newest prepared file, never on the last version you issued, and publish only after the guard shows the live page equals a known base.**
+  - **Evidence:** 19 Nov 2026, Electronic Services wiki page 2049 (Production Readiness).
+    - I planned "v27" from my own v26. The builder's "never overwrite" check stopped it: `ES_Production_Readiness_Go-Live_01-Nov-2026_v27.md` already existed, written at 11:27 Doha by another session (v26 plus a project-logo line on top, not published). Its changes note said "build the next version from this file so the logo stays".
+    - I rebuilt as v28 on top of that file (line 1 kept), changed the publish guard to accept "live equals v26 or v27", published with an ETag guard and a byte-identical read-back (ETag after `6d68a440…`).
+    - Six minutes later a third session corrected line 1 on the live page and in `v28.md` (a relative `/.attachments/` image path does not load; it now uses the full git-items URL). Its message told me to build v29 from `v28.md` as it is now.
+    - Within the hour the same sessions also issued Roles v18, Release Notes Index v10 and Release 20261029.1 v5, each with the logo line.
+  - **How to apply:**
+    - Before numbering a version: `ls -t` the page's folder, read the newest file's first lines and any `*_changes*.txt` or `*_fix*.txt`, and check the notes file's status line. If another session's file is newer than yours, build from it and take the next free number.
+    - Make the publish guard "live equals the file I build from, or an earlier known base"; record which base matched in the publish log.
+    - After publishing, assume peers may touch line 1 or the header; before the next build re-read the file on disk and keep what they changed.
+    - Tell the other session which version supersedes its unpublished one.
+    - Never overwrite or renumber another session's prepared file.
