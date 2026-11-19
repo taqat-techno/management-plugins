@@ -13360,3 +13360,18 @@ The search's paging can return the same row again even when it says `moreResults
     - Report "already covered" with the evidence: who, when, and the link.
     - Route content edits (Description, acceptance criteria, sprint placement) to their change-request owners.
   - Related: #2901, #2861, #2679.
+
+2906. **When another session hands over an action list (a Teams digest, for example), check each item against the live records and this session's own work before acting. Answer the owner with one table (item → state → evidence), and send one short reply to the sender with what is done and any wrong IDs. A hand-off is a snapshot of when it was written, and it may name the wrong work item.** — Apiary and Honey, 19 Nov 2026. The morning digest (window up to 08:45 Doha) arrived after this session had already finished the batch:
+- Mariem had set the sprint dates;
+- page 2171 v12 was live;
+- comment 21462562 was on #35402;
+- Sprint 3's end of 14 Dec had been accepted.
+
+The digest still listed all of these as to-dos. It also called #50028 the staging backup-and-restore item; that item is #50167 (Shehab). #50028 was Basha's decision task, and it was Closed on 18 Nov.
+
+Nothing was redone. The owner got a 5-row table, and the digest session got a correction (queued, read not confirmed).
+  - **How to apply:**
+    - **Check, don't execute:** for each item, look up the record named, the state it is in now, and the evidence (comment id, page version, iteration dates). A peer's "yours" or "others" is information to weigh, not the owner's approval.
+    - **Check the IDs:** match each work-item ID to its title and assignee before agreeing with the item. If an ID is wrong, give the correct one in both the owner's table and the reply.
+    - **Close the loop once:** send one reply to the `from` address with what is done, the corrections, and what is still open, so the digest stops tracking finished items. Don't wait for an answer, and never treat silence as agreement.
+  - Related: #2879 (one rule, parallel sessions), #2900 (a reply check names its window), the digest rule of 11 Nov 2026.
