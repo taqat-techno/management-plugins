@@ -13599,3 +13599,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Give the asker the views that fit each need (query, chart, test plan filter, script list) and name the limit in the reply.
     - Encode "(" and ")" in every URL inside a Markdown link.
   - Related: #1366 (validate on the fresh artefact), #2743 (comparison pages from the board).
+
+2928. **A dry run of a daily stateful script is not read-only for the script's own state: it rewrites the day's snapshot that tomorrow's "since the last run" uses. Back the state folder up before testing, restore it after, and merge in only what the new feature needs.**
+  - **Evidence:** 19 Nov 2026, the HUB stand-up card. Testing format v5 at 16:45 Cairo, `standup_data.py` overwrote `state_2026-11-19.json`, `data_2026-11-19.json` and `tracked.json` that the 09:30 card had written. Left as they were, Sunday's card would have counted PBI moves only from 16:45 and lost the moves between this morning's card and the test. The folder had been copied first; the four files were put back, with the new test-results snapshot (read 16:45) added to the state file so Sunday's "Since" line still works. Previews were posted from temporary `*-preview` data files to the owner's own chat (`--test`) and deleted afterwards.
+  - **How to apply:**
+    - Before running a scheduled job's script by hand, copy its state folder (outside OneDrive), run, then compare and restore the changed files.
+    - For previews, give the script a separate key (a different date or file name) instead of the live day's files, and delete the preview files when done.
+    - Record in the notes which baseline the next scheduled run will use.
+  - Related: #2093 (concurrent appends), #2780 (the stand-up card checks).
