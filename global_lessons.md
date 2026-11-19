@@ -13136,3 +13136,15 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - **Field anomalies go to the owner as options.** For example, a Closure Date in the future after an automatic closure. Never correct them unasked; record "leave it" as a decision.
     - **Back up before the first edit.** Copy the script first, then edit. A copy taken after the edits is not a backup: delete it and say so.
   - Related: #2875 (record the owner's actual choice), #2879 (one sync rule, parallel sessions), #2873.
+
+2887. **When a page states a work-item state or a count, copy the board's state name and the source's figure literally from the read of that turn. Never paraphrase `Closed` as `Done`, and never turn "reviewed 30, moved 5" into "moved 30".**
+  - **Evidence:** 19 Nov 2026, Electronic Services wiki page 2049 (Production Readiness).
+    - v24 and v25, published 18-Nov, wrote that #45110 and #49927 "are `Done`"; the board state is `Closed` (read again at v26). Under the delivered rule both mean delivered, but the page quoted a state the board does not show.
+    - The first draft of v26 said Abdelrahman "moved 30 to `Resolved`". His message (18-Nov 12:43 UTC) says he went through all 30 and only 5 could be moved. Re-reading the source message before publishing caught it.
+    - The project notes still said #46036 was `To Do`; the board showed `Closed` (changed 18-Nov 16:20 Doha). A status written from memory had gone stale within hours.
+  - **How to apply:**
+    - Before writing a state, query it (WIQL, `System.State`) in the same turn and paste the value as returned. Do not translate it.
+    - Before writing a count that comes from a message, re-open the message and copy its figure and its verb (reviewed, moved, closed).
+    - Treat state claims in your own notes or memory as dated; re-read them before they enter a page.
+    - After building a page, grep the new text for the paraphrase pairs (`Done` for Closed, `Resolved` for Done) and for bare IDs.
+  - Related: #28, #2855, #2872.
