@@ -13083,3 +13083,16 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - **When merging:** keep one reference, leave a pointer at every old path so links still work, and repoint the references.
     - **Afterwards:** re-grep after every edit, because `Edit` warns when the file changed since it was read; and send a one-line note to the sibling sessions.
   - Related: #2093 (concurrent appends to global lessons), #2696.
+
+## NAFLA — First Sync Pass Under the ADO Single-Source-of-Truth Rule (Nov 19, 2026)
+
+2883. **A run of Teams follow-ups can keep a project moving in chat for weeks while its work items stay frozen. The first sync pass under the ADO single-source-of-truth rule should put each Teams or email fact next to what the covering work item says today, and propose one record change per gap; nothing is written before the owner's yes.**
+  - **Evidence:** 19 Nov 2026, NAFLA, first pass under the owner's 19 Nov rule.
+    - Chtioui posted on 11 Nov that the Theme Alan design was finished on 4 Nov and ready for sign-off. Four PM follow-ups (10, 11, 15, 17 Nov) carried the project in Teams.
+    - Over the same period the covering items, Feature #35959 and PBI #44681, stayed New, unassigned, in Sprint 4, with no comments; task #52929 had its 1 Nov decisions in the description but no comments or source links and sat in Sprint 6 after it ended; Sprint 7 was empty; the wiki had no status page.
+    - A findings table (channel, fact and source link, ADO today, gap) gave four proposals. After the owner's yes: comment 21462560 on #44681 and 21462561 on #52929 (both GET-verified), and a new wiki `/Project Status` page (id 2235) built from the 20 open items. Sprint placement was left to the coordinator.
+  - **How to apply:**
+    - Read the items with their comments, the project chat's message list and the project's mail since the last sync; build the table before drafting anything.
+    - One proposal per record: comment, field change (owner), new or moved item (owner), wiki page; keep planning calls (sprint placement) with their owner.
+    - When a follow-up post goes out, add the same facts as a comment on the covering item in the same approval batch.
+  - Related: #2879, #2880, #2881.
