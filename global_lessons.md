@@ -13292,3 +13292,15 @@ The search's paging can return the same row again even when it says `moreResults
     - **Paging:** stop when a page's first id equals the previous page's last id, or when its rows fall before the window. Never loop on `nextOffset` alone.
     - **The answer:** say "no reply" only with the window ("after <time> Doha"), both sources, and the person's newest message elsewhere (chat and time). Name no content from other projects beyond that.
   - Related: #2675 (read through Graph; search can miss fresh messages), #2873.
+
+2901. **An approved sync-batch write is finished only when the batch file, the check's state file (`sync_pending`, the open item) and HISTORY.md all say so. Otherwise the next scheduled check raises the same wiki change again.**
+  - **Evidence:** 19 Nov 2026, Maein, the first full run of the merged sync rule (`project-sync-ssot.md`, A5/A6).
+    - The scheduled `maein-check` found 6 new facts (client decisions D-13, D-19, D-24, D-25 and D-35, plus a sprint-placement fact). 5 were already on the work items, so the batch held 0 comments, 1 wiki change (W1) and 2 change requests.
+    - Mahmoud reviewed the batch and said "push approved". W1 went to Sprint 1 page 2123 as an ETag-guarded PUT, against the ETag read just before (page unchanged since 5 Nov). It read back byte-identical, with all 7 links counted.
+    - Then `sync_pending` rows 1–4 were marked `wiki_synced` and the open item `wiki-update-sprint1` was set to "partly done". The batch file was stamped PUBLISHED, and HISTORY.md got the rollback path: PUT the before-copy with the current ETag.
+    - The change requests (acceptance criteria; sprint placement) stayed with their owners and were not executed by the PM.
+  - **How to apply:**
+    - After any approved comment or wiki write: (1) read it back, (2) stamp the batch file, (3) update `sync_pending` and the matching open item in the state file (backup first, keep its encoding, re-parse the JSON), (4) add the HISTORY.md entry with backups and the rollback.
+    - Leave the change requests to their decision owners.
+    - A batch with 0 comments is a good result: it means the team already records the facts on the work item.
+  - Related: #2882, #2696.
