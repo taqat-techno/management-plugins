@@ -13590,3 +13590,12 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - After sending, read the message from the server (Graph read_resource) for text, mentions and links; colour does not show there, so check it in the live chat view.
     - Edit mode: `[data-tid="message-actions-edit"]`, then the button with aria-label "Done".
   - Related: #2162 (mentions first, then paste), #2559 (check delivery), #2780 (colour only in the live DOM).
+
+2927. **Check what a reporting surface can really show before promising a view: a work-item query cannot filter by a test outcome (it lives on the test point), and an Azure DevOps dashboard chart shows only its first few categories plus "(other)". Look at the rendered result, remove what misleads, and say where the rest lives.**
+  - **Evidence:** 19 Nov 2026, KhairGate (HUB). Salah asked for one shared query showing Ready For QC PBIs with never-run test cases, with zero test cases, and all PBIs with their run status. Only "zero test cases" can be WIQL (link query, DoesNotContain: query e63457f3). On the Overview dashboard a Chart for Test Plans pie by Outcome worked, but a per-PBI pivot of 457 suites showed 8 suites and "(other)" holding 2.8K points; I removed it. The per-PBI view stayed in Test Plans (Execute, outcome filter) and a CSV, and the stand-up card now reads the outcomes by script. Also: a card Markdown link breaks on a bare ")" in a URL such as `KhairGate%20(HUB)`; encode it as %28HUB%29.
+  - **How to apply:**
+    - Before saying "a query will show X", check whether X is a work-item field; test results, outcomes and run dates are not.
+    - After adding a dashboard widget, open the dashboard and read the widget's text; if it caps categories, do not use it for per-item lists.
+    - Give the asker the views that fit each need (query, chart, test plan filter, script list) and name the limit in the reply.
+    - Encode "(" and ")" in every URL inside a Markdown link.
+  - Related: #1366 (validate on the fresh artefact), #2743 (comparison pages from the board).
