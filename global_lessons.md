@@ -13203,3 +13203,14 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - re-read and size-check before any write to shared config;
     - when a parallel edit is under way, report it to the owner, verify the result afterwards, and adopt the other session's canonical choice in your own edits (here the Cattle task points to `project-sync-ssot.md`).
   - Related: #2093.
+
+2893. **When a lead answers a list of decision questions inline in Teams, record each answer on the covering work item as approved, with its decision owner and a link to the message, and flag every answer that differs from the team's recommendation. A Q&A reply in chat is a decision record that otherwise lives nowhere else.**
+  - **Evidence:** 19 Nov 2026, Cattle Fattening, the first sync audit under the owner's project-sync rule (`project-sync-ssot.md`).
+    - Aya Ashraf (18 Nov 12:01 Doha) asked Basha to confirm 5 decisions from the Farm = Company review, with her recommendations.
+    - Basha (12:11) answered under each question. D1, D4, E1 and E3 matched; **E2 did not** (recommended group-wide supplier approvals; decided "each company manage its own approvals").
+    - #53486 had 0 comments. After the owner's yes, comment C1 (id 21462604) recorded all five with E2 flagged, and status page v19 added a timeline line. Read back by id, identical.
+  - **How to apply:**
+    - compare each answer with the recommendation in the question message, and name the differences in the comment and the wiki line;
+    - quote the decision owner and the time; link the Teams message (connector `webUrl`);
+    - keep comments plain (no @mentions) unless the owner wants people notified;
+    - one batch: comments on the owner's `yes`, the wiki on `push approved`, then read back.
