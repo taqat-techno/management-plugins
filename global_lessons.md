@@ -13565,3 +13565,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - "Not asked" is a reason not to add unrelated work, not a reason to deliver part of the asked intent; if unsure, ask with both options instead of choosing the narrow one.
     - Check the existing pattern first: when similar rules already come in pairs, a new one without its pair is a gap.
   - Related: #840 (apply a change to every reader of the shape), #2878 (an untagged mail from a known sender is a gap), #2920 (cover every real spelling), #759 (no unrequested work).
+
+2924. **A sprint is not closed until the owner says the last Review meeting is over: check the calendar for a second Review part before publishing "closed", and keep the close reversible (a dry-run revert path, old copies, a frozen-section hash) because the owner can still move the close date.**
+  - **Evidence:** 19 Nov 2026, KhairGate (HUB) Sprint 6. On "Review 6 is done, start the close" I published the Close-Out (wiki 2237) and the append-only close rows on 1861 and 741 at 12:30 Cairo. The calendar had Sprint Review 6 Part 2 at 13:00 Cairo; the owner then kept Sprint 6 current until Sprint Planning 7 (Sun 22-Nov). The close tool refuses a second close row and the 741 guard refuses any change to the frozen section, so the revert needed a one-off guarded PUT: rebuilt from the pre-close page copy and proved by the frozen hash returning to c431a6f10e83f07a, plus removing the entry from `close_history.json` and republishing 1861.
+  - **How to apply:**
+    - Before a close, search the Outlook calendar for every meeting of that Review (Part 1, Part 2, follow-ups) on the day; if one is still ahead, label pages "closing" and ask the owner, never "closed".
+    - Before writing an append-only or frozen record, prepare its rollback: the pre-write page copy (wiki_old), a dry-run rebuild that reproduces the old hash, and the local state file backup.
+    - A close row is reverted only on the owner's word, by a guarded one-off write that checks the live hash before and the target hash after.
+  - Related: #2308 (pages that record their time), #1366 (an as-of snapshot is never "current").
