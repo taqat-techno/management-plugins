@@ -13549,3 +13549,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Resolve any group in a `whenCurrentUserIs(Not)MemberOfGroup` condition to its name and members, and tell the owner up front who can make the change if the caller can't.
     - Test one item per type, and one per fallback state, before the batch. When a state is blocked, a comment plus a tag is a change the caller can always make.
   - Related: #1196, #1548 (Removed Reason required on Removed), #1198 (authorization ladder).
+
+2922. **For a bulk state change, capture a manifest (id, type, state, rev, tags) before the first write and guard each PATCH with a `test /rev` op. An exact partial rollback is then cheap, but read back any write reported as an error before retrying, because the write may have succeeded.**
+  - **Evidence:** 19 Nov 2026, KhairGate (BMS) close-out. Mid-run, the owner asked for the 26 Features and 5 Epics to be put back. The manifest gave each item's earlier state, and all 31 were restored: Removed Reason cleared and the reason comment deleted. For Feature/Epic, Removed can only go to New, so the 11 In Progress items needed two hops (Removed → New → In Progress). The read-back showed 0 mismatches across 163 items. Separately, the pilot Task was logged as ERROR even though both the PATCH and the comment had succeeded: `az rest` printed its JSON as cp1252 (an em dash in the comment), and decoding that as UTF-8 failed after the server had applied the change.
+  - **How to apply:**
+    - Write the manifest to the project folder (not the scratchpad) before any write, and keep the execution log as JSON lines with one result per item, so a rerun skips what is already done.
+    - Plan the rollback path per type from its transitions: an exit from Removed may only go to New.
+    - Decode `az` output as bytes (UTF-8, falling back to cp1252), or bypass `az.cmd` (#1241). After any "error", GET the item before retrying.
+  - Related: #987, #1241 (az.cmd on Windows), #870 (az cp1252), #2093.
