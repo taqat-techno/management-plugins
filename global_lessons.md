@@ -13523,3 +13523,14 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - WIQL: `>= 'YYYY-MM-DD'` only (exclusive next-day bounds for ranges); then filter hours client-side.
     - Before reporting "none" or 0, check it against one known case (a comment you saw, an item you created) and say how it was counted.
     - Name PowerShell helpers with an approved verb and a noun; never `cat`, `rd`, `sc`, `ls`.
+
+2919. **A forwarded Teams message shows only the forwarder's mention or emoji in the chat list; the real text and the original author, time and source chat sit in `attachments[0].content` (contentType `forwardedMessageReference`). Read that single message, and record "forwarded by X at T, from chat Y".**
+  - **Evidence:** 19 Nov 2026, Electronic Services.
+    - Salah's message in the client chat at 12:31 Doha showed, in the 50-message read, only `Imad` plus a smile and an attachment. The first single-message read returned `attachments[0].content` with the full Arabic text of Abdelrahman's 12:06 reply to Emad, `originalSentDateTime` `2026-11-19T09:06:31Z`, the original sender's id and `originalConversationId` of the internal team chat.
+    - My v29 draft of wiki page 2049 first said Abdelrahman's message was "posted in the team chat". The `chat_message_search` summary (which showed the Arabic text under Salah's name in the client chat) revealed the forward before publishing, so v29 and the post-sign-off list v3 now say "Salah forwarded it to Emad in the client chat at 12:31".
+    - Later list reads of the same message again showed only `Imad` and an attachment, so a reader of previews alone would have recorded that Emad had not been told.
+  - **How to apply:**
+    - When a message body is only a mention, an emoji or "..." and `attachments` is non-empty, read the single message by id and open the attachment content; for `forwardedMessageReference` take `originalMessageContent`, `originalSentDateTime`, `originalMessageSender` and `originalConversationId`.
+    - Record who forwarded it, where and when, as well as who wrote it; a client-visible forward is a different fact from an internal post.
+    - Use `chat_message_search` with a time window as a cross-check: its `summary` field carries the forwarded text.
+    - Before writing "told", "sent to" or "not yet shared with" about a client, check the client chat for forwards of the internal message.
