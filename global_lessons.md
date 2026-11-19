@@ -13404,3 +13404,17 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - To fix a sent message: hover it, open More options, Edit, replace the text (paste HTML for bold and links), save with the check icon, then read the message back and count the `<at>` tags.
     - Reset the viewport afterwards (`resize_window` preset desktop).
   - Related: #2162, #2337, #2720, #2865, #2907.
+
+2909. **To find which Teams chats had their picture changed and by whom, use each chat's `lastUpdatedDateTime` only as a lead, then confirm the system line in Teams web. Microsoft Graph has no API for a chat's picture.**
+  - **Evidence:** 19 Nov 2026, Company Logos. The owner asked which project "channels" had their logo changed two days earlier.
+    - `teams_list_teams` returned 403: the connector lacks `Team.ReadBasic.All`.
+    - `teams_list_chats` showed four project chats with `lastUpdatedDateTime` on 17 Nov.
+    - Three were "Mohamed Salah Basha changed the group profile picture.": Apiary and Honey at 13:33, Cattle Fattening at 13:36 and Textile Factory at 13:38 UTC.
+    - The fourth, MAEIN at 04:55, was "Muram Makawi Abuzaid left the chat", not a picture change.
+    - The connector reads such an event as `messageType: unknownFutureValue`, with an empty body and no sender. The event's message ID was 25–35 ms later than `lastUpdatedDateTime`, so `read_resource` on the exact millisecond returned NOT_FOUND.
+  - **How to apply:**
+    - Treat a `lastUpdatedDateTime` inside the window as a candidate only. It also moves on a rename or a membership change.
+    - Confirm each candidate in Teams web: read the text of `[data-tid="control-message-renderer"]` and its `data-mid`, which is the event time in epoch milliseconds.
+    - To get the picture itself, run an in-page `fetch` (credentials included) of the chat-list `img` source, `…/threads/<chatId>/properties/pictureV2?…documentUrl=…/views/imgo`. Opening that URL directly in a tab returns 401.
+    - What Teams keeps is a re-encoded 432 px JPEG with no metadata. It is a copy, not the source file.
+  - Related: #2367.
