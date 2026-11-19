@@ -13375,3 +13375,19 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - **Check the IDs:** match each work-item ID to its title and assignee before agreeing with the item. If an ID is wrong, give the correct one in both the owner's table and the reply.
     - **Close the loop once:** send one reply to the `from` address with what is done, the corrections, and what is still open, so the digest stops tracking finished items. Don't wait for an answer, and never treat silence as agreement.
   - Related: #2879 (one rule, parallel sessions), #2900 (a reply check names its window), the digest rule of 11 Nov 2026.
+
+2907. **Before posting to Teams from the browser pane, search the lessons for the proven sequence and follow it; do not improvise. The Teams connector in this setup reads only (no `ChatMessage.Send`), so say so when the draft is shown.**
+  - **Evidence:** 19 Nov 2026, Electronic Services internal chat, the two decisions for #45901.
+    - The owner approved the draft. `teams_send_chat_message` failed at once (403, missing `ChatMessage.Send`; the connector's granted scopes are all read scopes).
+    - I then drove the signed-in Teams web app without first reading lessons #2162, #2337 and #2441, which already hold the working method. About ten calls went on things those lessons rule out:
+      - `execCommand('insertText')` into the CKEditor box was reverted (the box stayed empty);
+      - typed `@Mariem Helmy` in one go and then `@Mariem`, and the mention list never opened;
+      - clicked the `find` result "Mentioned Mariem Helmy", which was a mention inside an older message and opened a profile card.
+    - Result: nothing sent; the owner had to paste. A `ClipboardEvent('paste')` with a `DataTransfer` (the #2162 method) put the text in on the first try, once I used it.
+  - **How to apply:**
+    - When a send tool fails on scope, grep `global_lessons.md` for `Teams` plus `paste` or `mention` before the first browser action, and follow those lessons.
+    - Show the draft with the real route in mind: tell the owner at the draft stage that the connector cannot send, and that real mentions need the typed `@` plus first name sequence (#2337) or the owner's own hands.
+    - Insert text by synthetic `paste` on `[data-tid="ckeditor"]` (here `[role="textbox"]`), never `execCommand`, never a typed Enter.
+    - `find` refs named "Mentioned X" belong to old messages; pick mention options only from the open picker.
+    - Leave the composer empty if you stop, and reset the viewport (`resize_window` preset desktop).
+  - Related: #2162, #2266, #2337, #2441, #2887.
