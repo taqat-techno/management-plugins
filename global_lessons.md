@@ -13096,3 +13096,14 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - One proposal per record: comment, field change (owner), new or moved item (owner), wiki page; keep planning calls (sprint placement) with their owner.
     - When a follow-up post goes out, add the same facts as a comment on the covering item in the same approval batch.
   - Related: #2879, #2880, #2881.
+
+2884. **To check one project chat for replies, read its message list by chat id (`read_resource` on `teams:///chats/<chatId>/messages`) instead of running `chat_message_search` with "*" across every chat. The list needs no browser sign-in and has no search-index lag.**
+  - **Evidence:** 19 Nov 2026, NAFLA sync pass.
+    - The in-app browser fell back to the Microsoft sign-in page, so Teams could not be read there.
+    - `chat_message_search` with "*" since 15 Nov returned 18 results from other chats (Electronic Services, KhairGate, Relief Center) before any NAFLA message, against #2759; a sender search for Chtioui returned nothing, which alone could not prove silence (#2804).
+    - `read_resource` on the NAFLA chat's `messages` URI returned the newest messages in one call: our 17 Nov post (1794905222871) was still the latest, so "no reply since 17 Nov" was confirmed from the source, not the index.
+    - The list is ordered by last update and pages at about 50 messages; older history still needs a dated search filtered to the chat id.
+  - **How to apply:**
+    - Keep each project's chat id in its notes (NAFLA: `19:299d3eea63d0439e913374b18ee31a92@thread.v2`).
+    - For "any reply since X", read the list and compare `createdDateTime`; use search only for older periods, keeping results whose chat id matches.
+  - Related: #2759, #2804, #2695.
