@@ -13557,3 +13557,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Plan the rollback path per type from its transitions: an exit from Removed may only go to New.
     - Decode `az` output as bytes (UTF-8, falling back to cp1252), or bypass `az.cmd` (#1241). After any "error", GET the item before retrying.
   - Related: #987, #1241 (az.cmd on Windows), #870 (az cp1252), #2093.
+
+2923. **When a fix serves an intent such as "this mail should get its category automatically", propose and build it for every path that intent covers (incoming mail, the owner's own replies, meeting items) in the first proposal; leaving one path out as "not asked" leaves a gap the owner meets within hours.**
+  - **Evidence:** 19 Nov 2026, Outlook rules. At 12:10 I created only the incoming rule `Cat - Pearl Pixels - time guide subject` for the thread "Recording your time in Azure DevOps" and recorded "no sent-mail twin (not asked)", although the same session's Handover thread rules (18 Nov) already had an incoming and a sent twin. At 14:36 to 14:42 the owner replied four times in that thread; no sent-mail rule matched and all four went out without a category. Owner: "still have sent mail don't have category ... when try reply to email it's not have category when it sent". Fixed at 14:45 with `Cat - Pearl Pixels - time guide sent subject` and the four replies tagged.
+  - **How to apply:**
+    - Before proposing a rule or fix, list the paths the owner's intent covers (for a mail category: incoming, sent, meeting requests and replies) and put each in the proposal; drop one only when the owner says so, and say which one is left out and why.
+    - "Not asked" is a reason not to add unrelated work, not a reason to deliver part of the asked intent; if unsure, ask with both options instead of choosing the narrow one.
+    - Check the existing pattern first: when similar rules already come in pairs, a new one without its pair is a gap.
+  - Related: #840 (apply a change to every reader of the shape), #2878 (an untagged mail from a known sender is a gap), #2920 (cover every real spelling), #759 (no unrequested work).
