@@ -13478,3 +13478,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - For a project wiki, the repository id equals the wiki id.
     - Read a project's DevOps picture with `GET _apis/GraphProfile/MemberAvatars/<defaultTeamId>?size=2`, using `defaultTeam.id` from `_apis/projects/<id>`. A 220 px, 33-colour PNG is the default initials.
   - Related: #2911, #2367.
+
+2915. **A next-version file prepared in another project's folder is live the moment it is written: that project's running session may build on it within minutes. Validate a change (pilot and render check) before placing prepared versions in other sessions' folders, and re-check those folders before correcting anything.**
+  - **Evidence:** 19 Nov 2026, the project logo task. At 10:27 the Weekly Meeting with Semir session wrote `ES_Production_Readiness_…_v27.md` (v26 + a logo line) into the Electronic Services folder. The ES session, running at the time, built v28 on that file at 10:35 and published it at 11:06. The pilot then showed the logo tag was wrong, and v27 was corrected at 11:10, after v28 had already copied the broken line. The roll-out's ETag guard (`live != pre-edit`) stopped the ES page cleanly. Line 1 of the live page and of v28.md was then swapped together (`v28_logo_tag_fix_2026-11-19.txt`), so live and the local file stayed equal.
+  - **How to apply:**
+    - Order the work: pilot, render check, then prepare other sessions' versions, then publish.
+    - Keep each page's guard (live equals the pre-edit copy or the last pushed version).
+    - When a guard trips, list the folder newest first to see what the other session did, and fix both the live page and its source file together.
+  - Related: #2093.
