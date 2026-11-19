@@ -13607,3 +13607,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - For previews, give the script a separate key (a different date or file name) instead of the live day's files, and delete the preview files when done.
     - Record in the notes which baseline the next scheduled run will use.
   - Related: #2093 (concurrent appends), #2780 (the stand-up card checks).
+
+2929. **When the owner corrects a standing rule, search every place that carries a copy of it (the project notes file, skills, scheduled-task prompts, memory, reference files) and correct them together; a rule fixed in one file keeps steering sessions wrong from the others. When the decision owner is not obvious, follow the register's precedent and flag the reading for the business owner.**
+  - **Evidence:** 19 Nov 2026, KhairGate (HUB). The owner asked to correct the "Sprint end days" line in CLAUDE.md (it still said Sprint 6 ends Tue 17-Nov, while Sprint 5 had closed 8-Nov under DR-076 and Sprint 6 now closes at Sprint Planning 7 on 22-Nov under DR-081). A search found the same stale example in the `hub-governance-triage` skill's guardrails, which every triage session loads; both were corrected in the same turn, and no memory or task prompt carried it. Recording DR-081 the same evening, the owner's close decision was registered like DR-076 (the IT PM as organiser of the ceremonies, the reading flagged for Mohamed Salah Basha to confirm), not as a Business Owner ruling he had not made.
+  - **How to apply:**
+    - Before editing a standing rule, grep its key phrase and its dates across `~/.claude/skills`, `~/.claude/scheduled-tasks`, the memory folder, `~/.claude/reference` and the project notes; list the hits, correct each, and name them in the reply.
+    - Keep the rule's principle and replace its dated examples, citing the decisions that changed them.
+    - In a decision record, name the person who actually decided; when an earlier record set the pattern, follow it and flag the reading for the business owner instead of attributing the decision to him.
+  - Related: #840 (apply a change to every reader), #2924 (no "closed" before the last Review part).
