@@ -13224,3 +13224,14 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - the chat listing is ordered by last update, not by send time, and is truncated: filter by `createdDateTime` > cursor, and page with `chat_message_search` (keep only rows whose chatUri equals the chat) when older messages matter;
     - posting still needs the browser after the owner signs in; the connector reads only.
   - Related: #2548.
+
+2895. **Never put backticks (or `$(...)`) inside a double-quoted `py -c "..."` in Bash: the shell runs them as command substitution before Python sees the text. Write any edit script containing Markdown to a file with the file-writing tool.**
+  - **Evidence:** 19 Nov 2026, Cattle.md status-line edit.
+    - The new line contained a Markdown code span `` `Status/Sync/Cattle_Sync_Batch_2026-11-19_v1.md` `` inside `py -I -c "..."`.
+    - Bash tried to execute the batch file as a shell script; it failed harmlessly at its line 3 (lines 1–2 were a heading and a blank line).
+    - The path silently vanished from the written line ("waits for the owner's yes: ."). It was fixed with the Edit tool.
+  - **How to apply:**
+    - scripts that write Markdown go in a `.py` file (Write tool), run with `py -I <file>`;
+    - small text changes use the Edit tool;
+    - after any shell-built edit, read the changed line back before moving on.
+  - Related: #2621 (a heredoc dropping `\'`).
