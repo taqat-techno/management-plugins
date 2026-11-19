@@ -13573,3 +13573,11 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Before writing an append-only or frozen record, prepare its rollback: the pre-write page copy (wiki_old), a dry-run rebuild that reproduces the old hash, and the local state file backup.
     - A close row is reverted only on the owner's word, by a guarded one-off write that checks the live hash before and the target hash after.
   - Related: #2308 (pages that record their time), #1366 (an as-of snapshot is never "current").
+
+2925. **A finding about live work is outdated as soon as the people doing the work publish: re-read the source right before any post, page or reply that repeats it, and label every figure with its read time. Test results in Azure DevOps went from 0 to 1,717 recorded within an hour of my "no results" post.**
+  - **Evidence:** 19 Nov 2026, KhairGate (HUB). At 12:00 Cairo plan 55525 had 0 of 2,850 test points with a result; I posted that in the HUB chat at 12:13 and put it on the Close-Out (2237). At 13:20 Cairo QC published 1,671 results (live read 15:39: 1,088 Passed, 358 Failed, 271 Blocked, 1,133 not run). The Review minutes (Part 1) show the results had been in a local run log, not in Azure DevOps. The later post and 2237 had to carry a dated update line; the `_v2` assessment files say what changed.
+  - **How to apply:**
+    - Before posting a status figure, re-read it if more than about an hour has passed or the team is active on that subject (a Review day, a QC run).
+    - Write "as read at HH:MM Cairo" next to each figure, and when it changes add a dated update line; never rewrite the earlier statement silently.
+    - Treat "the evidence is not in the tool" as a finding about the tool, and ask where else it lives before calling the work untested.
+  - Related: #1366, #1367 (Sync → Generate → Validate → Present), #2762 (a later answer beats the file).
