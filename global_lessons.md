@@ -13170,3 +13170,11 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Re-read the source chat and the item's comments between the owner's "yes" and the post, and stop if anything changed.
     - Write file content that contains backslash paths with the Write tool or `chr()`, never through a heredoc into Python string literals.
   - Related: #1259, #1736, #1583, #2881.
+
+2889. **When the owner issues a "permanent rule for every session", first check whether another session has already persisted it today. Never add one more copy. One rule in several CLAUDE.md bullets and reference files will drift into conflicting versions. When the files change between two reads, another session is still writing: wait, then propose one consolidation.**
+  - **Evidence:** 19 Nov 2026, Textile session. The owner pasted the "Mandatory Project Information Synchronization & Governance" rule. Inspection found it already in two global `CLAUDE.md` bullets and three reference files written 07:51–07:54 (`sync-governance.md`, `project-sync-ssot.md`, `project-sync-governance.md`). A fourth, `record-sync-ssot.md`, was listed by `ls` and gone at the next `cat`: a concurrent session was still writing.
+  - **How to apply:**
+    - `grep` the global `CLAUDE.md` and `~\.claude\reference\` for the rule's key terms before writing anything.
+    - Report every copy, with its path and time, to the owner. Recommend one bullet plus one reference file, and reduce the others to one-line pointers.
+    - Do not edit files another session is writing; propose the consolidation for after it finishes.
+    - The global `CLAUDE.md` is the persistence mechanism. A per-prompt hook is not needed (hook latency rule, #2117).
