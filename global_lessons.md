@@ -13341,3 +13341,22 @@ The search's paging can return the same row again even when it says `moreResults
     - Put temporary notices only on pages no script regenerates. Wrap them in markers and record the removal date in the notes and the task.
     - For an ask that may be answered before the leave starts, schedule a conditional post with the exact approved text and its stop conditions, rather than posting a second ask the same day.
   - Related: #2881, #2888 (DevOps identity IDs for mentions), #2706.
+
+2905. **Before acting on a digest's hand-off, reconcile it with the project's own sync ledger and the live board. A hand-off that says "board not read" proposes writes that may already be done.**
+  - **Evidence:** 19 Nov 2026, Maein. The morning Teams digest handed the project session four actions:
+    - comment the four client answers on #56897 and the related stories;
+    - add them to #56897's Description;
+    - record them on the wiki;
+    - build to the answers.
+    - The digest had read the chat only ("board not read").
+  - **What was already true:**
+    - Amr had commented the answers on #56895 and #56897 (15:39 Doha, 18 Nov) and created Tasks #62874, #62881 and #62882.
+    - The scheduled `maein-check` ledger (09:15 Doha) already listed 5 of the 6 facts as synced on the work items.
+    - The wiki change (W1) had already been published on the owner's "push approved".
+    - The Description edit is a content change, already filed as CR1 for Basha and Amr.
+  - **Result:** no action. A second comment would have duplicated the developer's own record and notified the team twice.
+  - **How to apply:**
+    - Treat a digest hand-off as a list of candidate facts, not of writes. Tick each one against the project's `sync_pending` rows, the latest batch file and the live work item (including its comments) before drafting anything.
+    - Report "already covered" with the evidence: who, when, and the link.
+    - Route content edits (Description, acceptance criteria, sprint placement) to their change-request owners.
+  - Related: #2901, #2861, #2679.
