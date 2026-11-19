@@ -13214,3 +13214,13 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - quote the decision owner and the time; link the Teams message (connector `webUrl`);
     - keep comments plain (no @mentions) unless the owner wants people notified;
     - one batch: comments on the owner's `yes`, the wiki on `push approved`, then read back.
+
+2894. **When the browser pane stops at the Microsoft sign-in, read a Teams chat through the Microsoft 365 connector: `read_resource` on `teams:///chats/<url-encoded chat id>/messages` lists that chat's messages, and `read_resource` on a message URI returns its full HTML. `chat_message_search` mixes every chat, so filter by chatId.**
+  - **Evidence:** 19 Nov 2026, Cattle sync audit.
+    - The pane redirected to login.microsoftonline.com.
+    - `chat_message_search` (`query "*"`, after the cursor) returned 18+ messages from other chats (ES, HUB, one-to-ones).
+    - `read_resource teams:///chats/19%3A69bc1bd98d5a4cf8aa27c5cfff796092%40thread.v2/messages` returned 48 Cattle messages with ids and times. Two `read_resource` calls on the 18 Nov message URIs gave the full decision text. No sign-in, no browser.
+  - **How to apply:**
+    - the chat listing is ordered by last update, not by send time, and is truncated: filter by `createdDateTime` > cursor, and page with `chat_message_search` (keep only rows whose chatUri equals the chat) when older messages matter;
+    - posting still needs the browser after the owner signs in; the connector reads only.
+  - Related: #2548.
