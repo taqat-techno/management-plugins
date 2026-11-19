@@ -13192,3 +13192,14 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Before telling the owner a parallel email draft is ready, read the chat from the post's time onward. Verify each answer at its source (ADO state, etc.).
     - Propose exact replacement lines, then re-read the draft for owner edits before changing it.
     - Update the status page with the same answers, so the email, Teams and the wiki agree (sync rule, 19 Nov 2026).
+
+2892. **Before editing shared global config (`~\.claude\CLAUDE.md`, `~\.claude\reference\*`), re-read the target files right before the write and compare their sizes with your first read. If another session is changing them, leave the change to that session and verify it later, instead of merging in parallel.**
+  - **Evidence:** 19 Nov 2026, Cattle session, the owner's "Yes, all four" (step 1: merge the duplicated sync rule).
+    - At 07:51–07:53 `sync-governance.md` was 4,804 bytes and `project-sync-ssot.md` 17,611. At 07:59, just before the planned merge, they were 5,232 and 20,229.
+    - The Maein session was merging the other way (`project-sync-ssot.md` canonical, `sync-governance.md` a pointer).
+    - This session took only a backup, left step 1 to Maein, and re-checked at the end: the pointer was in place and the global instructions had one entry. No overwrite.
+  - **How to apply:**
+    - list who references each file (scheduled tasks, other projects' memories) before choosing which one is canonical;
+    - re-read and size-check before any write to shared config;
+    - when a parallel edit is under way, report it to the owner, verify the result afterwards, and adopt the other session's canonical choice in your own edits (here the Cattle task points to `project-sync-ssot.md`).
+  - Related: #2093.
