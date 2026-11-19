@@ -13433,3 +13433,15 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Give the owner full URLs, the page link and `…/items?path=/.attachments/<file>&download=true`, each checked for HTTP 200. The owner asked for full URLs, not paths.
     - List the attachments rather than quoting the page. Here each page said "1024 px … and as vector SVG", but only the 256 and 64 px PNGs were attached.
   - Related: #2494, #2452.
+
+2911. **An Azure DevOps project picture can be set through REST: `PUT _apis/projects/{projectId}/avatar?api-version=7.1-preview.1` with the body `{"image":"<base64 PNG>"}` returns 204. Read it back to verify, and DELETE the same URL to restore the initials.**
+  - **Evidence:** 19 Nov 2026. At the owner's request ("upload them to devops"), the pictures of Apiary and Honey, Cattle Fattening and Textile Factory were set from `Projects\Logo\*_Square_Emblem_256_v1.png` (5,720, 4,275 and 1,666 B).
+    - Reading back `_apis/GraphProfile/MemberAvatars/<descriptor>?size=2` with `cache: 'no-store'` returned the same byte sizes.
+    - The token came from `az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798` and was kept in a variable, never printed.
+  - **How to apply:**
+    - Upload a square on a white background (lesson #2367).
+    - Do one project, read it back, then the rest.
+    - The read-back ID is the avatar descriptor in the project card's `img` source on the organization home page. It is not the project ID.
+    - Write the rollback DELETE URL into the HISTORY entry.
+    - The default stays as before: the owner uploads pictures himself unless he asks Claude to.
+  - Related: #2367, #2451.
