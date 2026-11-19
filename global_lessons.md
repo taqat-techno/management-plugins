@@ -13068,3 +13068,18 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - If another session already wrote the global layer, adopt its file as canonical. Do only the project-local part: this project's task step, notes, history, memory and the first live sync.
     - Report duplicate global files to the owner with what references each, and propose one consolidation owner. Never delete or merge another session's file unasked.
   - Related: #2093 (concurrent appends), #2688, #2706.
+
+2882. **When a global rule is pasted into many project sessions at once, only one session may write the shared config. Before any edit to `~\.claude\CLAUDE.md`, `reference\` or a shared skill, grep for the rule and check the file's last-write time; if another session wrote it minutes ago, extend that file instead of adding your own.**
+  - **Evidence:** 19 Nov 2026. The owner pasted the "Project information sync, ADO = single source of truth" rule into several project sessions (Maein, NAFLA, Apiary, Relief Center, Archiving and others) within minutes.
+    - By 07:55 Doha, global `CLAUDE.md` held two overlapping sync bullets, pointing to two reference files (`sync-governance.md` and `project-sync-ssot.md`).
+    - A third file written by the Maein session (`project-sync-governance.md`) had been overwritten by another session and was then gone.
+    - The two files disagreed on one point: one let the PM post work-item comments without asking, while the owner had told the Maein session "draft for approval".
+    - The Maein session stopped its own global edits and did only its project-scoped part. On the owner's word ("Merge them here") it merged into one file, `project-sync-ssot.md` (new A5 approvals and A6 ledger, A3 corrected), and left `sync-governance.md` as a pointer.
+    - It removed the duplicate CLAUDE.md bullet, repointed 6 check tasks by path rename only, backed up every file, and told the NAFLA and Apiary sessions. NAFLA confirmed it would add no further copy.
+    - `CLAUDE.md` changed on disk between the merge read and the edit, so the merge was re-verified by grep and by a diff against a backup taken that turn.
+  - **How to apply:**
+    - **Before writing:** grep the shared file for the rule's key words and look at last-write times; `ListAgents` shows which project sessions are busy.
+    - **If someone else already wrote it:** add to their file, or ask the owner which session consolidates.
+    - **When merging:** keep one reference, leave a pointer at every old path so links still work, and repoint the references.
+    - **Afterwards:** re-grep after every edit, because `Edit` warns when the file changed since it was read; and send a one-line note to the sibling sessions.
+  - Related: #2093 (concurrent appends to global lessons), #2696.
