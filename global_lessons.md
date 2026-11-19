@@ -13322,3 +13322,22 @@ The search's paging can return the same row again even when it says `moreResults
     - When an Outlook `Rules.Save` fails with "invalid actions or conditions", first try a save with nothing changed: if that succeeds, the fault is in your change, not in the older rules; then read your change back in memory.
     - Do not guess-and-retry the same save; each retry must change one thing that a read-back has shown to be wrong.
   - Related: #2846, #2876, #2877.
+
+2904. **When a key person announces leave, sweep everything addressed to them, not only the people record: open asks on work items, recurring tasks that name them as an action owner (often derived from a field, such as an Epic's assignee), and wiki pages. Verify the announcement from the source email first. Cover the gap without changing ownership: add a cover line to the recurring output, put a dated and removable contact box on a hand-maintained wiki page (never a generated one), and turn an open ask into a conditional follow-up scheduled for the first day of the leave.**
+  - **Evidence:** 19 Nov 2026, KhairStore.
+    - **The hand-off:** the morning Teams digest passed on Syed Taher Zama's email, which named the cover: Faris Backer overall, escalations and Wallet; Mohamed Zarroug BMS; Shehab Gamal BMS secondary; Ahmed Subhani Shaik or Saeed Gooda Wallet secondary.
+    - **Verified at the source:** the email itself (18 Nov, 14:30 Doha; Mahmoud in CC; filed under `KhairGate - Redeem - DigiPay`, not the `Khair Store` category), and his auto-replies to 6 meeting declines.
+    - **Three collisions the hand-off alone did not show:**
+      - My question to Syed on #45921, posted that morning, had one working day left before his leave.
+      - `khairstore_readiness.py` takes the "PO" from the Epic #45885 assignee, so the 24 Nov weekly post would have led with Syed while he is away.
+      - The digest proposed a wiki note, but the readiness page 2119 is regenerated every Tuesday and would have erased it.
+    - **What the owner approved ("Yes, all three"):**
+      - A contact box on hand-maintained page 1983, between `<!-- leave-contacts -->` markers so it can be removed later. No phone numbers.
+      - A cover line in the weekly task's step 3 until 3 Jan 2027; the assignee is left unchanged.
+      - A one-time task for Sun 22 Nov 09:00 Doha. It posts the cover follow-up on #45921, mentioning Faris and Zarroug by DevOps ID, only if nothing newer than comment 21462617 exists and Syed has not answered in the chat. It reads back the mentions and records the result.
+  - **How to apply:**
+    - On a leave notice, grep the notes, memory, scheduled tasks and scripts for the person's name, and query the open work items they are assigned to or were asked on. List each collision before drafting.
+    - Do not reassign: work-item ownership is the owner's or the Business Owner's decision. Show the cover in the outputs and comments instead.
+    - Put temporary notices only on pages no script regenerates. Wrap them in markers and record the removal date in the notes and the task.
+    - For an ask that may be answered before the leave starts, schedule a conditional post with the exact approved text and its stop conditions, rather than posting a second ask the same day.
+  - Related: #2881, #2888 (DevOps identity IDs for mentions), #2706.
