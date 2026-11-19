@@ -13511,3 +13511,15 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - After publishing, assume peers may touch line 1 or the header; before the next build re-read the file on disk and keep what they changed.
     - Tell the other session which version supersedes its unpublished one.
     - Never overwrite or renumber another session's prepared file.
+
+2918. **When a PowerShell script compares Azure DevOps timestamps with a cut-off, parse both sides with `[datetime]::Parse(...).ToUniversalTime()` and sanity-check any "0" result against a fact you already know. WIQL accepts a date only, so query by day and filter the time on the client.**
+  - **Evidence:** 19 Nov 2026, Electronic Services board checks for wiki 2049.
+    - `[datetime]'2026-11-19T07:00:00Z'` is converted to local time (UTC+2 here, 09:00 local) while the work item field was converted with `.ToUniversalTime()` (07:53 UTC). The comparison failed by two hours.
+    - Two runs reported 0 items created since 18-Nov 12:00 Doha and 0 bugs changed since 10:00 Doha, although Abdelrahman had just posted comments on every bug. The mismatch was caught only because the answer contradicted the chat; the corrected runs gave 124 of 124 bugs changed, and later the 2 items created that day.
+    - A WIQL filter with a time (`CreatedDate >= '2026-10-27T09:52:00Z'`) is refused (date precision), so the sign-off count of 127 was already built by querying the day and filtering the time in PowerShell.
+    - A helper named `cat` collided with the `cat` alias (`Get-Content`) and produced a flood of errors; script functions need Verb-Noun names (`Get-ReviewCategory`).
+  - **How to apply:**
+    - Cut-offs: `$cut = [datetime]::Parse('2026-11-19T07:00:00Z').ToUniversalTime()` and compare with `([datetime]$_.fields.'System.ChangedDate').ToUniversalTime() -ge $cut`.
+    - WIQL: `>= 'YYYY-MM-DD'` only (exclusive next-day bounds for ranges); then filter hours client-side.
+    - Before reporting "none" or 0, check it against one known case (a comment you saw, an item you created) and say how it was counted.
+    - Name PowerShell helpers with an approved verb and a noun; never `cat`, `rd`, `sc`, `ls`.
