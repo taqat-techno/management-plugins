@@ -13304,3 +13304,13 @@ The search's paging can return the same row again even when it says `moreResults
     - Leave the change requests to their decision owners.
     - A batch with 0 comments is a good result: it means the team already records the facts on the work item.
   - Related: #2882, #2696.
+
+2902. **When a Teams post will need a sync into Azure DevOps and the wiki, show the sync batch (exact comment text, exact wiki line edits) in the same approval question as the post, or right after it. An answer to "record it?" approves the action, not the text, and under the sync rule (A5) the text needs its own yes. Count every reference to a work item, not the distinct items, before quoting "N links".**
+  - **Evidence:** 19 Nov 2026, NAFLA corrective-action escalation (message 1795069336427).
+    - After the post I asked "Record the escalation as a comment on #44681 and on the Project Status page?"; the owner answered "Yes, record it". The merged rule requires the owner's yes on the exact comment text and "push approved" for the wiki, so a second round was needed: the batch file was shown, then "Yes, push approved"; comment 21462708 and page 2235 were written and read back.
+    - The draft said "4 IDs, 7 links"; the composer read-back found 8 references (#44681 appears four times), all linked. The post was right; the draft's count was wrong.
+    - Mentions inside bold labels were placed by pasting the body with unique tokens (QXBASHA1…) and selecting each token with a DOM range before typing "@"; no trailing-space problem (compare #2862's double-click method). Right after a mention was inserted, the next selection once came back empty; waiting 800 ms and selecting again worked.
+  - **How to apply:**
+    - Ask "Post it, and record it as below?" with the batch text attached, so one answer can cover both, or ask for the batch immediately after the post.
+    - Count references with the same script that checks the composer (links found vs. `#\d+` and page names in the text), and quote that number.
+  - Related: #2862, #2890, #2883.
