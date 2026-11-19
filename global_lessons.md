@@ -13276,3 +13276,19 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
   - **Evidence:** 19 Nov 2026. The owner gave the sync-rule merge to NAFLA. NAFLA saw that Maein was already merging and stood back. The Relief Center session subscribed to Maein's idle notice (08:08 Cairo) and then read the files. `CLAUDE.md` had one bullet pointing to `project-sync-ssot.md`, `sync-governance.md` was a 7-line pointer, and the `*.bak-2026-11-19-pre-merge` copies were present. The check found one gap in its own task: step 3b did not keep the merged rule's `sync_pending[]` ledger. On the owner's yes it changed only that step, after a backup, and the diff showed only that step changed.
   - **How to apply:** after a hand-off, report who actually owns the change (it can move between sessions), subscribe once, and do not poll. Verify with read-only file checks, never from the other session's summary. Then compare your own task's wording with the final shared version and propose aligning only your own files.
   - Related: #2880, #2819.
+
+2900. **To answer "did X reply?", read two sources and state the window you covered.**
+- The chat's message list.
+- A search by sender since the cursor, keeping only rows whose `chatUri` is the project chat.
+
+The search's paging can return the same row again even when it says `moreResults: true`. Stop when a page repeats the previous last id, and say where the search stopped.
+
+— Apiary and Honey, 19 Nov 2026: "check teams for Basha's reply". The Graph chat list showed nothing newer than his 18 Nov 12:25:38 UTC message. It is ordered by last update and is truncated, so it can miss a fresh message (see #2675).
+- `chat_message_search` with sender `mbasha` after 12:26 UTC returned 5 rows, all in other chats (Archiving, Electronic Services, Maein, a one-to-one). The newest was 18 Nov 20:11 UTC.
+- Offset 5 returned row 1795004799265 again, with `moreResults: true` and `nextOffset: 6`.
+- The answer given: no new Apiary message from him after 18 Nov 15:25 Doha, with both sources and the window named.
+  - **How to apply:**
+    - **Two sources:** the chat list, filtered to messages newer than the cursor, and `chat_message_search` with `sender`, `afterDateTime` set to the cursor, and `query: "*"`. Keep only rows whose `chatUri` equals the project chat.
+    - **Paging:** stop when a page's first id equals the previous page's last id, or when its rows fall before the window. Never loop on `nextOffset` alone.
+    - **The answer:** say "no reply" only with the window ("after <time> Doha"), both sources, and the person's newest message elsewhere (chat and time). Name no content from other projects beyond that.
+  - Related: #2675 (read through Graph; search can miss fresh messages), #2873.
