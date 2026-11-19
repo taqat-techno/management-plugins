@@ -13258,3 +13258,16 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Update each, or name it as not updated and say why.
     - Refresh any "current state" block in the task from a live read while you are in it.
   - Related: #2856.
+
+2898. **Azure DevOps @mentions in work-item comments need the Azure DevOps identity id, not the Microsoft Graph (Entra) object id.**
+  - **Format:** `<a href="#" data-vss-mention="version:2.0,<ado-id>">@Display Name</a>`.
+  - **How to get the id:** `https://vssps.dev.azure.com/<org>/_apis/identities?searchFilter=General&filterValue=<email>&api-version=7.1`, field `id`.
+  - **Evidence:** 19 Nov 2026, Archiving comments 21462573–21462578.
+    - The Graph ids used for Teams mentions differ from the ADO ids. Yussef: Graph `0c3d1878-…`, ADO `7ae5a9c0-…`.
+    - Resolved by email before posting, the mentions read back correctly.
+    - The comments API stores `"` as `&quot;`, so compare read-backs after HTML-unescaping.
+  - **How to apply:**
+    - Resolve each person's ADO id per organisation before posting.
+    - Never reuse the Teams mention ids.
+    - After posting, read each comment back and count the `data-vss-mention` tags.
+  - Related: #2830.
