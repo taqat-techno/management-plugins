@@ -13178,3 +13178,10 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Report every copy, with its path and time, to the owner. Recommend one bullet plus one reference file, and reduce the others to one-line pointers.
     - Do not edit files another session is writing; propose the consolidation for after it finishes.
     - The global `CLAUDE.md` is the persistence mechanism. A per-prompt hook is not needed (hook latency rule, #2117).
+
+2890. **An Azure DevOps work-item comment posted as HTML does not read back byte-identical: the service rewrites the markup and re-encodes link URLs (`%3a` → `:`, `%7B` → `%7b`). Verify the visible text, the href list and the `data-vss-mention` ids against the approved text, not the raw bytes.**
+  - **Evidence:** 19 Nov 2026, Textile Factory, comment 21462566 on PBI #20393. The byte compare returned False. The stripped text matched the approved wording exactly, the 3 hrefs opened the same Teams messages and wiki page, and both mention ids (Basha, Mariem) were present.
+  - **How to apply:**
+    - Before posting, assert the counts: links = approved link count, `data-vss-mention` = mentioned people.
+    - After posting, `GET …/comments/{id}`. Strip the tags and compare the text with the approved text. List the hrefs and the mention ids.
+    - Report "text identical; N links; N mentions", and say which links were re-encoded.
