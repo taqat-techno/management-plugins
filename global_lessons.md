@@ -13051,3 +13051,20 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - In a project session, edit only that project's scheduled task and records (#2819). Global wording is consolidated once, by one session, on the owner's word.
     - For edits by script, use raw strings for Windows paths, open with `newline=""` to keep line endings, and `diff` against the backup. A diff that shows the whole file changed means line endings or escapes broke.
   - Related: #2819.
+
+2881. **When the owner gives the same global rule to many sessions at once, the global layer (`~\.claude\CLAUDE.md`, `~\.claude\reference\*`) is shared. Before writing to it, check who else is writing (`ListAgents`) and whether the rule already exists (grep CLAUDE.md and `reference\` for its key words). Then reuse the canonical file, and limit this session to its own project's task, records and first application.**
+  - **Evidence:** 19 Nov 2026. The owner pasted "Mandatory Project Information Synchronization & Governance" (Azure DevOps as the single source of truth) into the KhairStore session while about 10 project sessions were busy (Cattle, Textile, Apiary, Relief, ES, NAFLA, Maein, Archiving and others).
+    - **Before planning,** I grepped `reference\` for "source of truth / synchron" and found nothing. Within minutes of the plan's approval, three reference files existed for the same rule:
+      - `sync-governance.md`: CLAUDE.md links it twice; the Apiary task and the Teams digests use it;
+      - `project-sync-ssot.md`: from the NAFLA session; CLAUDE.md links it once;
+      - `project-sync-governance.md`: mine, referenced by nothing, and then overwritten by another session.
+    - The global CLAUDE.md block and the session-close step 5 had already been added by another session. My planned CLAUDE.md edit would have made a fourth copy. I stopped, left the shared files alone, and reported the duplication to the owner.
+    - **What I did instead:**
+      - added step 2c "Sync gaps" to `khairstore-readiness-weekly`, pointing to the canonical `sync-governance.md` (backup first; diff: 0 removed, 6 added);
+      - drafted the first KhairStore sync batch (`Sync\Sync_Batch_2026-11-19_v1.md`): Syed's 9 Nov "wrap up by end of this week" against 10 of 29 PBIs Done on 18 Nov, as a "discussed" comment on Feature #45921, written only on the owner's "yes".
+    - A grep at plan time is not enough when sessions run in parallel: the files appeared between my check and my write.
+  - **How to apply:**
+    - For a cross-project or global rule, run `ListAgents` and re-grep the target files immediately before each write, not only at planning time.
+    - If another session already wrote the global layer, adopt its file as canonical. Do only the project-local part: this project's task step, notes, history, memory and the first live sync.
+    - Report duplicate global files to the owner with what references each, and propose one consolidation owner. Never delete or merge another session's file unasked.
+  - Related: #2093 (concurrent appends), #2688, #2706.
