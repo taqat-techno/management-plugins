@@ -13271,3 +13271,8 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - Never reuse the Teams mention ids.
     - After posting, read each comment back and count the `data-vss-mention` tags.
   - Related: #2830.
+
+2899. **When another session owns a shared change (a global rule merge), do not poll it or edit beside it: subscribe once with `SendMessage` `notify_when_idle`, then verify the result by reading the files (pointer, bullet count, line endings, backups) and align only your own project's files to the final version.**
+  - **Evidence:** 19 Nov 2026. The owner gave the sync-rule merge to NAFLA. NAFLA saw that Maein was already merging and stood back. The Relief Center session subscribed to Maein's idle notice (08:08 Cairo) and then read the files. `CLAUDE.md` had one bullet pointing to `project-sync-ssot.md`, `sync-governance.md` was a 7-line pointer, and the `*.bak-2026-11-19-pre-merge` copies were present. The check found one gap in its own task: step 3b did not keep the merged rule's `sync_pending[]` ledger. On the owner's yes it changed only that step, after a backup, and the diff showed only that step changed.
+  - **How to apply:** after a hand-off, report who actually owns the change (it can move between sessions), subscribe once, and do not poll. Verify with read-only file checks, never from the other session's summary. Then compare your own task's wording with the final shared version and propose aligning only your own files.
+  - Related: #2880, #2819.
