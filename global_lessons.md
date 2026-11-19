@@ -13455,3 +13455,16 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Before proposing a follow-up, name the owner goal it serves. If there is none, record the gap in HISTORY.md and leave it out of the closing question.
     - This matters most when the follow-up means writing to a manager or a colleague. Each such message spends the owner's credibility.
   - Related: #2725.
+
+2913. **When the owner says "move" files into a folder, split them into static files and living paths first. Move only the static files, copy tool-owned sources, leave folders that scripts or scheduled tasks write to, and fix every reference in the same task.**
+  - **Evidence:** 19 Nov 2026, Electronic Services (`Sprint 5` and `Sprint 6` folders). The owner asked to "find files related to those sprints and add them", then chose "move them" for platform deliverables, wiki pages and notes, and security, status and drafts.
+    - A read-only look showed what a blind move would break: the `Teams_Check-Note_Electronic-Services_vN.md` series (the scheduled check numbers the next file from the folder root), `Production Readiness`, `Release Notes`, `Status` (publish scripts and `es_check_state.json`), and the wiki sources under `DevOps\Sprint Execution Pages` (generator input).
+    - Plan approved in plan mode with that split. Result: 9 + 34 files moved, 4 wiki sources copied, living folders untouched. A manifest per sprint (source, destination, size, date, reason) was written and every destination checked.
+    - Two scheduled-task `SKILL.md` files still named old paths (`Teams Workflow Assessment\…`, `Teams_Release-Gates_16-Nov_Draft_v1.md`); a grep of `~\.claude\scheduled-tasks` found them, and they were fixed after the owner's yes.
+    - The secret gate on the moved package reported NOT CLEAN for a password line that was already in OneDrive; the owner classified it as known.
+  - **How to apply:**
+    - Before any move, list what reads or writes each path: grep `~\.claude\scheduled-tasks`, the project's scripts and the notes for the file and folder names. Anything a script writes to, or numbers the next version from, stays.
+    - Tool-owned outputs (page generators, publish tools) are copied, never moved; say where the original stays.
+    - Write the manifest first (dry run, nothing changed), show it, then run with `-Execute`; keep the manifest in the destination as the rollback list.
+    - Verify: every destination exists, no moved source remains, then run the secret gate on the destination folders and report findings without editing the source.
+    - Fix the references you find (notes, scheduled tasks) in the same task, or list them for the owner; record both in `HISTORY.md`.
