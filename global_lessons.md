@@ -13314,3 +13314,11 @@ The search's paging can return the same row again even when it says `moreResults
     - Ask "Post it, and record it as below?" with the batch text attached, so one answer can cover both, or ask for the batch immediately after the post.
     - Count references with the same script that checks the composer (links found vs. `#\d+` and page names in the text), and quote that number.
   - Related: #2862, #2890, #2883.
+
+2903. **When PowerShell sets a COM property that holds another COM object (an Outlook rule's move folder), read it back in memory before you save: `$action.Folder = $folder` can silently do nothing, and the save then fails with a message that names no cause.**
+  - **Evidence:** 19 Nov 2026, Outlook rule `Cat - ClickUp - sender` (owner: "Move ClickUp mail to the ClickUp folder too"). Two tries to add "move it to Inbox\ClickUp" failed on `Rules.Save` with "One or more rules cannot be saved because of invalid actions or conditions" (nothing was saved; the rules compared with the backup showed 0 differences). Changing the order of `Enabled` and `Folder` did not help. Two read-only or no-change steps found the cause: a save with no rule changed succeeded, so the rule set was valid; and, in memory without saving, `$action.Folder = $folder` raised no error but `$action.Folder.FolderPath` stayed empty, because that property must be set by reference (PROPERTYPUTREF) and PowerShell sets it by value. `$action.GetType().InvokeMember('Folder', [Reflection.BindingFlags]::PutRefDispProperty, $null, $action, @($folder))` set it; the third try saved, and only that rule changed.
+  - **How to apply:**
+    - After assigning an object to a COM property from PowerShell (folders, recipients, items), read the property back in memory and stop before `Save` if it did not take; use `InvokeMember` with `PutRefDispProperty` for object properties.
+    - When an Outlook `Rules.Save` fails with "invalid actions or conditions", first try a save with nothing changed: if that succeeds, the fault is in your change, not in the older rules; then read your change back in memory.
+    - Do not guess-and-retry the same save; each retry must change one thing that a read-back has shown to be wrong.
+  - Related: #2846, #2876, #2877.
