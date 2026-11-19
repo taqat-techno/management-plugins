@@ -13235,3 +13235,14 @@ A slip: the generator's "pre-v12" copy was taken after the edits, so it was dele
     - small text changes use the Edit tool;
     - after any shell-built edit, read the changed line back before moving on.
   - Related: #2621 (a heredoc dropping `\'`).
+
+2896. **A work item's "delivered / not yet on dev" line is the developer's note at the time of writing, not deployment evidence. Before a wiki page, a Teams message or a report says where work is (feature branch, DEV, production), check the pipeline: the PR's merge time and target, and the CD run that deployed it.**
+  - **Evidence:** Archiving System, 18–19 Nov 2026.
+    - Yussef wrote "Commit 3deab007 on feature/admin-catalogue-centers-ui; not yet on dev (needs a PR and a deploy)" in #62243–#62245 at 12:14 Doha.
+    - PR 1863 had already been merged to `dev` at 11:41 Doha and deployed by CD 20261118.3 at 12:11 Doha.
+    - I copied the item text into page 2065 v22 ("built on a feature branch and not on DEV yet") and into my reports to the owner. The error was found the next morning, when the sync check read his 13:50 reply to Emad. It was corrected in v23, with the wrong line struck through and the correction beside it.
+  - **How to apply:**
+    - For any location claim, read `git/repositories/<repo>/pullrequests` (status, `closedDate`, `targetRefName`) and the CD builds (`build/builds?buildNumber=` or the environment deployment records).
+    - Write the claim with the build number and time.
+    - Where the item text disagrees, report the disagreement and ask the item's owner to update it; never copy the item text.
+  - Related: #2867, #2862.
