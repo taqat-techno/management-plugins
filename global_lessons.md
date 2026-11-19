@@ -13445,3 +13445,13 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Write the rollback DELETE URL into the HISTORY entry.
     - The default stays as before: the owner uploads pictures himself unless he asks Claude to.
   - Related: #2367, #2451.
+
+2912. **Offer a follow-up only when the owner's stated purpose needs it. A gap you notice that does not affect that purpose is a note in the record, not an action to propose.**
+  - **Evidence:** 19 Nov 2026, Company Logos.
+    - The owner wanted the 17 Nov Teams chat pictures traced and uploaded as the Azure DevOps project pictures, and the 256 px files were enough for that.
+    - Claude still proposed messaging Mohamed Salah Basha for the 1024 px and SVG versions that his wiki pages mention but do not attach. It closed the turn on that question and repeated it after the owner asked "for which project?".
+    - The owner answered: "why we need to ask him?, for what?"
+  - **How to apply:**
+    - Before proposing a follow-up, name the owner goal it serves. If there is none, record the gap in HISTORY.md and leave it out of the closing question.
+    - This matters most when the follow-up means writing to a manager or a colleague. Each such message spends the owner's credibility.
+  - Related: #2725.
