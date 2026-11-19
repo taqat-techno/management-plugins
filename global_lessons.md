@@ -13035,3 +13035,11 @@ Cattle, 3 Nov 2026 (max was #2617 before this append):
     - Then list the rules that would tag it (sender, from, subject, body); if none does, say that the category comes from another process and how late it usually is, and offer a rule.
     - Write "expected untagged" only for mail whose sender has no category history and no matching rule, and name that basis.
   - Related: #2840, #2752, #2851.
+
+2879. **When the owner pastes the same standing rule into several running sessions, re-read the shared files (global `CLAUDE.md`, `~\.claude\reference\`) just before writing, and change only your own project's files. Another session may already have written the rule: extend its file instead of creating a second one.** — 19 Nov 2026, the "Azure DevOps is the single source of truth / project information sync" rule. The Apiary session planned a new reference file, `record-sync-ssot.md`. At edit time the global `CLAUDE.md` already had the rule and a session-close step 5, written at 07:51 by a parallel session, pointing to `reference\sync-governance.md`. Eight project sessions were running at once. The duplicate file was deleted. The owner's write-gate choice from this session ("one sync batch": one yes covers the comments and `push approved` covers the wiki; Teams stays word for word) was added as one line in `sync-governance.md`. Only `apiary-check` got the "Sync gaps" step; the other 8 recurring checks were left to their own sessions.
+  - **How to apply:**
+    - **Before writing a global rule:** grep `CLAUDE.md` and `reference\` for its key words, and compare `CLAUDE.md` with your own backup taken at the start. Any difference means another session wrote it.
+    - **One rule, one file:** if a reference file already exists, add your owner's extra choice to it as a labelled line (owner, date, session). Never write a second file for the same rule.
+    - **Shared or per-project:** check `list_sessions`. If other project sessions are running, edit only your own project's scheduled task, notes and memory. Name the others in the report as their own sessions' work.
+    - **Recurring checks never write:** the sync step drafts one batch file per run, and the owner approves it in a live session.
+  - Related: #2093 (other sessions append concurrently), #2873, #2875.
