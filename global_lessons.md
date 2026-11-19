@@ -13391,3 +13391,16 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - `find` refs named "Mentioned X" belong to old messages; pick mention options only from the open picker.
     - Leave the composer empty if you stop, and reset the viewport (`resize_window` preset desktop).
   - Related: #2162, #2266, #2337, #2441, #2887.
+
+2908. **Before showing any Teams draft, run the owner's four-point check and print the result beside the draft: N people and N real mentions, N IDs and N links, a status colour on every listed item with the legend, and the bold signature. A draft that passes in prose but fails the check gets sent wrong.**
+  - **Evidence:** 19 Nov 2026, Electronic Services internal chat, the two #45901 decisions.
+    - I showed the draft for approval with no status colours and no legend, plain-text names and plain-text IDs. The owner approved the wording, and after it was sent said: "edit it cause you make issue with mention and you avoid the colour in our message".
+    - The send itself had gone out with plain names (the mention list had not opened) and plain IDs, which I reported at the time but did not fix.
+    - Fix: I edited the sent message in the Teams web app. The server read-back then showed six real mentions, the two IDs as links, and 🔵 on both items (#45901 and #45955 are `In Progress` on the board).
+  - **How to apply:**
+    - Draft with the colour legend ("🟢 Done · 🔴 Blocker · 🔵 In Progress · ⚪ New") and a colour on each work item, taken from the board state read that turn (#2865); links on every ID; signature after an empty line.
+    - Say "6 people, 6 mentions; 2 IDs, 2 links" beside the draft. If the browser pane cannot make real mentions, say so before asking for approval.
+    - Mentions in the Teams web app (desktop layout, viewport 1280x900): send `@` as its own key press, type two or three letters with real key presses, wait about two seconds, find the option's position by script (`[role="option"]`) and click it; check `mention` elements carry the right `mri`. Typed text from the `type` action and `shift+2` do not open the list.
+    - To fix a sent message: hover it, open More options, Edit, replace the text (paste HTML for bold and links), save with the check icon, then read the message back and count the `<at>` tags.
+    - Reset the viewport afterwards (`resize_window` preset desktop).
+  - Related: #2162, #2337, #2720, #2865, #2907.
