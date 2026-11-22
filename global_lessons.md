@@ -13615,3 +13615,17 @@ Nothing was redone. The owner got a 5-row table, and the digest session got a co
     - Keep the rule's principle and replace its dated examples, citing the decisions that changed them.
     - In a decision record, name the person who actually decided; when an earlier record set the pattern, follow it and flag the reading for the business owner instead of attributing the decision to him.
   - Related: #840 (apply a change to every reader), #2924 (no "closed" before the last Review part).
+
+2930. **When a work item stands for an external outcome with a hard deadline (a restore, a renewal, an expiry), a Closed state on the board is not proof the outcome happened. Two days before the deadline, look for the evidence the outcome would leave behind: a confirmation in the chat, the new date, an operator's note. If it is missing, ask the owner by name, with a dated deadline set before the hard one.** — Apiary and Honey, Sun 22 Nov 2026. The odoo.sh Staging trial ends about Tue 24 Nov.
+- #50167 (Shehab, back up and restore onto a new trial) had been Closed since 11–16 Nov.
+- Yet nobody had confirmed in the chat that Staging was on a new trial, or given its new end date.
+- Today's automated reminder got no reply.
+- Both Odoo login pages still answered HTTP 200, which proves nothing about the trial's end date.
+
+Asked "did we have an urgent update?", the check found this one gap. A message was posted at 09:39 Doha (id 1795329555193) asking Shehab to confirm by Mon 23 Nov 12:00 Doha, Eslam to check the client data, and Mariem to track it. It was read back: 3 mentions, 2 links, text identical.
+  - **How to apply:**
+    - **Name the evidence:** for each deadline item, state what proof a real completion leaves (a new trial end date, a confirmation message, a renewal email). A board state or an HTTP 200 does not count.
+    - **Set the ask date before the deadline:** at least one working day earlier (here Monday noon, for a Tuesday expiry). Address the assignee by role and give both time zones.
+    - **Don't change the item:** don't reopen or edit the work item yourself. Record the answer through a sync batch (a work-item comment and the wiki status page) once it arrives.
+    - **Note side faults without fixing them:** the reminder flow's email copy said "posted" but carried a stale "[TEST…]" line. It is noted as cosmetic, not fixed unasked.
+  - Related: #2906 (check a hand-off against live records), #2900 (reply checks), #2873 (the Teams post route), the 19 Nov 2026 SSOT sync rule.
