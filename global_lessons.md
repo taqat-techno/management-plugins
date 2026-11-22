@@ -13772,3 +13772,24 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Poll Sent Items every 20 s for up to 5 min, and compare the sent text with the saved draft.
     - Never `Send()` it yourself.
   - Related: #2243, #2942, #2030.
+
+2945. **When updating a draft the owner has touched, diff its current text against what you inserted, then change only the stale parts inside the owner's version. Copy the owner's own table rows and bullets for anything new, so the layout and styling stay theirs. Never replace the whole block with your fresh render.**
+  - **Evidence:** 22 Nov 2026, the third Semir email.
+    - The planned swap was "replace from after `<body>` to the closing line". A text diff of the pulled-back draft against the inserted v7 showed the owner's changes:
+      - *What changed since 5 Nov* had been moved below the closing line, just above the signature;
+      - all text had been recoloured blue (#2F5597);
+      - the closing line appeared twice in the body.
+    - A block replacement would have undone the layout and could have cut the bullets.
+    - What was done instead:
+      - the HUB row was copied for the Maein and BMS/Wallet rows;
+      - the three stale gap rows were deleted;
+      - the NAFLA cells were edited;
+      - the KhairStore bullet was copied for the new bullet;
+      - one link was appended to the ES row.
+    - Checks: the head and the quoted tail were byte-identical; the update text equalled the intended text; the link set equalled the `_v8.md` file's. The `.md` was then reordered to the owner's layout.
+  - **How to apply:**
+    - Extract the text of the draft's update part and diff it against your last inserted version.
+    - On any difference, switch from block replacement to targeted edits: select rows by their first-cell text, not by index; clone the owner's own `<tr>` and `<li>`; edit cell contents only.
+    - Assert the head and the quoted thread are byte-identical, and the link set equals the version file's.
+    - Make the `_vN` record match what will actually be sent.
+  - Related: #2033, #2597, #2632.
