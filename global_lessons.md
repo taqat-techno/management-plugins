@@ -13712,3 +13712,16 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - In every board script: first line `Set-Location $env:USERPROFILE`; after the token call, `if (-not $tok) { "NO TOKEN"; exit 2 }`.
     - A 404 HTML page on `_apis/projects` means "no token" before it means "wrong URL".
   - Related: #2164 (Windows interpreters and MSYS paths).
+
+2940. **To add several work-item links to one line of a Teams message in the in-app browser (new post or edit), type the whole line as plain text first, then select each ID and press Ctrl+K. Do not insert a link and keep typing after it: the typed text goes inside the link. At the end of a paragraph, ArrowRight does not step out of the link; it moves the caret into the next paragraph.**
+  - **Evidence:** 22 Nov 2026, Cattle Fattening, edit 1 of Teams v17 (a Sprint 3 ask to Mariem Helmy, 5 IDs and 7 links in the message).
+    - " and 🔵 " typed right after the inserted #50165 link became part of the link text.
+    - The #2624 fix (Backspace, then Right ×1) failed here: the link ended the paragraph, so ArrowRight put the caret on the empty line below, and the next space landed there. One Backspace removed it, and the paragraph count (13) was checked against the original. ArrowLeft from that empty line put the caret back after the link and outside it.
+    - Once the caret had moved focus, a typed address went into the *Text to display* field. A guard that clicks Insert only when both fields hold the expected values stopped it.
+    - On the hover-less automation page, the message toolbar (pencil, "More options") never appeared. A right-click on the message opened the context menu with **Edit**; Edit and Delete only appear on your own messages. A first right-click landed on another person's message after the view scrolled: close it with Escape and choose nothing.
+  - **How to apply:**
+    - Type the line with the IDs as plain text. For each ID: select it with a DOM range, press Ctrl+K (the Text field is pre-filled), focus and select *Text to display* and retype it, Tab, type the address, read both fields, then click **Insert**, not Enter.
+    - Save an edit with the **Done** button (Enter is risky in the edit box), then read the message back: "Edited" marker, one copy, mentions, links, bold.
+    - An edit sends no new notification. Say so before the owner chooses between an edit and a reply.
+    - Re-read the chat just before Done. Three messages arrived during this edit, and each was shown to the owner before saving (#2732).
+  - Related: #2463, #2544, #2624, #2732.
