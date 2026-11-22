@@ -13629,3 +13629,15 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - **Don't change the item:** don't reopen or edit the work item yourself. Record the answer through a sync batch (a work-item comment and the wiki status page) once it arrives.
     - **Note side faults without fixing them:** the reminder flow's email copy said "posted" but carried a stale "[TEST…]" line. It is noted as cosmetic, not fixed unasked.
   - Related: #2906 (check a hand-off against live records), #2900 (reply checks), #2873 (the Teams post route), the 19 Nov 2026 SSOT sync rule.
+
+2931. **A page rebuilt by a scheduled generator loses anything added to it by hand or by another session. Put a page-wide element (a logo line) into the generator itself, in every layout branch, and check the published page after the next run, not only the code.**
+  - **Evidence:** 22 Nov 2026, Electronic Services wiki page 1878 (Stakeholder Feedback and Resolution Tracking).
+    - On 19-Nov the owner asked for the project logo on line 1 of every sprint and report page. The generator `DevOps\Stakeholder Feedback Report\fbr\render.py` got a logo loop, but only in the multi-page branch of `all_pages()`. The single-page layout (`"layout": "single"` in `config.json`, the one in use) returned earlier, so the loop never ran for it.
+    - The scheduled task (Thursday 16:00 Doha) rebuilt and published the page at 17:05 Doha the same day, and the logo was gone. It was found on 22-Nov only because the Archiving copy of the tool had just been fixed and a diff of the live page against the new build began with a missing `<img>` line. The tool's own guardrail ("live equals the last published page") passed, because the last published page was already the logo-less one.
+    - Fix: `_with_logo()` applied on both return paths (backup `render.py.bak-2026-11-22-pre-logo-fix`); the 22-Nov publish restored the logo and the render check confirmed it.
+  - **How to apply:**
+    - When adding a page-wide element to a generator, find every return path (`grep -n "return pages"`) and apply it through one helper, never a loop after an early return.
+    - Do the same for the sibling copies of the tool (here ES and Archiving) in the same change.
+    - After the next scheduled run, open the published page and check the element; a passing guardrail only proves nobody edited the page, not that it is right.
+    - Before a manual publish, diff the live page against the new build and read the first lines.
+  - Related: #2827, #2872.
