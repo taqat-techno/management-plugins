@@ -13704,3 +13704,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Name both drafts and say which one is stale, so a later run never posts the old text.
     - On the next turn after an interrupted question, list the unsent post first, with which of its points are still open.
   - Related: #2034 (keep outward output as an unsent draft until the owner sends it), #2530 and #2690 (unsent composer drafts), #2871 (read the chat before offering a post).
+
+2939. **In the Claude desktop session, a Bash `cd` into the session's `tool-results` folder moves the session's working directory, and later PowerShell calls start there. `az` then fails with "The directory name is invalid", the token comes back empty, and every REST call returns 404 HTML that looks like a wrong URL. Start each Azure DevOps script with `Set-Location $env:USERPROFILE`, stop when the token is empty, and never `cd` into tool-results.**
+  - **Evidence:** 19 Nov 2026, Electronic Services check. To read a saved large output I ran `cd .../tool-results/` in Bash. The environment then reported the primary working directory as that folder. The next PowerShell call `az account get-access-token` failed with "Program 'az.cmd' failed to run: The directory name is invalid", and the projects call returned a 404 page. A script that began with `Set-Location $env:USERPROFILE` and exited on an empty token worked at once.
+  - **How to apply:**
+    - Read saved outputs by absolute path (`sed -n`, `grep`, the Read tool), never by changing into their folder.
+    - In every board script: first line `Set-Location $env:USERPROFILE`; after the token call, `if (-not $tok) { "NO TOKEN"; exit 2 }`.
+    - A 404 HTML page on `_apis/projects` means "no token" before it means "wrong URL".
+  - Related: #2164 (Windows interpreters and MSYS paths).
