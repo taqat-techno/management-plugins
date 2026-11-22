@@ -13815,3 +13815,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Compute the effective date with the report's own fallback chain (ClosureDate only if not in the future, then ClosedDate, StateChangeDate, ChangedDate) before testing the window.
     - Do this before writing any sentence that compares live hours with a report figure.
   - Related: #809, #849.
+
+2949. **A work item's `System.ChangedBy` shows only the last editor, and the weekly Done-to-Closed closure run replaces the person's name with the owner's, so "who acted after my email" must come from revisions.**
+  - **Evidence:** 22 Nov 2026, Q4 time-recording follow-ups. After the 18 Nov emails, a WIQL on `[System.ChangedBy] = <person>` did not return Basha's four Tasks (#19191, #46035, #46036, #50028) or Hala's #13436: each showed "changed by Mahmoud Elshahed" at 15:19-15:20, the closure run. The revision history showed Basha had entered 8 h and set the four Tasks to Done at 14:38, and Hala had entered 8 h on #13436 at 14:51, both within about an hour of the emails. A follow-up saying "no reply and no change in Azure DevOps" would have been wrong for both.
+  - **How to apply:**
+    - To find who changed hours or state after a date, read `wit/workItems/{id}/revisions` and report the revision that changed Completed Work or State, with its author and time.
+    - Treat a `ChangedBy` count as a lower bound. Never use it to say "no activity" or "no change".
+    - Before any message that says someone did or did not update Azure DevOps, read the revisions of the items concerned.
+  - Related: #2361, #2114.
