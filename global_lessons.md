@@ -13867,3 +13867,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - For each name in the notes, check the role against the project's notes or the roster. A tester, approver or owner that does not fit is a substitution to confirm or correct, never to copy.
     - Keep "Mustafa" / "Mostafa" style spelling variants out of the records: use the display name from Teams/ADO.
   - Related: #2934 (check what is already known before acting).
+
+2955. **When a decision changes who does what on a project, list every place that states the old roles before editing any of them. That means the project notes, scheduled tasks, the wiki pages, and the wording that generators print into pages. Update them in one pass.**
+  - **Evidence:** 22 Nov 2026, Archiving System.
+    - The 22-Nov meeting moved item creation for client findings from "Mariem prepares, Yussef creates" to "Mostafa and Yussef create, Mariem tracks", and put QA on hold during UAT.
+    - The old roles and the "QA has not run a test since 12-Nov" gap were stated in five places: the project CLAUDE.md standing rule; the board-check task (it would have kept naming QA as overdue); wiki 2065 *Needs action*; and two places in the tracker generator `fbr\render.py` (its next-step text and per-status action lines), which would have reprinted the old roles on page 2233 at the next build.
+    - All five were changed together. The 2233 build was checked after the change (17/17 linked, new wording on the rows).
+  - **How to apply:**
+    - `grep -rn` the project notes, `~\.claude\scheduled-tasks\*\SKILL.md` and the tool folders for the role words (e.g. "prepares", the person's name, "QA/QC verifies"). Edit each hit or say why it stays.
+    - Rebuild and dry-run any generated page so the new text is proven, not assumed.
+    - Edit generator code with a script file (never a shell heredoc, lesson #2621), and run `ast.parse` before the first build. Here an apostrophe in a single-quoted string broke the file twice before the parse check caught it.
+  - Related: #2897, #2621, #2931.
