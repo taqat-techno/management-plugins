@@ -13823,3 +13823,13 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Treat a `ChangedBy` count as a lower bound. Never use it to say "no activity" or "no change".
     - Before any message that says someone did or did not update Azure DevOps, read the revisions of the items concerned.
   - Related: #2361, #2114.
+
+2950. **In the Teams web composer, after picking a mention, a selection set by script is ignored for about a second. Text typed straight after it goes where the old cursor was. When inserting several mentions into pasted text, do them one at a time: select the placeholder by script, wait about a second, press Delete, type "@" and the name, pick by email, then read the composer text back before the next. Pasted text placed after a nested list inside a list item is dropped. Put it inside the last nested item with a `<br>`.**
+  - **Evidence:** 22 Nov 2026, Textile hold follow-up (5 mentions in a bulleted list). The first attempt selected each `QQNAMEQQ` marker by script and typed at once in the same batch. All five mentions landed in a row on Eslam's line, and "fo" of "for" was deleted. The composer was cleared before sending. The rebuild, with a separate script call plus a ~1.2 s wait before each Delete and a text check after each step, placed all five correctly. Earlier the same day, the line "Please also log any hours…" after `</ol>` inside an `<li>` vanished from the paste.
+  - **How to apply:**
+    - Paste the whole message with unique markers first.
+    - Then replace the markers one by one: select, wait, Delete, `@`, name, pick by email.
+    - After each one, check that its marker is gone and the neighbouring words are intact.
+    - Never batch a script selection with the keystrokes that follow it.
+    - Before Send, count the remaining markers (0), the mentions and the links.
+  - Related: #2814, #2387, #2466.
