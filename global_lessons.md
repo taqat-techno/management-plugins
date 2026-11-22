@@ -13736,3 +13736,15 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - List which patched generators were run and which were only compiled, in the report and in HISTORY.
     - Re-check the live pages after each generator's first scheduled run.
   - Related: #2931, #2916, #2915.
+
+2942. **Before changing a draft you prepared earlier for the owner, first check whether the owner has already sent it: count the Outbox (`Items.Count` opens nothing) and look in Sent Items by subject. A saved EntryID that no longer resolves usually means the item moved, often because it was sent. If it is in the Outbox, do not read, open or edit it (#2243). Write the correction as the next `_vN` and let the owner choose.**
+  - **Evidence:** 22 Nov 2026, the third Semir email.
+    - The owner sent the v7 reply at 10:06 Cairo, with a one-minute delay (do-not-deliver-before 10:07), while I was publishing the four sprint trees that v7 said were behind.
+    - To replace its now-stale gaps table with v8, I called `GetItemFromID` on the saved draft EntryID. It failed with "cannot be found".
+    - Searching by subject found the item in the Outbox. I then read Subject, To, CC, Submitted and the deferred time on it before re-reading #2243. It still showed Submitted=True and the 10:06:29 modification time, so the reads did no visible harm, but they were the exact risk #2243 names.
+    - At 10:27 it had still not reached Sent Items, 20 minutes past its release time.
+  - **How to apply:**
+    - Order of checks: Drafts by subject, then the Outbox count, then Sent Items sorted by SentOn, then `GetConversation()` on the thread's sent message. Read no property of an Outbox item.
+    - If it is in the Outbox: tell the owner which version is in flight, what it now gets wrong, and the two choices: let it go and correct it in person or in a short follow-up; or open it in the Outbox, which stops the send, and have it replaced.
+    - Never re-send it yourself. The content has changed since the owner approved it.
+  - Related: #2243, #2030.
