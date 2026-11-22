@@ -13651,3 +13651,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - If a collision has already happened, recover the overwritten file from the scheduled run's transcript rather than rewriting it from memory, and keep your own version only in scratch.
     - The same applies to the state file: re-read it right before a write; never write back a copy loaded earlier in the session.
   - Related: #2418, #2879.
+
+2933. **In a script that writes to Azure DevOps in a loop, a crash after the first write call can come from reading the response, not from the write. Check the remote list before re-running, and re-run only the items that are missing. In the same scripts, never build strings with `%` formatting when they contain URL-encoded text such as `Cattle%20Fattening`.**
+  - **Evidence:** 22 Nov 2026, Cattle Fattening, comments C5 (#50165) and C6 (#53486).
+    - The script posted C5, then failed with `TypeError: tuple indices must be integers` because `ado._request` (`DevOps\Sprint Execution Pages\lib\ado.py`) returns a tuple, not the parsed body. The comment list showed C5 already posted once (id 21472923). The fixed script verified C5 by id and posted only C6. Re-running the original script would have posted C5 twice on a client-facing item.
+    - The recording scripts then failed twice with `TypeError: not enough arguments for format string`. `'... %d' % C5` was applied to strings holding a link with `%20`, which Python reads as a conversion. A Bash-heredoc patch meant to fix it did not apply: the non-ASCII `—` in the search string did not match. The patched script was run without checking and failed the same way. The state file had already been saved by the first run, so the re-run had to be safe to repeat.
+  - **How to apply:**
+    - Read the write response defensively (`r[0] if isinstance(r, tuple) else r`, then `json.loads` if it is a string). On any error after a write, GET the list (comments, items) before deciding what to re-run.
+    - Build strings containing links with concatenation or f-strings, never with `%`.
+    - When patching a script, assert that each replacement applied (count before and after), or rewrite the script whole with the Write tool. Never run a patch you have not verified.
+    - Order the steps so a re-run is safe: guard each append with "already there?" (`assert ID not in text`).
+  - Related: #2922, #2241.
