@@ -13748,3 +13748,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - If it is in the Outbox: tell the owner which version is in flight, what it now gets wrong, and the two choices: let it go and correct it in person or in a short follow-up; or open it in the Outbox, which stops the send, and have it replaced.
     - Never re-send it yourself. The content has changed since the owner approved it.
   - Related: #2243, #2030.
+
+2943. **When closing a wiki sprint folder that has hand-written notes, edit the live page minimally (change CURRENT to CLOSED, add the Close-Out row, add the "Start with the Close-Out" line) instead of PUTting the tool's freshly rendered folder. A full render drops every line the tool did not write.**
+  - **Evidence:** 22 Nov 2026, the sprint catch-up (ES, Maein, BMS, Wallet, NAFLA).
+    - Maein Sprint 1's live folder held a 5 Nov extension note and the 18 Nov client decisions. The rendered folder had neither.
+    - NAFLA Sprint 6 had no Build Order, so the tool's folder did not fit it.
+    - All five closed folders were built by minimal edit of the live page (`close_publish.py`), PUT with If-Match, and read back. The hand notes stayed.
+  - **How to apply:**
+    - Before any closed-sprint PUT, diff the rendered folder against the live page.
+    - If the live page has lines the render lacks, use the minimal edit. Keep PRE-EDIT and ETag copies, then read back.
+    - On the closed sprint's Build Order, change only the banner. Never re-PUT a closed sprint's Build Order or PBI Index.
+  - Related: #2438.
