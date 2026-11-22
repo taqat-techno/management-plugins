@@ -13759,3 +13759,16 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - If the live page has lines the render lacks, use the minimal edit. Keep PRE-EDIT and ETag copies, then read back.
     - On the closed sprint's Build Order, change only the banner. Never re-PUT a closed sprint's Build Order or PBI Index.
   - Related: #2438.
+
+2944. **To pull back a reply the owner sent that is stuck in the Outbox, and only on the owner's word: `Move()` it to Drafts, then prove the send is cancelled (submit bit cleared in `PR_MESSAGE_FLAGS`, Submitted=False, Outbox count 0) before editing. After the owner sends again, confirm in Sent Items only.**
+  - **Evidence:** 22 Nov 2026, the third Semir email.
+    - v7 had sat in the Outbox from 10:06 to 10:33 Cairo, past its do-not-deliver-before time of 10:07. Outlook was online and cached.
+    - On "Swap in v8", one `Move($drafts)` on the Outbox item took `PR_MESSAGE_FLAGS` from 0x1D to 0x19, set Submitted=False and brought the Outbox count to 0. No error and no fallback were needed.
+    - The stale deferred time was cleared (4501-01-01) at the save.
+    - The owner sent at about 10:38. Sent Items showed SentOn 10:39:18, and the item arrived there at 10:40:59, about 100 s later (#2243 says allow 2–3 min).
+  - **How to apply:**
+    - Before the move: count the Outbox, check Sent Items, and assert the single Outbox item's subject.
+    - After the move: back up `HTMLBody`, save the new EntryID (it changes on every move), and only then edit. Use `Save()` only.
+    - Poll Sent Items every 20 s for up to 5 min, and compare the sent text with the saved draft.
+    - Never `Send()` it yourself.
+  - Related: #2243, #2942, #2030.
