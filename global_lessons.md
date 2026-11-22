@@ -13833,3 +13833,10 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Never batch a script selection with the keystrokes that follow it.
     - Before Send, count the remaining markers (0), the mentions and the links.
   - Related: #2814, #2387, #2466.
+
+2951. **A standing reference table in a project's CLAUDE.md (an asset inventory, a policy list, a pipeline state) is loaded every session and read as current. When the state it describes changes, update or re-date that table in the same session, or label each row with the date it was verified. Never leave a table that contradicts live state.**
+  - **Evidence:** 22 Nov 2026, Textile Factory. The `CLAUDE.md` inventory, headed "verified live Sep 27; re-verified 6–7 Oct", still said "Policies: 1 only — no branch policies" and "mirror PAUSED". By then the project had 16 blocking configurations (applied 25 and 27 Oct), and the mirror had been active again since 3 Nov. Each change was logged in a dated section, but the table above them was never touched. It surfaced only when the dated sections were moved to `HISTORY.md`, and was refreshed from a live read (repos, refs, wiki, build definitions and runs, policy configurations, sprints, the mirror YAML on `main`).
+  - **How to apply:**
+    - After any change to repos, policies, pipelines, wiki structure or chat names, update the inventory row in the same session.
+    - When a fact was not re-read, label it "as of <date>, not re-checked" instead of leaving the old verification header over it.
+    - At session close, compare the inventory with what the session changed (sync check, item 5).
