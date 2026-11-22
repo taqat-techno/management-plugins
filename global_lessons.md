@@ -13725,3 +13725,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - An edit sends no new notification. Say so before the owner chooses between an edit and a reply.
     - Re-read the chat just before Done. Three messages arrived during this edit, and each was shown to the owner before saving (#2732).
   - Related: #2463, #2544, #2624, #2732.
+
+2941. **A patched generator is verified only by running it with its live config (dry run or render) and reading the first lines of the output. A compile check proves nothing. Run every patched generator that way before reporting "the source keeps it".**
+  - **Evidence:** 19 Nov 2026, the project logo, wave 2. I patched six generators.
+    - Two were run with their live config in dry run: KhairStore (`khairstore_readiness.py`) and HUB (`R1_PBI_Tracking_v9.py`). Both output files began with the logo line, and both pages kept it through their scheduled runs.
+    - The two Stakeholder Feedback copies got only a syntax check. Their live config is `"layout": "single"`, which returns before the patched loop, so the scheduled rebuild that evening (19-Nov 17:05 Doha) dropped the logo from ES page 1878.
+    - The ES session found it on 22-Nov and fixed both copies (lesson #2931). A dry run on 19-Nov would have shown the missing line in the first line of the output.
+  - **How to apply:**
+    - After patching a generator, run its own dry run or render with the real `config.json` and check line 1 of each page it outputs.
+    - List which patched generators were run and which were only compiled, in the report and in HISTORY.
+    - Re-check the live pages after each generator's first scheduled run.
+  - Related: #2931, #2916, #2915.
