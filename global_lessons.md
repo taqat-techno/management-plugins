@@ -13848,3 +13848,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Assert each boundary's text before writing.
     - Place the moved block where the target stays chronological, and say so in a dated note.
     - Report the line counts before and after, and the backup paths.
+
+2953. **The known-equal / known-different proof of a comparison (#2846) does not prove the comparison sees the items: in Windows PowerShell 5.1 `@(Get-Content f.json -Raw | ConvertFrom-Json)` gives a one-item array, and the proof still passes. Print and assert the item count on each side first, and keep a comparison that is run after every change in a script file the lint checks, not retyped inline.**
+  - **Evidence:** 22 Nov 2026, Outlook rule `Cat - Private - Odoo HR notifications sender` (115 to 116 rules). I retyped the by-position comparison inline as `$bef = @(Get-Content ... -Raw | ConvertFrom-Json)`. The proof pair passed: dump item 0 against itself True, item 0 against item 1 False. But item 0 was the whole 115-rule array and item 1 did not exist, so the pair proved nothing. Only the first output line, "counts: before 1 ; after 1", showed the fault. Re-run with `... | ConvertFrom-Json | ForEach-Object { $_ }`: 115 and 116, 0 of 115 differ. The trap is #2166, and the lint `lint_ps_traps.ps1` has a JSON-ARRAY rule for it, but the lint reads script files, and this comparison had been retyped inline for every rule change in the project.
+  - **How to apply:**
+    - Before any element-wise comparison, print the count of each side and stop unless they match what the change should give (here: after = before + 1).
+    - Make the known-different case of the proof a real pair of different items, chosen by index after the count check, not an index that may be out of range.
+    - A check run after every change belongs in one script file (here: a compare-by-position script beside `dump_rules.ps1`) that the lint has passed. Inline PowerShell never meets the lint.
+  - Related: #2166 (the `ConvertFrom-Json` unroll trap), #2846 (prove the comparison on a known-equal and a known-different pair), #2877 (the parser-based lint), #2946 (the opposite one-item trap with function results).
