@@ -13689,3 +13689,10 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Re-check the approved draft's facts right before sending (here #10961 had already moved) and ask before changing the text.
     - Wiki: "1." lists, a leading "\n" for `insert_after`; read back after every edit.
   - Related: #2926 (Teams composer model), #2732 (re-read before send), #2559 (check delivery).
+
+2937. **A rule keyed on a name that someone else controls (a Teams chat or channel name, a team or folder title) breaks silently when they rename it. Key it on the shortest distinctive core that measures clean, never on the decorations people edit, and let a regular census catch the next rename.**
+  - **Evidence:** 19 Nov 2026 I created ten Outlook rules on Teams notification bodies, one per project chat, using the full chat names, e.g. `Cat - Cattle - Teams chat` with "Cattle Fattening (Internal Project)". I noted that a renamed chat would need its rule changed, but kept the full names. By 20 Nov the chat was "Cattle Fattening (Internal Channel)"; five notifications (20 to 22 Nov) had no category and two digests lacked Cattle, until a census on 22 Nov found them. The core "Cattle Fattening" matched all 17 Teams mails of that chat since 1 Oct with no stray hit; the rule now uses it.
+  - **How to apply:**
+    - Before creating a rule, filter or selector on a display name, split it into the distinctive core and the decoration (brackets, "Internal Project/Channel/Team", dates, version tags); measure the core for stray hits and use it when it is clean.
+    - Write down which names others control, and re-check them in the regular census; a rule that stops matching produces no error, only untagged items.
+  - Related: #936 (a renamed entity becomes a ghost in name-keyed history), #2266 (match a display name by prefix and suffix), #2920 (count every real spelling before writing a word rule).
