@@ -13807,3 +13807,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Before handing a script to Task Scheduler (or to anything outside the PowerShell tool), read `Get-ExecutionPolicy -List`; if the machine scopes are Undefined or Restricted, put `-ExecutionPolicy Bypass` in the task action, or sign the script.
     - After creating a task, wait for its first run and check `Get-ScheduledTaskInfo` (LastTaskResult 0) and the script's own log line before saying it works.
   - Related: #757 (Task Scheduler and Outlook COM: RunLevel Limited), #765 (Task Scheduler start-when-missed), #85 (a .bat launcher with -ExecutionPolicy Bypass).
+
+2948. **A live-versus-snapshot hours check must be tested against the earlier-quarter exclusion set before any item is called "missing".**
+  - **Evidence:** 22 Nov 2026, Q4 time-recording follow-ups (`Monthly Reports\Q4-2026`). A live query for Done/Closed items with hours, assigned to five people, showed 121 items / 120.45 h with an effective date inside 31 Aug to 16 Nov that were not in `q4-tasks.json` (Lakosha 57 / 28.50 h, Shehab 53 / 58.45 h, Amr 8 / 31.50 h, Basha 2 / 2.00 h, Hala 1 / 1.00 h). All 121 were in `Q4-2026\q4-exclusion-set.json`: already counted in earlier quarterly reports, and the closure run had stamped them with a September ClosureDate afterwards. Without the test, the emails would have wrongly told people that hours were missing from the report.
+  - **How to apply:**
+    - Split the live-only items into "in the exclusion set" (explained) and "not in it" (unexplained). Only the unexplained ones are a finding; say both counts in the record.
+    - Compute the effective date with the report's own fallback chain (ClosureDate only if not in the future, then ClosedDate, StateChangeDate, ChangedDate) before testing the window.
+    - Do this before writing any sentence that compares live hours with a report figure.
+  - Related: #809, #849.
