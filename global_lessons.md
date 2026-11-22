@@ -13673,3 +13673,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Use the recorded method. Add a lesson only for what is new, and name the older lesson it extends.
     - Before reporting a sibling copy or another project's state as broken, re-read it live.
   - Related: #2738, #2370, #2800, #2931, #2862, #2868.
+
+2935. **After a gap of a weekend or more, run the project's mention check (comments that mention the IT PM since the last session) and read the chat yourself before reporting; a digest hand-off from another session is a summary, not a substitute, and it can miss the one answer the owner is waiting for.**
+  - **Evidence:** 22 Nov 2026, KhairGate (HUB). The morning digest session's hand-off listed Planning 7, Mostafa's local-run note, Salah's new view request and 11 Return PBIs, and I reported from it. It did not include Salah's two comments on #11192 (21-Nov 15:48 and 16:00 Cairo, both mentioning the IT PM) that answered the DR-079 question open since 11-Nov and asked "Please add them to DR-079". The owner had to ask "did you check teams and those comments?" with the two Outlook notices. `mentions_check.py --since <last session>` would have listed both.
+  - **How to apply:**
+    - At the first turn after a gap, run `mentions_check.py --since <the last session's end>` and read the project chat since then, before summarising anything.
+    - Treat a hand-off as a pointer list: check each item live, then add what the mention check finds; say which source each point came from.
+    - When an answer arrives for an open register row, record it (H2 note, wiki line) and close the row in the same pass.
+  - Related: #2792 (stale chat reader), #2843 (close a replied register row at once), #2925 (re-read live findings).
