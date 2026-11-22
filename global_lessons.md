@@ -13840,3 +13840,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - After any change to repos, policies, pipelines, wiki structure or chat names, update the inventory row in the same session.
     - When a fact was not re-read, label it "as of <date>, not re-checked" instead of leaving the old verification header over it.
     - At session close, compare the inventory with what the session changed (sync check, item 5).
+
+2952. **When moving many sections of a notes file into another file "word for word", cut by exact line ranges, guarded by assertions on each boundary line. Write nothing if any assertion fails. Afterwards, prove that every moved block appears intact and contiguous in the target, and that every kept block is unchanged in the source. Back up both files outside the project folder first.**
+  - **Evidence:** 22 Nov 2026, Textile `CLAUDE.md` (886 lines) → `HISTORY.md`. The first run stopped on a boundary assertion: the status block was one line shorter than counted from a `sed` print. Nothing was written, and the hashes still matched the backups. The corrected run moved 832 lines. The contiguous-subsequence checks were True for the status lines, the 27 Sep – 5 Nov sections, the announcement line and the earlier HISTORY body. `CLAUDE.md` went to 50 lines.
+  - **How to apply:**
+    - Print the candidate boundary lines with their numbers from the file itself (Python `split`), not from an offset `sed` window.
+    - Assert each boundary's text before writing.
+    - Place the moved block where the target stays chronological, and say so in a dated note.
+    - Report the line counts before and after, and the backup paths.
