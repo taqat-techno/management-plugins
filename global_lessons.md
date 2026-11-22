@@ -13856,3 +13856,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Make the known-different case of the proof a real pair of different items, chosen by index after the count check, not an index that may be out of range.
     - A check run after every change belongs in one script file (here: a compare-by-position script beside `dump_rules.ps1`) that the lint has passed. Inline PowerShell never meets the lint.
   - Related: #2166 (the `ConvertFrom-Json` unroll trap), #2846 (prove the comparison on a known-equal and a known-different pair), #2877 (the parser-based lint), #2946 (the opposite one-item trap with function results).
+
+2954. **Meeting notes produced by a transcription or summary tool can put the wrong name on a person. Before recording a meeting decision, match every name to the project's people and to the owner's own words, and write the record with the correct name and a note of the substitution.**
+  - **Evidence:** 22 Nov 2026, Archiving System, the bi-weekly Project Management meeting.
+    - The pasted meeting notes said "Ahmed is performing UAT" and "Ahmed's UAT approval" throughout. The client tester on Archiving is Emad (Imad Al Sabbagh).
+    - The owner's own sentence above the notes said "Emad". There are also two real Ahmeds on the wider team (Mostafa Ahmed, Ahmed Lakosha), so recording the notes as written would have assigned the UAT green light to the wrong person on the wiki and in the standing rules.
+    - The records (wiki 2065 v27, CLAUDE.md, HISTORY.md) say Emad, and HISTORY notes that the meeting notes said "Ahmed".
+  - **How to apply:**
+    - Read the owner's framing line first; it wins over the pasted notes.
+    - For each name in the notes, check the role against the project's notes or the roster. A tester, approver or owner that does not fit is a substitution to confirm or correct, never to copy.
+    - Keep "Mustafa" / "Mostafa" style spelling variants out of the records: use the display name from Teams/ADO.
+  - Related: #2934 (check what is already known before acting).
