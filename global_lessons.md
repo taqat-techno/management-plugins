@@ -13641,3 +13641,13 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - After the next scheduled run, open the published page and check the element; a passing guardrail only proves nobody edited the page, not that it is right.
     - Before a manual publish, diff the live page against the new build and read the first lines.
   - Related: #2827, #2872.
+
+2932. **Before writing a draft file whose number comes from a scheduled check's state (`next_teams_message_version`, `next_status_page_version`), re-read the state file and list the target folder. The scheduled run may have used that number minutes earlier, and a plain Write silently replaces its draft.**
+  - **Evidence:** 22 Nov 2026, Cattle Fattening.
+    - The owner asked the interactive session for a Teams draft after a morning-digest hand-off. The session wrote `Status\Teams_Message_v17.md` at 08:10 local. The 09:00 Doha scheduled check (`cattle-daily-check`) had written its own v17 at 06:08 UTC, a few minutes earlier, and updated the state file. The session's Write overwrote it, and it also added two `sync_pending` rows that duplicated the run's.
+    - Repair: the scheduled draft was recovered from the run's transcript (`<run id>.jsonl`: the one `Write` tool_use whose `file_path` ends in the draft name, then any later `Edit`s applied in order) and restored byte-identical. The duplicate rows were removed. The scheduled draft was the better one and was posted the same day on the owner's "Post as written".
+  - **How to apply:**
+    - Before any numbered draft: read the state's `next_*` value, `ls` the folder, and if the file exists, read it and its header before doing anything else.
+    - If a collision has already happened, recover the overwritten file from the scheduled run's transcript rather than rewriting it from memory, and keep your own version only in scratch.
+    - The same applies to the state file: re-read it right before a write; never write back a copy loaded earlier in the session.
+  - Related: #2418, #2879.
