@@ -13662,3 +13662,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - When patching a script, assert that each replacement applied (count before and after), or rewrite the script whole with the Write tool. Never run a patch you have not verified.
     - Order the steps so a re-run is safe: guard each append with "already there?" (`assert ID not in text`).
   - Related: #2922, #2241.
+
+2934. **Before a hard browser or tool routine (a Teams post with mentions, fetching a file from a Teams chat, changing a shared generator), search global_lessons for the method first. The methods are often already written down, and rebuilding them costs time and produces duplicate lessons.**
+  - **Evidence:** 18 to 22 Nov 2026, Archiving System.
+    - **Teams mentions:** I placed them one by one (placeholder, picker, Tab) and saved lessons #2862 and #2868 about its traps. Lessons #2730 and #2738 (12 Nov) already show the simpler method: load the whole message with `ckeditorInstance.setData(html)`, mention markup included, so every mention is placed in one call.
+    - **Chat file:** to fetch Emad's 21-Nov file from Salah's "Microsoft Teams Chat Files", I tried the Graph API (403) and connector search (no hit), then built a same-origin fetch plus a 127.0.0.1 receiver. Lessons #2370 and #2800 already describe the download routes and checks.
+    - **Logo bug:** I found the tracker's logo-line bug (the single-page layout returned before the logo loop) in the Archiving copy and reported the ES copy as still broken. Lesson #2931, saved the same morning by another session, had already fixed the ES copy and recorded the rule.
+  - **How to apply:**
+    - Before the first step, `grep -n -i` global_lessons.md for the routine's key words (e.g. `ckeditorInstance`, `Teams Chat Files`, `return pages`, the tool's name). Read the newest matching lessons, including today's, since other sessions append all day.
+    - Use the recorded method. Add a lesson only for what is new, and name the older lesson it extends.
+    - Before reporting a sibling copy or another project's state as broken, re-read it live.
+  - Related: #2738, #2370, #2800, #2931, #2862, #2868.
