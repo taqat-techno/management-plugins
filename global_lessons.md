@@ -13681,3 +13681,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Treat a hand-off as a pointer list: check each item live, then add what the mention check finds; say which source each point came from.
     - When an answer arrives for an open register row, record it (H2 note, wiki line) and close the row in the same pass.
   - Related: #2792 (stale chat reader), #2843 (close a replied register row at once), #2925 (re-read live findings).
+
+2936. **Know the posting route's limits before promising a send: the Teams @mention picker in the Claude browser pane only opens while the session is shown in a desktop window, and the Microsoft 365 connector here can read chats but not send (no ChatMessage.Send). On the Azure DevOps wiki, write numbered points as a Markdown list ("1.") and start an inserted block with a line break.**
+  - **Evidence:** 22 Nov 2026, KhairGate (HUB). Sending an approved HUB chat line: the pane was first signed out (the owner signed in), then typing "@Hatem" opened no picker while the session was not open in a window (the pane was hidden; `document.hidden` stayed false, so the page cannot tell); the connector refused with 403 "Missing scope ChatMessage.Send". Once the owner opened the session ("Open now"), the picker appeared at once and the message went out (1795330405017). On wiki 2223 the Teams-style "1- …" lines would have merged into one paragraph, and `wiki_edit.py` `insert_after` joined the new text to the anchor line until the text started with "\n".
+  - **How to apply:**
+    - Before a Teams post, check `tabs_context`: if the pane is hidden, ask the owner to open the session in the desktop app first; do not fall back to the connector for sends.
+    - Re-check the approved draft's facts right before sending (here #10961 had already moved) and ask before changing the text.
+    - Wiki: "1." lists, a leading "\n" for `insert_after`; read back after every edit.
+  - Related: #2926 (Teams composer model), #2732 (re-read before send), #2559 (check delivery).
