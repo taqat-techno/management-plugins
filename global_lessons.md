@@ -13793,3 +13793,10 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Assert the head and the quoted thread are byte-identical, and the link set equals the version file's.
     - Make the `_vN` record match what will actually be sent.
   - Related: #2033, #2597, #2632.
+
+2946. **In Windows PowerShell 5.1 a function that returns a collection with ONE item hands back that item itself, and a COM object has no `.Count`, so `if (-not $x.Count)` treats a one-item result as empty. Wrap every call whose result is counted in `@()`: `$x = @(Get-Things ...)`.**
+  - **Evidence:** 22 Nov 2026, Outlook conversation tagger (`tools\conversation_tagger.ps1`). `Get-ConversationItems` returned an ArrayList of the mails in a conversation; for a one-mail conversation PowerShell unrolled it to the single MailItem, `$members.Count` was empty, and 19 to 20 of 66 test items were counted as "no conversation". I first blamed a busy Outlook and added a retry; a direct trace showed every item had a conversation and enumerable roots, so the fault was the count in my own script. After `$members = @(Get-ConversationItems $it)` the same replay gave "no conversation 1" and the 19 moved to "no earlier tagged mail", where they belong.
+  - **How to apply:**
+    - Write `@()` around any function call or pipeline whose result you count, index or test for emptiness, above all when the items are COM objects (Outlook, Excel, Word).
+    - When your own counter disagrees with a direct check of the same items, trace your script's path before naming an environmental cause (#1511).
+  - Related: #2166 (`@()` around `ConvertFrom-Json` in 5.1, the opposite trap), #1511 (do not invent a cause for your own harness's anomaly), #2877 (the parser-based lint).
