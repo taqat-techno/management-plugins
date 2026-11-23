@@ -14073,3 +14073,11 @@ Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, n
     - Treat a 0 from a display-name identity query as unproven: re-run it with the email before reporting "none".
     - Assign with the email too (`System.AssignedTo = melshahed@pearlpixels.com`), and read the result back by `uniqueName`.
   - Related: #2114.
+
+2983. **Outlook's "after I send" rules run only for mail sent from that desktop Outlook. A copy in Sent Items that was sent by a flow, Outlook on the web or a script never meets them, so when a sent copy has no category but its Inbox copy was tagged in seconds, look at how it was sent before adding or changing a rule.**
+  - **Evidence:** Outlook category rules, 22 and 23 Nov 2026. The Apiary staging reminder (sent by a Power Automate flow, 22 Nov 08:00) and the sent copy of "KhairGate HUB - board changes, Mon 23 Nov 2026" (15:06:47) had no category. The subject of the second had a plain space before HUB, its Inbox copy got KhairGate-HUB from the incoming word rule in 12 s, and the sent-words rule matches that subject, so the rule was not the gap. The 22 Nov board-changes copy carried KhairGate-HUB only because another process tagged it 7.5 minutes after sending, which had looked like the sent rule working.
+  - **How to apply:**
+    - Compare the Sent Items copy with any Inbox copy of the same mail (self-addressed or CC): same subject characters, Inbox copy tagged fast, sent copy untagged, means the mail did not go through desktop Outlook.
+    - Judge a sent rule only by a tag written at send time (LastModificationTime within seconds of the sent time); a tag minutes later came from something else.
+    - For such mail, do not add rules: tag it by hand, or set the category in the flow or script that sends it, and say which tool sends it if it can be found.
+  - Related: #2923 (build every path the intent covers), #2752 (read the age before calling mail uncategorised).
