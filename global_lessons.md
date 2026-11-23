@@ -13930,3 +13930,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
   - **Evidence:** Relief Center, 16-22 Nov 2026. The 17 Nov 12:00 Doha check of #45904 exited with code 4 overnight. The 19 Nov 12:00 Doha check of #61935 never ran, because the session ended first. The notice said only "didn't finish before the previous session ended". The miss was found on 22 Nov and the read was done late, which showed that Amr's deadline had passed without an answer.
   - **How to apply:** when you set a timed check, say in the reply that it runs only while the session and computer are on. For a check that must happen, propose a scheduled task (`create_scheduled_task`) or a one-time routine instead. When a session resumes after a target time, look for each pending check's output. If it is missing, run the read at once and report it as late.
   - Related: #2678.
+
+2961. **To check which code an Odoo (Odoo.sh) environment serves without signing in to Odoo.sh, compare a static file that changed in the release, as served by the site (`https://<site>/<module>/static/...`), with both versions on GitHub by SHA-256. Add a static file of a module new in the release. This proves the code on the server, not the database: whether modules are installed and upgraded still needs someone signed in.**
+  - **Evidence:** 23 Nov 2026, Cattle Fattening Staging (`cattle-fattening-stage.odoo.com`).
+    - Odoo.sh asked for a GitHub sign-in in the browser pane, which is the owner's to do. Odoo.sh posts no commit statuses, check runs or deployments to GitHub for `taqat-techno/cattle-fattening`, so GitHub could not show the build either.
+    - `gh api repos/taqat-techno/cattle-fattening/compare/<old>...<new>` listed the static files the release touched. On Staging, `mrp_bom_tracking/static/description/icon.png` (new module) answered 200. `taqat_livestock_reporting/static/src/dashboard/herd_dashboard.js` hashed the same as the new commit (412b7e17) and differed from the 27 Oct commit.
+  - **How to apply:**
+    - Read the branch head first: Azure DevOps branch stats, then GitHub `gh api repos/<org>/<repo>/branches/<branch>`, since the mirror is the step between them.
+    - Pick one changed static file and fetch both versions with `gh api repos/<org>/<repo>/contents/<path>?ref=<sha> -H "Accept: application/vnd.github.raw"`. Hash those and the site's copy (`curl -s | sha256sum`).
+    - Report the limit plainly: code served ≠ modules upgraded. Ask the developer to confirm in the environment before the client reviews.
+    - Stamp the check time from the clock (#2957).
+  - Related: #2957.
