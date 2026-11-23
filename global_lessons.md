@@ -13920,3 +13920,8 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - **Attribute minutes items exactly:** link an item to a project only when the minutes name it. Check against live evidence (here, Staging still answers) before treating it as the project's.
     - **Proposed is not assigned:** owners a digest proposes stay "proposed" until the minutes or the person confirm them.
   - Related: #2906 (check a hand-off), #2900 (two sources for reply checks), #2131 (secrets in synced files), #2930.
+
+2959. **The Azure DevOps MCP `wit_create_work_item` silently drops `System.Parent`: the item is created with no parent and no error. After every create, read it back with `$expand=relations`, and add the parent with `wit_work_items_link` (type `parent`) before reporting it done.**
+  - **Evidence:** 23 Nov 2026, Relief Center. Tasks #63216 (parent #13425) and #63217 (parent #61935) were created with `System.Parent` in the fields list. The create response and a `$expand=relations` read showed no parent and no relations. `wit_work_items_link` with type `parent` then returned `System.Parent` 13425 and 61935, with Hierarchy-Reverse relations.
+  - **How to apply:** create, then link the parent in the same approved batch, then read the relations back. Never report a child as created under X from the create call alone. A plain GET omits `System.Parent` anyway (#1650), so always read with `$expand=relations`.
+  - Related: #1650, #2232.
