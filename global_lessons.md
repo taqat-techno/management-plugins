@@ -13878,3 +13878,19 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Rebuild and dry-run any generated page so the new text is proven, not assumed.
     - Edit generator code with a script file (never a shell heredoc, lesson #2621), and run `ast.parse` before the first build. Here an apostrophe in a single-quoted string broke the file twice before the parse check caught it.
   - Related: #2897, #2621, #2931.
+
+2956. **An owner that a digest hand-off "proposes" is not a fact. Trace every owner, date and label in a hand-off to the source minutes or email before recording it. Then check each progress claim made in chat against the work-item states. When the board disagrees, raise it as a conflict owned by whoever is responsible now (the cover, if the original owner is on leave); never accept the chat version.**
+  - **Evidence:** 23 Nov 2026, KhairStore. The morning digest passed on item [PM-86] from the auto-generated minutes of the 22 Nov PM review (Xavian).
+    - **What the source showed:**
+      - The hand-off proposed "Semir Worku" as owner for "close the open tasks and add the missing estimates". The minutes say "owner not named", so the hand-off had invented the owner.
+      - The minutes call the KhairStore sprint "Sprint 1"; on the board all 29 PBIs sit in "Sprint 16".
+    - **What the board showed:** a live WIQL plus a batch read found 13 of 29 PBIs Done (all 10 Wallet, 3 analysis), 5 Ready For QC, and all 11 BMS PBIs Approved or New.
+      - Syed's 9 Nov chat update had said "BMS – Most of the PBI's Development is done, Testing is going on".
+      - Syed is on leave from 22 Nov, so the conflict was addressed to the BMS cover (Mohamed Zarroug) and the assignee (Shehab Gamal), in a drafted comment on Epic #45885. The owner held it ("Not now"); it was not posted.
+    - **A "no reply" status can go stale within hours:** on 19 Nov I recorded "no reply" on #45921, and Syed replied at 11:41 Doha the same day. The 22 Nov conditional task found the reply and correctly skipped its post (the #2904 design held). The notes file still said "no reply" until 23 Nov.
+  - **How to apply:**
+    - For every hand-off line, open the source message and copy owners and dates from it. Mark anything the hand-off added ("proposed owner", "confirm") as not adopted unless the owner confirms it.
+    - Map labels in auto-generated minutes to board names (sprint names, item titles) before writing them into a comment.
+    - Read the states of the items under the Epic (batch read after the WIQL link query; the link query returns no fields). Report the counts by track next to any chat claim of progress.
+    - Re-read the item's comments before restating "no reply" in any status line. Record such statuses with the time they were checked.
+  - Related: #2905, #2904, #2888.
