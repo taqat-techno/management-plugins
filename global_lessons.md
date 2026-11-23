@@ -14023,3 +14023,7 @@ While composing a long HUB post in the built-in browser, a plain Return pressed 
 2972. **Getting a local file into a Teams page: CSP allows ws://localhost, not http://127.0.0.1 (23-Nov-2026).**
 
 Teams' connect-src CSP blocks fetch to http://127.0.0.1, but allows ws://localhost:*. A one-shot Python WebSocket server (dual-stack, '::' with IPV6_V6ONLY=0, because "localhost" resolves to ::1) sent the PNG as one binary frame; the page built a File from it and a synthetic paste (DataTransfer with the File) inserted it into the CKEditor box. Stop the server right after.
+
+2973. **Azure DevOps "Automatically included reviewers" cannot filter by PR author (23-Nov-2026).**
+
+The policy is scoped only by target branch (exact/prefix) and changed-file paths; its settings are creatorVoteCounts, filenamePatterns, message, minimumApproverCount, requiredReviewerIds, scope. "Reviewer X only on PRs opened by A or B" needs automation (a sweep script or a PR-created service hook), not a branch policy. Check such a question yourself before asking an engineer to answer it in a team post (the owner's preference).
