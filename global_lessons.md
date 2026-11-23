@@ -13941,3 +13941,14 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Report the limit plainly: code served ≠ modules upgraded. Ask the developer to confirm in the environment before the client reviews.
     - Stamp the check time from the clock (#2957).
   - Related: #2957.
+
+2962. **A cross-session message reported "undelivered" (no sign of starting within 20 s) may still arrive: do not resend at once. Look for the reply or the target's transcript first, and find the target by its folder, not by the role name you remember.**
+  - **Evidence:** 22 Nov 2026, Electronic Services.
+    - The owner asked me to tell "the status-reporting session" about new wiki versions. No live session had that title; `search_session_transcripts` for the logo note ("Weekly Meeting with Semir") and `list_sessions` (cwd `...\Project Management\Weekly Meeting with Semir`) pointed to *Management email: Azure DevOps status reporting*, an idle session.
+    - `send_message` returned "undelivered: that session gave no sign of starting on it within 20s ... it can still pick it up later". I logged it as undelivered and scheduled a one-shot resend for 30 minutes later. A few minutes after that, the session replied "Thanks, received" and reported its own 258-page logo check. The resend job was deleted unused; a resend would have delivered the message twice.
+  - **How to apply:**
+    - Treat "undelivered" from an idle target as "not yet started": wait several minutes and check for a reply, or read the target's recent events (`list_events`) before sending again.
+    - If a retry is wanted, schedule it later and make the job check for receipt first, as that one did; never fire a second copy blindly.
+    - Find a session by role through its cwd and `search_session_transcripts`, not by guessing from titles; confirm the match from a quote in its transcript.
+    - Put a fallback where the target will read it anyway (here, the project's `CLAUDE.md` status line), and record "delivery unconfirmed" in `HISTORY.md` until a reply arrives, then replace it.
+  - Related: #2919.
