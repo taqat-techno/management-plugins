@@ -14047,3 +14047,9 @@ On 23-Nov-2026, after "Reply with quote" and a pasted title, Teams left the care
 2978. **When the owner closes his own follow-up item, read it as a decision, not as a problem to fix.**
 
 On 23-Nov-2026 the owner set follow-up Task #65393 to Done (0.1 h) minutes after it was created; it was reported three times as "its checks will not fire, reopen it?". His answer: done on purpose — Salah's answer recorded on each PBI is the evidence. Rule: a state change the owner makes on his own item is his decision; report it once, neutrally ("#N closed by you at <time>; its scheduled checks are retired — say if that was not intended"), retire the dependent checks, and do not repeat the reopen suggestion.
+
+2979. **Before telling the owner a person "kept going after the ask", split the items by their change time against the ask's time.**
+
+On 23-Nov-2026 (KhairGate HUB) the 13:19 Cairo post named 20 `[Dev]` tasks that Abdelrahman had set Done while their stories were still New. That count came from a 12:20 Cairo board read. A recheck at 14:45 Cairo found 53, and I reported that he "kept closing tasks after the post". When I split the tasks by `System.ChangedDate` against the post's message id time (13:19:53 Cairo), 13 of the 33 new ones had been closed at 12:32 Cairo, before the post, and were missed only because the read was 70 minutes old. The other 20 were closed between 13:22 and 13:40 Cairo, after it. The follow-up post said exactly that, and my claim to the owner was corrected.
+
+Rule: when a follow-up cites a count that grew since the ask, (1) re-read the board just before the follow-up, (2) split the new items into "before the ask" and "after the ask" by change time, using the ask's real send time from its message id, (3) word the follow-up and the report to the owner from that split. A count posted from a read older than the post itself is already stale.
