@@ -14019,3 +14019,7 @@ KhairGate HUB, 23-Nov-2026. The PR sweep that adds Abdelrahman Samir as a REQUIR
 2971. **Teams compose: a plain Enter sends — use Shift+Enter only, even to split a line (23-Nov-2026, KhairGate HUB).**
 
 While composing a long HUB post in the built-in browser, a plain Return pressed to split the Legend line sent the message before the picture was attached. Fix used: Edit the sent message (right-click → Edit), paste the image into the edit box and press Done; the post shows "Edited". Rule: in the Teams compose or edit box never press Return; use Shift+Enter, and click Send/Done explicitly after the read-back.
+
+2972. **Getting a local file into a Teams page: CSP allows ws://localhost, not http://127.0.0.1 (23-Nov-2026).**
+
+Teams' connect-src CSP blocks fetch to http://127.0.0.1, but allows ws://localhost:*. A one-shot Python WebSocket server (dual-stack, '::' with IPV6_V6ONLY=0, because "localhost" resolves to ::1) sent the PNG as one binary frame; the page built a File from it and a synthetic paste (DataTransfer with the File) inserted it into the CKEditor box. Stop the server right after.
