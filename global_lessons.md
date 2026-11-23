@@ -13985,3 +13985,10 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Count by WIQL (`CreatedDate` of the day, title prefix, assignee) and per parent, and keep the duplicate guard in the tool so a re-run is safe.
     - A new task type (`[Review]`) is added to the tool with its own guard and a self-test check before the bulk run.
   - Related: #2694 (task creation by REST).
+
+2967. **A sprint's end date is stored in many places: change the iteration node first, then scan every wiki page by path (the tree listing has no page ids), and treat each hit as current fact or history. Fix current facts; add a dated line to pages that record their time; leave history alone.**
+  - **Evidence:** 23 Nov 2026 (KhairGate HUB). The owner set Sprint 6's end to Sun 22-Nov (Planning 7 day) after the board and 14 pages said 19-Nov. A scan of all 143 pages found: current-state rows on 741 (one inside the frozen Cumulative Close-Out), 1861 (two tables, one fed by `close_history.json`, one by the iteration dates), 2223, 2237, 2225; history lines on DR-073, DR-076, DR-078, DR-081, 470, 497, 2158. Changing the node also moved 1861's "accepted within the planned sprint" for Sprint 6 from 31 to 352. A frozen-section cell was changed only by a one-off script that asserted the old hash, the two changed lines and saved the old page; the stand-up footer was found hard-linking Sprint 6's Build Order after Sprint 7 started.
+  - **How to apply:**
+    - Order: node, record (H2), pages, the history file that feeds a generated page, then a re-run of the generator.
+    - Search for the date together with the sprint name and "working days"; a hard-coded sprint link in a generator is a second place to check.
+  - Related: #2662 (close row before the moves).
