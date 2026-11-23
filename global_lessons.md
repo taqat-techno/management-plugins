@@ -13977,3 +13977,11 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - State the as-of time on the page and on the close row; read the live-only figures (test results, root check) with their own time.
     - Check the as-at-the-move total against an independent figure (here 2,197 SP equals the 19-Nov figure, and 614 equals the scope file).
   - Related: #2646 (run the close before the moves), #2662.
+
+2966. **A "completed" notice for a `nohup … &` job means the starter command exited, not the job: check the process list and the job's own log before reading a task count as final. Verify bulk task creation by WIQL per person and per story, not by the log.**
+  - **Evidence:** 23 Nov 2026, Sprint 7 set-up (KhairGate HUB). The background notice for the starter arrived within a minute and the output file was empty; the job (`subtasks.py --apply` in batches of 40 PBIs, about 2.3 minutes a batch) ran for about 40 minutes more. Final: 1,208 tasks created in the run + 3 from the pilot + #64359 = 1,212. The final check read every new story's children: exactly one `[Dev]`, one `[QC Execution]` and, for Aya and Yussef, one `[Review]`; no carried story got a `[Review]`.
+  - **How to apply:**
+    - Start long batch jobs with a log line per batch and a stop on the first mismatch; follow them with `Get-CimInstance Win32_Process` and the log.
+    - Count by WIQL (`CreatedDate` of the day, title prefix, assignee) and per parent, and keep the duplicate guard in the tool so a re-run is safe.
+    - A new task type (`[Review]`) is added to the tool with its own guard and a self-test check before the bulk run.
+  - Related: #2694, #2931.
