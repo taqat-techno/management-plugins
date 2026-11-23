@@ -14012,3 +14012,6 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - **After composing:** list every paragraph's plain text and diff it against the approved file. Look for words joined after a mention, merged paragraphs and empty paragraphs. Fix with a real keystroke, never a DOM edit.
     - **Mention search:** use a distinctive surname when the display name has odd spacing.
   - Related: #2732, #2696, #2905.
+
+2970. **Automation that names one person needs an end date and a visible trace.**
+KhairGate HUB, 23-Nov-2026. The PR sweep that adds Abdelrahman Samir as a REQUIRED reviewer on Aya's and Yussef's PRs had no end date, although his last day is 3-Dec; a required reviewer who has left blocks every PR he is on. It also told nobody what it did. Fix: the script stops on the day after the person's last day (prints STOP, exit 2, adds nobody) and the next reviewer goes to the decision owners as an open decision; the additions show on the daily stand-up card only when found. Rule: when you build a scheduled change tied to one person, set an UNTIL date from the roster at build time, make the run visible to the people it affects (an existing card, not a new message), and record who names the successor. Also: re-read what the team message promised (it said 12:00) against when the job really started (09:35).
