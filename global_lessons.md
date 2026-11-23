@@ -13906,3 +13906,17 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - After a merge, wait for the expected run time (here about 2 minutes), then list the runs with an explicit order and include any in progress before saying a run did not happen.
     - When a later read contradicts an earlier record, correct the record at once and say why, as done here.
   - Related: #2922.
+
+2958. **When checking a digest hand-off, read the project chat directly, not only the search; the search missed a message here. Don't file a meeting-minutes item under a project the minutes don't name. When a teammate posts a secret in the chat, raise it as REQUIRES MY DECISION without repeating the value anywhere: not in notes, not in peer replies, not in Teams. Record the owner's answer, even "leave it".** — Apiary and Honey, 23 Nov 2026. The morning digest said "no message seen (search index may lag)".
+- Reading the chat list through Graph found Lakosha's reply of 22 Nov 09:11 UTC (id 1795338694982) to our password note. It held an admin password in plain text.
+  - It was reported to Mahmoud by message id only, and recorded as A27 with no value.
+  - The digest session was asked not to quote it.
+  - Mahmoud chose "Leave it", which was recorded as the decision; no message to Lakosha.
+- The digest also implied that the 22 Nov minutes' "staging database dropped on 21 Nov" item (PM-77, Amr and Semir) affected Apiary. The minutes don't name Apiary, and Apiary Staging still answered HTTP 200, so it was not filed under Apiary.
+- The digest's proposed owners for PM-72 were reported as its suggestions; the minutes leave the item unassigned.
+  - **How to apply:**
+    - **Read the source, not the index:** for a project chat, `read_resource` on the chat's messages is the reliable source. The cross-chat search lags.
+    - **Secrets found in a chat:** refer to them by message id and author only. Never copy the value into HISTORY, the state, memory or messages to other sessions. Offer the owner two options (ask for deletion and rotation, or leave it). The owner decides rotation.
+    - **Attribute minutes items exactly:** link an item to a project only when the minutes name it. Check against live evidence (here, Staging still answers) before treating it as the project's.
+    - **Proposed is not assigned:** owners a digest proposes stay "proposed" until the minutes or the person confirm them.
+  - Related: #2906 (check a hand-off), #2900 (two sources for reply checks), #2131 (secrets in synced files), #2930.
