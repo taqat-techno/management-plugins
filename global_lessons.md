@@ -13968,7 +13968,7 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
   - **How to apply:**
     - Read `createdDate` / `StartUTC` as ISO UTC and convert with `zoneinfo` (`Africa/Cairo`, `Asia/Qatar`) in the script that writes the record.
     - A time carried from a summary or a plan is a claim: re-read it from the source before it goes into the register or a team post.
-  - Related: #2132 (Cairo is the master clock).
+  - Related: #2582 (read the time zone from the source).
 
 2965. **When the Business Owner carries PBIs over before the Close-Out is built, take every Close-Out and close-row figure as at the move: WIQL `ASOF` for the ids and `workitemsbatch` with `asOf` for the fields. `R1_PBI_Tracking_v9.py --close` counts only what is still in the sprint, so run it through a wrapper that replaces `close_entry`.**
   - **Evidence:** 23 Nov 2026, Sprint 6 (KhairGate HUB). Salah moved 77 PBIs to Sprint 7 on 22-Nov at 23:33 Cairo, before the Close-Out existed. Read at 21:30 UTC (23:30 Cairo): 457 PBIs, Done 379, Ready For QC 41, Return 21, New 15, Deferred 1 (SP 2,197); the live board showed only 380. The moved items were 614 = 77 PBIs + 117 open tasks and Bugs of those PBIs + 420 others (370 `[QC Execution]` of Done PBIs), matching Salah's own file. The wrapper `v9_close_s6.py` kept v9 as it is: the appended row and the 741 frozen-hash guard (`c431a6f1…` → `b00af2c4…`) worked unchanged.
@@ -13976,7 +13976,7 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Collect the as-at-the-move data first (PBIs, tasks, Bugs, with their live iteration for "what moved"), save it as JSON, generate the page from it.
     - State the as-of time on the page and on the close row; read the live-only figures (test results, root check) with their own time.
     - Check the as-at-the-move total against an independent figure (here 2,197 SP equals the 19-Nov figure, and 614 equals the scope file).
-  - Related: #2646 (run the close before the moves), #2662.
+  - Related: #2662 (take the close row before the moves).
 
 2966. **A "completed" notice for a `nohup … &` job means the starter command exited, not the job: check the process list and the job's own log before reading a task count as final. Verify bulk task creation by WIQL per person and per story, not by the log.**
   - **Evidence:** 23 Nov 2026, Sprint 7 set-up (KhairGate HUB). The background notice for the starter arrived within a minute and the output file was empty; the job (`subtasks.py --apply` in batches of 40 PBIs, about 2.3 minutes a batch) ran for about 40 minutes more. Final: 1,208 tasks created in the run + 3 from the pilot + #64359 = 1,212. The final check read every new story's children: exactly one `[Dev]`, one `[QC Execution]` and, for Aya and Yussef, one `[Review]`; no carried story got a `[Review]`.
@@ -13984,4 +13984,4 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Start long batch jobs with a log line per batch and a stop on the first mismatch; follow them with `Get-CimInstance Win32_Process` and the log.
     - Count by WIQL (`CreatedDate` of the day, title prefix, assignee) and per parent, and keep the duplicate guard in the tool so a re-run is safe.
     - A new task type (`[Review]`) is added to the tool with its own guard and a self-test check before the bulk run.
-  - Related: #2694, #2931.
+  - Related: #2694 (task creation by REST).
