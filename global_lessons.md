@@ -14015,3 +14015,7 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
 
 2970. **Automation that names one person needs an end date and a visible trace.**
 KhairGate HUB, 23-Nov-2026. The PR sweep that adds Abdelrahman Samir as a REQUIRED reviewer on Aya's and Yussef's PRs had no end date, although his last day is 3-Dec; a required reviewer who has left blocks every PR he is on. It also told nobody what it did. Fix: the script stops on the day after the person's last day (prints STOP, exit 2, adds nobody) and the next reviewer goes to the decision owners as an open decision; the additions show on the daily stand-up card only when found. Rule: when you build a scheduled change tied to one person, set an UNTIL date from the roster at build time, make the run visible to the people it affects (an existing card, not a new message), and record who names the successor. Also: re-read what the team message promised (it said 12:00) against when the job really started (09:35).
+
+2971. **Teams compose: a plain Enter sends — use Shift+Enter only, even to split a line (23-Nov-2026, KhairGate HUB).**
+
+While composing a long HUB post in the built-in browser, a plain Return pressed to split the Legend line sent the message before the picture was attached. Fix used: Edit the sent message (right-click → Edit), paste the image into the edit box and press Done; the post shows "Edited". Rule: in the Teams compose or edit box never press Return; use Shift+Enter, and click Send/Done explicitly after the read-back.
