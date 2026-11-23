@@ -13962,3 +13962,10 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Record the owner's exact words beside the queued item, so the run does not reinterpret them.
     - A deferred post is still a draft: the run shows it for approval and never posts it on its own.
   - Related: #2418, #2932.
+
+2964. **Convert every time from its UTC value with the zone database; never by mental arithmetic or by copying a clock time from an earlier summary. Cairo is UTC+2 and Doha UTC+3 since 30-Oct-2026.**
+  - **Evidence:** 23 Nov 2026 (KhairGate HUB, H2 DR-082). Salah's comment 21473092 on #11192 was created at 09:06 UTC. The plan and the first draft of DR-082 said "12:06 Cairo (13:06 Doha)"; the right time is **11:06 Cairo (12:06 Doha)**. It was caught when the wiki page was built and the API's `createdDate` was read again; the register (4 places) and the page were corrected the same session.
+  - **How to apply:**
+    - Read `createdDate` / `StartUTC` as ISO UTC and convert with `zoneinfo` (`Africa/Cairo`, `Asia/Qatar`) in the script that writes the record.
+    - A time carried from a summary or a plan is a claim: re-read it from the source before it goes into the register or a team post.
+  - Related: #2132 (Cairo is the master clock).
