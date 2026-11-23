@@ -13952,3 +13952,13 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Find a session by role through its cwd and `search_session_transcripts`, not by guessing from titles; confirm the match from a quote in its transcript.
     - Put a fallback where the target will read it anyway (here, the project's `CLAUDE.md` status line), and record "delivery unconfirmed" in `HISTORY.md` until a reply arrives, then replace it.
   - Related: #2919.
+
+2963. **When the owner defers a message to the next scheduled run ("not now, put it in the daily post"), queue it in two places: a flagged item in the run's state file, and one line in the scheduled task's own instructions telling it to read that flag. A state note alone can be skipped by a run whose instructions say to draft a message "only if something needs saying".**
+  - **Evidence:** 23 Nov 2026, Cattle Fattening. The owner turned down a separate Teams ask to Aya Ashraf (confirm the new modules are installed and upgraded in Odoo.sh Staging) with "not now, with daily time post teams message".
+    - The ask was queued as open item `staging-modules-confirm` with `include_in_next_teams_draft: true` and the owner's wording.
+    - Step 7 of `cattle-daily-check` drafted a Teams note "only if something needs saying" and had no rule for queued asks. So a line was added: every open item with the flag goes into the draft, after a re-check that it is still open, and the flag is cleared once the draft is written. The owner's word-for-word approval still applies.
+  - **How to apply:**
+    - Read the scheduled task's instructions before relying on the state file to carry an owner request.
+    - Record the owner's exact words beside the queued item, so the run does not reinterpret them.
+    - A deferred post is still a draft: the run shows it for approval and never posts it on its own.
+  - Related: #2418, #2932.
