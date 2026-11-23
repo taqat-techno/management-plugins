@@ -13996,3 +13996,19 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
 2968. **When the owner says "send what we agreed", first find the message the owner approved and that is still unsent: search HISTORY.md, the drafts folder and the state file. A draft written by a scheduled run, never approved, is not "agreed". If there is no such message, say so, name the candidates with their state, and ask. Do not send the nearest draft.**
   - **Evidence:** 23 Nov 2026 (Archiving System). The owner wrote "send what we agreed yesterday". The only unsent Archiving draft was the 22-Nov 09:23 board-check note: never approved, point 1 already done, point 2 asking Mostafa for a QA plan against the 22-Nov decision to hold QA during UAT. The 09:33 ask had already been sent, and the owner had left the decision post to Salah. Asking with these facts led the owner to choose "Draft the decision post", which was then approved, re-checked against a new reply from Mariem, and sent (msg 1795420820042).
   - **How to apply:** list each candidate with its file, its approval state and whether it is stale. Treat a stale or never-approved draft as something to rework, not to send. When a new chat message arrives between approval and Send, stop, clear the composer, show the message and ask (#2732).
+
+2969. **Right before every Teams Send, re-read the chat AND the project's email (category plus keywords) since the last read, not the chat alone. When composing a message with inline @mentions, check every seam against the approved text before Send.**
+  - **Evidence:** 23 Nov 2026, Maein. The Staging update request v3 was approved and posted at 12:34 Doha (message 1795426469581).
+    - The mail had been checked at about 12:30 Doha, before v2 was drafted. Just before Send only the chat was re-read.
+    - The owner asked "did you check mail before sending?". A recheck found no Maein mail in the gap: one Basha mail at 12:24 Doha was about Apiary. So the post stood, but the check had been incomplete.
+    - **Composing with inline mentions** (typed `@name` + picker, then text pasted between them) left 4 seams:
+      - a leading space trimmed after two inline mentions ("Shabarareported", "Workusuggested");
+      - "Thank you." pasted into the previous paragraph;
+      - 4 empty paragraphs from pasted `</p><p>` boundaries.
+      - All were fixed before Send: caret placed through the DOM selection, then a real Space, Shift+Enter or Backspace. Each paragraph was compared with v3 and read back from Graph: text exact, 13 mentions of 6 people.
+    - Lakosha's directory name has a double space, so typing his full name found no match; `@Lakosha` worked.
+  - **How to apply:**
+    - **Pre-Send gate:** (1) chat since its cursor; (2) mail by project category, plus a keyword search since the last mail read; (3) the board items the message names. If anything is new, show it before sending.
+    - **After composing:** list every paragraph's plain text and diff it against the approved file. Look for words joined after a mention, merged paragraphs and empty paragraphs. Fix with a real keystroke, never a DOM edit.
+    - **Mention search:** use a distinctive surname when the display name has odd spacing.
+  - Related: #2732, #2696, #2905.
