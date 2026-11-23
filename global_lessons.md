@@ -14065,3 +14065,11 @@ Rule: for a "does sprint N have its tests set up" question, read the root suite'
 On 23-Nov-2026 at 11:52 and 11:53 Cairo a parallel session started two `selftest.py` runs, each running its own `done_comment_watch.py`. Rate-limit headroom fell to about 30 of 130 TSTUs and an Azure DevOps 503 was retried. The 12:00 Cairo scheduled triage's `done_comment_watch.py` then waited behind the one-heavy-job guard ("done_comment_watch.py (pid 26064) is running; this run waits, up to 20 min") and was stopped at the 5-minute limit, so that run reported Done-story comments as "not checked". The same check ran clean at 14:50 Cairo once both selftests had ended.
 
 Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, not twice in parallel, and not in the minutes before 10:00, 12:00 or 15:00 Cairo when the scheduled triage runs. Before a heavy read, list running Python processes (`Win32_Process` command lines). If the guard makes a scheduled run wait, record the item under "What could not be checked", naming the blocking process, and rely on the instant HUB chat alert.
+
+2982. **In WIQL, query the PM's own work by email (`melshahed@pearlpixels.com`) or `@Me`, never by the display name "Mahmoud Elshahed": the display name alone silently returns 0 items.**
+  - **Evidence:** 23 Nov 2026, PM monthly Tasks. `[System.AssignedTo] = 'Mahmoud Elshahed'` returned 0 Tasks and `[System.CreatedBy] = 'Mahmoud Elshahed'` returned 0 items since 1 Aug. The same queries with `@Me`, the email, or `'Mahmoud Elshahed <melshahed@pearlpixels.com>'` returned 18 Tasks and 4,677 items. A first draft almost concluded that he had no Tasks at all. Other people's display names (Hala Ibrahim, Shehab Gamal) worked in the same session, so the failure is specific to this identity.
+  - **How to apply:**
+    - For the owner's own items, use `@Me` (when running as him) or the email.
+    - Treat a 0 from a display-name identity query as unproven: re-run it with the email before reporting "none".
+    - Assign with the email too (`System.AssignedTo = melshahed@pearlpixels.com`), and read the result back by `uniqueName`.
+  - Related: #2114.
