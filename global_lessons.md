@@ -14043,3 +14043,7 @@ On 23-Nov-2026 the owner asked where Salah's User Guide task for Mohamed Al Sum 
 2977. **Teams "Reply with quote" from the built-in browser: set the caret at the end before every typed step.**
 
 On 23-Nov-2026, after "Reply with quote" and a pasted title, Teams left the caret before the title, so the first mention landed above it and the next mention failed. What worked: open the message menu with a dispatched `contextmenu` event on the message element (no coordinates needed in a narrow pane), click "Reply with quote", paste the title, then set the selection to the end of the last paragraph by JavaScript before Shift+Enter and before typing each @mention; check the editor text after every step; if the order breaks, clear with Ctrl+A Delete (it removes the quote card too) and redo. Never press a plain Enter.
+
+2978. **When the owner closes his own follow-up item, read it as a decision, not as a problem to fix.**
+
+On 23-Nov-2026 the owner set follow-up Task #65393 to Done (0.1 h) minutes after it was created; it was reported three times as "its checks will not fire, reopen it?". His answer: done on purpose — Salah's answer recorded on each PBI is the evidence. Rule: a state change the owner makes on his own item is his decision; report it once, neutrally ("#N closed by you at <time>; its scheduled checks are retired — say if that was not intended"), retire the dependent checks, and do not repeat the reopen suggestion.
