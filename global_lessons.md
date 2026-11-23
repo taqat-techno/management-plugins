@@ -14027,3 +14027,7 @@ Teams' connect-src CSP blocks fetch to http://127.0.0.1, but allows ws://localho
 2973. **Azure DevOps "Automatically included reviewers" cannot filter by PR author (23-Nov-2026).**
 
 The policy is scoped only by target branch (exact/prefix) and changed-file paths; its settings are creatorVoteCounts, filenamePatterns, message, minimumApproverCount, requiredReviewerIds, scope. "Reviewer X only on PRs opened by A or B" needs automation (a sweep script or a PR-created service hook), not a branch policy. Check such a question yourself before asking an engineer to answer it in a team post (the owner's preference).
+
+2974. **Take a Teams post's send time from its message id, never from an estimate.**
+
+On 23-Nov-2026 (KhairGate HUB) two posts were recorded as sent "≈13:57" and "≈14:01" Cairo; the message ids (1795432793167, 1795433018877, milliseconds since epoch) gave 13:19:53 and 13:23:38. The error was found only because Salah's reply (13:26) looked earlier than the post it answered. Rule: after a post, convert the id (`datetime.fromtimestamp(id/1000, ZoneInfo('Africa/Cairo'))`) or read the `<time datetime>` of the chat item, and write that time in every record. If an issued change log already holds the wrong time, correct it in the next version, not in place.
