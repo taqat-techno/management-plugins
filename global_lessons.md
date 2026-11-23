@@ -13894,3 +13894,15 @@ Asked "did we have an urgent update?", the check found this one gap. A message w
     - Read the states of the items under the Epic (batch read after the WIQL link query; the link query returns no fields). Report the counts by track next to any chat claim of progress.
     - Re-read the item's comments before restating "no reply" in any status line. Record such statuses with the time they were checked.
   - Related: #2905, #2904, #2888.
+
+2957. **Take the time of a check from the clock (`date -u`) or from the API result, never from an estimate. And never report "no pipeline run yet" in the first minutes after a merge: a run that is queued or still running can be missing from a builds listing. Re-check after the run should have finished, and list with an explicit order (`queryOrder=queueTimeDescending`).**
+  - **Evidence:** 22–23 Nov 2026, Cattle Fattening.
+    - Aya completed PR 1996 (`dev` → `stage`) at 07:09 UTC. Mirror pipeline 18 run 4885 (`refs/heads/stage`, reason batchedCI) was queued 07:11:07, started 07:12:43 and finished 07:13:03 UTC.
+    - The interactive session listed `build/builds?definitions=18&$top=2` (default order) right after reading the 07:11 notification. It saw only runs 4881 (`dev`) and 4017, and recorded "no mirror run for `stage`… GitHub `stage` not verified" in Cattle.md, HISTORY.md and the check state. It flagged it for the owner and the next check as a possible problem for Lakosha.
+    - The same records gave the check times as "about 10:15" and "about 10:25 Doha". Those were estimates, not clock readings: had the second check really run at 10:25 Doha (07:25 UTC), run 4885 would have been finished and listed.
+    - The next morning's hand-off listing showed run 4885 succeeded, and the flag was withdrawn.
+  - **How to apply:**
+    - Stamp each check with `date -u` or with the timestamps the API returned, and write them as such.
+    - After a merge, wait for the expected run time (here about 2 minutes), then list the runs with an explicit order and include any in progress before saying a run did not happen.
+    - When a later read contradicts an earlier record, correct the record at once and say why, as done here.
+  - Related: #2922.
