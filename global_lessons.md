@@ -14116,3 +14116,8 @@ How to apply:
 - Classify by looking at masked context (replace value-like runs before printing).
 - Leaving a file out of a merge removes it from the tip only; the history and every copy keep it — say so, and leave rotation and history rewrites to the owner.
 - Delete the scan clone after the merge is verified (it holds what it scanned).
+
+2988. **Attaching a local file to a Teams message from the built-in browser: intercept the file input, and never tidy the compose box with Delete or Enter.**
+
+On 24-Nov-2026 a validation report was attached to a 1:1 Teams reply. Pasting or dropping a non-image File into the CKEditor did not attach it, and the synthetic drag events left a CKEditor drop-target marker that looked like an empty first line; pressing Delete to remove it deleted the title's first letter instead (typed back and checked before sending).
+What worked: deliver the bytes to the page over `ws://localhost` (Teams' CSP allows it; dual-stack server), build a `File`, temporarily override `HTMLInputElement.prototype.click` so that a `type=file` input gets `files` set from a DataTransfer and fires `change`, then click "Attach files" → "Upload from this device" (never a recent-file entry); restore the original `click`. Clear a leftover drop marker with `dragleave`/`dragend` events, re-read the editor text, and only then press Send. Related: #2977.
