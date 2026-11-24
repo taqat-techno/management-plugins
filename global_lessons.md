@@ -14250,3 +14250,11 @@ How to apply:
     - Keep long caveats in the record file, not in the email.
     - Re-read the live Azure DevOps state before rebuilding a draft. Replace untouched unsent drafts by moving them to Deleted Items, so it stays recoverable.
   - Related: #2949.
+
+2999. **Asking for a reviewer is not a control: set the branch rule before the merge, then verify the merged tree by blob ids, not by the author's report.**
+
+On 24-Nov-2026 (KhairGate HUB, repository `KhairgatePlaning`) the agreed merge procedure asked the Business Owner to open the pull request "with the IT PM as reviewer". He completed PR 2092 with no reviewer at all, because the repository had no branch policy, so nothing stopped it. The merge itself was correct, but the review step never happened. His report also said "no secret patterns on either branch", while our gate had found a legacy inventory file with real-looking `sa` connection strings on `main`. His scan used other patterns.
+How to apply:
+- When a merge into a shared `main` depends on a review, ask the branch-rule owner for "pull request + 1 reviewer" before the merge, not after it.
+- Verify after the merge from the remote itself: compare the full file trees (paths and blob ids) of the backup branch, the new `main` and the source branch. Then gate only what is new since the last scan.
+- Read the author's report as data. Where it differs from your own gate, keep your finding and say so.
