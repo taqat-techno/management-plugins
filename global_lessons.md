@@ -14082,9 +14082,10 @@ Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, n
     - For such mail, do not add rules: tag it by hand, or set the category in the flow or script that sends it, and say which tool sends it if it can be found.
   - Related: #2923 (build every path the intent covers), #2752 (read the age before calling mail uncategorised).
 
-2984. **A sprint's end date is stored in many places: change the iteration node first, then scan every wiki page by path (the tree listing has no page ids), and treat each hit as current fact or history. Fix current facts; add a dated line to pages that record their time; leave history alone.**
-  - **Evidence:** 23 Nov 2026 (KhairGate HUB). The owner set Sprint 6's end to Sun 22-Nov (Planning 7 day) after the board and 14 pages said 19-Nov. A scan of all 143 pages found: current-state rows on 741 (one inside the frozen Cumulative Close-Out), 1861 (two tables, one fed by `close_history.json`, one by the iteration dates), 2223, 2237, 2225; history lines on DR-073, DR-076, DR-078, DR-081, 470, 497, 2158. Changing the node also moved 1861's "accepted within the planned sprint" for Sprint 6 from 31 to 352. A frozen-section cell was changed only by a one-off script that asserted the old hash, the two changed lines and saved the old page; the stand-up footer was found hard-linking Sprint 6's Build Order after Sprint 7 started.
+2984. **Every unattended script needs its own deadline: a subprocess or a scan without one can block a run for hours.**
+  - **Evidence:** 23–24 Nov 2026 (KhairGate HUB). A self-test's done_comment_watch (a full scan of 1,139 Done PBIs, one comments call each under rate-limit pauses) ran for over 15 hours and held the whole self-test; the `az` token call it depends on also had no time limit.
   - **How to apply:**
-    - Order: node, record (H2), pages, the history file that feeds a generated page, then a re-run of the generator.
-    - Search for the date together with the sprint name and "working days"; a hard-coded sprint link in a generator is a second place to check.
-  - Related: #2662 (close row before the moves).
+    - A `subprocess` call gets `timeout=` and, on Windows, kills the process tree on timeout (`taskkill /T /F`): `az` is a .cmd, and killing only the shell leaves the pipes open.
+    - A long scan gets a `--max-minutes` soft stop between items plus a watchdog `os._exit` for a call that blocks, and reports "INCOMPLETE: checked N of M" instead of acting on a partial result.
+    - A test harness runs each child with a time limit; scheduled runs pass the limit explicitly.
+  - Related: #2967 (this entry was first appended by mistake as a copy of #2967 from a reused scratch file and corrected the same minute — write each lesson to a new file name).
