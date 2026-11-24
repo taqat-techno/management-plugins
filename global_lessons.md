@@ -14177,3 +14177,16 @@ How to apply:
 - When the chat says board items exist for tracker rows, check them on the board and link them with evidence (`standup_data.py --link`). A Task "To Do" counts as New.
 - Fix a wrong card in place, refreshing only the part that was wrong, so the day's figures and tomorrow's "since" baseline stay as read. Then answer in the thread that raised it.
 - A cron start time is not the post time: the dispatch delay plus the reads moved a 09:30 card to 09:40–10:16. Start the task early enough for the post to land on time.
+
+2993. **Paging `chat_message_search` by `offset` over all chats can skip a project-chat message. Read the project chat directly first (`read_resource` on `teams:///chats/<chatId>/messages`, as #2759 says), and cover any gap with date-window searches (`afterDateTime` and `beforeDateTime`), never with offset pages alone.**
+  - **Evidence:** 24 Nov 2026, the `hub-daily-standup` run. Its task file (step 2) still says to read the HUB chat with `chat_message_search` ("*", `afterDateTime`) and keep the HUB rows.
+    - Offset pages 0–138 over 24 hours of every chat never returned Hatem's HUB message of 24-Nov 03:03 Cairo (1795482180202: PR 2049 merged, two product decisions for Salah and the DPO, Planning 7 action item 1 done). The page that should have held it jumped from 06:31 UTC to 17:18 UTC the day before.
+    - A Teams notification email about that message was the only reason it was noticed. One search limited to the window 17:19–06:31 UTC returned it at once, along with other chats' rows the offset pages had also skipped.
+    - Pages also overlapped (offset 54 repeated rows from 49 and 57), so offsets do not mark a stable position in the result set.
+    - Other chats' summaries showed up in the results. One was nearly copied into the owner's report; it was removed, because the task reads the HUB chat only.
+  - **How to apply:**
+    - In every chat-scoped scheduled task, read the chat URI first and take every message newer than the cursor.
+    - Use the search only with a date window for each gap the direct read leaves (the direct read sorts by last update and is truncated). Cross-check against the Teams notification emails in the project's mail category.
+    - Drop every row whose `chatId` is not the project chat before reading it. Never use another chat's text, even a summary line.
+    - The task file is not edited by its own run. Propose the step 2 change to the owner (#2761).
+  - Related: #2759, #2761, #2766.
