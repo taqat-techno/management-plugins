@@ -14081,3 +14081,10 @@ Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, n
     - Judge a sent rule only by a tag written at send time (LastModificationTime within seconds of the sent time); a tag minutes later came from something else.
     - For such mail, do not add rules: tag it by hand, or set the category in the flow or script that sends it, and say which tool sends it if it can be found.
   - Related: #2923 (build every path the intent covers), #2752 (read the age before calling mail uncategorised).
+
+2984. **A sprint's end date is stored in many places: change the iteration node first, then scan every wiki page by path (the tree listing has no page ids), and treat each hit as current fact or history. Fix current facts; add a dated line to pages that record their time; leave history alone.**
+  - **Evidence:** 23 Nov 2026 (KhairGate HUB). The owner set Sprint 6's end to Sun 22-Nov (Planning 7 day) after the board and 14 pages said 19-Nov. A scan of all 143 pages found: current-state rows on 741 (one inside the frozen Cumulative Close-Out), 1861 (two tables, one fed by `close_history.json`, one by the iteration dates), 2223, 2237, 2225; history lines on DR-073, DR-076, DR-078, DR-081, 470, 497, 2158. Changing the node also moved 1861's "accepted within the planned sprint" for Sprint 6 from 31 to 352. A frozen-section cell was changed only by a one-off script that asserted the old hash, the two changed lines and saved the old page; the stand-up footer was found hard-linking Sprint 6's Build Order after Sprint 7 started.
+  - **How to apply:**
+    - Order: node, record (H2), pages, the history file that feeds a generated page, then a re-run of the generator.
+    - Search for the date together with the sprint name and "working days"; a hard-coded sprint link in a generator is a second place to check.
+  - Related: #2662 (close row before the moves).
