@@ -14121,3 +14121,26 @@ How to apply:
 
 On 24-Nov-2026 a validation report was attached to a 1:1 Teams reply. Pasting or dropping a non-image File into the CKEditor did not attach it, and the synthetic drag events left a CKEditor drop-target marker that looked like an empty first line; pressing Delete to remove it deleted the title's first letter instead (typed back and checked before sending).
 What worked: deliver the bytes to the page over `ws://localhost` (Teams' CSP allows it; dual-stack server), build a `File`, temporarily override `HTMLInputElement.prototype.click` so that a `type=file` input gets `files` set from a DataTransfer and fires `change`, then click "Attach files" → "Upload from this device" (never a recent-file entry); restore the original `click`. Clear a leftover drop marker with `dragleave`/`dragend` events, re-read the editor text, and only then press Send. Related: #2977.
+
+2989. **Turning a day's Teams asks into work-item comments: re-read the chat and the items first, carry the chat answers onto the items, and give each comment one named next action.**
+
+On 24-Nov-2026 (Relief Center) the owner asked for a comment on every work item named in that day's chat posts, each mentioning who acts next. The re-read before drafting changed the batch:
+- #61936 had already been set to Deferred by the Business Owner, so it needed no comment.
+- The developer had answered two of the asks (#45913, #45915) in the chat only. Those answers were copied onto the items, so the board shows why each waits.
+
+The 11 comments went out as one approved batch with a dry run first (state, parent and new comments since the read, mentions and links counted per comment). Every comment was then read back and its mention IDs checked against the intended people.
+
+How to apply:
+- **Read before drafting:** the chat after your own posts, plus each item's state, parent and newest comments. Drop asks already done, and quote answers that exist only in the chat.
+- **Shape of each comment:**
+  - the source message as a link;
+  - one "Next action:" line naming the person and the action;
+  - the coordinator mentioned to follow up;
+  - the same deadline as the post (both time zones);
+  - the signature.
+  - FYI-only items carry no deadline.
+- **Mention IDs:** take the ADO identity from `System.AssignedTo.id`, or from an earlier ADO comment. Never use the Teams ID (#13160).
+- **Comments only:** no state, parent or owner change. Linking parents stays with the item's owner.
+- Record the comment IDs in the state file and in HISTORY, as the rollback list.
+
+Related: #2880, #2899.
