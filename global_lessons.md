@@ -14097,3 +14097,13 @@ Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, n
     - To see what is coming, list the meetings recorded from about 120 days ago onward (calendar or the OneDrive Recordings folder) and check each series against the rule keys; add keys before the notices arrive.
     - Count a series by its recordings, not by the notices seen so far.
   - Related: #2937 (key on a stable name core), #2920 (list every spelling before writing a name rule).
+
+2986. **Before a merge across a GitHub → Azure DevOps move, check the merge base first: a repository re-created by re-committing has an unrelated history, and branch "ahead/behind" counts hide it.**
+
+On 24-Nov-2026 (KhairGate HUB) Salah asked to merge `EMUpdates` into `main` of `KhairgatePlaning`. Azure DevOps showed "242 ahead, 163 behind", which looked like an ordinary divergence; in a local clone `git merge-base` returned nothing — `main` had been rebuilt on 14-Jul (root "Added README.md", every GitHub commit re-committed with a new id) while `EMUpdates` kept the original GitHub history, so a plain merge or PR is refused. The day before, a branch was also called "local-only, lost with the PC" before checking `git branch -r --contains`; its commit was already in `main`.
+How to apply:
+- Clone to a local, non-synced folder; run `git merge-base`, then compare trees (`git diff --name-status A B`) and commit subjects to see what each side really holds.
+- Simulate the merge (`--no-commit --allow-unrelated-histories`, then abort) to count real conflicts; nothing is pushed.
+- Freeze the target first: a backup branch at its tip, locked (`isLocked` via the refs API), read back.
+- For unrelated histories: merge on a side branch from the target, resolve, then a normal PR into the target (merge commit, no squash).
+- Before calling a branch "only here", check `git branch -r --contains <tip>` and whether the remote already has the commit.
