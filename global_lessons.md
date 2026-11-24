@@ -14107,3 +14107,12 @@ How to apply:
 - Freeze the target first: a backup branch at its tip, locked (`isLocked` via the refs API), read back.
 - For unrelated histories: merge on a side branch from the target, resolve, then a normal PR into the target (merge commit, no squash).
 - Before calling a branch "only here", check `git branch -r --contains <tip>` and whether the remote already has the commit.
+
+2987. **Secret-scan a branch before it is merged, and sort each finding into "new exposure from the merge" versus "already on the target".**
+
+On 24-Nov-2026 the gate over `EMUpdates` (KhairgatePlaning) was NOT CLEAN in 9 files. Checking each file against the target (`git cat-file -e origin/main:<path>` and blob ids) showed all 9 were already on `main`, so the merge added no exposure; 8 were documentation or test examples (truncated sample JWTs, placeholder passwords, docker-compose defaults), and 1 — a legacy inventory CSV with 16 real-looking `sa` connection strings — had been in GitHub since February, in `main` since July and in the OneDrive copy. It was raised as REQUIRES MY DECISION; the owner asked Salah to leave it out of the merge.
+How to apply:
+- Scan the branch's working tree with the gate and its history with `git log -G <pattern>` for key/token shapes; print fingerprints and counts only, never values.
+- Classify by looking at masked context (replace value-like runs before printing).
+- Leaving a file out of a merge removes it from the tip only; the history and every copy keep it — say so, and leave rotation and history rewrites to the owner.
+- Delete the scan clone after the merge is verified (it holds what it scanned).
