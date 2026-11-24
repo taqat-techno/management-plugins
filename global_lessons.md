@@ -14168,3 +14168,12 @@ Related: #2880, #2899.
     - For each mention: `@`, 3 to 4 letters, wait 2 to 3 s, read the options by script, click the exact name (frame-scaled), type a real space. If no options show, type one more letter.
     - Check 7 of 7 `[itemtype*="Mention"]` before pasting; paste once; read the structure back (children, links, nested list); re-read the chat for newer messages; then press Send and read the message back with `read_resource` (mentions, links, one copy).
   - Related: #2337, #2441, #2758, #2759.
+
+2992. **A daily status card built from the chat must show only what is still open at card time, and a tracker row must be linked the moment the chat says its item exists.**
+
+On 24-Nov-2026 the KhairGate (HUB) stand-up card listed 10 chat points, and 8 were already solved when it posted: items Closed or Done, asks already answered (one register row was closed two hours earlier), a cancelled run already rerun, and two of the IT PM's own posts. Its QA block also listed 7 rows under "No board item yet" although Mostafa had created the tasks (#64444–#64450) the day before and said so in the chat. The tracker rows had no item links and no tool could add them. Salah and Mostafa both corrected the card in the chat within 10 minutes.
+How to apply:
+- Mark each chat point open or solved, with evidence, before the card is built: the named items' state now, later replies, the asks register, overtaking events, and earlier cards. Never re-post the IT PM's own messages. Let the card code also drop exact repeats and own posts, so a prompt slip cannot bring them back.
+- When the chat says board items exist for tracker rows, check them on the board and link them with evidence (`standup_data.py --link`). A Task "To Do" counts as New.
+- Fix a wrong card in place, refreshing only the part that was wrong, so the day's figures and tomorrow's "since" baseline stay as read. Then answer in the thread that raised it.
+- A cron start time is not the post time: the dispatch delay plus the reads moved a 09:30 card to 09:40–10:16. Start the task early enough for the post to land on time.
