@@ -14155,3 +14155,16 @@ Related: #2880, #2899.
     - Put every extra point (open items, dates, what was told to the client) in a separate follow-up that the owner asks for.
     - Name the confusion once: client confirmation (Salah, per build, in the thread) and QA/QC (Mostafa) are separate lines; a sign-off covers one build; nobody signs before the PM posts the sign-off message (lesson #2601).
   - Related: #2799, #2601.
+
+2991. **A Teams post with real @mentions can be made from the built-in browser pane even while the pane is hidden: type each mention with key presses and click the picker option in the screenshot's own coordinate frame, then load the body by a synthetic paste built without `innerHTML`.**
+  - **Evidence:** 24 Nov 2026, Electronic Services internal chat, message 1795507403481 (7 mentions, 2 links, one copy; Graph read-back matched the approved draft).
+    - The pane reported "hidden" and `show_pane` did nothing (the session was open in no window), yet DOM reads and key presses worked.
+    - `left_click` at the page coordinates returned "outside the coordinate frame (672x473)": the frame is the screenshot (0.525 of 1280x900), so option positions from `getBoundingClientRect()` must be multiplied by 672/1280.
+    - For some names the picker stayed empty after 3 letters (Hatem, Abdelrahman, Al Sum); one more key press (for example `e`, `l`, `m`) opened it. A failed pick left plain text "@Moh @Mos"; Ctrl+A, Delete cleared it.
+    - `innerHTML` and `DOMParser` threw "This document requires 'TrustedHTML' assignment". Building the HTML as a string and the plain text with a regex, then dispatching `ClipboardEvent('paste')` with a `DataTransfer`, worked once, after the mentions and two blank lines. Lists (one nested), 5 `<code>` spans and 2 links rendered.
+    - `chat_message_search` with `*` flooded the read with other chats (as lesson #2759 warns); the direct `read_resource` on the chat gave the real state.
+  - **How to apply:**
+    - Open the chat, check `data-tid="chat-title"`, and make sure the composer is empty and the text is not already in the chat.
+    - For each mention: `@`, 3 to 4 letters, wait 2 to 3 s, read the options by script, click the exact name (frame-scaled), type a real space. If no options show, type one more letter.
+    - Check 7 of 7 `[itemtype*="Mention"]` before pasting; paste once; read the structure back (children, links, nested list); re-read the chat for newer messages; then press Send and read the message back with `read_resource` (mentions, links, one copy).
+  - Related: #2337, #2441, #2758, #2759.
