@@ -14190,3 +14190,15 @@ How to apply:
     - Drop every row whose `chatId` is not the project chat before reading it. Never use another chat's text, even a summary line.
     - The task file is not edited by its own run. Propose the step 2 change to the owner (#2761).
   - Related: #2759, #2761, #2766.
+
+2994. **When the owner says to do something "as usual", find the existing pattern in Azure DevOps first and copy it (title, area, Original Estimate = Completed Work, description format); do not design a new one.**
+  - **Evidence:** 23–24 Nov 2026, PM monthly time Tasks.
+    - I created 11 Tasks with a format of my own: title without the project name, a generic description, Original Estimate = working days × 8, and the project root area.
+    - The owner then asked, in three rounds, for real descriptions, Original Estimate = Completed Work, and correct areas.
+    - All of this already existed in Basha's 31 Tasks tagged `EM-TimeLog` (18 Nov, e.g. #62855): `[EM] Management & coordination — <Project> — <period>`, OE = CW, a bold heading + work bullets + an italic "Basis:" line, and area `Pearl Pixels\Internal Meetings` for Pearl Pixels.
+    - One WIQL on the tag found it in seconds.
+  - **How to apply:**
+    - Before creating recurring items, search for the closest existing ones: by tag, by title words ("management", "coordination", "time"), and by the same type created recently by the manager or the team.
+    - Copy their title pattern, area, sprint choice, fields and description shape. Show the owner the model item next to the draft.
+    - Only design a new format when nothing similar exists, and say so.
+  - Related: #2734.
