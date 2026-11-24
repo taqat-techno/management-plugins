@@ -14202,3 +14202,17 @@ How to apply:
     - Copy their title pattern, area, sprint choice, fields and description shape. Show the owner the model item next to the draft.
     - Only design a new format when nothing similar exists, and say so.
   - Related: #2734.
+
+2995. **Split a person's attended hours across projects by recorded effort, not equal shares: Claude Code session time per project plus calendar meetings, scaled each day to that day's attendance.**
+  - **Evidence:** 24 Nov 2026, PM monthly time Tasks.
+    - An equal split (34.73 h ÷ 12 = 2.89–2.90 h per project) was rejected by the owner: "Completed work should be divided for actually doing for every project with nearest effort".
+    - **Session time:** from `~\.claude\projects\<folder>\*.jsonl`, his typed messages (user entries, not tool results, not isMeta, not starting with "<"). Each message counts the time to his next message in the same session, capped at 30 min. Sessions were mapped to projects by their title, then by folder.
+    - **Meetings:** accepted or organised Outlook meetings were added.
+    - **Scaling:** the raw minutes (4,442 over 4 days) exceed the attendance (34.73 h) because sessions overlap, so each day was scaled to its own attendance and rounded with largest remainder.
+    - **Result:** HUB 5.70, Archiving 4.14, Electronic Services 3.47 … Pearl Pixels 12.99, Odoo study 0.59.
+    - Scripts: `Projects\Project Management\PM Time Tracking\scripts\effort_sessions.py`, `effort_split.py`.
+  - **How to apply:**
+    - Map sessions by title first: a session titled "Electronic Services Project" ran in the Cattle-User-Guide folder.
+    - Share multi-project sessions (morning digests) and multi-category meetings explicitly, and state that rule.
+    - Always say what is not counted (calls and chats outside sessions and the calendar), and get the owner's yes on the table before writing hours.
+  - Related: #2948.
