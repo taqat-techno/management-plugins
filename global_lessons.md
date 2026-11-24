@@ -14089,3 +14089,11 @@ Rule (with R1, the owner's 23-Nov one-heavy-job rule): run `selftest.py` once, n
     - A long scan gets a `--max-minutes` soft stop between items plus a watchdog `os._exit` for a call that blocks, and reports "INCOMPLETE: checked N of M" instead of acting on a partial result.
     - A test harness runs each child with a time limit; scheduled runs pass the limit explicitly.
   - Related: #2967 (this entry was first appended by mistake as a copy of #2967 from a reused scratch file and corrected the same minute — write each lesson to a new file name).
+
+2985. **SharePoint "Your Teams meeting recording has expired" notices are predictable: each arrives exactly 120 days after the recording date in the file name it names. Before calling a recording series a one-off when writing notice rules, list the meetings recorded in the coming window (today minus 120 days, plus the weeks ahead) and give every series that will expire a key.**
+  - **Evidence:** Outlook category rules, 23 to 24 Nov 2026. Six cases checked: recordings of 4 May, 7 Jul, 15 Jul, 22 Jul, 26 Jul and 27 Jul produced notices on 1 Sep, 4 Nov, 12 Nov, 19 Nov, 23 Nov and 24 Nov, 120 days each. On 23 Nov I left the "Upcoming Microsoft 365 Upgrade & Laptop Security Setup" session out of the eight recording-notice rules as a one-off (2 notices); that session had been recorded five more times on 27 Jul, so five untagged notices arrived the next night, 24 Nov 00:35 to 01:53.
+  - **How to apply:**
+    - Read the date in each notice's file name (`...-YYYYMMDD_HHMMSS...-Meeting Recording.mp4`); the notice for a recording made on day D comes on D + 120.
+    - To see what is coming, list the meetings recorded from about 120 days ago onward (calendar or the OneDrive Recordings folder) and check each series against the rule keys; add keys before the notices arrive.
+    - Count a series by its recordings, not by the notices seen so far.
+  - Related: #2937 (key on a stable name core), #2920 (list every spelling before writing a name rule).
