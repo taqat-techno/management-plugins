@@ -14144,3 +14144,14 @@ How to apply:
 - Record the comment IDs in the state file and in HISTORY, as the rollback list.
 
 Related: #2880, #2899.
+
+2990. **When a team mixes up the words for a gate ("sign-off", "UAT signed off"), guide it by restating the agreed page row by row and add nothing the page does not say: no new framing, asks, deadlines or open-items list.**
+  - **Evidence:** 24 Nov 2026, Electronic Services internal chat.
+    - Salah asked Mostafa for "sign off for ES" (06:59 Doha); Mostafa asked where to send it (07:11) and then whether Emad had no problems; Salah answered "UAT Signed OFF already" (07:28), and Mostafa took it as done and posted his list of 45 open bugs.
+    - Two different things were being called sign-off: Emad's UAT sign-off (27 Oct, before the release process) and the per-release sign-off thread on Roles page 2067 section 3, in which Mostafa's QA/QC line is mandatory and Salah records the client confirmation for the build.
+    - My first draft (v1) added a "three gates" frame, an open-items list and a deadline. The owner said "we agreed it before on the wiki and team by team, no assumption". Draft v2 mapped line by line to section 3 (who signs 01-Nov 16:25, where 02-Nov 11:54, message content 03-Nov 18:05) and went out at 08:03 Doha (message 1795507403481) with 7 mentions and 2 wiki links.
+  - **How to apply:**
+    - Build the message from the agreed table: where, what the sign-off message states, one reply line per role, the order, the rules. Quote the dates of the decisions.
+    - Put every extra point (open items, dates, what was told to the client) in a separate follow-up that the owner asks for.
+    - Name the confusion once: client confirmation (Salah, per build, in the thread) and QA/QC (Mostafa) are separate lines; a sign-off covers one build; nobody signs before the PM posts the sign-off message (lesson #2601).
+  - Related: #2799, #2601.
