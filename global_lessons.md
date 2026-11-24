@@ -14216,3 +14216,15 @@ How to apply:
     - Share multi-project sessions (morning digests) and multi-category meetings explicitly, and state that rule.
     - Always say what is not counted (calls and chats outside sessions and the calendar), and get the owner's yes on the table before writing hours.
   - Related: #2948.
+
+2996. **When no sprint covers the date, do not drop a new item at the project root: use the sprint where the team's current items sit (often the next, undated sprint).**
+  - **Evidence:** 23–24 Nov 2026, PM monthly time Tasks.
+    - The script took "the sprint containing today, else the project root", so the Cattle Fattening and Textile Factory Tasks landed on the bare project iteration. The owner flagged both as wrong.
+    - Cattle's Sprint 2 had ended on 10 Nov, but its current Tasks (#63130–#63132, created 22 Nov) were in the undated `Sprint 3`.
+    - Textile's Sprint 2 ended 14 Nov, and `Sprint 3` was the next node.
+    - Both were moved to Sprint 3.
+  - **How to apply:**
+    - If no dated sprint covers the date, list the iteration nodes and count the non-Removed items changed in the last two weeks per iteration. Use the newest sprint holding current work; if none, use the first sprint after the last dated one.
+    - Never default to the root without saying so.
+    - Check undated sprints for items, not by name (see #1884).
+  - Related: #1884.
