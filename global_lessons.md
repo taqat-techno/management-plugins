@@ -14236,3 +14236,17 @@ How to apply:
     - When he says it is done, first read the page as it is (`get_page_text`) without navigating. Navigate only if it is still on the login page, and then ask before trying again.
     - Never type credentials.
   - Related: #2196.
+
+2998. **A follow-up that guides the team to record their time works best short: one verified fact, the open Tasks as links, a 3-step "how to record" list, and one line of figures. Long tables and caveat paragraphs get asked to be simplified.**
+  - **Evidence:** 22 Nov 2026, Q4 time-recording follow-ups. Six verified drafts (a reply to Hala; follow-ups to Basha, Shehab, Amr, Lakosha and Labib) carried a figures table, a provisional paragraph, a role paragraph and the guide rules: about 320–400 words each. The owner asked: "make the draft email more simple to guide team to record their time and effort". The simpler versions came to 135–180 words outside the Task list:
+    1. Greeting and one fact: thanks for what they updated, or "a short follow-up".
+    2. The Tasks still at 0 h.
+    3. "Enter the real hours in Completed Work and save; then move to Done; no work done, move to Removed with a reason".
+    4. One line: recorded of 440 h, below expected in hours and days, provisional, tell me about leave.
+
+    The facts and their checks stayed the same.
+  - **How to apply:**
+    - For any message asking people to change how they record work, lead with what they did (verified), then the list, then the 3 steps. Put the numbers in one sentence.
+    - Keep long caveats in the record file, not in the email.
+    - Re-read the live Azure DevOps state before rebuilding a draft. Replace untouched unsent drafts by moving them to Deleted Items, so it stays recoverable.
+  - Related: #2949.
