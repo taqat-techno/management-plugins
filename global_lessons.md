@@ -14228,3 +14228,11 @@ How to apply:
     - Never default to the root without saying so.
     - Check undated sprints for items, not by name (see #1884).
   - Related: #1884.
+
+2997. **After asking the owner to sign in on a page in the browser pane, do not navigate, reload or read that tab until he answers that he is in: a navigate call cuts his sign-in short.**
+  - **Evidence:** 23 Nov 2026, Odoo attendance (https://pearl-pixels.odoo.com/my/attendances). The owner answered "Signed in now". I then called `navigate` to the attendance URL while he was still typing on the login page. The tab note said "the user clicked or pressed keys in a page the tab has since left", and the pane showed the login page again. He had to sign in a second time.
+  - **How to apply:**
+    - Ask him to sign in and to tell you when the target page shows. Until then make no browser call on that tab.
+    - When he says it is done, first read the page as it is (`get_page_text`) without navigating. Navigate only if it is still on the login page, and then ask before trying again.
+    - Never type credentials.
+  - Related: #2196.
