@@ -14306,3 +14306,16 @@ How to apply:
     - Toggle each message via COM, matching by subject and received time. A received-time window built with a date-string Restrict missed 2 of 7 messages; match with `@SQL` LIKE on the subject plus a seconds check.
     - Re-check the server after a few minutes, and report what is still unread.
   - Related: #2414.
+
+3005. **When you change the shape of items that a scheduled digest reads from a queue, only add fields, make the reader fall back to the old fields, test that fallback with a temporary copy of the OLD producer, and switch when the queue is empty, producer first. When the change alters who gets @mentioned, ask the owner as its own question and show who real recent data would have notified.**
+  - **Evidence:** 25 Nov 2026, pipeline-cancellation digest v2 (flows 314a0a3c and 60661455, SharePoint list "Pipeline Cancellation Queue"). The owner asked to group runs by "Requested for + Cancelled by", mention both, and list time · PR · run.
+    - Three fields were added (RequesterUserId, CancelledShort, LineHtml); none were renamed. The digest reads `coalesce(LineHtml, RowHtml)` and `coalesce(CancelledShort, CancelledBy)`. For a person, CancelledShort equals the old CancelledBy, so items queued before and after the change fall into the same group.
+    - Test without touching production: temporary copies of the new producer, the old producer (one old-shape item) and a digest that reads only `TestOnly eq 1`. Eight real payloads were replayed from 314a0a3c's own run history. Three test digests went to the owner's Flow bot chat, and the old-shape item rendered through the fallback. All temporary flows were deleted (404).
+    - The queue had no Pending item at the switch, so the 16:00 Cairo digest was the first in the new format with no mixed rendering.
+    - Mentioning "Requested for" on automatic supersedes reversed the 1-Nov "no mention on superseded" rule. Asked separately with the real case ("Hatem would have been notified by this morning's digest"), the owner chose to mention.
+  - **How to apply:**
+    - Treat a queue schema as an API: add fields, keep old ones, give the reader a `coalesce` fallback, and pick group keys that old and new items share.
+    - Test the fallback with a temporary copy of the old producer. Keep test items apart with a TestOnly filter on a temporary reader. Delete every temporary flow and read back 404.
+    - Before the switch, check the queue is empty or say which items will render the old way. Change the producer first, then the reader. Read both back and confirm the trigger's `nextExecutionTime`.
+    - Put any change to who is notified to the owner as its own question, with a named example from real data.
+  - Related: #3000, #2580.
