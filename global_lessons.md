@@ -14419,3 +14419,13 @@ How to apply:
   - **Evidence:** 25 Nov 2026 (Archiving System board check). Emad's 24-Nov test file (posted by Salah 24-Nov 16:43 Doha) was downloaded again for Client Feedback; the same file was already in `Downloads` since 24-Nov 16:52 Doha with the same SHA-256 (496CCB3D...). The download left `0c0a094a-....tmp` behind in `Downloads`.
   - **How to apply:** search `Downloads` (and the project's Client Feedback folder) by file name and size, hash any match, and reuse it when the hash is the one you need; download only when there is no match. Leftover `.tmp` copies are the owner's to delete.
   - Related: #2800 (compare SHA-256 with existing copies before scanning), #2586 (Teams chat files and `download=1`).
+
+3017. **Never estimate a time for a record: take it from the tool's own timestamps (revision ChangedDate, comment createdDate, message createdDateTime). Before flagging a bulk change by the owner's account as an anomaly, look for the same stamp in his other sessions.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB).
+    - The deferral moves and their 46 comments ran 12:11–12:12 UTC (14:11 Cairo). I wrote "about 14:50 Cairo" in the open-asks register, the record and its title, by guessing from the conversation. The error was found only when the next post read back 12:23 UTC, and corrected in the register, the record and the change log.
+    - Earlier the same day, the midday triage listed "562 items closed under your account, closure date 30-Nov 16:15 UTC" as *Needs you*. A transcript search found the same stamp in the owner's Apiary, Maein, NAFLA and Monthly Reports sessions: it is his routine closing run, not an incident.
+  - **How to apply:**
+    - Read the time from the item, comment or message itself (ado `updates`, `read_comment`, the connector's createdDateTime), convert it to Cairo with Doha in brackets, and only then write it.
+    - When a run spans minutes, write the first and last stamps.
+    - For an unexplained bulk change made by the owner's identity, run `search_session_transcripts` for the stamp (e.g. the ClosureDate value) before raising it. If it recurs across projects, report it as information.
+  - Related: #3012, #2659.
