@@ -14537,3 +14537,16 @@ How to apply:
     - If the count is short, read the same data from smaller sheets, one or two per call; a large result is saved to a file you can parse.
     - Save the extracted rows as JSON outside OneDrive, so a scheduled run can reuse them without reading the workbook again.
   - Related: #1366, #1367.
+
+3028. **When a text classifier leaves a big "untagged" or "other" bucket, treat it as a parser bug until a breakdown by author proves it is not, and check that before reporting any count.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB), `questions_reconcile.py` (tags of the developers' answers to QC's Sprint 7 questions). The first run reported 126 of 463 answers "untagged". Broken down by author, the 126 were all of Al Sum's 87 answers plus Salah's 39.
+    - Al Sum writes "Status: Answered (proposed: ...)", but the script searched for "Status:" case-sensitively in lowercased text.
+    - Salah's Product Owner answers carry no tag by design.
+
+    After the fix: Proposed 230 (not 189), PO decision 23 (not 11), Answered 34, "PO answer" 39, untagged 0. A spot check confirmed one "PO decision": "Status: Needs PO decision (Mohamed Salah Basha)".
+  - **How to apply:**
+    - After any regex classification, print the counts by author or source × class.
+    - A whole author landing in one bucket means the format was missed. Read one full sample from that author and adjust the parser.
+    - Give expected tag-less answers a label of their own, so "untagged" keeps meaning "unknown".
+    - Spot-check one item from each class that drives an action before reporting it.
+  - Related: #1366, #1367.
