@@ -14343,3 +14343,11 @@ How to apply:
     - In each record, use the stamp of the action itself: the comment's `createdDate`, the wiki edit's old-copy file time, or the tool's printed time.
     - A time written as "about" is still a clock reading rounded, never a guess.
   - Related: #2957, #2170.
+
+3009. **A project mail check that filters on the project's Outlook category misses project mail filed under another category. Also search by the project's people and item ids, and read peer digests before calling the mailbox clear.**
+  - **Evidence:** 25-Nov-2026. The morning check ("Teams and Outlook") read the KhairGate-HUB category and uncategorised "KhairGate HUB" mail and reported "no mail from a person". Hatem's email of 24-Nov 19:47 Cairo, *Re: Abdelrahman Samir handover…*, was categorised "Electronic Services; Pearl Pixels". It carried four HUB actions: a Terraform branch to drop, a PowerUserAccess grant missing from the 3-Dec removal list, Salah's DBA backup, and the approval changes. It surfaced only through the Teams-digest peer session two hours later.
+  - **How to apply:**
+    - Run the category search, then a sender search for each core team member (Salah, Hatem, Al Sum, Abdelrahman, Mostafa, Semir) since the window start.
+    - Keep any result naming a HUB item id, HUB repo or HUB person, whatever its category.
+    - When a peer digest session exists, read its hand-off before reporting the mailbox clear.
+  - Related: #2850, #2993.
