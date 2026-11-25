@@ -14390,3 +14390,14 @@ How to apply:
     - After `setData`, count `[itemtype*="Mention"]`, `a` and the draft's key sentences. Any shortfall means content was dropped: find it before Send.
     - Record in the draft file that the posted order differs and why.
   - Related: #2738, #2730, #2991.
+
+3014. **Recurrence of #2895, plus a Python escape: a Windows path in an ordinary Python string turns `\b` into a backspace, and backticks in a `py -c "..."` vanish. Both reached the append-only HISTORY.md. Write every line meant for an append-only file from a script file, keep Windows paths in raw strings, and scan the bytes for control characters before appending.**
+  - **Evidence:** 25-Nov-2026, Electronic Services `HISTORY.md`.
+    - A heredoc Python script wrote "`~\\.claude\\backups\\...`" in a normal string. Python warned "invalid escape sequence '\.'" but still wrote `\b` as byte 0x08: the path became "~\.claudeackups\...".
+    - The correction line was then sent through `py -I -c "..."` with backticks. Bash ran them as a command, and the path vanished ("the backup path is  (a character …)"), exactly as #2895 warns.
+    - The file is append-only, so two correction lines now stand. The third attempt worked: a script file with a raw string.
+  - **How to apply:**
+    - Treat a Python `SyntaxWarning: invalid escape sequence` as an error: stop and fix before anything is written.
+    - Use `r"..."` for any text with backslashes. Build each line in a `.py` file written with the file tool, never inline in Bash.
+    - Before appending, check the new bytes for `[\x00-\x08\x0b\x0c\x0e-\x1f]`. After appending, read the tail back.
+  - Related: #2895, #2093.
