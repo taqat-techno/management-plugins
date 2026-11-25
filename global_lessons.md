@@ -14368,3 +14368,13 @@ How to apply:
     - After adding rows, read the tracker's open rows back.
     - Check the posted card shows them; if not, edit the card in place with `standup_card.py --update` (data patch).
   - Related: #2993.
+
+3012. **When a PBI is deferred, read the PBI Deferral rule before treating its tasks as one group: tasks with hours go to Done, tasks without go to Removed. Put the proof of who deferred the story, when and in which sprint into every comment and Removed Reason.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB). The owner asked to move "the To Do tasks of every Deferred PBI to Removed, like #38940". Wiki 2095 says "Tasks with hours → Done; Tasks without → Removed with a reason", and #38940 had 8 h logged, so it went to Done (the owner chose this); the other 29 went to Removed. The 30 tasks had sat To Do for up to 18 days after Salah's deferrals (7, 21 and 25-Nov), because the rule's "the same day" step had no owner check. Each deferral was proved from the PBI's update history (revisedBy, ChangedDate, the iteration at that revision, against the sprint node dates): all 16 were Salah's, within their sprint. The owner asked that every comment carry that proof and mention every person named.
+  - **How to apply:**
+    - List the children of Deferred PBIs by state and CompletedWork. Hours → Done, none → Removed; In Progress tasks and Bugs are a separate decision.
+    - Prove each deferral from `/updates`, never from the current `ChangedBy`: who, Cairo time, the revision, the sprint at that revision and whether the date fell within its start and end.
+    - Run `validateOnly` on one item of each kind first; PATCH with a `test` on `/rev`; keep a before/after manifest outside OneDrive.
+    - Use `comment.py --bulk` with the expected state per item and a marker; every name in a comment is an @mention.
+    - When the owner moves another person's items himself, record it as a waiver of the 21/22-Oct rules.
+  - Related: #2824.
