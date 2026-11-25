@@ -14502,3 +14502,13 @@ How to apply:
     - Leave the sign-off to the Outlook signature ("Thanks & Best Regards" + the corporate block).
     - Never send; the owner sends. Read the sent copy back from Sent Items.
   - Related: #2698, #3022, #3019.
+
+3024. **A reply on an email thread that spans two projects is ONE reply: tell the other project's session where your draft is before either of you writes a second one.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB). Hatem's 24-Nov email on Abdelrahman Samir's handover covered HUB points (Senior Reviewers, a Terraform branch, an AWS grant, the DBA backup) on a thread that also carried Electronic Services questions. The KhairHub session drafted the HUB part as an unsent reply-all. The *Electronic Services Project* session had already opened its own reply-all draft. The owner said to wait for that session. Told by SendMessage where the draft was, it discarded its own draft and added its section to the same one. One combined reply was sent at 15:32 Cairo.
+  - **How to apply:** before drafting on a thread that names more than one project:
+    - run `ListAgents`;
+    - tell the other project's session the subject, that the draft is in Drafts and unsent, and what it already covers;
+    - ask it to add its part to that same draft, leave it unsent, and report back (`notify_when_idle`).
+
+    Then read the combined draft back from Outlook before the owner sends: exactly one draft, recipients unchanged, your own text unchanged, signature once. The greeting is the owner's call when the added part addresses someone else.
+  - Related: #2495, #3009.
