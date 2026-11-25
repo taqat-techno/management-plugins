@@ -14319,3 +14319,11 @@ How to apply:
     - Before the switch, check the queue is empty or say which items will render the old way. Change the producer first, then the reader. Read both back and confirm the trigger's `nextExecutionTime`.
     - Put any change to who is notified to the owner as its own question, with a named example from real data.
   - Related: #3000, #2580.
+
+3006. **When an approver defers unfinished work's hours to the next month, the next month's live pull cannot see them, because they were logged in the earlier month. Add them by hand as a separate "carried over" block, live-check the item first, and show the sum (month's own + carried = total for payment).**
+  - **Evidence:** 25 Nov 2026, Eslam Hafez's November report. On 2 Nov Agha paid October on 41 h and moved the 77 h on #44436 (Closed 1 Nov, ClosureDate 31 Oct) to November, under Basha's rule that work not closed within a month is paid the next month. `pull_month_hours.py --month 2026-11` returned only November's 83.0 h (#52930 24.0, #35405 59.0). The carried 77.0 h were added from the notes file's open item after a live check (still Closed, 77.0 h), giving 83.0 + 77.0 = 160.0 h. The range sentence explained the excess as the carry-over.
+  - **How to apply:**
+    - When a deferral is agreed, record the item, the hours and the target month as an open item in the notes file and the memory the same day. That record is the only way the next report finds the hours.
+    - In the next report, keep the carried block separate from the month's own table, so the approver sees both figures, and re-verify the item live before drafting.
+    - The same rule repeats every month: anything not closed carries forward.
+  - Related: #2031, #2032, #2423, #2584.
