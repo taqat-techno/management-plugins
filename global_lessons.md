@@ -14327,3 +14327,11 @@ How to apply:
     - In the next report, keep the carried block separate from the month's own table, so the approver sees both figures, and re-verify the item live before drafting.
     - The same rule repeats every month: anything not closed carries forward.
   - Related: #2031, #2032, #2423, #2584.
+
+3007. **The owner's recipient decision at plan time is not final: they can change recipients and wording when sending. Record the sent item, not the draft, and turn a recipient change made at send time into the default for the next cycle.**
+  - **Evidence:** 25 Nov 2026, Eslam Hafez's November report. The owner chose a plain reply-all, leaving out Lakosha (who approves the hours), and the draft was built that way. When sending at 11:01, the owner added Lakosha in CC and removed "Basha's" from the support line ("Mr. Mohamed Salah support"). Both changes appeared only because the sent copy was saved from Sent Items as `… (Nov. 2026) - SENT 25-11-2026.msg` and checked with `compare_sent.py` (one word difference) and against the Sent Items recipient list.
+  - **How to apply:**
+    - After "sent", always read the Sent Items copy: recipients (To/CC) and body.
+    - Record each difference from the draft as the owner's edit, with no judgement and no correction email.
+    - Update the standing recipients in the notes file and the memory (here: always copy Lakosha).
+  - Related: #2034, #2428, #2585.
