@@ -14550,3 +14550,15 @@ How to apply:
     - Give expected tag-less answers a label of their own, so "untagged" keeps meaning "unknown".
     - Spot-check one item from each class that drives an action before reporting it.
   - Related: #1366, #1367.
+
+3029. **Recurrence of #1583, three times in one session: Windows paths inside Python string literals in a Bash heredoc reach Python with single backslashes, so `\t` becomes a TAB and `\2026` becomes an octal byte. Write record text with the file tool, or build paths with chr(92), and scan for control characters after every scripted write.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB) records, written by `python -I - <<'EOF'` blocks.
+    - `%LOCALAPPDATA%\\HUBGovToolkit\\triage` landed as "HUBGovToolkit<TAB>riage" in HISTORY.md (twice), in the toolkit notes and in change log v1.89.
+    - `hub-claude-md\\2026-11-25-...` landed as "hub-claude-md" + byte 0x82 + "6-11-25-...".
+
+    Python's own "SyntaxWarning: invalid escape sequence" was the only signal. Each case was caught by a grep or `cat -A` read-back and fixed with chr(92) and chr(9) replacements before the secret gate.
+  - **How to apply:**
+    - Treat "SyntaxWarning: invalid escape sequence" after a heredoc write as a failed write: read the written lines back with `cat -A` and fix them before going on.
+    - For prose with Windows paths, use the Write or Edit tool. In a script, use raw strings or chr(92).
+    - After any scripted append, count TABs and C1 control characters in the new text.
+  - Related: #1583, #1545, #1513.
