@@ -14360,3 +14360,11 @@ How to apply:
     - Run `selftest.py` after.
     - Treat a person "named in bold, not mentioned" on a card as this gap.
   - Related: #2812.
+
+3011. **Before using a tool to carry an ask, check how it treats the item's state: the stand-up tracker closes a row once its linked items are Done or Closed, so an ask about an already-Closed item vanished from the card. Use `--hold` for such asks.**
+  - **Evidence:** 25-Nov-2026. I added TB-02 (ask Hatem to refresh the seven SOP wiki files) linked to #41027, which had been Closed since 11-Nov. The 09:00 card run's `tracker_auto()` closed it at 09:18 Cairo, before the card was built, and my asks to Mostafa (#9826, #10685, #10710; #45896) were not on the card either. The stand-up session found both, reopened TB-02 with a new `--hold` flag, added TB-05/TB-06 and edited the card in place at 10:04 Cairo.
+  - **How to apply:**
+    - Add a card ask with `standup_data.py --add-blocker --hold` whenever the linked item is already Done or Closed, or the question does not depend on its state.
+    - After adding rows, read the tracker's open rows back.
+    - Check the posted card shows them; if not, edit the card in place with `standup_card.py --update` (data patch).
+  - Related: #2993.
