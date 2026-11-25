@@ -14589,3 +14589,19 @@ How to apply:
     - **While it runs:** no browser actions, no manual publish.
     - **After:** check the run status, the live page against the file and the run's report. Then run the dependent step, re-reading chat and mail first.
   - Related: #3022, #2969.
+
+3032. **When the owner wants a follow-up added to a Teams message already sent ("in the same message, not a new Teams message"), edit that message only after re-reading the chat. Number the addition as the next item, and say in the report that an edit sends no new alert. In a narrow Teams pane, scroll the message top into view, hover, and click the pencil from a screenshot: a script lookup for "Edit" can return another message's button.**
+  - **Evidence:** 25-Nov-2026, Electronic Services.
+    - The approved reminder (message 1795614608767) was sent 15:50 Cairo. The owner then approved a note to Hatem on Hichem's email "in same message was sent, not new teams message".
+    - In the 367 px pane, a script search for the "Edit" button walked up to message 1795517629992, which was wrong, so it was not clicked. The fix: `scrollIntoView({block:'start'})` on `message-body-<id>`, hover, then a screenshot showed the hover bar over the right message, and the pencil was clicked by coordinates.
+    - In the edit box:
+      - The selection was set at the end of the "…16:46 Doha." paragraph, and HTML with its own `<p>` blocks was pasted. Enter was avoided.
+      - The edit was saved with "Done".
+    - Graph read-back: `lastEditedDateTime` 13:53:12Z, item 4 and the release-blocking line in place, 7 mentions intact.
+  - **How to apply:**
+    - Re-read the chat before editing (#2623). Keep every mention.
+    - Add the new content as the next numbered item, above the tracking line and the signature.
+    - Paste as HTML paragraphs; never press Enter in the edit box; save with Done or ✓.
+    - Read the message back from Graph (`lastEditedDateTime`, body, mentions).
+    - Tell the owner that the people concerned get no new alert. If the ask is urgent, or someone new must act, propose a reply in the thread instead.
+  - Related: #2623, #2991, #3023.
