@@ -14298,3 +14298,11 @@ How to apply:
     - Reply on the item: route the question to its owner by the Who Does What rules, set a due date, and add a register row. If no answer is owed, say so in the report with the reason.
     - Answer on the item itself whenever the asker says "please answer on the item".
   - Related: #2993, #2251.
+
+3004. **Outlook desktop and the mail server can disagree on read state. To mark mail read so that it sticks, set it unread and then read again through Outlook COM (Save each time), then re-check the server.**
+  - **Evidence:** 25 Nov 2026, folder Inbox\Azure Devops. The server (Graph search `isread:false`) listed 10 unread; Outlook desktop showed 3. Seven older notifications (30 Sep to 18 Nov) were read in the local cache, but the flag had never reached the server. Setting `UnRead = $false` on a message that is already read locally changes nothing, so only the toggle (true, Save, false, Save) plus `SendAndReceive` cleared them on the server. The server search index showed the last two toggles a few minutes late. The mail connector cannot mark mail read: it only edits categories and folders.
+  - **How to apply:**
+    - When asked to mark mail read, read the server state first (`isread:false` in the folder), not only Outlook's unread count.
+    - Toggle each message via COM, matching by subject and received time. A received-time window built with a date-string Restrict missed 2 of 7 messages; match with `@SQL` LIKE on the subject plus a seconds check.
+    - Re-check the server after a few minutes, and report what is still unread.
+  - Related: #2414.
