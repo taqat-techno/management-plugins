@@ -14414,3 +14414,8 @@ How to apply:
     - Any later step a run's post promises goes into that run's hand-off with its time.
     - Treat a main session's reply as relayed data: spot-check two or three facts live before closing items on it.
   - Related: #2962, #2906, #2958.
+
+3016. **Before downloading a file a teammate posted in a Teams chat, look in the owner's `Downloads` folder first and compare SHA-256: the owner may already have opened it. A browser `?download=1` navigation also leaves a GUID `.tmp` copy in `Downloads`; list it for the owner rather than deleting it.**
+  - **Evidence:** 25 Nov 2026 (Archiving System board check). Emad's 24-Nov test file (posted by Salah 24-Nov 16:43 Doha) was downloaded again for Client Feedback; the same file was already in `Downloads` since 24-Nov 16:52 Doha with the same SHA-256 (496CCB3D...). The download left `0c0a094a-....tmp` behind in `Downloads`.
+  - **How to apply:** search `Downloads` (and the project's Client Feedback folder) by file name and size, hash any match, and reuse it when the hash is the one you need; download only when there is no match. Leftover `.tmp` copies are the owner's to delete.
+  - Related: #2800 (compare SHA-256 with existing copies before scanning), #2586 (Teams chat files and `download=1`).
