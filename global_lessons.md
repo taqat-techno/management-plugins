@@ -14445,3 +14445,13 @@ How to apply:
   - **Evidence:** 25 Nov 2026 (Archiving System). The board-check run could not route its notices to the main session "Archiving System" (`local_e32962c0-...`). It asked the main session to make the call, then passed on the owner's "Yes, in main session". The main session waited for the owner to type the yes there, then made the call. Confirmed with `list_scheduled_tasks`; nothing else on the task changed.
   - **How to apply:** when a task should report to a Main Session, make the call from that session with `notifyOnCompletion` only and no other field. Record it in the standing rule that links the task to the session. A run that needs this asks for it in its hand-off and does not try it itself.
   - Related: #3015 (runs are linked to a Main Session through hand-offs), #2357 (a yes passed on from another session is not an approval).
+
+3020. **Text pulled from PR titles or work items into an Azure DevOps wiki page must have `<` and `>` escaped. A literal `<style>` in one table cell hides everything after it, and a read-back that matches the source still passes. So after every wiki publish, count what the browser renders (sections, table rows, links) against the source.**
+  - **Evidence:** 25-Nov-2026, Electronic Services, Release Notes page 2300 v1.
+    - It was published and read back identical.
+    - In the browser it stopped after row 42 of the 95-row PR table: PR !1709's title contains "Refuse inline `<style>` elements", and the wiki treated it as an HTML style tag.
+    - v2 escaped `<`/`>` in titles (also !2093's "->"). It was published at once, and the browser then showed all 15 sections, 96 table rows and 208 PR links.
+  - **How to apply:**
+    - In every wiki page builder, pass table-cell text from PRs, work items or chats through an escape (`<` → `&lt;`, `>` → `&gt;`, `|` → `\|`). Leave intended HTML (`<details>`, `<img>`) unescaped.
+    - After publishing, run a render check in the browser that counts the `h2` headings, the rows of each table and the PR links against the source file. "Identical" on read-back proves only the stored text.
+  - Related: #2991.
