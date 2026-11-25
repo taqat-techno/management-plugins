@@ -14272,3 +14272,13 @@ How to apply:
     - Build the new definition from the LIVE flow, assert its `lastModifiedTime`, and diff the actions; an old builder script that predates later edits must refuse to deploy.
     - After creating a Recurrence flow, read `triggers` → `nextExecutionTime` and confirm it is the slot you expect; set `startTime` before the first slot you want.
   - Related: #2580, #2613, #2521.
+
+3001. **Before sending "please reply" reminders, check every silent person in Azure DevOps first: no email reply often means they acted in Azure DevOps instead. Remind only for the open point that is really left, and skip anyone with nothing left.**
+  - **Evidence:** 25 Nov 2026, Q4 time-recording follow-ups, weekly closing. Seven people had not replied.
+    - A revision check (lesson #2949) showed **Basha** had logged 31 `EM-TimeLog` Tasks (424 h) plus 8 h on 4 Tasks on 18 Nov, an hour after the email. His only open items were To Do Tasks, which the guide allows. A "please reply" reminder would have chased a manager who had already done what was asked. The owner dropped his pending draft: "he added his tasks on DevOps, so no need email".
+    - Hala, Amr, Helmy and Zarroug had also entered hours since the last email. Each reminder thanked them for that and asked only for the one missing answer (dates, leave, start date, or the hours figure). Zarroug's 13 open 0-hour Tasks were all To Do, so they were not raised.
+  - **How to apply:**
+    - For each person, read the revisions since your last email: hours they entered themselves, Tasks they closed, Tasks they created. Then list what is still open: unanswered questions, and In Progress Tasks at 0 h. To Do Tasks at 0 h are not a gap.
+    - Write the reminder only from that list. If the list is empty, send nothing and tell the owner why.
+    - Re-run the check just before drafting; people keep updating.
+  - Related: #2949, #2998.
