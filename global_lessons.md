@@ -14429,3 +14429,14 @@ How to apply:
     - When a run spans minutes, write the first and last stamps.
     - For an unexplained bulk change made by the owner's identity, run `search_session_transcripts` for the stamp (e.g. the ClosureDate value) before raising it. If it recurs across projects, report it as information.
   - Related: #3012, #2659.
+
+3018. **When the owner moves an approved Teams message from a one-to-one chat to the project chat, the approved text carries over, but that chat's rules change two things: every named member becomes a real mention, and the sign-off becomes the channel's own. Say so in the report. Send through the toolkit's dry run first, refreshing a stale browser profile before the send.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB).
+    - The owner approved a draft for his one-to-one chat with Abdelrahman, with Mostafa in plain text and the general sign-off "IT Projects Manager". He then said "on project teams channel".
+    - In the HUB chat Mostafa became a picker mention and the sign-off became "IT PM (Coordinator / Recorder)", both standing rules.
+    - The connector's send tool appends mentions at the end of the body, so `teams_post_normal.js` was used for inline mentions. Its first run stopped on "status Unknown". `teams_refresh.js` brought the chat back live in about 20 seconds (cookies kept). The dry run passed with 2 mentions, all text and the link, and the post went out at 14:23 Cairo. It was read back from the chat and from the server.
+  - **How to apply:**
+    - On a channel change, keep the approved words and apply only the target channel's mention and signature rules. List both changes in the report.
+    - Build the spec with `mention` segments where the names stand: a mention typed straight after a comma gets no picker, so put it after "(" or at the start of a paragraph.
+    - Run `teams_post_normal.js` without `--send` first. On "status Unknown", run `teams_refresh.js <lib> <profile> <since>` and retry; set `knownNewest` to the newest timestamp the refreshed page shows.
+  - Related: #2162, #2337, #2659.
