@@ -14520,3 +14520,11 @@ How to apply:
     - compare the sent body with the approved draft text, and record any wording the owner added or changed;
     - use COM only to find and edit drafts.
   - Related: #2562, #3004, #3008.
+
+3026. **Mail that arrives while Outlook is saving its rule list (`Rules.Save`) can miss every client rule. After each rule change, sweep the mail received from a few minutes before the save to a minute after it and tag any untagged item in the same run.**
+  - **Evidence:** 25 Nov 2026, Outlook category rules. Two subject rule pairs were saved at 11:02:25 Cairo. Azure DevOps "Bug 62132" (KhairGate HUB) arrived at 11:02:24, one second earlier; its header rule, which had tagged every one of 3,240 other Azure DevOps mails, did not run on it (modified 11:02:58, no category). The header check flagged it MISSING. After the next save (11:16:35) a sweep of 11:13 to 11:17 found every mail tagged.
+  - **How to apply:**
+    - Note the time just before `Rules.Save`; after the save and the by-position comparison, wait about a minute and list the mail received from three minutes before the save until now, in every folder the rules feed.
+    - Tag any untagged item from that window by its evidence (here the project header) and log it like any hand tag.
+    - Do rule changes in one batch rather than many small saves, so the window opens once.
+  - Related: #2752 (read the age before calling mail uncategorised), #2953 (compare rule dumps by position after a save).
