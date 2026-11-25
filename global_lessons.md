@@ -14351,3 +14351,12 @@ How to apply:
     - Keep any result naming a HUB item id, HUB repo or HUB person, whatever its category.
     - When a peer digest session exists, read its hand-off before reporting the mailbox clear.
   - Related: #2850, #2993.
+
+3010. **When someone joins a project team, add them to every tool's people map at once: the stand-up card could not mention Aya Ashraf or Yussef Hussein Hussein nine days after they joined, though they owned 107 of 177 open questions.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB). Aya and Yussef joined Sprint 7 (wiki 475 rows on 16-Nov; `subtasks.py` and `pr_reviewers.py` updated 23-Nov). The stand-up toolkit's `PEOPLE` map (`standup_data.py`), which gives the card its Teams mention ids, still had only the earlier seven people. It was found only when the owner asked to put Mostafa's open questions on the card: Yussef 72 open, Aya 35. The Teams ids came from a live HUB-chat mention (Mostafa, 25-Nov 11:27 Cairo).
+  - **How to apply:**
+    - At each staffing change, grep the toolkit for every roster map and add the person to each: `PEOPLE` in `standup_data.py`, `ALIAS`, `IDS` in `lib/ado.py` (comment mentions), `subtasks.py` roster, `pr_reviewers.py` AUTHORS/SCHEDULE.
+    - Take ids from a live mention or the Graph, never from memory.
+    - Run `selftest.py` after.
+    - Treat a person "named in bold, not mentioned" on a card as this gap.
+  - Related: #2812.
