@@ -14290,3 +14290,11 @@ How to apply:
     - For greetings, use the first name the owner used in his last sent email to that person. Fall back to the display name only when there is none, and say so.
     - After the owner sends, diff each sent copy against its draft and record any new edit as a rule (memory `feedback_email_signature_m_and_names`).
   - Related: #2424, #1994, #2998.
+
+3003. **A work-item comment that mentions the IT PM is owed at least a routing reply with a due date, even when the HUB-chat version of the same message reads as addressed to someone else. Run `mentions_check.py` in every morning check, not only in the scheduled triage.**
+  - **Evidence:** 24-25 Nov 2026, KhairGate (HUB). Hatem's six comments on #9826, #10685 and #10710 (24-Nov 18:36-18:37 Cairo) mentioned Mostafa and the IT PM. They asked whether Done stands, since he had moved the stories without the evidence QC asked for on 8-Nov. I read only his HUB-chat version and filed it as "information, QC's decision". The morning check skipped `mentions_check.py`, and the 15:00 triage had run before the comments. The question then sat about 14 hours with no answer and no due date, until the owner asked why I had answered #63049 and #53391 but not these. Fixed 25-Nov with comments 21487159-61 (due Sun 29-Nov 12:00 Cairo) and a register row.
+  - **How to apply:**
+    - In every Teams/Outlook/notifications check, run `mentions_check.py --since <last check>` and list each comment that mentions the IT PM.
+    - Reply on the item: route the question to its owner by the Who Does What rules, set a due date, and add a register row. If no answer is owed, say so in the report with the reason.
+    - Answer on the item itself whenever the asker says "please answer on the item".
+  - Related: #2993, #2251.
