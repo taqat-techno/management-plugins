@@ -14378,3 +14378,15 @@ How to apply:
     - Use `comment.py --bulk` with the expected state per item and a marker; every name in a comment is an @mention.
     - When the owner moves another person's items himself, record it as a waiver of the 21/22-Oct rules.
   - Related: #2824.
+
+3013. **Teams web composer (CKEditor) `setData`: text that follows a nested list inside a numbered item is dropped without any error. Put that sentence before the list, and after `setData` compare the mention, link and sentence counts with the draft before Send.**
+  - **Evidence:** 24-Nov-2026, Electronic Services, post v16 (message 1795513652515).
+    - Point 2 was `<li>question <ul>…</ul> Whatever goes in needs … @Mostafa Ahmed's QA/QC check …</li>`.
+    - After `setData` there were 14 mention groups instead of 15. The sentence after the `</ul>`, with its mention, was missing. `getData()` and the item's `textContent` confirmed it.
+    - Moving the sentence, word for word, in front of the `<ul>` gave 15 mentions and 18 links. The Graph read-back matched.
+    - The whole body, mention markup included, was placed with one `setData` call from the visible pane (method #2738). The Azure Boards preview card was removed before Send (#2730).
+  - **How to apply:**
+    - Never put text after a nested list inside a list item. Move it before the sub-list, or into its own sub-item.
+    - After `setData`, count `[itemtype*="Mention"]`, `a` and the draft's key sentences. Any shortfall means content was dropped: find it before Send.
+    - Record in the draft file that the posted order differs and why.
+  - Related: #2738, #2730, #2991.
