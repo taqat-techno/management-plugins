@@ -14335,3 +14335,11 @@ How to apply:
     - Record each difference from the draft as the owner's edit, with no judgement and no correction email.
     - Update the standing recipients in the notes file and the memory (here: always copy Lakosha).
   - Related: #2034, #2428, #2585.
+
+3008. **Recurrence of #2957 and #2170: I wrote estimated times (≈08:30–09:10 Cairo) into six records while the clock read 07:58 Cairo. Read the clock before the first time a session writes, and take each record's time from the action's own stamp.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB). The GuardDuty and handover records gave "about 08:30 Cairo (09:30 Doha)" and similar, extrapolated from guesses: wiki 2055's footer, change log v1.86, HISTORY, the CLAUDE.md status line, an open-asks register row and the handover checklist v3. The first real clock reading came only when the stand-up task's start time had to be checked (07:58 Cairo). The real stamps were 07:43 (2055 edit), 07:44 (comment 21486938) and 07:54 (checklist). All six were corrected the same morning; 2055 needed a second wiki edit.
+  - **How to apply:**
+    - Read the clock (`zoneinfo` Africa/Cairo, or `Get-Date -Format zzz`) once before writing any time.
+    - In each record, use the stamp of the action itself: the comment's `createdDate`, the wiki edit's old-copy file time, or the tool's printed time.
+    - A time written as "about" is still a clock reading rounded, never a guess.
+  - Related: #2957, #2170.
