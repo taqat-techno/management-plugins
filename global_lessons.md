@@ -14572,3 +14572,20 @@ How to apply:
     - After adding a check that guards a fix, run it once with the old behaviour monkeypatched back (in a subprocess, never by editing the real file) and confirm it fails.
     - Record both results, the pass and the forced fail, with the check.
   - Related: #3028.
+
+3031. **A publish the owner sets "at HH:MM today" can run as a one-time scheduled task. Its prompt must hold the pre-publish checks and the reasons to hold, and the publisher must keep its live-page guard. While the run works, leave the browser pane and the target page alone. Afterwards, confirm the run's status, the live page and the run's report before any send that depends on it.**
+  - **Evidence:** 25-Nov-2026, Electronic Services, Business Rules Catalogue (wiki page 76).
+    - At 14:50 Cairo the owner said "publish 76 at 3:45 PM today, and consider if have update on teams or email". 15:45 Doha had already passed, so it was read as 15:45 **Cairo** and said so.
+    - Task `es-publish-business-rules-76` was created with `fireAt` +02:00. Its self-contained prompt said to: read the ES chat since Salah's answer and the mail since 14:45 Cairo; hold on any objection, any change, anyone else publishing, or a "wait"; run `publish_br76.py` (live = morning copy, If-Match, PRE-EDIT copy, log, read-back); render-check; append to HISTORY.
+    - At 15:45 the owner asked to check. `list_task_runs` showed "running", so nothing was touched, including the browser pane the run was using.
+    - At 15:47:
+      - The run had succeeded (published 15:46).
+      - A direct GET showed the live page equal to the file.
+      - `list_events` gave the run's report: chat and mail checked, the render passed, and one new mail (Hichem) that was not about the rules.
+    - Only then was the approved "after publish" reminder sent, with its time corrected to the actual 16:46 Doha.
+  - **How to apply:**
+    - **Prompt:** give the exact files and the scripts' `--check`/run commands. List the hold conditions. Forbid Teams, email and work-item writes. Ask for a 4–6 line report.
+    - **Timing:** use `fireAt` with an explicit offset. When "HH:MM" could be Cairo or Doha, take the one still in the future and tell the owner.
+    - **While it runs:** no browser actions, no manual publish.
+    - **After:** check the run status, the live page against the file and the run's report. Then run the dependent step, re-reading chat and mail first.
+  - Related: #3022, #2969.
