@@ -14440,3 +14440,8 @@ How to apply:
     - Build the spec with `mention` segments where the names stand: a mention typed straight after a comma gets no picker, so put it after "(" or at the start of a paragraph.
     - Run `teams_post_normal.js` without `--send` first. On "status Unknown", run `teams_refresh.js <lib> <profile> <since>` and retry; set `knownNewest` to the newest timestamp the refreshed page shows.
   - Related: #2162, #2337, #2659.
+
+3019. **A scheduled task's completion notices go to the session that switches them on: `update_scheduled_task(notifyOnCompletion: true)` subscribes the calling session and replaces any earlier subscriber. So switch them on from the project's Main Session, never from a run, and only on the owner's yes typed in that Main Session.**
+  - **Evidence:** 25 Nov 2026 (Archiving System). The board-check run could not route its notices to the main session "Archiving System" (`local_e32962c0-...`). It asked the main session to make the call, then passed on the owner's "Yes, in main session". The main session waited for the owner to type the yes there, then made the call. Confirmed with `list_scheduled_tasks`; nothing else on the task changed.
+  - **How to apply:** when a task should report to a Main Session, make the call from that session with `notifyOnCompletion` only and no other field. Record it in the standing rule that links the task to the session. A run that needs this asks for it in its hand-off and does not try it itself.
+  - Related: #3015 (runs are linked to a Main Session through hand-offs), #2357 (a yes passed on from another session is not an approval).
