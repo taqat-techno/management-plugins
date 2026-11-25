@@ -14487,3 +14487,18 @@ How to apply:
     - **Hand-off received:** for each item, read the live record (wiki ETag, item comments, chat). Reply to the sender's `from` id: done (with the record), overtaken (why), or still open. Raise only what is still open with the owner.
     - **Before closing or saving lessons:** run `Get-Date` and convert it to Doha. Re-read the project chat and mail since the last send. List each deadline in your own messages as met, missed or pending, and put that list in the report and in HISTORY.md.
   - Related: #2969, #3015, #3017.
+
+3023. **When two sessions answer the same email thread, make one combined reply-all: the second session adds its section to the first session's unsent draft, discards any draft of its own, and leaves sending to the owner. Without Mail.ReadWrite, edit the draft in Outlook on the web: place the cursor with a real click, End and Enter, then paste the HTML; do not type a sign-off, because Outlook adds the corporate signature.**
+  - **Evidence:** 25-Nov-2026, Electronic Services and KhairGate (HUB).
+    - The owner asked whether the ES part of "Re: Abdelrahman Samir handover: …" needed a reply. It did: the 15-Nov production yes/no and the "Abdelrahman runs it with Al Sum" rehearsal had been settled or overtaken by the 24-Nov release.
+    - `outlook_create_reply_all_draft` failed with "Missing scope Mail.ReadWrite" (as in #2698). An Outlook-on-the-web reply-all was opened in the browser pane instead, and Outlook added the corporate signature under the typed one.
+    - Then the KhairHub session wrote that the owner wanted one reply, and that its HUB draft was already in Drafts. My draft was discarded through Discard → OK; the deeplink tab closed, and Drafts then showed only KhairHub's draft.
+    - The ES section was pasted into that draft. The first paste landed above "Dear Hatem": `focus()` plus a script-set range was reset by the editor. Two Ctrl+Z restored the body. A real click at the end of the target paragraph, then End, Enter and a paste event with no re-focus, put it in place.
+    - Outlook showed "Draft saved". The owner changed the greeting and sent it; it was read back from Sent Items with both sections.
+  - **How to apply:**
+    - Before drafting a reply on a shared thread, ask other sessions working the same people (or check Drafts) whether a reply is already started. Merge into one draft, and tell the other session where your section sits.
+    - In Outlook on the web: open the draft from Drafts. Click at the end of the paragraph before the insertion point, press End then Enter, and dispatch a paste event with HTML and plain text on `document.activeElement`.
+    - Check the body text around the insert, wait for "Draft saved", and check the recipients.
+    - Leave the sign-off to the Outlook signature ("Thanks & Best Regards" + the corporate block).
+    - Never send; the owner sends. Read the sent copy back from Sent Items.
+  - Related: #2698, #3022, #3019.
