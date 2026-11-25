@@ -14471,3 +14471,19 @@ How to apply:
     - Sign-offs: quote each chat reply with its time and link, and record differences from the agreed process neutrally.
     - Tables: `<details><summary><b>N items …</b></summary>` with blank lines around the markdown table.
   - Related: the escaping lesson of the same day, #2990.
+
+3022. **Before acting on a hand-off from a scheduled or digest session, check each item against the live state and reply to that session with what is already closed. Before closing your own session, check the clock: re-read the chat and mail since your last send, and every deadline you set.**
+  - **Evidence:** 25-Nov-2026, Electronic Services.
+    - Two hand-offs arrived after the release record was published: the morning Teams digest (read to 08:45 Doha) and es-check run 10 (from 24-Nov 12:05 Doha). Most of their items were done or overtaken:
+      - the wiki release record;
+      - the #45901 decisions;
+      - a regression-test PR and a "who closes list D" question, both overtaken when QA closed every bug on 24-Nov.
+    - Each was checked and answered with a closure note. That also gave the next es-check run its new chat position.
+    - Later, "save lessons" came at 15:43 Doha, more than four hours after my last send. Re-reading then showed:
+      - the 13:00 and 15:00 Doha deadlines from my 08:50 message had passed with no smoke test, no sign-offs and the PR links unchanged;
+      - Salah had answered the catalogue questions at 12:00 Doha ("the rules are what Emad sent; write what was built and approved").
+    - The mail had also not been re-read before the 11:27 send (lesson #2969).
+  - **How to apply:**
+    - **Hand-off received:** for each item, read the live record (wiki ETag, item comments, chat). Reply to the sender's `from` id: done (with the record), overtaken (why), or still open. Raise only what is still open with the owner.
+    - **Before closing or saving lessons:** run `Get-Date` and convert it to Doha. Re-read the project chat and mail since the last send. List each deadline in your own messages as met, missed or pending, and put that list in the report and in HISTORY.md.
+  - Related: #2969, #3015, #3017.
