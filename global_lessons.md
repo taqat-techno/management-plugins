@@ -14282,3 +14282,11 @@ How to apply:
     - Write the reminder only from that list. If the list is empty, send nothing and tell the owner why.
     - Re-run the check just before drafting; people keep updating.
   - Related: #2949, #2998.
+
+3002. **Recurrence of #2424: a typed "Thank you." above the owner's signature M doubled the closing again, and an Azure DevOps display name gave the wrong first name. Build reply bodies with no closing line, and take first names from the owner's own emails.**
+  - **Evidence:** 25 Nov 2026, six weekly-closing reminders. I compared each sent copy with its draft (#1994). The owner had deleted the closing "Thank you." from all six before sending, because M already opens with "Thanks & Best Regards". He had also changed "Hi Mostaf" to "Hi Mostafa": the Azure DevOps and roster display name is "Mostaf Labib", but the owner writes "Mostafa". My 22 Nov drafts had both slips too, and the 18 Nov drafts had the name. Whether the owner fixed those before sending was not checked.
+  - **How to apply:**
+    - End reply bodies with their last content paragraph, and let the signature carry the closing. Add a builder assert that the body has no "Thank you" / "Regards" line when signature M is attached.
+    - For greetings, use the first name the owner used in his last sent email to that person. Fall back to the display name only when there is none, and say so.
+    - After the owner sends, diff each sent copy against its draft and record any new edit as a rule (memory `feedback_email_signature_m_and_names`).
+  - Related: #2424, #1994, #2998.
