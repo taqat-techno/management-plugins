@@ -14512,3 +14512,11 @@ How to apply:
 
     Then read the combined draft back from Outlook before the owner sends: exactly one draft, recipients unchanged, your own text unchanged, signature once. The greeting is the owner's call when the added part addresses someone else.
   - Related: #2495, #3009.
+
+3025. **After the owner sends an email you drafted, record it from the server's Sent Items copy, not from Outlook COM: the server gives the real send time and any edit the owner made before sending.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB), the handover reply-all. Read through Outlook COM at 15:34 Cairo, Sent Items showed `SentOn` 15:30:50, and the body check (greeting, both sections, signature) passed. The server copy (`outlook_email_search` in Sent Items) showed `sentDateTime` 13:32:27 UTC (15:32 Cairo). Its body also had a heading the owner had added before sending ("Regarding the KhairHUB"), which the COM check never looked for. The peer session reported 15:32 first, and the records were corrected before they were written.
+  - **How to apply:**
+    - take the send time from the server's `sentDateTime`;
+    - compare the sent body with the approved draft text, and record any wording the owner added or changed;
+    - use COM only to find and edit drafts.
+  - Related: #2562, #3004, #3008.
