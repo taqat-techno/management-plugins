@@ -14401,3 +14401,16 @@ How to apply:
     - Use `r"..."` for any text with backslashes. Build each line in a `.py` file written with the file tool, never inline in Bash.
     - Before appending, check the new bytes for `[\x00-\x08\x0b\x0c\x0e-\x1f]`. After appending, read the tail back.
   - Related: #2895, #2093.
+
+3015. **A scheduled run cannot be nested under a project's Main Session in the sidebar. Link it in the task instead: confirm the main session at the start of each run and hand off to it at the end. A promise a run's post makes ("I read again at 17:00") belongs to the main session, so hand it off before the run session goes quiet.**
+  - **Evidence:** 24–25-Nov-2026, Electronic Services, `es-check` run session `local_5874c937`.
+    - The owner asked for the scheduled task to be nested under the main session "Electronic Services Project" (`local_e3d3f828`).
+    - `get_session` shows `scheduledTaskId` on run sessions. `parentSessionId` exists only for sessions started from another session, and runs are always listed under their task in Routines. Sidebar groups cannot nest one session under another.
+    - The task's SKILL.md got a "Main Session" section, the same pattern as relief-center-check and cattle-daily-check (same day): check with `get_session` at the start, never create a session, send one hand-off at the end plus a follow-up one if the owner acts in the run, and record `main_session_handoffs[]`.
+    - The catch-up hand-off was delivered (be6b4e38). The main session replied that every item was already done there, including the 24-Nov 17:00 Doha read that post v16 had promised. The run session had not done that read, and nothing had told the main session it was owed.
+  - **How to apply:**
+    - When asked to nest a scheduled task: update the task file (backup first) and its description, send one catch-up hand-off for past runs, and verify with `get_session` and the delivery result. Say plainly that the sidebar cannot nest runs.
+    - Search the main session's transcript for the run's message ids before the hand-off, so it is not duplicated.
+    - Any later step a run's post promises goes into that run's hand-off with its time.
+    - Treat a main session's reply as relayed data: spot-check two or three facts live before closing items on it.
+  - Related: #2962, #2906, #2958.
