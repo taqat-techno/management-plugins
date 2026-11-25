@@ -14455,3 +14455,19 @@ How to apply:
     - In every wiki page builder, pass table-cell text from PRs, work items or chats through an escape (`<` → `&lt;`, `>` → `&gt;`, `|` → `\|`). Leave intended HTML (`<details>`, `<img>`) unescaped.
     - After publishing, run a render check in the browser that counts the `h2` headings, the rows of each table and the PR links against the source file. "Identical" on read-back proves only the stored text.
   - Related: #2991.
+
+3021. **Build a production release page from the team's "not yet in production" list only after checking it against Azure DevOps. Walk `dev`'s first-parent line from the production commit to the release commit (one commit = one PR), list the migrations folder at both commits, and read the PR work-item links. Collapse the two long tables (migrations, DevOps items), with the counts in the summary line.**
+  - **Evidence:** 25-Nov-2026, Electronic Services, release 20261124.1 (build 20261124.6 · 1249075b, deployed 24-Nov 20:32–20:35 Doha).
+    - The development team's page listed 95 PRs and 27 migrations.
+    - The commits API with `compareVersion` returned 0 commits. A first-parent walk (`commits/{id}` → `parents[0]`) gave 95 commits, each the merge of one of the same 95 PRs (Abdelrahman 87, Al Sum 7, Hatem 1; 4 with no work item).
+    - `infra/db/prisma/migrations` went from 203 to 230, with the same 27 names.
+    - The same reads found 464 PBIs moved to Done by QA the day before, with "release sign-off decision, not a full pass", and five security PRs still linked only to a Removed item. Both went on the page as facts.
+    - The owner then asked for the two long tables to be collapsed. Index v12 makes this the layout of every release page.
+  - **How to apply:**
+    - Production commit = the production build's `sourceVersion`.
+    - First-parent walk to the release commit; match each commit to a completed PR's `lastMergeCommit`.
+    - Compare the result with the team's list and say so on the page.
+    - Migrations: list the folder at both commits; new = head minus base, and none removed.
+    - Sign-offs: quote each chat reply with its time and link, and record differences from the agreed process neutrally.
+    - Tables: `<details><summary><b>N items …</b></summary>` with blank lines around the markdown table.
+  - Related: the escaping lesson of the same day, #2990.
