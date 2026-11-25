@@ -14562,3 +14562,13 @@ How to apply:
     - For prose with Windows paths, use the Write or Edit tool. In a script, use raw strings or chr(92).
     - After any scripted append, count TABs and C1 control characters in the new text.
   - Related: #1583, #1545, #1513.
+
+3030. **A new regression check is proven only when it fails with the old bug put back, and its fake data must reach the code encoded the way the real source sends it.**
+  - **Evidence:** 25-Nov-2026, HUB Governance Toolkit, self-test check 25 for `questions_reconcile.py` (offline, fake Azure DevOps).
+    - **Encoding:** the first draft fed raw "ROLE <role:a>" into fake comments. The script's `text()` strips HTML tags, so "<role:a>" would have vanished and the test would have passed or failed for the wrong reason. Real Azure DevOps comment HTML sends it escaped (&lt;role:a&gt;) with <br> line breaks, so the fake builder now uses `html.escape(t).replace('\n', '<br>')`.
+    - **Proof:** with that fixed, the check passed (26 PASS, 19 SKIP, 0 FAIL). The fix it guards is lesson #3028, Al Sum's "status:" line read case-insensitively. A re-run with the old case-sensitive regex patched back in failed (Proposed 1, untagged 3), so the check would catch that bug if it returned.
+  - **How to apply:**
+    - Build test fixtures in the source's own wire format: HTML-escaped comment text, the API's field names, its date format.
+    - After adding a check that guards a fix, run it once with the old behaviour monkeypatched back (in a subprocess, never by editing the real file) and confirm it fails.
+    - Record both results, the pass and the forced fail, with the check.
+  - Related: #3028.
