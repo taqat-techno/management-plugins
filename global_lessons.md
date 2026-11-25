@@ -14528,3 +14528,12 @@ How to apply:
     - Tag any untagged item from that window by its evidence (here the project header) and log it like any hand tag.
     - Do rule changes in one batch rather than many small saves, so the window opens once.
   - Related: #2752 (read the age before calling mail uncategorised), #2953 (compare rule dumps by position after a save).
+
+3027. **The Microsoft 365 connector cuts a big worksheet without failing: always compare the rows you extracted with the workbook's own totals, and read smaller sheets when they fall short.**
+  - **Evidence:** 25-Nov-2026, KhairGate (HUB). Mostafa's `KhairGate_Sprint7_Questions_By_Owner_v2.xlsx` says on its "How to use" sheet that "By PBI" has 463 rows on 212 PBIs. `read_resource` on that sheet returned 301 rows. A one-line footer said "The last 162 rows of sheet 3 were not shown", and the call itself succeeded. The five per-person sheets (39 + 33 + 104 + 87 + 200) gave all 463 rows: 212 PBIs, matching the 212 DevOps comments.
+  - **How to apply:**
+    - Before using rows read from an .xlsx through the connector, count them against a total the workbook states itself, such as a summary sheet, a "Total" row or the "A1:Q464" range in the sheet header.
+    - Search the output for "were not shown" or "not read".
+    - If the count is short, read the same data from smaller sheets, one or two per call; a large result is saved to a file you can parse.
+    - Save the extracted rows as JSON outside OneDrive, so a scheduled run can reuse them without reading the workbook again.
+  - Related: #1366, #1367.
