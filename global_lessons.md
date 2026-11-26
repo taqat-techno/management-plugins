@@ -14631,3 +14631,14 @@ How to apply:
     - Record each answer where it belongs (wiki page, item comment) with the source and the time; word the chat as "following X's email" and mark the overtaken items done.
     - Ask the owner or the decision owner only about what the email does not say (here: whether Lakosha's approver role is dropped or optional, and whether the rehearsal is closed).
   - Related: #2762 (the later written answer is the record), #2853 (read the newest comments before asking).
+
+3036. **Complete (merge) a developer's pull request only through the Azure DevOps tool, after read-only checks and with the reason written on the PR first, and only on the owner's explicit instruction. If the auto-mode classifier blocks a scripted merge, stop and report it; do not retry the script in another form.**
+  - **Evidence:** 26 Nov 2026 (Electronic Services, PR 2139, Hichem's G01 fix). Hatem could not complete his own PR (Contributors are denied Contribute on `dev`) and asked the PM to complete it. The owner said "if Hatem asks me to merge, go with merge and inform him and write the reason", then "Merge it and write the reason and evidence".
+    - A Python script that merged through REST was denied by the classifier. I stopped, told the owner, and did not work around it.
+    - After the explicit instruction: read-only checks (status active, merge status succeeded, three pipeline and scan-configuration files, no secret value, only a non-blocking "work item linking" policy, no required reviewer); a reason thread on the PR; then `repo_update_pull_request` with auto-complete (no-fast-forward, branch kept, no work-item transition). Read back: status completed, merge commit `e2adf7da`, DEV run 20261126.4 started at once (a merge to `dev` runs the DEV release).
+  - **How to apply:**
+    - Checks first, in this order: PR active and targets the expected branch; the diff holds only what was asked and no secret value; policies and required checks; the account may complete it.
+    - Write the reason and the evidence on the PR before the merge; choose the completion options explicitly; read the status back.
+    - Tell the requester the time, merge commit and the run it started, in the same message that reports the other items; say that branch permissions stay unchanged, because they are not changed for one person.
+    - Link the PR to a live work item afterwards if it has none (here asked of the developers by 12:00 Doha).
+  - Related: #2447 and #2873 do not apply (browser routes); the permission-classifier block in the 12 Nov 2026 token lesson (a blocked script is a stop signal, not a puzzle).
