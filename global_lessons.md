@@ -14621,3 +14621,13 @@ How to apply:
     - If it does not, prefer leaving the gap for the detector-plus-human path, or have the fixer write a marker (log, tag, field) that the detector reads as "needs review".
     - Judge a fixer's dry run by exact matches, and count partial matches as misses when the detector cannot see them.
   - Related: #2752 (read the age before calling mail uncategorised), #3026 (sweep after a rule save).
+
+3035. **Before asking the owner or the team anything on a project, read the decision owner's mail of the last day: a reply can land minutes after your own reminder. When it answers the point, record it on the wiki and the item, drop the ask, and word the open items as "following his email"; ask the owner only about what the email does not settle.**
+  - **Evidence:** 26 Nov 2026 (Electronic Services). Salah's email of 25 Nov 15:58 Cairo answered two points of the 15:50 reminder, 8 minutes after it: the production smoke test was done by the ES Prod Team (Shahd, Emad, Ibrahim) and confirmed OK, and one developer sign-off (the one who prepared the release) is enough for the development content; he covered Lakosha and Abdelrahman for release 20261124.1. It was found next morning in the Inbox.
+    - My first plan still asked the owner whether to tell the team about the smoke test. The owner corrected it: "you shouldn't ask this question if you read email, cause Salah replied on this point of smoke test on email, and should consider recording on wiki".
+    - Recorded in one batch: Roles page 2067 v20, release page 2300 v4, Release Notes index v13, readiness page 2049 v36, three item comments, and the chat message ("Following Salah's email ...", items 1 and 2 shown as done).
+  - **How to apply:**
+    - At the start of any project plan, search the Inbox and the "Azure - @Me" folder from the time of your last ask for the decision owner's name, and map each answer to the open asks before drafting anything.
+    - Record each answer where it belongs (wiki page, item comment) with the source and the time; word the chat as "following X's email" and mark the overtaken items done.
+    - Ask the owner or the decision owner only about what the email does not say (here: whether Lakosha's approver role is dropped or optional, and whether the rehearsal is closed).
+  - Related: #2762 (the later written answer is the record), #2853 (read the newest comments before asking).
