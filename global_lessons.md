@@ -14723,3 +14723,11 @@ How to apply:
     - After the owner edits a post (read the live body and `lastEditedDateTime` with the Graph read), diff it against the sent text. Carry the change into the comments, the register and the Teams record in the same turn, and add it to the posting guide.
     - Older asks keep their dates unless the owner says otherwise.
   - Related: #2562 (diff an owner-edited post), #3008 (times from the action's stamp), #3042.
+
+3045. **A check that counts what is still broken when it runs cannot see gaps that something else closes before it runs, yet the owner meets them at the moment they happen. When the owner reports a gap the checks never show, measure the time from the event to the fix (sent -> tagged), not only the end state.**
+  - **Evidence:** Outlook category rules, 26 Nov 2026. Mahmoud: "repeated many times, when I reply to an email with category, it appears on send without a category". The twice-daily census (mail with no category) had shown 0 untagged sent replies for days. Measuring Sent Items over 14 days: 34 replies or forwards, only 5 tagged within 2 minutes of sending, 28 tagged later by another process or the checks (median 70 minutes, longest 9.7 days). The cause (Outlook rules cannot copy the answered mail's category) was fixed with a 2-minute reply-sync task.
+  - **How to apply:**
+    - For any "it shows up wrong" report, list the events in the window with their event time and fix time (here SentOn and LastModificationTime of the tag) and report the delay distribution next to the end-state count.
+    - Treat "tagged later by something else" as a gap of the owner's experience, not as success.
+    - Add the delay measure to the routine check when the fix target is "at the moment", not "eventually".
+  - Related: #2752 (read the age before calling mail uncategorised), #3034 (what a detector can see after a partial fix).
