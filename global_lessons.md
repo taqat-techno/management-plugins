@@ -14739,3 +14739,12 @@ How to apply:
     - Never type it into the owner's terminal without his explicit yes for that action; never retry the refused call another way.
     - After any "done" from the owner, check the effect (Get-ScheduledTask, first run's LastTaskResult and its own log line) before recording it.
   - Related: #789 and #932 (auto-mode hard blocks), #1142 (verify a reported action live), #2947 (execution policy in scheduled tasks).
+
+3047. **When people record time after the period has ended, test whether the hours now in Azure DevOps cover the period, using separate buckets, not whether the entries carry period dates. A Task dated across the period's end gets a lower and an upper bound, never a prorated share.**
+  - **Evidence:** 26 Nov 2026, Q4 time-recording reconciliation (31 Aug–16 Nov, 7 people), `Monthly Reports\Q4-2026\q4-reconcile-26nov-data.json`. Everything recorded after 16 Nov is stamped with the day it was entered, and the weekly closure run stamps closed items with the month-end `Custom.ClosureDate`, so a week-by-week view is only indicative. Hala's 46 h Task #62979 starts 8 Nov with no finish date. Helmy created six monthly Scrum Tasks on 22–23 Nov, one per project and each dated 1–30 Nov (145 h): the period ends on 16 Nov, so her coverage lies between 307.00 h and 452.00 h against 408 h.
+  - **How to apply:**
+    - Keep three buckets and never add them silently: (1) closed inside the period; (2a) logged later but its own dates or title fall inside the period, or (2b) the person's email claims it and the claimed count and total re-check; (3) logged later and not attributable (listed, not counted).
+    - Missing = adjusted expected hours − (1 + 2a + 2b). Adjusted expected hours come from the calendar, the official holiday and each person's stated leave, labelled "stated, HR not confirmed". Leave without dates is shown both ways, never applied.
+    - A Task whose dates straddle the period end goes in neither bucket: show the lower bound and the upper bound, and ask the person for the share that belongs to the period.
+    - State the status classes (A within 5% of expected, B at least half covered, C under half, D cannot be verified) on the report, with the reason for each D.
+  - Related: #2031, #2949, #3001.
