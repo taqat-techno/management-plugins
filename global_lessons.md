@@ -14678,3 +14678,12 @@ How to apply:
     - For every scheduled task that will put an ask on the card or in the chat, re-read the target items and the person's newest comments before it fires.
     - Build the check of the person's later comments into the task itself, not only into its prompt text.
   - Related: #2843.
+
+3041. **After publishing a status change on a wiki page, search the whole page (outside its collapsed blocks) for the old status phrases, not only the rows you meant to edit. A targeted edit leaves older sentences on the same page that now contradict the new header, and a read-back that checks "identical to my file" cannot see them.**
+  - **Evidence:** 26 Nov 2026, Electronic Services. Four pages were published in the morning (Roles 2067 v20, Release Notes index 2150 v13, release page 2300 v4, readiness 2049 v36), each read back identical. Asked by the owner to check carefully, a read-only scan of the live pages found 10 stale statements: the index row still said "Not locked (smoke test and remaining sign-offs open)"; the release page's deployment record and rollback line still said the smoke test was pending; the readiness page's Section 1 said "the production smoke test is not yet reported" under a header saying it was done; the Roles RACI row 10 still said "the authors of the release's PRs" after v20 changed Sections 2, 3 and 6. All were fixed in v14/v5/v21/v37 the same morning (render check passed).
+  - **How to apply:**
+    - Before building the new versions, list the old phrases the change makes false ("pending", "not yet reported", "not locked (X open)", the old owner's name) and grep each page outside `<details>` blocks for them; fix or annotate every hit in the same version.
+    - Include the other pages that repeat the fact (index rows, RACI tables, "Who fills what" tables), not only the page the decision lives on.
+    - Add the grep to the verification step: zero hits for the old phrases after publishing.
+    - The wiki search index lags by hours: search it to find candidate pages, but read the live page before deciding.
+  - Related: #3020 (escape `<` in wiki tables), #3035 (read the decision owner's mail before asking).
