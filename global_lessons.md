@@ -14760,3 +14760,12 @@ How to apply:
     - After a render, check each reason string against the raw row for one item per branch (print `start`, `finish`, `created`, `state`), and give every branch of a classifier its own wording rather than a catch-all.
     - Do this before any draft email quotes the report, because the draft puts the wording in front of the person.
   - Related: #811, #1500, #2949.
+
+3049. **Time-recording coverage rule (owner, 26 Nov 2026; it supersedes the bounds in #3047): count every hour a person has logged after the request toward the period, ignore the Start Date and Finish Date on Tasks, and never ask staff to set Retro Logged, because only the owner can set that field.**
+  - **Evidence:** 26 Nov 2026, Q4 time-recording reconciliation (31 Aug–16 Nov), after the v1 report and six drafts. Owner: "if he covered the missing hours, no need to count what before the period and what after ... don't consider the Start Date, Finish Date in task", and "no one has access to choose Retro Logged else me only". Effect on counted hours: Helmy 307.00 → 466.00 h (D → A), Amr 409.68 → 465.78 h (B → A), Zarroug missing 102.40 → 72.90 h, Shehab 109.50 → 80.50 h; Hala 494.00 h and Lakosha 583.25 h stay covered. Five drafts were replaced and the report was reissued as v2.
+  - **How to apply:**
+    - Counted hours = hours on Tasks closed inside the period + all later-logged hours (Tasks assigned to the person, hours above 0, not Removed, changed since the request, not already counted in an earlier quarter). Keep the old dated / claimed / other split only as "of which".
+    - No lower and upper bounds, no proration, and no weekly or monthly view that depends on Task dates.
+    - Guidance to staff names no Start Date, Finish Date or Retro Logged; it asks for one Task with the total hours under the General PBI.
+    - Flag Retro Logged to the owner as his decision.
+  - Related: #3047, #2949.
