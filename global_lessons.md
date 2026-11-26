@@ -14649,3 +14649,11 @@ How to apply:
     - Before proposing a work-item option, check the process's required fields for that type (`wit/workitemtypes/{type}/fields?$expand=all`) or dry-run the POST with validateOnly.
     - Phrase the option as "held by <role> until <person> is named".
   - Related: #2304.
+
+3038. **A helper's quiet default can cut every count it feeds: `lib/ado.py comments(wid)` returns only the 5 newest comments. Any check that searches a PBI's comments must pass an explicit window (200, the API maximum), and its self-test must assert it.**
+  - **Evidence:** 26-Nov-2026, KhairGate (HUB). The 08:00 Cairo scheduled run of `questions_reconcile.py` reported 460 of 463 rows on DevOps. Overnight Mostafa had added Return comments ("I filed #… from the Sprint 7 test run"), pushing 3 of his question comments out of the 5-comment window; `questions_check.py` had the same flaw. The run re-checked with 200 comments in memory (463/463) without editing files. Both scripts now call `ado.comments(i, 200)`, and self-test check 25 fails if any read asks for fewer.
+  - **How to apply:**
+    - When a script reads comments to find a marker or a reply, pass the window explicitly.
+    - Treat a sudden drop in a "found on the item" count as a reading-window problem until proven otherwise.
+    - Make the fake in the self-test record the arguments, and assert them.
+  - Related: #3028, #3030.
