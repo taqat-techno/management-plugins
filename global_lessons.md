@@ -14862,3 +14862,10 @@ How to apply:
     - Grep all four related pages for the open-question phrases ("Salah to confirm", "provisional", "dropped or optional") and change every hit in the same versions (#3041).
     - One combined reply-all per thread: one session owns the Outlook draft, the other sends its approved paragraph and only reads back (#3023, #3043).
   - Related: #3042 (reply in the decision owner's thread), #3041, #3043.
+
+3061. **Recurrence of #3025 and of #2056 / #2041 (26 Nov 2026, Electronic Services and KhairGate HUB): recording the owner's sent reply-all, I first wrote the client time (.msg date 12:33:27 Cairo) instead of the server Sent Items `sentDateTime` (12:35:11 Cairo), four hours after #3043 said the same; and I listed the three folders without noticing that the saved sent `.msg` had replaced Salah's 11:31 reply of the same file name. KhairHub caught both.**
+  - **Evidence:** the owner sent the combined reply-all and saved it as `Re Abdelrahman Samir handover … (your ruling needed) .msg` in ES Email, HUB Business Knowledge and HR Abdelrahman Samir (12:36–12:37 Cairo, 285,184 bytes each). The ES records first said "12:33:27 Cairo (Outlook client)"; KhairHub recorded 12:35:11 and asked to align; the ES records were corrected the same hour. In the same folders Salah's 11:31 message had been saved under that exact name and is now gone from disk (text survives in the mailbox, in the quoted thread and in OneDrive version history). KhairHub asked the owner whether to re-save it under a distinct name.
+  - **How to apply:**
+    - The record time of any sent email is the Sent Items `sentDateTime` from the connector, first and alone; the .msg or list time may be added only as "client time". Grep lessons for `sentDateTime` before writing a send time.
+    - When the owner saves a sent `.msg`, list each folder before and after (names, sizes, times) and check that every earlier message of the thread still has its file; a same-name save replaces the received message. Report it at once and suggest the `<yyyy-mm-dd hhmm> <Sender> - <Subject>.msg` naming of #2056.
+  - Related: #3025, #3043, #2056, #2041.
