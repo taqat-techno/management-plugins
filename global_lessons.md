@@ -14748,3 +14748,15 @@ How to apply:
     - A Task whose dates straddle the period end goes in neither bucket: show the lower bound and the upper bound, and ask the person for the share that belongs to the period.
     - State the status classes (A within 5% of expected, B at least half covered, C under half, D cannot be verified) on the report, with the reason for each D.
   - Related: #2031, #2949, #3001.
+
+3048. **Every sentence a generated report says about a person or a Task must come from a field the script prints. Read the rendered report against the raw rows before drafting any email from it.**
+  - **Evidence:** 26 Nov 2026, Q4 time-recording reconciliation. The first render of `Q4_Time_Logging_Reconciliation_2026-11-26_v1.md` carried three sentences I had typed from memory, and a fourth that the script's branch logic got wrong:
+    - Lakosha "added 4 Tasks after his email": the data showed three Tasks created 23–25 Nov (#63974, #65408, #65420), plus #63978, which names the period and is counted.
+    - Labib "only two Tasks, removed on 19 Nov": nothing in the data supported it, so it was dropped.
+    - Shehab's seven BMS Tasks were labelled "undated". They carry finish dates of 17–23 Nov and no start date, so the script's catch-all `else` branch gave the wrong reason. A new branch now says "only a finish date, after the period".
+    - A grouping key cut at "(" truncated Amr's reason to "own dates".
+  - **How to apply:**
+    - Build every per-person sentence from JSON fields, never from memory. Count and sum in the builder, not by hand.
+    - After a render, check each reason string against the raw row for one item per branch (print `start`, `finish`, `created`, `state`), and give every branch of a classifier its own wording rather than a catch-all.
+    - Do this before any draft email quotes the report, because the draft puts the wording in front of the person.
+  - Related: #811, #1500, #2949.
