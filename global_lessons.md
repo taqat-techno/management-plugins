@@ -14869,3 +14869,8 @@ How to apply:
     - The record time of any sent email is the Sent Items `sentDateTime` from the connector, first and alone; the .msg or list time may be added only as "client time". Grep lessons for `sentDateTime` before writing a send time.
     - When the owner saves a sent `.msg`, list each folder before and after (names, sizes, times) and check that every earlier message of the thread still has its file; a same-name save replaces the received message. Report it at once and suggest the `<yyyy-mm-dd hhmm> <Sender> - <Subject>.msg` naming of #2056.
   - Related: #3025, #3043, #2056, #2041.
+
+3062. **When loading a Teams message with `ckeditorInstance.setData(html)` (#2738), keep each mention group outside `<strong>`/`<b>`. A mention group placed inside a bold label is stored as one mention per word ("Mostafa" + "Ahmed"), not one mention of the full name.**
+  - **Evidence:** 26 Nov 2026 (Archiving System), message 1795700998942. The four mention groups outside bold text were stored as full names ("Mostafa Ahmed", "Yussef Hussein Hussein", "Mariem Helmy"). The four groups inside the bold action labels ("**@Mostafa Ahmed and @Yussef Hussein Hussein:**") came back from Graph split by word, with the bold wrapped around the spaces: 14 mention entries in total instead of 8. The right people were notified and the chat shows the names the same, so the post was left unedited.
+  - **How to apply:** write the label as `<strong>Action:</strong> <mention group>` or put the mention before the bold text. After Send, read the message back (`read_resource` on `teams:///chats/<chatId>/messages/<id>`) and count `mentions[]` against the planned groups; full-name `mentionText` on every entry is the pass.
+  - Related: #2738, #2862, #3055.
