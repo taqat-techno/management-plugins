@@ -14695,3 +14695,17 @@ How to apply:
     - The reply states what was recorded and where (linked), asks only what he left open, and is drafted for the owner's approval in the same pass as the wiki update, sent after the pages are published.
     - If another session works the same thread, make it one combined reply (#3023).
   - Related: #3035 (read his mail before asking anyone), #3023 (one combined reply-all).
+
+3043. **Recurrence of #2811 and #3023: a shared reply-all draft "disappeared" and I recreated it, but the owner had sent it from desktop Outlook four minutes earlier; and I typed a sign-off under Outlook's own signature. Before any Outlook draft action, search the lessons for "draft" and "Outlook on the web" (#2934), and treat a draft missing from Drafts as sent until Sent Items and the owner's saved .msg say otherwise.**
+  - **Evidence:** 26 Nov 2026, the reply-all to Salah (Electronic Services and KhairGate (HUB)).
+    - The ES session made the draft in Outlook on the web (the connector has no Mail.ReadWrite) and typed "Regards, Mahmoud Elshahed, IT Projects Manager" above Outlook's signature, against #3023. The owner deleted that block before sending.
+    - The KhairHub session added a paragraph through desktop Outlook; the ES session then edited the same draft on the web. Two clients held one draft.
+    - At 08:45 Cairo KhairHub reported the draft gone. The web Sent Items view did not show a send yet, so the ES session concluded "lost" and recreated it at about 08:58. The owner's saved .msg shows it was sent at 08:44:59 Cairo. The duplicate was discarded before anyone sent it.
+    - The owner's own edits, read from the .msg: a heading per project ("For Electronic Services Project"), KhairHub's one-line HUB question kept, no typed sign-off.
+  - **How to apply:**
+    - Missing from Drafts = sent or sending. Check, in order: the owner's saved `.msg` files, Sent Items (poll 2 to 3 minutes; the web list lags), Deleted Items. Ask the owner before recreating anything.
+    - One session edits a shared draft; the other sends its text to that session. Never edit the same draft in desktop Outlook and on the web.
+    - In Outlook emails, end with the text and let the mailbox signature follow; no typed name or title (#3023).
+    - When one email covers two projects, give each its own heading from the start.
+    - After the owner sends, read the `.msg` he saves and record his edits (memory and HISTORY) before reporting what was sent (#3025).
+  - Related: #2811, #3023, #3025, #2934.
