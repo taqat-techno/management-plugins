@@ -14709,3 +14709,17 @@ How to apply:
     - When one email covers two projects, give each its own heading from the start.
     - After the owner sends, read the `.msg` he saves and record his edits (memory and HISTORY) before reporting what was sent (#3025).
   - Related: #2811, #3023, #3025, #2934.
+
+3044. **A team ask carries a reply deadline only when there is a commitment: one due to the client at the sprint end, or one made on an email thread. Otherwise post the ask in bold, with no date and no red line built around a date. When the owner edits a post, apply the same edit to the matching work-item comments and register rows.**
+  - **Evidence:** 26 Nov 2026, KhairGate (HUB).
+    - I posted two HUB chat asks with "by Sun 29-Nov 12:00 Cairo (13:00 Doha)". One was to Mohamed Salah Basha to name the developer for five [Dev] tasks; the other to Salah and Hatem on Hatem's Sprint 7 stories and tasks. The second also had the date as its bold red line.
+    - The owner edited both posts within minutes (08:42 and 08:51 Cairo). He deleted the red deadline line, and he rewrote the other call as "please reassign each to the developer you name." (bold, not red).
+    - He then stated the rule: no reply deadline for the team unless there is a commitment with the client at the sprint end, or a reply needed on an email where a deadline was committed.
+    - Six of my comments on the same items still carried the date. So did three register rows, which would have turned the asks "overdue" on the stand-up card on 29-Nov. I removed the date from the comments (old text kept outside OneDrive) and set the rows to "No due date".
+    - In the same post, a comment I wrote before sending cited the post as "08:45 Cairo"; it went out at 08:40. I corrected it in place. This recurs #3008: a time is written only after the action's own stamp is read.
+  - **How to apply:**
+    - Before a draft is shown, ask of every date in it: which client or email commitment does it serve? None → drop it.
+    - The one-week escalation counts from the ask, not from a date.
+    - After the owner edits a post (read the live body and `lastEditedDateTime` with the Graph read), diff it against the sent text. Carry the change into the comments, the register and the Teams record in the same turn, and add it to the posting guide.
+    - Older asks keep their dates unless the owner says otherwise.
+  - Related: #2562 (diff an owner-edited post), #3008 (times from the action's stamp), #3042.
