@@ -14800,3 +14800,14 @@ How to apply:
     - Push only the lines whose stated preconditions hold; list the rest as pending with the reason.
     - Report the differences in the closing message and offer the as-drafted version from the backup.
   - Related: #3051, #1366.
+
+3053. **When several sessions add rows to one sync ledger (`S<n>` facts, `C<n>` comments), take the next number from the file at write time (the highest number in pending and done, plus one), guarded by "this ID is not in the file". Never take it from another session's proposal. A hand-off that says "row S17" was numbered from that session's own copy.**
+  - **Evidence:** 25–26 Nov 2026, Cattle Fattening, `cattle_check_state.json`.
+    - On 25 Nov the interactive session tried to add Basha's and Ibrahim's client emails as S15/S16. The guard `assert 'S15' not in ids` stopped it: the 24 Nov scheduled run had already used S14–S16. The rows went in as S17/S18.
+    - On 26 Nov the scheduled check's read-only follow-up proposed "Sync ledger row S17" for the 25 Nov Staging restore. Its state copy predated the 25 Nov rows, so S17 already held Basha's email. The restore went in as S19, and the hand-off's ID was recorded beside it (`id_note`).
+    - Comment numbers needed the same care: C10 was held for the client emails, so the restore comment became C11.
+  - **How to apply:**
+    - Before appending: re-read the state, check its `updated` stamp is the one you read (or stop), compute the next ID from the file, assert it is absent, then write.
+    - When a hand-off names an ID, map it to the ID actually written, and say so in the record and to the owner.
+    - Keep comment numbers (`C<n>`) reserved once announced to the owner, even while the draft is still pending.
+  - Related: #2932, #2963.
