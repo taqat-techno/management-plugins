@@ -14854,3 +14854,11 @@ How to apply:
     - When a page already holds the full table, compute the ask from that table (and check it live), not from memory.
     - Publish a page that says "asked on #N" only after the ask is posted; order a mixed batch as ask, then pages, then the record comment, then the email.
   - Related: #3056 (read every link before "only"), #3021 (first-parent walk for the release's PRs), #3041 (grep the whole page after a change).
+
+3060. **When the decision owner answers while a batch of drafts waits for approval, stop and rebuild every draft his answer touches before anything is published, then present one ordered batch for a single approval. Publishing the waiting drafts first and correcting them after would put a known-stale "waiting for Salah" on the wiki for an hour and cost a second version of each page.**
+  - **Evidence:** 26 Nov 2026, Electronic Services. Release page v6 and readiness v38 were drafted and shown at about 13:15 Doha; the KhairHub session then reported Salah's reply-all of 11:30 Cairo ("1. Optional. 2. Yes, close it. 3. Agreed, ok."). Read live, it changed v38's header and made Roles v21 / index v14 "provisional" text stale. The owner chose "Yes, rebuild all": v6 and v38 were rebuilt, Roles v22 and index v15 built, the #45952 record comment and the combined reply-all (ES part + KhairHub's owner-approved HUB paragraph) drafted, then one "push approved" ran: #53902 comment, chat post, four guarded publishes with render check, #45952 comment, Outlook draft. The owner sent the email unchanged at 12:33 Cairo.
+  - **How to apply:**
+    - On any new message from a decision owner during a pending approval, read it live, list every draft and page it touches, and say so before the owner approves the old batch.
+    - Grep all four related pages for the open-question phrases ("Salah to confirm", "provisional", "dropped or optional") and change every hit in the same versions (#3041).
+    - One combined reply-all per thread: one session owns the Outlook draft, the other sends its approved paragraph and only reads back (#3023, #3043).
+  - Related: #3042 (reply in the decision owner's thread), #3041, #3043.
