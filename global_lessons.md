@@ -14657,3 +14657,14 @@ How to apply:
     - Treat a sudden drop in a "found on the item" count as a reading-window problem until proven otherwise.
     - Make the fake in the self-test record the arguments, and assert them.
   - Related: #3028, #3030.
+
+3039. **Before giving a build identity "Contribute to pull requests", read every minimum-reviewers policy on the protected branches: one with `creatorVoteCounts: false` counts a bot's vote, because the bot is not the PR's creator.**
+  - **Evidence:** 26-Nov-2026, KhairGate (HUB), the owner's grant for Hatem's PR 2137 (the reviewer step runs inside each PR build, with the PR's own code).
+    - **The pre-check found:** policy 50 is "Minimum number of reviewers" on `staging` and `production`: blocking, minimum 1, creatorVoteCounts=false. A Build Service approval would satisfy it.
+    - **What contains it today:** policies 57 (staging) and 64 (production) require a Senior Reviewers member, and the Build Service is not one.
+    - **What was done:** the grant was applied in the form H2 DR-056 already recorded (Allow Contribute to PRs; Deny Bypass policies when completing and when pushing, and Edit policies; no Contribute or Create branch). The condition is written on DR-056: policy 50 goes with 57 and 64 under DR-072, or the grant is reviewed.
+  - **How to apply:**
+    - Search the decision register for an earlier ruling on the same identity before inventing the permission set (DR-056 had it).
+    - List `policy/configurations` of type fa4e907d-… (minimum reviewers) and fd2167ab-… (required reviewers) with their scope.
+    - Write down which policy contains the risk, so a later policy removal re-checks it.
+  - Related: #2546.
