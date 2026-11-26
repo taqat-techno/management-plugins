@@ -14811,3 +14811,8 @@ How to apply:
     - When a hand-off names an ID, map it to the ID actually written, and say so in the record and to the owner.
     - Keep comment numbers (`C<n>`) reserved once announced to the owner, even while the draft is still pending.
   - Related: #2932, #2963.
+
+3054. **Before a batch of Azure DevOps writes (several item comments, several updates), run every guard over every body first, then start the POSTs. A guard checked inside the write loop stops the batch half-way and leaves a partial write.**
+  - **Evidence:** 26 Nov 2026 (Archiving System, four approved item comments). The check "exactly one @mention per comment" ran inside the loop: #62244, #63148 and #63147 were posted, then the #6835 body failed it (the draft named Yussef twice, so two mentions). The fourth comment was fixed (mention only at "Yussef, please") and posted 13 seconds later; the read-back showed one new comment and one mention on each item. No harm here, but a failing guard on a body that could not be fixed would have left three of four comments live.
+  - **How to apply:** build all bodies, run every assertion (non-empty, mention count, link count, no unescaped placeholders), print the summary, and only then loop over the POSTs; read back every item afterwards. When a draft names the same person twice, decide which one is the mention before posting (the ask line), not during.
+  - Related: #1722 (guard every write body for content, not only its shape), #2738.
