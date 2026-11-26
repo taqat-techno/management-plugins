@@ -14642,3 +14642,10 @@ How to apply:
     - Tell the requester the time, merge commit and the run it started, in the same message that reports the other items; say that branch permissions stay unchanged, because they are not changed for one person.
     - Link the PR to a live work item afterwards if it has none (here asked of the developers by 12:00 Doha).
   - Related: #3035 (the owner's instruction came after the facts were read); the 12 Nov 2026 token lesson (a script blocked by the classifier is a stop signal, not a puzzle).
+
+3037. **In the TaqaTechno Scrum process a Task cannot be created without "Assigned To" (TF401320: Required). Never offer an "unassigned" task as an option; offer a holder (the Business Owner) who reassigns it.**
+  - **Evidence:** 26-Nov-2026, KhairGate (HUB). The owner chose "[Dev] tasks unassigned, Salah names the developer" for Hatem's five app-code asks. The first POST was refused: "TF401320: Rule Error for field Assigned To. Error code: Required, HasValues, LimitedToValues, AllowsOldValue, InvalidEmpty." Nothing was created. The owner then chose Salah as holder, and #69828–#69832 were created with `subtasks.py --dev-holder` and read back.
+  - **How to apply:**
+    - Before proposing a work-item option, check the process's required fields for that type (`wit/workitemtypes/{type}/fields?$expand=all`) or dry-run the POST with validateOnly.
+    - Phrase the option as "held by <role> until <person> is named".
+  - Related: #2304.
