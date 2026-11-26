@@ -14769,3 +14769,12 @@ How to apply:
     - Guidance to staff names no Start Date, Finish Date or Retro Logged; it asks for one Task with the total hours under the General PBI.
     - Flag Retro Logged to the owner as his decision.
   - Related: #3047, #2949.
+
+3050. **Before a draft asks a person a question, check it against what the owner has already decided and what the PM already knows. Ask only what is genuinely unknown, and compute the result both ways first to see whether the answer changes anything.**
+  - **Evidence:** 26 Nov 2026, Q4 time-recording drafts. My draft to Helmy asked how many hours of six Scrum Tasks fell in 1–16 Nov, though the owner had agreed those Tasks count for the period. My draft to Labib asked which projects he worked on, though the owner and the PM know he works on Wallet and BMS. My draft to Zarroug asked him to set Retro Logged, a field only the owner can set. The owner corrected all three. Helmy's other question (two undated September leave days) also turned out not to matter: she is covered with or without them (466.00 h against 408 or 392).
+  - **How to apply:**
+    - Put the owner's decided rules at the top of the draft plan and test every question against them.
+    - Where the PM knows the answer, give guidance instead of a question (Labib: one Task under #5883 with his hours after leave).
+    - For each unknown, compute the result with and without it; if the status does not change, do not ask.
+    - For every field a draft names, check who can set it.
+  - Related: #3047, #3048, #2998.
