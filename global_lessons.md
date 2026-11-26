@@ -14668,3 +14668,13 @@ How to apply:
     - List `policy/configurations` of type fa4e907d-… (minimum reviewers) and fd2167ab-… (required reviewers) with their scope.
     - Write down which policy contains the risk, so a later policy removal re-checks it.
   - Related: #2546.
+
+3040. **Read the newest ruling before a scheduled task writes a card ask: a ruling given after the task was written can make its asks wrong.**
+  - **Evidence:** 26-Nov-2026, KhairGate (HUB). The 08:00 Cairo task was written on 25-Nov afternoon to put on the card "Proposed: N answers for Salah to confirm when built" and "PO decision: N".
+    - Reading #11192 at 07:52 Cairo the next morning showed Salah had already ruled at 13:18 Cairo on 25-Nov: every "Proposed" answer stands as the developer's decision (R14 point 3), and he named the 15 PO-decision PBIs he ruled.
+    - The prompt was rewritten 8 minutes before the run: Proposed went to Mostafa (write the cases), and Salah's row kept only the PO decisions still open after a fresh comment check (12 on 10 PBIs).
+    - Otherwise the card would have asked the Business Owner to decide what he had decided (the v5.3 "never repeat what is solved" rule).
+  - **How to apply:**
+    - For every scheduled task that will put an ask on the card or in the chat, re-read the target items and the person's newest comments before it fires.
+    - Build the check of the person's later comments into the task itself, not only into its prompt text.
+  - Related: #2843.
