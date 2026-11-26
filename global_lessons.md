@@ -14846,3 +14846,11 @@ How to apply:
     - Read-back of an ADO comment: list endpoint for `mentions[].targetId`; count the `href="https://dev.azure.com` links in `text`; compare both with the draft's counts before recording.
     - Edit large shared notes files (HISTORY.md) only by binary append or byte-level replace; never decode the whole file as UTF-8 and write it back.
   - Related: #1721 (preview mention-bearing comments), #2337 (read back mentions after posting).
+
+3059. **Before repeating or correcting an ask about "items that lack X" (PRs without a live work item, bugs without an owner), re-derive the list from the whole population the ask is about, not from the list written the first time. A first list built from one observation becomes the ask's scope for days; a single correction of one item is the moment to sweep them all.**
+  - **Evidence:** 24 to 26 Nov 2026, Electronic Services, release 20261124.1. The relink ask named four security PRs plus !1790 (24-Nov, from the PRs then in view). On 26-Nov the !1790 correction (#3056) triggered a live read of all 95 PRs of the release: nine were linked only to the Removed #21263 (five never asked: !1878, !1879, !1880, !1881, !1899) and four had no work item at all (!1730, !1731, !1734, !1737), although the release page's own PR table had shown all of this since v1. The ask was extended the same day (#53902 comment 21493582, ES chat post, release page v6).
+  - **How to apply:**
+    - Name the population in the ask ("the 95 PRs of release 20261124.1") and attach the query or script that produced the list; rerun it before every reminder or correction.
+    - When a page already holds the full table, compute the ask from that table (and check it live), not from memory.
+    - Publish a page that says "asked on #N" only after the ask is posted; order a mixed batch as ask, then pages, then the record comment, then the email.
+  - Related: #3056 (read every link before "only"), #3021 (first-parent walk for the release's PRs), #3041 (grep the whole page after a change).
