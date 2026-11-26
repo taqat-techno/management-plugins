@@ -14641,4 +14641,4 @@ How to apply:
     - Write the reason and the evidence on the PR before the merge; choose the completion options explicitly; read the status back.
     - Tell the requester the time, merge commit and the run it started, in the same message that reports the other items; say that branch permissions stay unchanged, because they are not changed for one person.
     - Link the PR to a live work item afterwards if it has none (here asked of the developers by 12:00 Doha).
-  - Related: #2447 and #2873 do not apply (browser routes); the permission-classifier block in the 12 Nov 2026 token lesson (a blocked script is a stop signal, not a puzzle).
+  - Related: #3035 (the owner's instruction came after the facts were read); the 12 Nov 2026 token lesson (a script blocked by the classifier is a stop signal, not a puzzle).
