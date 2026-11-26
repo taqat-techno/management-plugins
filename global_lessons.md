@@ -14605,3 +14605,11 @@ How to apply:
     - Read the message back from Graph (`lastEditedDateTime`, body, mentions).
     - Tell the owner that the people concerned get no new alert. If the ask is urgent, or someone new must act, propose a reply in the thread instead.
   - Related: #2623, #2991, #3023.
+
+3033. **A session-only one-shot job can vanish when the Claude session restarts, while the recurring jobs of the same session survive. Never let a dated commitment (an evaluation, a final check) live only in a one-shot job: at the start of every run, compare the jobs that should exist with CronList and with their own log lines, and run anything overdue at once, saying it is late.**
+  - **Evidence:** Outlook category work, 24 to 26 Nov 2026. After session restarts, CronList still held the two recurring fix-mode jobs, but the one-shot "check 4 of 5" (24 Nov 15:47) and the conversation tagger evaluation (25 Nov 16:17) were gone: neither log file had a line for check 4, and HISTORY had no evaluation section. The evaluation was found missing only on 26 Nov 07:22, 15 hours late, when a hand check looked for it.
+  - **How to apply:**
+    - Keep a list of dated commitments in the project's notes or HISTORY ("Running: ..."), not only in the scheduler.
+    - Each run (scheduled or by hand) starts with CronList and checks each dated commitment against its own trace (log line, HISTORY section); an overdue one runs now, reported as late.
+    - Prefer a recurring job that checks for owed work over a one-shot job for anything that must not be missed; say plainly to the owner that session jobs die with the session.
+  - Related: #2723 (scheduler delay), #2985 (forecast what is coming).
