@@ -14830,3 +14830,12 @@ How to apply:
     - When a scheduled check finds an error in a posted message, offer to correct that message (edit) before drafting a new post; a third post on the same ask within a day reads as noise.
     - Correction to #3021's evidence: four PRs, not five, were linked only to the Removed item.
   - Related: #3021, #3041 (grep the whole page after a status change), #2700.
+
+3057. **Editing a posted Teams message from the in-app browser when the pane is narrow: the hover toolbar never renders (its "More message options" button is a 3 px placeholder, and clicks, right-click and an emulated 1280x900 viewport all fail), so ask the owner to widen the pane, scroll the chat to its newest message, click the empty compose box and press the Up arrow: Teams opens your own last message for editing. Then edit with a DOM range plus synthetic paste for words and links, real key presses for spaces, Delete and Shift+Enter, and save with "Done".**
+  - **Evidence:** 26 Nov 2026, Electronic Services chat, editing the owner's 09:04 Doha post (1795673089646). At a 138x98 px pane nothing opened; after the owner widened it to 647x356 px, Up in the compose box opened the post in an in-place CKEditor. A synthetic paste replaced "12:00 Doha." and "them" and added the !1790 / #61074 sentence with links, but dropped a leading or trailing space each time; a real Space key fixed it. A real Delete removed " and !1790", typing " and " over a selected ", " worked, Shift+Enter then Ctrl+B / Ctrl+I gave a plain italic line under the bold signature. "Done" saved it; read back 7 mentions, 11 links and the "Edited" label. An earlier open profile card (from hovering a mention) had to be closed first.
+  - **How to apply:**
+    - Up-arrow edit works only for your own newest message in that chat; confirm it is the last item (`time` ids) before pressing it, and check the in-item editor's text before changing anything.
+    - Never press Enter alone in the edit box; use Shift+Enter for new lines and the "Done" button to save.
+    - After each change read the paragraph's `innerText` and its links; check mentions and links before saving.
+    - An edit sends no notification: tell the owner, and add a visible "Edited at …" line when deadlines change.
+  - Related: #2544 (paste links into the Teams composer), #3055 (open Teams at the root URL), #2548 (narrow pane hides the sidebar).
