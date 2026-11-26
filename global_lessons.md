@@ -14778,3 +14778,13 @@ How to apply:
     - For each unknown, compute the result with and without it; if the status does not change, do not ask.
     - For every field a draft names, check who can set it.
   - Related: #3047, #3048, #2998.
+
+3051. **Before a Teams draft asks someone to set a field or to confirm a decision, check that they can set it and that the decision is not already settled by the person who arranges it. Otherwise the post nags the wrong person or reopens an agreed point.**
+  - **Evidence:** 26 Nov 2026, Maein. The scheduled check drafted v18 with (a) a 🔴 line asking Amr (developer) to set Story Points on four PBIs, and (b) a question to Salah "which Sprint 2 end date stands" (board 30 Nov vs his 25 Nov "27 Nov, no extension").
+    - The owner removed both: Amr cannot add Story Points on PBIs, and Mariem had arranged and agreed the extension with Salah, so the board date stands and the team only needs to be informed.
+    - Posted as v18 r3 (message 1795680552182) after the same session re-dated the Sprint 2 wiki pages to the board window (13–30 Nov).
+  - **Teams web, same day:** teams.microsoft.com now redirects to teams.cloud.microsoft; a `/l/chat/<id>` deep link lands on the launcher, and "Use the web app instead" opens the right chat. HTML pasted with placeholders (QQM01…) plus real `@` typing and a JS click on the `[role=option]` whose text holds the person's email gave 12 exact mentions; the Azure Boards link-preview card must be removed ("Remove URL Preview") before Send.
+  - **How to apply:**
+    - For every "please set X" line, confirm the person's rights or role covers X (e.g. PBI Story Points); if not, it is an owner item, not a team line.
+    - When a sprint-date conflict exists, check whether the coordinator (Scrum Master / PC) already agreed it with the business owner; if so, inform the board date, do not re-ask.
+  - Related: #2697, #2969, #2971.
