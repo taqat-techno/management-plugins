@@ -14613,3 +14613,11 @@ How to apply:
     - Each run (scheduled or by hand) starts with CronList and checks each dated commitment against its own trace (log line, HISTORY section); an overdue one runs now, reported as late.
     - Prefer a recurring job that checks for owed work over a one-shot job for anything that must not be missed; say plainly to the owner that session jobs die with the session.
   - Related: #2723 (scheduler delay), #2985 (forecast what is coming).
+
+3034. **An automatic fixer that can apply a partial fix will hide the gap from a detector that only looks for "nothing done yet". Before switching on such a fixer, ask what the detector sees after a partial fix; if the answer is "nothing", keep the fixer off or make it mark its work so the detector can still judge it.**
+  - **Evidence:** 26 Nov 2026, Outlook conversation tagger evaluation. The tagger gives an untagged mail the categories all earlier mail of its thread shares. Live it made 2 proposals: 1 exact, 1 partial (Pearl Pixels where the mail needed KhairGate-HUB + Electronic Services + Pearl Pixels, because the thread's categories had grown). The checks find gaps by a census of mail with NO category, so a partial tag would have made the mail look done and the missing two categories would never have been reported. Mahmoud kept the tagger off; the twice-daily checks fix such replies with the full set.
+  - **How to apply:**
+    - For every auto-fix, list what the detection step tests (empty field, flag, status) and check whether a partial or wrong fix still trips it.
+    - If it does not, prefer leaving the gap for the detector-plus-human path, or have the fixer write a marker (log, tag, field) that the detector reads as "needs review".
+    - Judge a fixer's dry run by exact matches, and count partial matches as misses when the detector cannot see them.
+  - Related: #2752 (read the age before calling mail uncategorised), #3026 (sweep after a rule save).
