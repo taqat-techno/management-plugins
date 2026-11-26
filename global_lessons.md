@@ -14788,3 +14788,15 @@ How to apply:
     - For every "please set X" line, confirm the person's rights or role covers X (e.g. PBI Story Points); if not, it is an owner item, not a team line.
     - When a sprint-date conflict exists, check whether the coordinator (Scrum Master / PC) already agreed it with the business owner; if so, inform the board date, do not re-ask.
   - Related: #2697, #2969, #2971.
+
+3052. **A "push approved" on wiki lines drafted days earlier approves the change, not stale facts: re-read the board right before the push, refresh every status fact, merge status notes that a newer one supersedes, and tell the owner exactly what differs from the drafted text.**
+  - **Evidence:** 26 Nov 2026, Maein. "push approved" covered W2.1, W2.2, W4 and W5 carried from the 23–25 Nov sync batches for Sprint 1 page 2123.
+    - Read live just before the push: #62874, #62881, #62882 and #63138 were Closed, while the drafts said "deployed, waiting for QC" and "Done"; the 24 Nov and 25 Nov status notes were both superseded by the 26 Nov state.
+    - Published as one ETag-guarded edit: W2.1 with the current states, W2.2 unchanged, W4+W5 merged into one "Status note, 26 Nov 2026"; read back exact (21 links). The pre-edit copy was kept for rollback, and the owner was told what changed against the drafts.
+    - W3 (Sprint 2 Build Order / PBI Index refresh) was not pushed: its condition (the four stories moved to Sprint 2) was still unmet.
+  - **How to apply:**
+    - Before any carried wiki push, batch-read every ID the lines name and compare each state claim; refresh dates and states, never the decisions or scope.
+    - Collapse dated status notes into the newest one rather than publishing a chain of stale notes.
+    - Push only the lines whose stated preconditions hold; list the rest as pending with the reason.
+    - Report the differences in the closing message and offer the as-drafted version from the backup.
+  - Related: #3051, #1366.
