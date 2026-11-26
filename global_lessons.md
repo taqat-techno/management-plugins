@@ -14687,3 +14687,11 @@ How to apply:
     - Add the grep to the verification step: zero hits for the old phrases after publishing.
     - The wiki search index lags by hours: search it to find candidate pages, but read the live page before deciding.
   - Related: #3020 (escape `<` in wiki tables), #3035 (read the decision owner's mail before asking).
+
+3042. **When the decision owner answers our email, recording the answers is only half the job: plan a reply in the same thread that says what was recorded (with links) and asks what he left open. An answer that settles a rule but skips one of our questions is a message to answer, not only a fact to file.**
+  - **Evidence:** 26 Nov 2026, Electronic Services. Salah's email of 25-Nov 15:58 Cairo answered our handover reply: the smoke test was done by the ES Prod Team, one developer sign-off is enough, the DBA backup is himself. It did not answer our "please confirm the rehearsal item is closed". I recorded everything on four wiki pages, three work-item comments and the team chat, but planned no email reply. The owner asked: "why you miss to add reply on email". A reply-all was then drafted (what was recorded, with links; three open questions) and the owner sent it with the HUB part at 08:44:59 Cairo.
+  - **How to apply:**
+    - In every plan built from mail, list each email from a decision owner since our last ask, and mark it "reply needed" when (a) our last email in the thread asked him something, or (b) his answer changes a rule others must see confirmed.
+    - The reply states what was recorded and where (linked), asks only what he left open, and is drafted for the owner's approval in the same pass as the wiki update, sent after the pages are published.
+    - If another session works the same thread, make it one combined reply (#3023).
+  - Related: #3035 (read his mail before asking anyone), #3023 (one combined reply-all).
