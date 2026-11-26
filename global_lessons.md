@@ -14839,3 +14839,10 @@ How to apply:
     - After each change read the paragraph's `innerText` and its links; check mentions and links before saving.
     - An edit sends no notification: tell the owner, and add a visible "Edited at …" line when deadlines change.
   - Related: #2544 (paste links into the Teams composer), #3055 (open Teams at the root URL), #2548 (narrow pane hides the sidebar).
+
+3058. **To read back the mentions of an Azure DevOps work-item comment, use the comments list (`workItems/{id}/comments?$top=1`), not the single comment (`comments/{commentId}`): the single GET returned `mentions: []` for a comment whose three mentions had resolved. Never write "0 mentions" into a record before cross-checking with the list.**
+  - **Evidence:** 26 Nov 2026, Electronic Services, #53902 comment 21493387 (the !1790 correction). The read-back script used `comments/21493387?api-version=7.1-preview.4` and printed "mentions: 0, links: 8", and that count went into the draft file and HISTORY.md. A second read through `comments?$top=1` listed all three targets (Abdelrahman Samir, Mohamed Al Sum, Mariem Helmy). Both records were corrected the same minute. Fixing HISTORY.md also failed with a UnicodeDecodeError (an old non-UTF-8 byte), so the correction was a byte-level replace.
+  - **How to apply:**
+    - Read-back of an ADO comment: list endpoint for `mentions[].targetId`; count the `href="https://dev.azure.com` links in `text`; compare both with the draft's counts before recording.
+    - Edit large shared notes files (HISTORY.md) only by binary append or byte-level replace; never decode the whole file as UTF-8 and write it back.
+  - Related: #1721 (preview mention-bearing comments), #2337 (read back mentions after posting).
