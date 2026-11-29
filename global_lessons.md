@@ -14939,3 +14939,5 @@ How to apply:
     - Record the decision owner's ruling on the story and mark the tracked item "never re-ask" so scheduled checks stop repeating it.
     - Edit tracked items by exact id; for multi-point items, close only the point and keep the rest open.
   - Related: #3051, #3068.
+
+3071. **Every save or re-check report names the Teams check explicitly: when, how, and the newest message (Cattle Fattening, 29 Nov 2026).** After two "nothing changed" reports, the owner asked "did you check teams message" and then "check again": the reports had covered the chat in passing ("still the newest chat message") but never said plainly that Teams was read, at what time, or by which route. **Rule:** in every save/re-check closing message, give one line for each channel checked — Teams (route: browser reload or M365 connector; time UTC/Doha; newest message, author and time; replies and reactions to the last own post), Azure DevOps (PRs, items), email — and say outright when a channel was not checked. Reload the Teams tab before reading; a long-open tab can be stale.
