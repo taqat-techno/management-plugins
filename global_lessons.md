@@ -15031,3 +15031,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - At run start, record `(Get-Date).ToUniversalTime()` and convert it to Doha; write "about HH:MM" only from a stamp taken this turn.
     - Never write an end time before the last step has run. Fill it in after the hand-off result.
   - Related: #3008, #2957, #2170, #2964.
+
+3082. **Before a post calls work items "not Done" or asks for carry-over, verify each one on the board: read its merged pull requests and its parent PBI's state, and leave Features out entirely (owner rule, 29-Nov-2026: we track Bug, PBI, Task and Enhancement only). This applies to a draft from another session too: the session that recommends posting it re-checks it first.**
+  - **Evidence:** 29 Nov 2026, Electronic Services. Check note v18 (drafted by the scheduled check, recommended and posted by the main session at 12:23 Doha) asked Salah to carry over Abdelrahman's six tasks and three Features. Salah answered at 12:28 Doha: all already delivered. The board confirmed it: the PBIs had been Done since 24-Nov and the tasks' PRs (!1748, !1749, !1752, !1816, !1900) were merged 10-19 Nov; only the task states (To Do, no effort logged) were stale. A public correction and apology followed at 12:42 Doha.
+  - **How to apply:**
+    - For each task in a "not Done" list: read its linked PRs (merged?) and its parent PBI (Done?). Stale task state + merged PR + Done PBI = "please log effort and close", not "carry over".
+    - Drop Features (and Epics) from tracking lists.
+    - When relaying another session's draft for posting, spend the five-second check on the board yourself before recommending it.
+  - Related: #3056 (read every PR link before writing "only"), #3065 (verify live before acting), #3075 (read the source, not the summary).
