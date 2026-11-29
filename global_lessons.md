@@ -15004,3 +15004,15 @@ How to apply:
 - **Teams deep link that returns a 404 launcher:** retry on the other host (`teams.microsoft.com` ↔ `teams.cloud.microsoft`). One of them reaches "Use the web app instead".
 
 Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
+
+3079. **Send the Teams note before you publish the wiki, then rebuild the staged wiki draft with what the note decided (Archiving System, 29-Nov-2026)**
+
+- What happened:
+  - A scheduled read staged wiki 2065 v33, which said "overdue" but deliberately gave no new deadline. The same read drafted a Teams note that set a new deadline (Mon 30-Nov 12:00 Doha).
+  - The owner approved the note first. Publishing v33 as staged would have left the wiki without the date the team had just been given.
+  - The fix was a new version, v34 = v33 + the sent note (message id, new deadline) + the item comments posted minutes later. It was built only after the send and the comments, so the wiki could cite their ids. v33 was never published and stays as lineage.
+- A second catch, in the same staged Teams draft: it @mentioned people only in the top line. The thank-you line and the action-owner labels were plain names, which breaks the 12-Nov mention rule. I converted them before Send: 4 people, 10 mentions.
+- Rule:
+  - When a scheduled run stages a wiki update and a Teams note together, publish in this order: (1) send the note, (2) post the item comments, (3) build a new wiki version that records both, by id, with the new date.
+  - Never publish a wiki draft staged before the send. Never patch an unpublished version in place; make the next _vN.
+  - Before sending a scheduled run's Teams draft, re-check it against the mention rule (thank-you line and every action label), not only against the facts.
