@@ -14916,3 +14916,14 @@ How to apply:
     - Convert a UTC stamp with code (`datetime.fromisoformat(...).astimezone(ZoneInfo('Africa/Cairo'))`), not by memory of the offset.
     - Before telling the owner something ran early, late or out of order, check it against the artefact's own stamps; report the alarm only after that check.
   - Related: #2582, #3008, #2957.
+
+3068. **Before an internal Teams post that reacts to client traffic, read the project's client chat by its id (not only a keyword search), tell the owner which client message the post rests on, and set aside look-alike messages from other projects' chats. When a page generator would also rewrite a page that carries hand-added notes, publish only the pages that need the refresh.**
+  - **Evidence:** 29 Nov 2026, Maein. v19 (internal chat) asked which items passed QC because Salah had asked the client at 09:56 Doha, in the client chat, whether to move to Production.
+    - Mid-turn the owner wrote that Salah had messaged the client channel, then asked "did you read the client Teams message first?". The client chat (`19:edbc…`) was read by id just before Send: newest = the 09:56 message, already covered by v19, so it was sent unchanged (message 1795939001712).
+    - A similar Salah message at 10:40 Doha ("ready to check in staging … ok to push it to production") was in a Relief Center chat; a keyword search alone could have mixed it into the Maein post.
+    - W3: `sprint_pages.py --refresh` rendered the Sprint 2 folder page too; publishing it would have dropped the 26 Nov extension note and status lines added by hand. Only Build Order and PBI Index were PATCHed (re-dated note kept), and the folder got one appended status line.
+  - **How to apply:**
+    - Pre-Send gate for a project with an internal and a client chat: read both by chat id since the cursor, plus mail; name in the reply the exact client message (time, id) the post relies on and whether anything newer changes it.
+    - Check the chat id / members of any "similar" message before using it; other projects share people (Salah, Amr).
+    - Diff each rendered page against the live one; publish only pages whose live content has no hand-added sections, or merge the notes back first.
+  - Related: #2969, #3052, #2732.
