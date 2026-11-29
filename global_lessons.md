@@ -14879,3 +14879,16 @@ How to apply:
   - **Evidence:** 29 Nov 2026 (Archiving System main session). Shortly after 09:02 Doha `list_task_runs` for `archiving-board-check-sun-wed` listed 11 runs, the newest from 26-Nov. I told the owner the 09:00 check "hasn't run yet" and offered a separate 12:05 read. The run had started at 09:02:09 Doha (session `local_22011263`) and handed off about 09:16; a later call listed it as run 12.
   - **How to apply:** after a task's fire time, treat a missing run as unknown, not absent. Do not propose a duplicate read until the run's hand-off arrives or the session list shows no run started.
   - Related: #3015 (runs hand off to the Main Session), #3019.
+
+3064. **In a narrow browser pane, don't trust a `find` ref for "Reply with quote". It can belong to another message, off-screen. Right-click the target message instead (#2415). Then, before typing anything, check that the quote inside the message box names the right author and time.** — Apiary and Honey, 29 Nov 2026: the pre-meeting nudge, a quote-reply to our 26 Nov note.
+- The pane was about 366 px wide, so Teams hid the chat list.
+- A 1280×800 resize was cleared each time the pane width changed.
+- `find` returned "Reply with quote" ref_577 at y = −909. It belonged to Lakosha's 25 Nov message, not ours, and the click failed (outside the viewport).
+- Right-clicking the visible part of our note opened the context menu. Its Edit and Delete entries showed the message was ours. "Reply with quote" there put the right quote in the box: "Mahmoud Elshahed, 11/26/2026 12:52 PM".
+- After that: 2 mentions by surname, the body pasted as HTML, the newest message re-checked, then sent (id 1795933387410). Read back by id: identical.
+  - **How to apply:**
+    - **Check the pane:** if `innerWidth` is under about 700 px, the chat list is hidden. Open the chat by its list `id` once the app has loaded, or resize again right before the click; a resize does not survive a change in pane width.
+    - **Quote-reply:** right-click the visible part of the target message and pick "Reply with quote" from the menu. Edit or Delete in that menu means the message is your own.
+    - **Check before typing:** read the `aria-label` of the "Begin quote" element inside the message box (author and time) and compare it with the message you mean to reply to.
+    - **"Stay signed in?":** after the owner signs in, answering Yes is fine. Never type credentials.
+  - Related: #2415 (right-click to quote a long message), #2873 (the Teams post route), #2692.
