@@ -14908,3 +14908,11 @@ How to apply:
     - If `az rest` must be used, encode `(`, `)` as `%28`, `%29` and pass query parameters with `--uri-parameters`, never inside `--url`.
     - Treat a count printed after a failed `az` call as unread, not zero: check the exit code and that the JSON parsed before using any number.
   - Related: #987, #1241, #1783, #2566, Operating Discipline 7.
+
+3067. **Recurrence of #2582 / #3008 (29 Nov 2026, KhairGate HUB): I told the owner the stand-up card had posted "at 07:40 UTC, which is 08:40 Cairo", earlier than usual and possibly before the row I had added at 08:15. In fact 07:40 UTC is 09:40 Cairo (UTC+2 since 30-Oct), and the card was on time and had the row. A "now" from my previous turn goes stale, because the owner may answer an hour later: read the clock again in each turn, convert stamps with a tool, and verify before reporting an alarm.**
+  - **Evidence:** the previous turn's script had printed 08:40 Cairo. The owner's next message ("read today's card back after 09:30") came about an hour later. `last_post.json` said `posted 2026-11-29T07:40:01+00:00` (file time 9:40 AM local, Egypt Standard Time). I converted it as UTC+1, matching my stale "08:40", and wrote the alarm into my reply before any check. A clock read a minute later (`[DateTime]::UtcNow` 07:41, zone Egypt Standard Time) and the card itself (read 09:17 Cairo, posted 07:40:04 UTC) showed it was on time. I corrected it in the same reply and in HISTORY.
+  - **How to apply:**
+    - At the start of every turn that reasons about time, read the clock again (`zoneinfo` Africa/Cairo, or `Get-Date -Format zzz`); never carry "now" over from an earlier turn.
+    - Convert a UTC stamp with code (`datetime.fromisoformat(...).astimezone(ZoneInfo('Africa/Cairo'))`), not by memory of the offset.
+    - Before telling the owner something ran early, late or out of order, check it against the artefact's own stamps; report the alarm only after that check.
+  - Related: #2582, #3008, #2957.
