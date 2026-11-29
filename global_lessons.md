@@ -14927,3 +14927,5 @@ How to apply:
     - Check the chat id / members of any "similar" message before using it; other projects share people (Salah, Amr).
     - Diff each rendered page against the live one; publish only pages whose live content has no hand-added sections, or merge the notes back first.
   - Related: #2969, #3052, #2732.
+
+3069. **Checking that Odoo.sh Staging runs a merge: pick the method from the PR's file list first (Cattle Fattening, 29 Nov 2026).** The sign-in-free check (SHA-256 of a changed static file on the site against the GitHub version) works only when the PR changes a file under `static/`. PR 2154 changed only Python, a migration, tests and `__manifest__.py`, so the method could not apply. Odoo.sh also posts no commit status or check-run to GitHub, and its build page redirects to a GitHub sign-in. **Rule:** list the PR's changed files before promising a Staging check. With no static file, say up front that verification needs the owner's GitHub sign-in in the browser pane (Odoo.sh build history) or the developer's confirmation, and record "redeploy not verified", never "on Staging", from GitHub `stage` alone.
