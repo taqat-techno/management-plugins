@@ -14991,3 +14991,16 @@ How to apply:
     - For a long body, prefer loading it in one call with `setData` (#2730, #2738) over many pastes.
     - The narrow pane was not a blocker: open the chat link, choose "Use the web app instead", set the desktop preset, and type mentions as "@name minus last letter, wait, last letter, Enter".
   - Related: #2758, #2738, #2544, #3057.
+
+3078. **A mention ID in the saved work-item comment does not prove the person was notified. Someone without access to the project is silently not mentioned, so check membership first, and watch for the "could not mention" mail before reporting "notified".**
+
+On 25-Nov-2026 (Relief Center) a comment on #45915 mentioned Walid Ahmed Saadeldin Abdelmeguid, using the ID that `core_get_identity_ids` returned. The read-back showed his `data-vss-mention` ID in the stored text, and I reported all mentions correct. Azure DevOps had in fact sent the author a mail at 12:42 Doha saying it could not mention him, most likely because he has no access to the project, so he was never told about the decision ask. The 29 Nov scheduled check found the mail, and the record was corrected that day.
+
+How to apply:
+- **Before mentioning someone outside the usual team** (an executive, another department, a client), check that they can open the project. For example, look for them in a project or team member list, or in an earlier comment where a mention of them worked. If they cannot open it, reach them by Teams or email instead, and say so in the comment.
+- **Reading the mention IDs back proves only what was written.** After posting, search mail from Azure DevOps for "could not mention" or a similar notice, and only then report "notified".
+- **If a mention failed,** correct the earlier report in the reply and in HISTORY. Do not leave "mentions correct" standing.
+- **Re-read the client chat too,** not only the internal channel, before posting a batch. On 29 Nov the Business Owner had already told the client team that Staging was ready, which changed the #61915 comment.
+- **Teams deep link that returns a 404 launcher:** retry on the other host (`teams.microsoft.com` ↔ `teams.cloud.microsoft`). One of them reaches "Use the web app instead".
+
+Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
