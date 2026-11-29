@@ -15039,3 +15039,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Drop Features (and Epics) from tracking lists.
     - When relaying another session's draft for posting, spend the five-second check on the board yourself before recommending it.
   - Related: #3056 (read every PR link before writing "only"), #3065 (verify live before acting), #3075 (read the source, not the summary).
+
+3083. **When a stakeholder corrects a post of ours in the team chat, reply briefly and graciously: thank them, apologise, own the mistake, say what changes, and list only what is still open. Leave out the evidence that proves them right (PBI and PR numbers) and do not re-ping people who are not concerned.**
+  - **Evidence:** 29 Nov 2026, Electronic Services. After Salah corrected check note v18 (12:28 Doha), the first reply draft (v1) confirmed he was right with five PBI and five PR links and 19 IDs in total. The owner held it and asked for "another tone". v2 had 2 mentions and 2 links: thanks and apology, "Claude's mistake", the two rules that change (no Features; read a task's PRs before calling it open), and the two items still open, without naming Hatem and Al Sum again. The owner approved v2 as written; posted 12:42 Doha.
+  - **How to apply:**
+    - Open with thanks and "you are right"; one sentence on the cause; one on the fix.
+    - Keep the evidence in the record (HISTORY.md, the draft's notes), not in the reply.
+    - Name only the items still open; mention only the person corrected and the tracker (Mariem).
+  - Related: #3077, the Teams rules (links, mentions, signature, status colours).
