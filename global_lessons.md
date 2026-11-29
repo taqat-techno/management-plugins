@@ -15069,3 +15069,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before asking, read the board for whose items the work actually sits on.
     - If he says he does not understand, say plainly that the question was unclear, quote his words, and re-ask in one line. Do not defend the first wording.
   - Related: #3042, #2212, #2754.
+
+3086. **A feature that adds a file or a new kind of line must also update the self-test checks that list or whitelist them, or the self-test fails later for no real fault (29 Nov 2026, HUB Governance Toolkit). The offline self-test stopped with a traceback, then failed a card check. That hid the result of the check being changed.**
+  - **Evidence:**
+    1. Since 26-Nov the stand-up run also writes `data_run_<date>.log`. The self-test took the newest data file by `f[5:15]`, and "run_2026-1" sorted after "2026-11-29", so the run crashed (FileNotFoundError).
+    2. Card v5.2 (24-Nov) added a 👀 line that mentions a PR's reviewer. Check 21 still allowed mentions only on the person headings and Mostafa's lines, so today's card failed it.
+    3. Fixed: the date pick now matches only `data_YYYY-MM-DD.json`, and the 👀 pattern is allowed. Result: 27 PASS, 19 SKIP, 0 FAIL. The same "the check had not been told" gap was found once before, on 24-Nov.
+  - **How to apply:**
+    - When a script starts writing a new file next to the files a self-test lists, or the card gains a line with a mention, change that self-test check in the same change.
+    - Match file names with an anchored pattern, never a fixed slice.
+    - Run the full offline self-test before calling the feature done.
+  - Related: #3030, #2981.
