@@ -15058,3 +15058,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Count a ruling whether or not it quotes the question ID; show the unquoted ones apart.
     - `questions_reconcile.py` check 4 and self-test check 25 now do this.
   - Related: #3027, #3030, #2411.
+
+3085. **A question built from someone's email must quote his sentence and be checked against the board, or it asks the wrong thing (29 Nov 2026, KhairGate HUB). Salah's email of 25-Nov said: "Things still pending with Abdelrahman is handling HUB Sprint 7 delivery of Aya and Yussef. As he already finished his part from a development perspective, still bug fixing has not started." We paraphrased it as "who leads the bug fixing of Aya's and Yussef's Sprint 7 stories after Abdelrahman leaves" and asked it by email twice and on the stand-up card (TB-11). On 29-Nov he answered "i didn't get the question".**
+  - **Evidence:**
+    - The board on 29-Nov at 11:49 Cairo: Abdelrahman had 168 open Sprint 7 Bugs and 73 stories in Return. Aya and Yussef had none in Return and no open Bugs.
+    - So the bug fixing in his sentence was on Abdelrahman's own stories.
+    - The re-ask quoted his sentence, named the right stories with their counts, and asked "Who fixes the bugs still open on his stories after Thu 3-Dec?" (HUB chat 1795946178364, TB-12).
+  - **How to apply:**
+    - When an ask grows out of an email or chat line, put the person's own sentence in the ask.
+    - Before asking, read the board for whose items the work actually sits on.
+    - If he says he does not understand, say plainly that the question was unclear, quote his words, and re-ask in one line. Do not defend the first wording.
+  - Related: #3042, #2212, #2754.
