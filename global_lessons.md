@@ -14982,3 +14982,12 @@ How to apply:
     - Diff old against new and check only the added lines: IDs equal links, table rows keep their pipe count, `<details>` equals `</details>`.
     - Read the printed header aloud against the facts: counts, times, names.
   - Related: #3056 (read every link before writing "only"), #3059 (re-derive from the whole population).
+
+3077. **Recurrence of #2758: a synthetic paste into the Teams composer lands a moment after the call returns. Wait about half a second and read the composer again before deciding it failed; never retype or re-paste on a read taken straight after the paste. Before Send, check the whole body once: text, link count, mention count.**
+  - **Evidence:** 29 Nov 2026, Electronic Services, check note v18 posted in the ES chat from a 300 px browser pane. Right after the paste for item 1 (": #45901 ... (11:00 Cairo).") the composer text still ended at the mention, so a ":" was typed by hand; the paste had in fact applied and the colon ended up after "(11:00 Cairo).". It was removed with one Backspace, and a full read-back of the composer (12 links, 9 mentions, text equal to the draft) ran before Send; the server copy matched.
+  - **How to apply:**
+    - After each paste, wait about 0.5 s (or poll until the length changes) before reading.
+    - If a read looks wrong, read again before typing anything.
+    - For a long body, prefer loading it in one call with `setData` (#2730, #2738) over many pastes.
+    - The narrow pane was not a blocker: open the chat link, choose "Use the web app instead", set the desktop preset, and type mentions as "@name minus last letter, wait, last letter, Enter".
+  - Related: #2758, #2738, #2544, #3057.
