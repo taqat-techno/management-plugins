@@ -14966,3 +14966,11 @@ How to apply:
     - Keep the ETag assert in every sync script. On a mismatch, diff the live page against your local base and show the owner both instructions with their times.
     - After the owner rules, edit only the conflicting lines and tell the other session what stands and the new ETag.
   - Related: #2203, #2541, #2905, #2906.
+
+3075. **Before recording an email on a work item or a wiki page, read its full body yourself; a digest, hand-off summary or search snippet is a pointer, not the source. A summary keeps the asks and drops admissions, conditions already breached, and the exact send time.**
+  - **Evidence:** 29 Nov 2026, Electronic Services. The morning digest reported Hatem's reply to Hichem as "12 evidence files; targeted scan 14:00-14:30 Doha after Hichem confirms". Reading the full body before drafting release page 2300 v7 showed more: the authenticated active scan had already run on DEV on 26-Nov, 04:25-04:58 Doha, without the time window being sent to Hichem first (his condition of 25-Nov), and Hatem apologised for it. The digest also gave 01:32 Doha (received); the server sentDateTime was 01:30. Both facts went into release page item 6 and readiness v39.
+  - **How to apply:**
+    - Open the message (read_resource; strip the HTML) and read it to the end before quoting it in a record.
+    - Compare it with the decision owner's conditions: anything done before a required approval is a finding to record neutrally, not to drop.
+    - Use the server sentDateTime for the send time (#3061).
+  - Related: #3061 (server send time), #3065 (verify live before acting on a digest), #1366 (regenerate from live sources).
