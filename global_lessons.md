@@ -15090,3 +15090,16 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before Send, re-read each detail against its source.
     - A correction after approval goes back to the owner as one question with the corrected sentence.
   - Related: #2732, #3067, #3084.
+
+3088. **Recurrence of #2993, stronger this time (29 Nov 2026, KhairGate HUB): the Microsoft 365 connector's `chat_message_search` returned nothing for a message that had been in the HUB chat for 17 minutes, and it still returned nothing after 36 minutes. It failed with a sender filter and a date window, and with the date window alone. Asked to "check Salah's Teams message", I would have reported "no new message". Read the chat itself first: the live chat page, or `read_resource teams:///chats/<id>/messages`, then the message by its id. Use search only to sweep other chats.**
+  - **Evidence:**
+    - Salah's answer to TB-12 was posted 12:05:23 Cairo (`1795946723361`).
+    - At 12:22 Cairo, `chat_message_search` (sender Mohamed Salah Basha, after 09:56 UTC) returned no output, and so did a date-window search with no sender.
+    - At 12:41 Cairo, the same date-window search was still empty.
+    - The open chat page listed the message. The connector's `read_resource` on its id returned the full server copy with its quote reference.
+  - **How to apply:**
+    - For a named chat (the HUB chat), read its messages by URI or from the open chat page first.
+    - Fetch each new message by id for the server copy.
+    - Treat an empty search as "not indexed yet", never as "no message".
+    - Say which read the answer rests on.
+  - Related: #2993, #2439, #2559.
