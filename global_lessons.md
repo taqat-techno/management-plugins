@@ -14955,3 +14955,14 @@ How to apply:
     - Count mentions by `mri` occurrences per name part, or from the Graph `mentions` array after posting.
     - Accept the lost bold, or put the token outside the `<strong>` and bold only the colon, if bold labels matter.
   - Related: #2143, #2902.
+
+3074. **When the owner decides the same outward action in two sessions (a main session and its scheduled run session), the answers can contradict each other minutes apart. Before posting or syncing, re-read the shared record (wiki page ETag, run-session hand-offs). If it changed after your last write, stop and ask the owner which instruction stands; never overwrite the other session's record silently.**
+  - **Evidence:** 29 Nov 2026, NAFLA test-case post v7.
+    - 11:58 Doha: in the nafla-check run session the owner said "hold until tue 1 dec, but update wiki". That session saved page 2235 with a hold decision row (ETag 22c48803… → 914cd82e…).
+    - 12:00 Doha: in the Main Session the owner said "Post and push approved", and v7 was posted (message 1795942804979). The chat re-read before Send could not show the hold, because it lived only in the other session and on the wiki.
+    - The sync script's ETag assert (expected 22c48803…) stopped the wiki write and the #44681 comment. A diff showed the hold lines. The owner was asked and chose "Keep the post". Only the 3 hold lines were replaced; the run session's other edits stayed. The run session was told by message.
+  - **How to apply:**
+    - Before an approved post, also check the shared wiki page's ETag against your last write, not only the chat.
+    - Keep the ETag assert in every sync script. On a mismatch, diff the live page against your local base and show the owner both instructions with their times.
+    - After the owner rules, edit only the conflicting lines and tell the other session what stands and the new ETag.
+  - Related: #2203, #2541, #2905, #2906.
