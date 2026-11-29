@@ -14974,3 +14974,11 @@ How to apply:
     - Compare it with the decision owner's conditions: anything done before a required approval is a finding to record neutrally, not to drop.
     - Use the server sentDateTime for the send time (#3061).
   - Related: #3061 (server send time), #3065 (verify live before acting on a digest), #1366 (regenerate from live sources).
+
+3076. **In a script that rewrites part of a published page, anchor every slice on a token that occurs once (for example `Doha):`), never on the first `:` or `**`, and run the link and ID checks on the new or changed lines only. Print the rebuilt header and changed rows, stripped of URLs, before showing the draft.**
+  - **Evidence:** 29 Nov 2026, Electronic Services, readiness page 2049 v39. `h.index(":")` found the colon inside the time "12:20", and the first build produced "v39 (29-Nov-2026, 12: the 13 pull requests...". The same build's bare-ID check over the whole page reported 288 and 693 "bare IDs": all from the PR table published since v1, none in the new text (38 of 38 and 40 of 40 linked). Printing the header with URLs stripped caught the cut, and a second print caught "14 pull requests ... and !2139" (should be 13 + 1). All three were fixed before the owner saw the draft.
+  - **How to apply:**
+    - Assert each anchor occurs exactly once before slicing (`assert t.count(a) == 1`).
+    - Diff old against new and check only the added lines: IDs equal links, table rows keep their pipe count, `<details>` equals `</details>`.
+    - Read the printed header aloud against the facts: counts, times, names.
+  - Related: #3056 (read every link before writing "only"), #3059 (re-derive from the whole population).
