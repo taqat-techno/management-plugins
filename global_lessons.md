@@ -15016,3 +15016,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
   - When a scheduled run stages a wiki update and a Teams note together, publish in this order: (1) send the note, (2) post the item comments, (3) build a new wiki version that records both, by id, with the new date.
   - Never publish a wiki draft staged before the send. Never patch an unpublished version in place; make the next _vN.
   - Before sending a scheduled run's Teams draft, re-check it against the mention rule (thank-you line and every action label), not only against the facts.
+
+3080. **Before a post lists items as "not Done" or asks about carry-over, read each task's linked pull requests, and list only Bugs, PBIs, Tasks and Enhancements: never Features. A task whose PR is merged has a state to update; it is not open work.**
+  - **Evidence:** 29-Nov-2026, Electronic Services, es-check run 12. Check note v18 (message 1795944203042, posted 12:23 Doha) asked Salah about carrying over Abdelrahman's six "To Do" tasks and Features #55522-#55524 (New). Five minutes later (1795944535898) Salah pointed out that the Features were built and their PBIs Done, and that the tasks were delivered. Live check: PBIs #55515-#55517, #55519 and #55520 Done since 24-Nov; PRs !1748, !1749, !1752, !1816 and !1900 merged 10-19 Nov. The owner then said tracking covers Bug, PBI, Task and Enhancement only. A reply calling it Claude's mistake was drafted and held.
+  - **How to apply:**
+    - Filter every open-item or carry-over WIQL to `[System.WorkItemType] IN ('Bug','Product Backlog Item','Task','Enhancement')`.
+    - For each task still To Do or In Progress, read its ArtifactLink pull requests. If a PR is completed, write "delivered, state not updated (owner: X)", not "open".
+    - When a decision owner corrects a post, verify live before answering, admit the error in the reply, and do not repeat an ask he has already made to someone else.
+  - Related: #3059, #3056.
