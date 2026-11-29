@@ -15080,3 +15080,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Match file names with an anchored pattern, never a fixed slice.
     - Run the full offline self-test before calling the feature done.
   - Related: #3030, #2981.
+
+3087. **A detail written into a draft from a partial read can be wrong even when the main finding is right. Re-check every figure and time in an approved draft against the source just before Send, and if one is wrong, ask before sending (29 Nov 2026, KhairGate HUB). The approved reply to Salah said "You ruled on all ten stories on Wed 25-Nov at 11:52 Cairo (12:53 for two)". I had added "(12:53 for two)" after seeing 12:53 comments on two of the ten stories during validation. The pre-send re-read of #11064 showed that all 12 rows he was asked about were ruled at 11:52, and the 12:53 comments answer other questions on those stories.**
+  - **Evidence:**
+    - Comments 21488693–21488703 (09:52 UTC) rule each "PO decision" row. Comments 21489091, 21489094 and 21489095 (10:53 UTC) answer rows tagged "Answered".
+    - The owner chose "Send corrected", and the parenthesis was removed before the 11:56 Cairo post (1795946178364).
+  - **How to apply:**
+    - Put a figure, time or count in a draft only after reading it from the source for that exact claim. A detail noticed on the way is a lead, not a fact.
+    - Before Send, re-read each detail against its source.
+    - A correction after approval goes back to the owner as one question with the corrected sentence.
+  - Related: #2732, #3067, #3084.
