@@ -14892,3 +14892,11 @@ How to apply:
     - **Check before typing:** read the `aria-label` of the "Begin quote" element inside the message box (author and time) and compare it with the message you mean to reply to.
     - **"Stay signed in?":** after the owner signs in, answering Yes is fine. Never type credentials.
   - Related: #2415 (right-click to quote a long message), #2873 (the Teams post route), #2692.
+
+3065. **When a mechanical ask (link PRs to a work item, set a tag, move an iteration) is past its deadline with no reply and the person who owns it is about to leave, offer the owner to do the mechanical step yourself under discipline #4 (with a waiver note), instead of a third reminder. Verify the state live first: a digest that says "board not read" proves nothing about the board.**
+  - **Evidence:** 29 Nov 2026, Electronic Services. The morning digest (chats and mail only, board not read) reported the five PR links due Thu 26-Nov 16:00 Doha as "overdue unless the board shows otherwise" and the nine due Sun 12:00 Doha as open. A live read at 08:54 Doha showed none of the 14 linked; Abdelrahman leaves Thu 3-Dec, and the ask had already gone out on #53902 (24, 25, 26-Nov) and in the ES chat (25 and 26-Nov). The owner chose "Yes, after 12:00": at 12:02 Doha the PM links whatever is still unlinked to #53902, reads each link back, then drafts the #53902 record comment and release page 2300 v7 for approval.
+  - **How to apply:**
+    - Read the live state before proposing anything; quote the read time.
+    - Wait for the deadline the team was given; act only on what is still open at that moment, and leave alone anything they did themselves.
+    - The links are additive (nothing removed or changed); the record comment and the page update still need the owner's word-for-word yes and "push approved".
+  - Related: #3059 (re-derive the list from the whole population), #2719 (corrective-action posts), discipline #4 (edit authority).
