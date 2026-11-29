@@ -15047,3 +15047,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Keep the evidence in the record (HISTORY.md, the draft's notes), not in the reply.
     - Name only the items still open; mention only the person corrected and the tracker (Mariem).
   - Related: #3077, the Teams rules (links, mentions, signature, status colours).
+
+3084. **A check that counts a decision-maker's ruling only when it comes after the developer's answer sends him a false ask (29 Nov 2026, KhairGate HUB). The 26-Nov reconcile of QC's Sprint 7 questions put 12 "PO decision" rows on 10 PBIs on the stand-up card for the Business Owner (TB-10). He answered in the HUB chat that "these all were ruled before". He was right: he had ruled on every question at 11:52 Cairo on 25-Nov, and the developer's answers still saying "Needs PO decision" came after, at 12:58. Count a ruling posted any time after the question, whether before or after the developer's answer.**
+  - **Evidence:**
+    - Comments 21488693–21488703 (Salah, 25-Nov 09:52 UTC) quote each question ID. Al Sum's answers came at 10:58–10:59 UTC.
+    - `questions_reconcile.py` listed the tags. The scheduled run read "no comment from Salah after the answer" as open.
+    - Re-run on 29-Nov with the fix: 23 of 23 PO-decision rows ruled, 0 open. Eleven were ruled by comments that quote no question ID ("PO decision on your developer answer…: accepted."), and his #11192 note names them.
+  - **How to apply:**
+    - Before a "still open, please rule" ask goes to the Business Owner, read his comments on the item since the question, plus the same question ID on other items and any summary note he wrote.
+    - Count a ruling whether or not it quotes the question ID; show the unquoted ones apart.
+    - `questions_reconcile.py` check 4 and self-test check 25 now do this.
+  - Related: #3027, #3030, #2411.
