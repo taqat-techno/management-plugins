@@ -14929,3 +14929,13 @@ How to apply:
   - Related: #2969, #3052, #2732.
 
 3069. **Checking that Odoo.sh Staging runs a merge: pick the method from the PR's file list first (Cattle Fattening, 29 Nov 2026).** The sign-in-free check (SHA-256 of a changed static file on the site against the GitHub version) works only when the PR changes a file under `static/`. PR 2154 changed only Python, a migration, tests and `__manifest__.py`, so the method could not apply. Odoo.sh also posts no commit status or check-run to GitHub, and its build page redirects to a GitHub sign-in. **Rule:** list the PR's changed files before promising a Staging check. With no static file, say up front that verification needs the owner's GitHub sign-in in the browser pane (Odoo.sh build history) or the developer's confirmation, and record "redeploy not verified", never "on Staging", from GitHub `stage` alone.
+
+3070. **Before a status post repeats a "question for the client", re-read the client's original answer on that decision. A general answer ("exclude bank documents") already covers the sub-cases; a developer's "remaining clarification" does not reopen a decision the client has answered. And when closing tracked items, close them by id, never by keyword match.**
+  - **Evidence:** 29 Nov 2026, Maein. The client answered D-24 on 18 Nov ("يرجى استثناء المستندات البنكية من ocr أيضا", forwarded by Salah). On 26 Nov Amr called Folder 06 (annual budget, auditor's report) "the remaining clarification"; the daily check carried it as an open client question and posts v17, v18 r3 and v19 asked Salah to put it to the client.
+    - Salah replied: the client already answered, the answer names no types so it covers all bank documents, "why does AI keep sending it in each msg?". The PM posted a closing reply with an apology (1795939643535), recorded the ruling on #56897, closed the state item with "never re-ask", updated the wiki line, and turned the follow-up into an internal check for Amr (is Folder 06 already excluded on Staging?).
+    - Closing the state item with a keyword match ("D-24" + "folder 06") also closed `amr-points-to-confirm-22nov`, which still held conflict C-A; it was caught by reading the backup and reopened with only its D-24 part closed.
+  - **How to apply:**
+    - For any open item phrased as a question to the client, find the client's original answer (message id) first; if it is general, treat the sub-case as answered and ask only an internal implementation check.
+    - Record the decision owner's ruling on the story and mark the tracked item "never re-ask" so scheduled checks stop repeating it.
+    - Edit tracked items by exact id; for multi-point items, close only the point and keep the rest open.
+  - Related: #3051, #3068.
