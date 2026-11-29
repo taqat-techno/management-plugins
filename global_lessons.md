@@ -14900,3 +14900,11 @@ How to apply:
     - Wait for the deadline the team was given; act only on what is still open at that moment, and leave alone anything they did themselves.
     - The links are additive (nothing removed or changed); the record comment and the page update still need the owner's word-for-word yes and "push approved".
   - Related: #3059 (re-derive the list from the whole population), #2719 (corrective-action posts), discipline #4 (edit authority).
+
+3066. **Recurrence of #1241 / #1783 / #2566 and Operating Discipline 7 (29 Nov 2026, KhairGate HUB): a quick read-only check of PR 2143 and work item #24210 went through `az rest` from PowerShell, and `az.cmd` broke it twice: on the `(HUB)` in the URL ("…was unexpected at this time") and on a `&` ("'api-version' is not recognized"). For any Azure DevOps read in HUB work, use the toolkit's `lib/ado.py` or the Azure DevOps connector tools, even for a one-off check, never `az rest` from PowerShell.**
+  - **Evidence:** checking a Teams digest hand-off (is PR 2143 linked to a work item?). The first call returned nothing usable and printed "linked work items: 0", a false zero from an empty response. Encoding the parentheses as `%28HUB%29` fixed the PR read (1 linked item, #24210). The work-item read with `?fields=…&api-version=7.1` then split at the `&`, and only the connector tool `wit_get_work_item` returned the item. Nothing was written, but two round-trips were lost and a false "0" briefly showed.
+  - **How to apply:**
+    - For an Azure DevOps read from this machine, reach first for the connector tool (`wit_get_work_item`, `repo_get_pull_request_by_id`) or `python -I` with the HUB Governance Toolkit's `lib/ado.py`.
+    - If `az rest` must be used, encode `(`, `)` as `%28`, `%29` and pass query parameters with `--uri-parameters`, never inside `--url`.
+    - Treat a count printed after a failed `az` call as unread, not zero: check the exit code and that the JSON parsed before using any number.
+  - Related: #987, #1241, #1783, #2566, Operating Discipline 7.
