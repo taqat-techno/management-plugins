@@ -15024,3 +15024,10 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - For each task still To Do or In Progress, read its ArtifactLink pull requests. If a PR is completed, write "delivered, state not updated (owner: X)", not "open".
     - When a decision owner corrects a post, verify live before answering, admit the error in the reply, and do not repeat an ask he has already made to someone else.
   - Related: #3059, #3056.
+
+3081. **Recurrence of #3008, #2957 and #2170: a scheduled run again wrote a planned end time (12:35 Doha) into the state file, the notes line, HISTORY.md and the draft while the machine clock read 12:18 Doha. Read the clock (`Get-Date` in UTC) before the first record is written, and stamp each read with the time the call ran.**
+  - **Evidence:** 29-Nov-2026, Electronic Services, es-check run 12. The secret-gate output said "Scanned 11:17:54" (Cairo), which revealed the gap. The times were corrected by byte-level replace in the state file, the CLAUDE.md status line and the draft, and by an appended correction line in HISTORY.md. Run 11 (26-Nov) had the same fault in its hand-off header.
+  - **How to apply:**
+    - At run start, record `(Get-Date).ToUniversalTime()` and convert it to Doha; write "about HH:MM" only from a stamp taken this turn.
+    - Never write an end time before the last step has run. Fill it in after the hand-off result.
+  - Related: #3008, #2957, #2170, #2964.
