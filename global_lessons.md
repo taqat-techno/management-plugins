@@ -14943,3 +14943,15 @@ How to apply:
 3071. **Every save or re-check report names the Teams check explicitly: when, how, and the newest message (Cattle Fattening, 29 Nov 2026).** After two "nothing changed" reports, the owner asked "did you check teams message" and then "check again": the reports had covered the chat in passing ("still the newest chat message") but never said plainly that Teams was read, at what time, or by which route. **Rule:** in every save/re-check closing message, give one line for each channel checked — Teams (route: browser reload or M365 connector; time UTC/Doha; newest message, author and time; replies and reactions to the last own post), Azure DevOps (PRs, items), email — and say outright when a channel was not checked. Reload the Teams tab before reading; a long-open tab can be stale.
 
 3072. **Teams web shows times in the browser's time zone (Cairo, UTC+2), not Doha: convert from the UTC timestamp, never relabel the on-screen time (Cattle Fattening, 29 Nov 2026).** Basha's message showed "8:52 AM" in the Teams pane; it was written into records and a work-item comment (#63131, S25) as "8:52 Doha", but the connector's createdDateTime was 06:52 UTC = 9:52 Doha. The error surfaced only when the newly posted v21 (08:19:39 UTC = 11:19 Doha) displayed as "10:19 AM". **Rule:** take every message time from the M365 connector's createdDateTime (UTC) and convert to Doha (+3) and Cairo (+2) explicitly; treat a time read off the Teams web UI as Cairo time and never label it Doha. Before writing a time into a comment or post, cross-check one known message (e.g., your own last post) against its UTC timestamp.
+
+3073. **To open a Teams chat in the in-app browser when it is not in the chat list, use the deep link `teams.cloud.microsoft/l/chat/<chat id>/0` and click "Use the web app instead" on the launcher page. Expect a fresh sign-in after a few days away: hand the sign-in to the owner, then continue. A mention placed over a bold label loses the bold; only the colon after it stays bold.**
+  - **Evidence:** 29 Nov 2026, NAFLA client-coordination post (message 1795942244543).
+    - Teams web opened on login.microsoftonline.com; the owner signed in, and the app opened on another chat.
+    - `find` for "NAFLA" in the chat list returned nothing; the list shows only recent chats.
+    - The `/l/chat/<id>/0` link stopped on the "Join conversation" launcher. Clicking "Use the web app instead" opened the NAFLA chat at once. Lesson #2143 records the `_#/l/chat/<id>/conversations` route instead.
+    - The mention tokens sat inside `<strong>` labels. After the mentions, the posted HTML showed `Mohamed Salah Basha<strong>:</strong>`, so the name was not bold. The read-back confirmed 4 mentions (mri count 10 = 3 + 2 + 3 + 2 name parts).
+  - **How to apply:**
+    - If the chat is not in the list, go straight to the deep link and the "web app" button; do not scroll or search the list.
+    - Count mentions by `mri` occurrences per name part, or from the Graph `mentions` array after posting.
+    - Accept the lost bold, or put the token outside the `<strong>` and bold only the colon, if bold labels matter.
+  - Related: #2143, #2902.
