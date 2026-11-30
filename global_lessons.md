@@ -15247,3 +15247,16 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Write the scope precisely: who is told, who is not, and whether they can opt out.
     - Never widen an assessment's narrower finding when restating it.
   - Related: #2580, #3089.
+
+3101. **Before adding a section to a message that has a hard size limit, measure the recent messages against that limit, and make the new section shrink to fit. Never let it stop the whole message. On 30 Nov 2026 the HUB stand-up card was already 25–27.6 KB against a 28,000-byte limit. The new cancellations section, with the agreed 10 runs per group, added 4.4 KB on a busy day: that card would not have posted at all.**
+  - **Evidence:**
+    - Preview on today's data: 70 runs on Sun 29 Nov; the card would have been 29,654 bytes, over the limit.
+    - The last six cards were 18.7–27.8 KB.
+    - The owner chose "fit automatically": `standup_card.main()` lowers the section's runs per group (10, 6, 3, 1, 0) until the card is under the limit, with counts always complete.
+    - The same preview then listed 1 run per group at 27,389 bytes.
+  - **How to apply:**
+    - Before adding content to a size-limited card or post, read the sizes of the last few messages and compute the new content's worst case (a busy day).
+    - If it can pass the limit, give the new content a degrade path: fewer rows, then counts and a link. Do not cut the existing content.
+    - Show the owner the numbers and the choice.
+    - Test the degrade path in the self-test.
+  - Related: the 18-Nov-2026 card at 34,812 bytes (Resolved bugs shown as a count), the 11-Nov "no line is ever cut" rule.
