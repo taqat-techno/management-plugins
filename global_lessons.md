@@ -15573,3 +15573,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - For a cumulative item that crosses sprints, write the iteration rule down: here, the sprint containing the last day counted, moved at each update. Make the update script apply it.
     - For "who and when" on a link, read `/_apis/wit/workitems/<id>/updates` and look at `relations.added` and `relations.removed`.
   - Related: #2994, #3109.
+
+3129. **In PowerShell, `& powershell.exe -File script.ps1 ... | Select-Object -First N` KILLS the child process as soon as it has N lines (exit code -1), so everything the script does after its first N lines of output (writing a file, saving rules, appending a log) silently never happens. For a child script that writes anything, never shorten its output with `-First`: use `Select-Object -Last N`, or capture it into a variable and print a part of that.**
+  - **Evidence:** 30 Nov 2026, Outlook category tools. The end-of-day census `census_uncategorized.ps1 ... | Select-Object -First 3` ended with exit -1 and its per-folder table was lost; the CSV survived only because the script wrote it before printing its third line. The same happened on 26 Nov to `dump_rules.ps1 ... | Select-Object -First 3` (exit -1; the backup file survived because it is written before the listing). A test child that prints 5 lines and then writes a file: with `-First 3` exit -1 and no file; with `-Last 3` exit 0 and the file written.
+  - **How to apply:**
+    - When an inline command runs a script that writes, read its output with `Select-Object -Last N` (it lets the child finish), or `$out = & ...; $out | Select-Object -First N`.
+    - Treat exit code -1 after a piped child as "killed by the pipeline": check that the expected file or log line exists before using the result.
+    - The same holds for a server or listener (lesson #1024, which notes it as a side remark: the pipe closing kills the server).
+  - Related: #1024 (side note about a local server), #1659 and #1773 (a run that did not do its work is never a pass).
