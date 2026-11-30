@@ -15166,3 +15166,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before posting anything, mark the items already answered by hand.
     - Present what is left to the owner as a finding the manual check had missed.
   - Related: #3089, #2792.
+
+3094. **When a status-page version was rendered but never published, the next `update` refuses: it looks for `published_v(N-1).md`, which does not exist. Give the script the last version that really went live as its baseline file (`live_baseline_vN.md`). Never weaken the guard.** Apiary and Honey, 30 Nov 2026: page 2171 v18 was rendered on 29 Nov and never published, so `status_page_v1.py update` for v19 stopped with `FileNotFoundError: published_v18.md`.
+  - **Evidence:**
+    - `update()` already has the fallback: it reads `live_baseline_v%d.md` (VERSION) before `published_v%d.md` (VERSION-1). It was added on 17 Nov for v10, when v9 had never been published.
+    - Copying `published_v17.md` to `live_baseline_v19.md` kept the guard intact: the live page still had to match v17 byte for byte. `update` then published v19, and `verify` gave OK, with the read-back byte-identical and the sidebar unchanged.
+  - **How to apply:**
+    - Before `update`, compare the version recorded as live in the state file with VERSION-1. If they differ, copy that live version's `published_vX.md` to `live_baseline_v{VERSION}.md`.
+    - If the live page does not match that copy, stop and read the page: someone edited it.
+    - Record the skipped version (v18 here) as "never published" in the generator's VERSION comment and in the state file.
+  - Related: #2625.
