@@ -15293,3 +15293,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat the most recent owner instruction across sessions as the decision; never record an earlier one as standing without checking.
     - Reconcile in the main session with a backup and a dated line, not by deleting the other session's entry.
   - Related: #2882, #3102.
+
+3105. **Before listing an item as outstanding with a named person, search for the deliverable itself (the sent mail, the work item, the pull request), not only the earlier statement that assigned it; record "assigned to X" and "done by Y" separately.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir handover review.
+    - Basha wrote on 25 Nov that Abdelrahman was handling Hichem's last email for Electronic Services, with evidence due on 29 Nov. The review and its first draft listed it as "status unknown, outstanding with Abdelrahman" and asked him to confirm that the evidence had reached Hichem.
+    - The owner pointed out that the mailbox shows **Hatem** sent the response on 29 Nov at 00:30 Cairo, with 12 evidence files and Abdelrahman in To. The item moved to "done by Hatem", and the ask to Abdelrahman was deleted before the draft was created.
+    - The same wrong assignment still stands in a 26 Nov PM comment on #53902, which repeats Basha's wording.
+  - **How to apply:**
+    - For each item that would be listed as open, search the mailbox and Azure DevOps for the output itself (sent evidence, merged PR, closing comment) by subject, date and recipients, before deciding whose item it is.
+    - Keep two columns in the review: "assigned to X (source, date)" and "done by Y (source, date)". A manager's earlier statement is the first, never the second.
+    - When a later comment or note repeats a superseded assignment, propose a corrective comment to the owner instead of leaving two versions.
+  - Related: #2764, #2775, #1780, #3082.
