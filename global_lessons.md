@@ -15498,3 +15498,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - A short correction from the owner that names no action is ambiguous. Ask once which action he means (lesson discipline 1), then record what he answered, not your guess.
     - Ask only that one question; do not re-offer the same action in the same turn.
   - Related: #370 (the PM orchestrates, never authors team-owned artefacts), #2347 and #2762 (do not chase on your own), #3120 (same session: the decision owner asks the client).
+
+3122. **Before presenting a person's open-item count, split it by who holds each state: in KhairGate (HUB) only QC (Mostafa) moves bugs and enhancements to Done or returns them, so Resolved bugs, Committed enhancements and Ready For QC PBIs are with QC, not with the developer.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir handover.
+    - The status attachment sent at 10:35 Cairo listed 429 open items as his board to clear. They included 128 Resolved bugs, 96 Ready For QC PBIs and enhancement #65410, which was Committed although PR 2123 had fixed it on 25 Nov. 167 of its "172 tasks To Do" were `[Review] – US-…` tasks for Aya's and Yussef's stories, created on 23 Nov by the Mahmoud account.
+    - He replied at 12:34 that he had finished his tasks and bugs and that only reviews remained. A live read confirmed both points.
+    - My first check of his reply still asked him to move #65410 on. The owner corrected it: only QC moves bugs and enhancements to Done or returns them.
+    - The split at 13:05 Cairo: 405 open, of which 219 are with QC and 186 with him.
+  - **How to apply:**
+    - Group a person's open items by who acts next: with QC (bugs Resolved, enhancements Committed, PBIs Ready For QC) or with the developer. Report the two counts separately, and list review tasks apart from development tasks.
+    - Ask the developer only about items in states he acts on. Never ask him to close or move an item that waits for QC.
+    - Check who created the items before calling new items his workload.
+  - Related: #3110.
