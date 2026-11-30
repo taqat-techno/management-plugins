@@ -15531,3 +15531,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Open `.msg` files with a fallback: try the default encoding, then `cp1252`. Compare text word by word, so a lost apostrophe does not read as a change.
     - Find a sent item by subject plus a SentOn window after the press time, and require exactly one hit. Record the Sent Items time, and name the press time only as such.
   - Related: #1728, #2811.
+
+3125. **When a client-pending task is settled by someone's follow-up with the client, close it as Done, not Removed. Assign it to the person who did the follow-up, so they log their effort and move it to Done. That follow-up was real work: Removed would erase it from the effort and delivery figures. The evidence of whose scope the point is belongs in the closing comment.**
+  - **Evidence:** 30 Nov 2026, Electronic Services, Task #45944 (load the client's signatures file).
+    - After the owner kept the task open (lesson #3120), Salah asked the client. He reported Emad's answer at 14:39 Doha: client scope. Signature upload is an existing feature (#44607), the ES admin team uploads the signatures of fewer than 10 managers themselves, and employees enter their own.
+    - The first approved plan had the PM set the task to Removed, with the evidence as the Removed reason, and it was executed (rev 11).
+    - The owner then said: "I prefer assign it to Salah, because he contacted the client, so he can set his effort and move it to Done".
+    - The fix (rev 12) set State back to To Do, Assigned To to Salah, and cleared the Removed reason. Comment 21504487 records the evidence and asks Salah to log his effort and close the task as Done.
+  - **How to apply:**
+    - When an open item is resolved by a person's work (a client follow-up, an investigation, a decision), propose Done and assign it to that person, with their effort logged. Keep Removed for items that were never needed and on which nobody spent effort.
+    - In the plan shown for approval, name the closing state and the closing assignee as separate choices for the owner. Do not fold them into "who sets it".
+    - When reverting a field with `wit_update_work_item`, the tool's schema needs a value on every op. To clear a field, use `replace` with `""`; `remove` without a value fails validation.
+  - Related: #3120 (keep a client-pending item open until the client answers), #3121 (overdue items: report, do not chase), the global Closed = delivered rule.
