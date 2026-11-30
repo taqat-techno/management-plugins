@@ -15348,3 +15348,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - For any write that adds to a running total, keep a state file next to the scripts (period covered so far + values), check it against the live values, and update it only after the read-back.
     - Test the generic scripts on a period already written and compare the result line by line before relying on them.
   - Related: #2388, #2025, #3108.
+
+3110. **A leaver's handover sweep must read the team's blocker lists and the live stand-up card for the leaver's name, not only count his open items: tasks that block other people are invisible in a count.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir, three days before his last day.
+    - The review and the status attachment counted his open HUB items (397: 172 tasks To Do, 128 bugs Resolved, 96 PBIs Ready For QC, 1 enhancement Committed) and never singled out items that block others.
+    - Reading the daily stand-up card for another purpose showed five QA-readiness tasks under his name, all To Do in Sprint 7: #64444 QA-08, #64445 QA-09, #64446 QA-17, #64448 TD-02 and #64449 TD-03. Mostafa's list of 10 Nov marks them as needed before execution on DEV can start (12 of 21 blockers cleared). Related tasks sit with Al Sum (#64450) and Hatem (#64447).
+    - They went into the sync batch as part of the owner's open decision on items still open on 3 Dec; they were not in the sent email.
+  - **How to apply:**
+    - In the first sweep, read the stand-up card and the QA or team blocker lists, and list every blocker the leaver owns by ID, separately from the counts.
+    - Put those IDs in the ask to the leaver with a "needed before" date, and take the reassignment to the scope owner (here Basha) before the last day.
+    - Re-read the lists on each of the last working days; blockers change daily.
+  - Related: #2773, #2764, #3105.
