@@ -15520,3 +15520,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - In the draft check script, if the new text contains "attach" (attached, attachment), require the expected file attachment by name and hash, or require the sentence to name the earlier email ("in my email of this morning").
     - When a reply on a thread drops an attachment that the previous email had, say so in the plan and in the "draft ready" message, so the owner decides.
     - Read the closing lines of a draft against its attachments last; references there are easy to miss.
+
+3124. **Saving and reading back an email as `.msg` has three quiet failures: Outlook `SaveAs` gives only "The operation failed" at 260 characters, `extract_msg` breaks on non-Unicode messages, and the saved file's date is not the Sent Items time.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir folder (151-character folder path).
+    - Saving Abdelrahman's 12:34 reply as `RE Thank you Abdelrahman your project summary and the handover plan - REPLY Abdelrahman 30-11-2026 12-34.msg` gave a 260-character path. `MailItem.SaveAs` threw only `COMException: The operation failed`. A shorter name (231 characters) worked.
+    - `extract_msg.Message(path).body` raised `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93` on his reply, a non-Unicode message with curly quotes. `overrideEncoding='cp1252'` read it.
+    - The owner's own save of the afternoon send was dated 13:27:21, when Send was pressed. A Sent Items search on SentOn = 13:27 found nothing. SentOn, and Graph's sentDateTime, were 13:28:32. A window search ("SentOn after 13:00, subject equal, exactly one hit") found it.
+  - **How to apply:**
+    - Before `SaveAs`, print `$dest.Length`. Keep it under 250 by shortening the file name. Keep the time and a distinct marker (REPLY, SENT) in the name.
+    - Open `.msg` files with a fallback: try the default encoding, then `cp1252`. Compare text word by word, so a lost apostrophe does not read as a change.
+    - Find a sent item by subject plus a SentOn window after the press time, and require exactly one hit. Record the Sent Items time, and name the press time only as such.
+  - Related: #1728, #2811.
