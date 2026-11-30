@@ -15270,3 +15270,16 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - After any programmatic text replacement, print the whole changed sentence and read it before presenting the draft.
     - Feed repeated rule breaks back into the scheduled task's instructions (proposed to the owner as a config change, not edited unasked).
   - Related: #3051, #3070, #2969.
+
+3103. **A tool's dry run is the command with no write flag. Never "test" by passing a write flag with a placeholder value. On 30 Nov 2026 I ran `standup_card.py --update DRYRUN-CHECK` meaning a dry run, and it sent the whole stand-up card to the live Power Automate workflow. The workflow run failed only because "DRYRUN-CHECK" is not a message id; with a real id, or with `--post`, it would have changed the team chat. Make every write flag check its value, so a placeholder stops before any call.**
+  - **Evidence (KhairGate HUB stand-up card):**
+    - At 10:08 Cairo the command reached the workflow (`--update` posts with `updateMessageId`). Its run 08:08:11 UTC shows Failed, and no message was added to the HUB chat. It was caught because the output was suppressed and I re-read what I had typed.
+    - The real edit followed with the card's id `1796025188806` and was read back from the server.
+    - `standup_card.py` now stops unless `--update` is a 13-digit Teams message id ("for a dry run give no flags"). Self-test check 29.
+    - The same session also found self-test check 17 rejecting the new section's mention lines. That is a recurrence of #3086: allowed-mention patterns must be updated when a card section adds mentions.
+  - **How to apply:**
+    - Before running a tool "to see", read its usage line for the no-flag dry run and run that.
+    - Never suppress the output of a command that can write.
+    - Give every write flag a format check (ids, dates, names) that runs before any data is read or any call is made.
+    - When a check fails anyway, read the target system's run history and the destination before saying nothing happened.
+  - Related: #3086, #2559.
