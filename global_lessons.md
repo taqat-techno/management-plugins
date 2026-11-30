@@ -15401,3 +15401,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - The sender's own changes go in only if the owner asks.
     - Build the composer text from the approved file rather than retyping it. Read the composer's data back and compare it with the file before Send, including punctuation, the mention and the signature.
   - Related: #3106, #3107, #2732.
+
+3115. **When a script turns "@Name" into mention markup, do it in one pass: the markup itself contains "@Name", so a second replace nests a mention inside the first. And when a staged Teams draft promises work you then do before sending it, rewrite that line as done in a new version (Archiving System, 30-Nov-2026)**
+
+- What happened:
+  - Posting 9 Azure DevOps comments, the script first replaced "@Yussef Hussein Hussein ," with the `data-vss-mention` anchor, then replaced any remaining "@Yussef Hussein Hussein" too. The anchor's own link text is "@Yussef Hussein Hussein", so the second replace wrapped it again: 2 mentions where 1 was meant.
+  - The pre-POST guard (expected mention count per comment) stopped it before anything was posted. Fixed with one regex substitution; re-guarded; posted; mentions read back from the comments list (6 of 6).
+  - The same morning the staged Teams note said "I will write the points Emad left on the six items today". The owner approved the comments first, so by Send time the promise was already done. Version 2 changed only that line to "are now written as comments on their work items (12:25 Doha)"; counts unchanged.
+- Rule:
+  - Build mention markup with a single substitution (regex with alternation, or a placeholder token replaced last), never chained `.replace()` calls on text that the inserted markup repeats.
+  - Keep a per-comment expected-mention-count assertion before any POST, and read the mentions back after it.
+  - Before sending a draft that was staged earlier, re-read its "I will..." lines against what was done since approval; a done promise becomes a past-tense line in a new `_vN`, not an unchanged send.
