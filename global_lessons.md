@@ -15283,3 +15283,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Give every write flag a format check (ids, dates, names) that runs before any data is read or any call is made.
     - When a check fails anyway, read the target system's run history and the destination before saying nothing happened.
   - Related: #3086, #2559.
+
+3104. **When the owner can answer the same draft in two sessions, a session must re-read the chat and the shared state (last posted message) before recording "not posted", and the latest owner instruction wins; the main session reconciles the records.**
+  - **Evidence:** 30 Nov 2026, Maein. The scheduled `maein-check` session showed v20 and the owner answered it "Not today" (about 10:50 Doha); a few minutes later the owner approved v20 r2 in the main session, which posted it at 11:01 Doha (message 1796025681183) and set `last_posted_message_id`.
+    - The check session then wrote "v20 stays a draft, NOT posted" into the shared state file and HISTORY.md and handed that over, without re-reading the chat or `last_posted_message_id`.
+    - The main session corrected both records (r1 never posted and superseded; r2 posted), with a backup, and told the owner nothing was re-posted.
+  - **How to apply:**
+    - Before writing a draft's status, read the target chat since the draft was created and the state's `last_posted_message_id`; if a later version was posted, record the draft as superseded.
+    - Treat the most recent owner instruction across sessions as the decision; never record an earlier one as standing without checking.
+    - Reconcile in the main session with a backup and a dated line, not by deleting the other session's entry.
+  - Related: #2882, #3102.
