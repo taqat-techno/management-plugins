@@ -15156,3 +15156,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat any invalid-escape warning as a failed write, even when the escape it names looks harmless.
     - Finish every scripted edit of a notes or HISTORY file with a whole-file scan for `[\x80-\x9f\t]`.
   - Related: #3029, #1583, #1968.
+
+3093. **When a tool takes over a manual check, run it once over a window that starts before the last manual check, and report what it finds as new. The first run of the link check in `done_comment_watch.py` (30 Nov 2026, `--since 2026-11-29`) found a commit linked to Done #23961 on 29-Nov at 03:37 Cairo that no session had flagged. This morning's mail read started at 29-Nov 12:00 Cairo, and the 29-Nov sessions had not read the link notices.**
+  - **Evidence:**
+    - The run listed 4 links on 3 Done PBIs. #10113 and #9831 had already been answered by hand that morning (comments 21502368, 21502369) and were recorded with `--mark-links` so they would not be raised twice.
+    - #23961 was the new one: Hatem's KhairgateTerraform commit e89c6db9 (merged PR 2161). On the owner's word it got link comment 21502474 (Mostafa, Hatem) and stand-up row TB-13.
+  - **How to apply:**
+    - Start the first run of a new detector at least one day before the start of the last manual check's window.
+    - Before posting anything, mark the items already answered by hand.
+    - Present what is left to the owner as a finding the manual check had missed.
+  - Related: #3089, #2792.
