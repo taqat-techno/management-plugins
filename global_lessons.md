@@ -15475,3 +15475,12 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
   - The Close-Out `--close-out --publish` re-renders the Build Order and the PBI Index too, so the same diff decides how to publish it (README: there is no Close-Out-only publish).
   - Store ETags and paths in files you read back with `.strip()` / `splitlines()`; a failed guard on a byte-identical page is a parsing fault, not a conflict.
 - Related: #2760, #2916 (hand edits on generated pages).
+
+3120. **A work item that tracks a point pending on the client side stays open (To Do) until the client has been asked and has answered, with a date or with "not needed". It is not set to Removed because "nothing is pending on us". Removed means "never needed" and drops the item out of every population and report (the owner's Removed-exclusion rule), so the open client dependency disappears from tracking. To Do covers what is still open on either side, ours or the client's.**
+  - **Evidence:** 30 Nov 2026, Electronic Services. Task #45944 ("Load Taqat's signatures file into the platform before go-live") recorded launch-readiness point 1: the client's ES admin team was to send the signatures file. The file never arrived. Salah commented "nothing is pending on us … once they need it they will send the file, at this time we will open new task" and set the task to Removed. The owner kept it open until the client is asked. He moved it back to To Do himself (rev 8, reason "Reconsidering the Task"; an explicit exception to "the PM never changes state"). Comment 21504340 asked Salah to ask the ES admin team whether the file is still needed and by what date, and to reassign the task before the assignee's last day (Thu 3-Dec).
+  - **How to apply:**
+    - When an item is removed only because the input never came from the client, propose To Do plus a client question that has a date. Close it later, with the client's answer as the reason.
+    - In the reply, name the decision owner (here Salah) as the one who asks the client. Do not volunteer the PM. When the owner says he will change a field himself, the draft says "I have moved it", and the field is changed before the comment is posted.
+    - If the assignee is leaving, ask for a new owner in the same reply.
+    - Tool note: `wit_add_work_item_comment` takes `format: "Html"` (capital H). `"html"` fails validation.
+  - Related: the Removed-exclusion rule in the global CLAUDE.md; #2398 (state rules a notice should state).
