@@ -15462,3 +15462,16 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before trusting the browser view, check it shows the newest message the connector shows. If not, suspect an expired session.
     - After Send, record the server id (13 digits, `read_resource` on it), not the browser's client id.
   - Related: #2759, #2766, #2804, #2884, #2993 (which read to trust), #2140 (sign-in loop), #3073 (deep link, fresh sign-in).
+
+3119. **When a sprint is re-dated, refresh its Sprint Execution pages from a dry run first: publish the generator's output only for the pages where the diff is dates alone, and patch the hand-tuned pages from their live text, because the generator would delete the hand-written notes (Archiving System, 30-Nov-2026)**
+
+- What happened:
+  - Sprint 6 was extended from 30-Nov to 15-Dec. Five wiki pages carried the old window: readiness page 2065, index 980, Sprint 6 folder 2063, Build Order 2180 and PBI Index 2182.
+  - `sprint_pages.py "Archiving System" --sprint "Sprint 6" --refresh` (render only) was diffed against the live pages. 980 and 2063 differed only in the window and the read date. 2180 and 2182 had been hand-tuned on 16-Nov (#35860 "moved in from Sprint 7", "extended on 15-Nov", a task-lane table on the PBI Index); the render dropped all of that and added "no rationale" boilerplate.
+  - So 980 and 2063 were published as rendered, and 2180 and 2182 were patched from their live text (dates, counts from the render's Section 5, banner and footer dates). All four used If-Match on the ETags read before the dry run. Read-back identical, render check PASS.
+  - The first publish attempt stopped at the guard: the saved ETag file was written in text mode on Windows, so the value read back carried a trailing "\r" and never matched. Nothing was written; stripping the value fixed it.
+- Rule:
+  - Before any `--publish` of Sprint Execution pages, render first and diff every page against live. Publish the render only where the diff is mechanical; patch hand-tuned pages from live instead.
+  - The Close-Out `--close-out --publish` re-renders the Build Order and the PBI Index too, so the same diff decides how to publish it (README: there is no Close-Out-only publish).
+  - Store ETags and paths in files you read back with `.strip()` / `splitlines()`; a failed guard on a byte-identical page is a parsing fault, not a conflict.
+- Related: #2760, #2916 (hand edits on generated pages).
