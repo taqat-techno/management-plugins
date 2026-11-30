@@ -15232,3 +15232,18 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Keep the run resumable: per-page `done` in a state file, and skip a page that already holds the new text.
     - Done in `publish_wiki_v5.py` the same day. Copy that file, not v3 or v4, for a v6.
   - Related: #1858, #2094, #2805.
+
+3100. **Before writing that a system "tells no one", read its notification subscriptions, defaults included, and look for one real sample in the mailbox. On 30 Nov 2026 I wrote "Azure DevOps does not announce a cancelled run" into the notes and published it to 8 project wikis. But the default subscription "Build completes" emails the person each run was requested for, cancellations included, and the owner's own mailbox held such emails from 28 Oct.**
+  - **Evidence (KhairGate HUB, Pipeline Cancellation Notifications):**
+    - The 28-Oct assessment said only that the audit log has no event for an ordinary cancel and that "last changed by" shows the system account. I widened that to "no notice".
+    - When Salah wrote that whoever follows can find out, a check showed:
+      - `ms.vss-build.build-requested-personal-subscription` is enabled for Project Collection Valid Users, filter Actor = requestedFor, on every result, with opt-out allowed;
+      - the owner's Phase 0 email "[Build canceled] … Requested for: Mahmoud Elshahed … The build was canceled by Mahmoud Elshahed".
+    - So the true statement is narrower: only the person the run was for is told. The canceller, the team and runs started by a schedule get nothing.
+    - The notes were corrected the same day, and wiki v6 waits for approval.
+  - **How to apply:**
+    - For any "nobody is notified" or "no alert" claim, read `_apis/notification/subscriptions` (and the default subscription by id) for the event.
+    - Search the mailbox for one real notification before writing the claim.
+    - Write the scope precisely: who is told, who is not, and whether they can opt out.
+    - Never widen an assessment's narrower finding when restating it.
+  - Related: #2580, #3089.
