@@ -15386,3 +15386,18 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat the warning as a defect at once. Do not go on to the summary: grep the written text for TAB characters and for the path as it should read.
     - Text that contains a Windows path goes in with the file tool, or the backslash is built with `chr(92)`. Do not put paths inside a `py - <<'EOF'` string.
   - Related: #1968, #1583.
+
+3114. **A notice to someone about a change made to their own records covers only their items: what changed, what did not, the reason that concerns them, and whether they must act. Leave out the sender's own parallel changes. Before pressing Send, compare the composer text with the approved file character by character.**
+  - **Evidence:** 30 Nov 2026, PM Time Tracking. On the owner's decision, Retro Logged was set from Yes to No on 31 of Mohamed Salah Basha's `EM-TimeLog` Tasks, and the owner asked for a message telling him.
+    - Draft v1 had four parts: the change; "nothing else changed"; a sentence saying the owner had recorded his own PM time the same way; and "no action needed".
+    - The owner rewrote it (v2). He removed the sentence about his own time and joined the yearly-report reason to the change itself. v2 was sent in their 1:1 Teams chat (message 1796029154666) and read back unchanged.
+    - When the message was composed, the HTML typed by hand had a curly apostrophe ("Labib’s") where the approved text has a straight one. It was caught by reading the composer data back before Send, and fixed.
+  - **How to apply:**
+    - For a "your records were changed" notice:
+      - name the person's items and period, with the count and total checked live;
+      - say what did not change;
+      - give the reason in terms of that person's records;
+      - end with whether any action is needed.
+    - The sender's own changes go in only if the owner asks.
+    - Build the composer text from the approved file rather than retyping it. Read the composer's data back and compare it with the file before Send, including punctuation, the mention and the signature.
+  - Related: #3106, #3107, #2732.
