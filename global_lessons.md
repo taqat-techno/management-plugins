@@ -15336,3 +15336,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before setting time Tasks to Done, run the split a second time from freshly read signals, compare project by project, and explain every difference. Done locks the hours.
     - When a defect is found after the write, measure it, fix what is still open, and record what is locked with its size; do not work around the Done lock.
   - Related: #2982, #2994, #3049.
+
+3109. **Before a later scheduled run repeats a write (a month-end hours update), make the scripts it will use take their input and output folders as arguments, and give the write a state file that refuses to add the same period twice. A script saved in the project folder still breaks if it reads a hard-coded session scratchpad path.**
+  - **Evidence:** 30 Nov 2026, PM Time Tracking (two-part time Tasks; part 2 gets hours added on 1 Dec, 31 Dec, 31 Jan and 28 Feb).
+    - The split scripts were saved in `PM Time Tracking\scripts\`, but `SIG` / `OUT` pointed at this session's scratchpad (`…\Temp\claude\<session>\scratchpad\audit\pm2`) and the meetings file name carried the dates. A scheduled run starts in a new session with a different scratchpad, so it could not have used them; the calendar export existed only as an inline command in the transcript.
+    - Fixed before scheduling: `pm_signals_sessions.py <out> <from> <to>`, `pm_signals_meetings.ps1 -From -To -Out`, `pm_month_split.py --signals --from --to --attendance`.
+    - The cumulative Tasks gain hours each month, so a repeated or late run would double-count. `pm_part2_month_update.py` reads `pm_part2_state.json` ("through" date and current hours). It refuses a period that does not start the day after "through" and refuses when the live hours differ from the state. It allows `--done` only for the final period. All three refusals were tested in a dry run.
+    - Re-running a known period through the new scripts before scheduling was what exposed lesson #3108.
+  - **How to apply:**
+    - Before creating the scheduled task, grep the scripts it names for `scratchpad`, `Temp\claude` and fixed dates; turn each into an argument, and save any inline command as a script beside them.
+    - For any write that adds to a running total, keep a state file next to the scripts (period covered so far + values), check it against the live values, and update it only after the read-back.
+    - Test the generic scripts on a period already written and compare the result line by line before relying on them.
+  - Related: #2388, #2025, #3108.
