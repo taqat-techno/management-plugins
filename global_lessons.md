@@ -15103,3 +15103,17 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat an empty search as "not indexed yet", never as "no message".
     - Say which read the answer rests on.
   - Related: #2993, #2439, #2559.
+
+3089. **Recurrence of #2792, 14 days later (30 Nov 2026, KhairGate HUB): commits linked to two Done stories again fired no Done-story card. #2792 was written only into the lessons file. It was never routed into the triage skill, the scheduled triage prompt or `done_comment_watch.py`, so the check still depends on someone reading the "Azure Devops" mail by hand. Also new: the link can come from a commit message that only names the story as background. Azure DevOps then adds a "Fixed in Commit" link, shown as a revision by the person who pushed. Read the commit message before routing, and ask QC to confirm rather than asking "new work or fix".**
+  - **Evidence:**
+    - #10113 (Done, Sprint 6): Yussef's commits b0644caf and a02b587c were linked at 05:44 and 05:47 Cairo. They are his Sprint 7 work (#13919, #13933, #13955). The messages cite #10113 only as the origin of the SLA spelling and of the fail-open grace.
+    - #9831 (Done, Sprint 7): Hatem's KhairgateTerraform commit 3a94cf23 (DEV quota raise, "Refs #24210, #9831") was linked at 07:05 Cairo.
+    - Neither story got a comment, so no card fired, and `mentions_check.py` found 0.
+    - They were found only from the KhairGate-HUB "Azure Devops" mail and the items' `updates` (`relations.added`, ArtifactLink "Fixed in Commit").
+    - On the owner's "Yes, post both", comments 21502368 and 21502369 went to Mostafa and each commit's author.
+  - **How to apply:**
+    - Every HUB triage: for each Done story named in a link notification, read `updates` since the cursor (#2792).
+    - For each commit link, read the commit's message and say why the story is named: a background reference, or a fix to what the story delivered.
+    - Route a background reference as "QC confirms it changes nothing, or raises a Bug or a new PBI", mentioning Mostafa and the commit's author. Route a real fix as in #2792.
+    - A lesson that names a missing check is not done until the check is in the skill or the tool that runs every time.
+  - Related: #2792, #2774, #3088.
