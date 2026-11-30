@@ -15117,3 +15117,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Route a background reference as "QC confirms it changes nothing, or raises a Bug or a new PBI", mentioning Mostafa and the commit's author. Route a real fix as in #2792.
     - A lesson that names a missing check is not done until the check is in the skill or the tool that runs every time.
   - Related: #2792, #2774, #3088.
+
+3090. **Before typing anything into Teams, confirm the open chat by its exact full title, suffix included. A project's client chat and internal chat can have names that differ only by a suffix ("Electronic Services Project" vs "Electronic Services Project (Internal Team)"), and Teams may open the wrong one. Check `document.title` or the chat header against the target's exact name, not against a prefix.**
+  - **Evidence:** 30 Nov 2026, Electronic Services. The owner approved a post for the internal team chat. The `teams.microsoft.com/l/chat/<internal chat id>/0` deep link 404'd on the launcher. The fallback `teams.microsoft.com/v2/` redirected to `teams.cloud.microsoft` and opened the client chat "Electronic Services Project" (Shahad's message on screen), because that was the chat last viewed. The tab title read "Chat | Electronic Services Project", which a prefix check would have passed. The difference was caught on the first screenshot, before anything was typed. A click in the chat list then opened the NAFLA chat because a banner had shifted the layout. `teams.cloud.microsoft/l/chat/<id>/0` plus "Use the web app instead" (#3073) opened the right chat, and the title then read "... Electronic Services Project (Internal Team) ...".
+  - **How to apply:**
+    - Open the chat by its id (`teams.cloud.microsoft/l/chat/<chat id>/0`, then "Use the web app instead"). Do not rely on the root URL, which reopens the last chat viewed.
+    - Before the first keystroke and again before Send, assert that `document.title` contains the full target name, including any "(Internal Team)" or "(Internal Channel)" suffix.
+    - After any layout change (a banner, a resize), take a new screenshot before clicking by coordinates.
+  - Related: #3073 (deep link + web app), #3055 and #2447 (opening Teams in the in-app browser), #2730 (re-check the chat title before Send).
