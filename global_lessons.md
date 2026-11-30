@@ -1,7 +1,7 @@
 # Global Lessons Learned — Cross-Project Best Practices
 
 > Accumulated from real project sessions. Apply these across ALL projects.
-> Last updated: Oct 19, 2026 (2211 numbered lines; max #2274)
+> Counts change with every append: run `py -I tools/lessons_metrics.py` for the live count and the next number. Never type them here (#1906).
 >
 
 ## Report Writing
