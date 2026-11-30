@@ -15412,3 +15412,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
   - Build mention markup with a single substitution (regex with alternation, or a placeholder token replaced last), never chained `.replace()` calls on text that the inserted markup repeats.
   - Keep a per-comment expected-mention-count assertion before any POST, and read the mentions back after it.
   - Before sending a draft that was staged earlier, re-read its "I will..." lines against what was done since approval; a done promise becomes a past-tense line in a new `_vN`, not an unchanged send.
+
+3116. **Do not ask the product owner to confirm a business point the client's own UAT files already define; record it as the client's files state it, and leave its closure to the client (Archiving System, 30-Nov-2026)**
+
+- What happened:
+  - Emad (the client tester) sends a test file every day with his rulings (e.g. drafts stay in the former centre after a user leaves) and naming notes (the product name). Salah, the product owner, relays them.
+  - Over several days the PM's Teams notes asked Salah to "confirm" ruling 4 and the Arabic name, and later treated his silence as overdue.
+  - Salah answered in the team chat (30-Nov 12:39 Doha): as Emad says in his daily files, do not ask him business questions; Emad sent the rule and Emad opens and closes it, the name too.
+  - The ask was wrong at the source, so it could never be "done"; it only added overdue red lines.
+- Rule:
+  - Before asking anyone to confirm a business point, check who defined it. If the client's files state it, it is recorded as stated and the client closes it; no confirmation ask.
+  - Ask the product owner only for scope, priority, sprint and release calls (and story decisions go to the developer, per the 18-Nov rule).
+  - When a stakeholder redirects an ask, close it in every record the same day (wiki, item comment, scheduled-run prompt) so the next run does not re-ask it, and thank them briefly in the chat.
