@@ -15186,3 +15186,16 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - When a chat read finds a message whose body is empty or only an image, open it in the browser pane: `getElementById('message-body-<id>').scrollIntoView()`, then zoom. Do this before writing "no answer" or chasing someone.
     - Work out dates from relative screenshot text ("N days left") using the message time. Label the result as computed.
   - Related: #2675, #1340.
+
+3096. **Turning a meeting into tasks: the confirmed items come from the minutes; the AI summary's action list only supplies candidates. The owner sorts them into one task per owner, each listing that owner's development items. Thank people from the transcript's speaker list, and do not count silence as absence.** Apiary and Honey, 30 Nov 2026, the DT review of 29 Nov.
+  - **Evidence:**
+    - The first draft put Mariem Helmy's 7 confirmed items into one Task for Eslam. The owner asked for his development items from the summary file's action list as well. Task #69936 was created with A = the 7 confirmed items and B = items 1, 2, 3, 4, 5, 7 and 8 of the summary (offline sync, UUID, validation, re-sync, RPC integration, login, custom models), each with "owner in the summary: …, to confirm". The scope items (6, 9–12) stayed on the wiki checklist for Basha and the DT team.
+    - The acceptance criteria were written as "Done when: to be confirmed by Eslam with the DT team". The PM does not author them.
+    - For the thanks line, the owner wanted everyone who was present. The calendar invite listed 7 people, but the 29 Nov transcript had 3 speakers (Eslam, Walid, Basha). The thanks went to those 3, plus Mariem for organising the meeting and writing the minutes. Walid is not in the chat, so he was named in bold, not mentioned.
+    - The owner, who attended, added a commitment that neither set of minutes held: a follow-up session today, once Eslam finishes. It was posted (Teams `1796020650884`) with the owner as its source.
+  - **How to apply:**
+    - Separate development items, which go into one task per developer, from scope or structure decisions, which stay on a checklist for the decision owner.
+    - Give each item the owner exactly as the source names it, marked "to confirm".
+    - Take attendance from the transcript speakers, and say that silent attendees cannot be seen there.
+    - Check that each person can be mentioned in the target chat before promising a mention.
+  - Related: #2755, #2725.
