@@ -15144,3 +15144,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Label an owner's "complete" by its evidence: "announced" plus the live open count, until the board agrees.
     - When the owner defers a post that a standing rule says should go out immediately, record it as a one-off exception, mark the unsent draft as superseded, and make sure the next post carries the content.
   - Related: #2760, #2956, #2905.
+
+3092. **Recurrence of #3029 (#1583, #1968), five days later (30 Nov 2026, KhairGate HUB): Python scripts written with a Bash heredoc again turned `hub-claude-md\2026-11-30-…` into byte 0x82 followed by "6-11-30-…" in HISTORY.md, twice in one session. A whole-file scan then found four more broken paths left over from the 25-Nov repair. #3029 counts C1 characters only in the new text, so that repair's misses stayed in the file for five days. After any scripted edit, scan the whole file for 0x80–0x9F and TAB. Write a script whose text holds Windows paths with the Write tool, never `cat > file <<'EOF'`, and build its paths with os.path.join or chr(92).**
+  - **Evidence:**
+    - The HISTORY appends at 08:00 and 08:07 Cairo each printed `SyntaxWarning: invalid escape sequence '\B'`. The real damage came from `\2026` (octal 202), which raises no warning.
+    - A grep for the backup folder name returned 0 hits. Both lines were repaired with chr(92).
+    - A `[\x80-\x9f]` scan of the whole HISTORY.md then found four more, from 25-Nov: three `\2026-11-25-…` paths as 0x82, and `wiki_old\2055.…` as 0x85. All were repaired; the scan now finds 0.
+    - The script files were themselves written by a quoted heredoc, which collapses `\\` to `\` before Python sees them.
+  - **How to apply:**
+    - Write scripts and record text that hold backslashes with the Write tool.
+    - Treat any invalid-escape warning as a failed write, even when the escape it names looks harmless.
+    - Finish every scripted edit of a notes or HISTORY file with a whole-file scan for `[\x80-\x9f\t]`.
+  - Related: #3029, #1583, #1968.
