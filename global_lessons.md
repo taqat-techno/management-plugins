@@ -15484,3 +15484,17 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - If the assignee is leaving, ask for a new owner in the same reply.
     - Tool note: `wit_add_work_item_comment` takes `format: "Html"` (capital H). `"html"` fails validation.
   - Related: the Removed-exclusion rule in the global CLAUDE.md; #2398 (state rules a notice should state).
+
+3121. **When a sync check finds team items overdue, report each one with its owner and the decision owner who follows it up. Do not offer the IT Projects Manager a chase message on items that belong to the team lead's people. On 30 Nov 2026 the owner answered such an offer with "not our roles to do this action", and confirmed that "our" means the IT Projects Manager.**
+  - **Evidence:** 30 Nov 2026, Electronic Services. The 13:56 Doha sync check found four overdue items:
+    - QA's booking-overlap Bug, due 13:00 Doha, not created;
+    - #45901 (Hatem) and #62121 (Al Sum), due 12:00 Doha, with no board update;
+    - Al Sum's answer to the client, not checked.
+
+    The wrap-up offered "read both ES chats now and draft a follow-up on the overdue items". The owner replied "not our roles to do this action". Asked which action, he answered "our meaning IT Projects Manager". This was read as the follow-up offer, and he did not correct that reading. The asks had already been posted once, at 08:56 Doha in the internal chat; the decision owner for the team is Mohamed Salah Basha.
+  - **How to apply:**
+    - In a sync check, list each overdue item with its owner, its due time and the decision owner. Stop there: no "shall I chase / draft a follow-up" offer for items owned by the team lead's people.
+    - The PM may still post a chase or a corrective-action message when the owner asks for one in his own words.
+    - A short correction from the owner that names no action is ambiguous. Ask once which action he means (lesson discipline 1), then record what he answered, not your guess.
+    - Ask only that one question; do not re-offer the same action in the same turn.
+  - Related: #370 (the PM orchestrates, never authors team-owned artefacts), #2347 and #2762 (do not chase on your own), #3120 (same session: the decision owner asks the client).
