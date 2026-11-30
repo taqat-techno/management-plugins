@@ -15510,3 +15510,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Ask the developer only about items in states he acts on. Never ask him to close or move an item that waits for QC.
     - Check who created the items before calling new items his workload.
   - Related: #3110.
+
+3123. **A draft whose text points to "the attachment" must carry that attachment, or name the earlier email that did. Check it in the draft script and say it in the "draft ready" message.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir handover.
+    - The 10:35 email carried a status page. The afternoon reply draft carried none, yet it closed with "As in the attachment, Al Sum takes the reviews of Aya's and Yussef's pull requests from Friday 4 December."
+    - All 11 draft checks passed, and one of them even asserted "no file attachment". My "draft ready" message did not mention that this reply, unlike the morning one, had no file.
+    - The owner caught it: "because you write in the end of email (As in the attachment…)". The fix was a status page v3, attached as `…_Status_Update.html`, plus one changed sentence ("My attachment **this morning** counted…") and one added sentence naming the new page. The email went out at 13:28 Cairo.
+  - **How to apply:**
+    - In the draft check script, if the new text contains "attach" (attached, attachment), require the expected file attachment by name and hash, or require the sentence to name the earlier email ("in my email of this morning").
+    - When a reply on a thread drops an attachment that the previous email had, say so in the plan and in the "draft ready" message, so the owner decides.
+    - Read the closing lines of a draft against its attachments last; references there are easy to miss.
