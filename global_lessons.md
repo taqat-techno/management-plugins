@@ -15359,3 +15359,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Put those IDs in the ask to the leaver with a "needed before" date, and take the reassignment to the scope owner (here Basha) before the last day.
     - Re-read the lists on each of the last working days; blockers change daily.
   - Related: #2773, #2764, #3105.
+
+3111. **Before telling the owner a record "could not be found", read the project's own skill and toolkit README: they name the register, its state file and the one tool that writes it.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir, sync batch for the HUB stand-up card.
+    - While drafting I wrote that I "could not locate the register file" and proposed handing the row to the governance routine. That was a caveat the owner did not need.
+    - After the owner approved the row, the `hub-governance-triage` skill (its toolkit table and its stand-up section) led in two reads to the answer: the card's rows are tracked blockers in `%LOCALAPPDATA%\HUBGovToolkit\standup\tracked.json`, written only by `standup_data.py --add-blocker` in `DevOps\HUB Governance Toolkit`. TB-14 was added in one step with a backup, and only that row changed.
+  - **How to apply:**
+    - Before reporting a record missing, search the project's skill (`~\.claude\skills\<project>…\SKILL.md`) and the toolkit README for the record's name, and read the tool's code path for the id rule, the arguments and the writes.
+    - Use the named writer tool, never an edit of the file. Check `ListAgents` for a parallel session on shared state, back the file up first, and prove afterwards that only the new row changed.
+    - If it is still not found, tell the owner what was searched.
+  - Related: #3103, #2901.
