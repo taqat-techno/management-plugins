@@ -15314,3 +15314,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before asking for an artefact (notes, recordings, a list), search the project folder and the owner's links. Acknowledge what exists and ask only for what is missing.
     - Gaps that only my own sweeps found stay in the internal review (here: "not inventoried") unless the owner asks for the request.
   - Related: #2771, #2764, #3048.
+
+3107. **Keep the source's verb when you attribute an action: a report is not an action, "said" is not "decided", and "wrote that he will" is not "asked". Describe a count by what the query measures, not by who acted.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir, status attachment for the leaver.
+    - A proofread of the new HTML (v1) before it was attached found three upgrades. "The variable group was deleted by Hatem": Hatem's email only reports "deleted on 18 Nov" and does not say who did it. "Hatem decided the branch should be dropped": he wrote "drop it … please delete it, or ask Abdelrahman". "Salah asked that you clear your board": Salah wrote "Abdelrahman will clear his board".
+    - v2 fixed all three ("was deleted on 18 November, reported by Hatem"; "said … that it should be dropped"; "wrote … that you will clear your board"). v1 was kept and never sent.
+    - The figures say "open under your name" and "reached Closed or Done" (871 items still assigned to him), not "you closed 871": the count cannot show whether QC or the PM closed them, or whether an item was reassigned.
+  - **How to apply:**
+    - Before attaching or sending, read each sentence that names a person against its source sentence: who, which verb, which date.
+    - Use "reported", "said", "wrote" for statements. Use "decided" or "approved" only when the source is a decision.
+    - Name a query result by what it measures (still assigned to X; reached Closed or Done) and add a one-line "how to read these numbers" note.
+  - Related: #2775, #2763, #2525.
