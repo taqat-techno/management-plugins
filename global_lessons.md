@@ -15424,3 +15424,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
   - Before asking anyone to confirm a business point, check who defined it. If the client's files state it, it is recorded as stated and the client closes it; no confirmation ask.
   - Ask the product owner only for scope, priority, sprint and release calls (and story decisions go to the developer, per the 18-Nov rule).
   - When a stakeholder redirects an ask, close it in every record the same day (wiki, item comment, scheduled-run prompt) so the next run does not re-ask it, and thank them briefly in the chat.
+
+3117. **An Azure DevOps wiki link of the form `/.attachments/<file>.html` does not download the file: the wiki rewrites it to the git items URL with `download=false`, the server sends it as `text/plain`, and the reader sees pages of raw HTML source. For an HTML (or any browser-viewable text) attachment meant to be downloaded, link the absolute items URL with `download=true`, which returns `Content-Disposition: attachment; filename=<file>`.**
+  - **Evidence:** 30 Nov 2026, KhairStore.
+    - Page 2302 linked the Phase 1 presentation as `[Download the presentation (.html)](/.attachments/KhairStore_Presentation_4.html)`. The upload was correct (HTTP 200, byte-exact), and the publish check (#2494) passed. The owner then clicked the link and got a screenshot of raw CSS and markup, and asked for it to download instead.
+    - The rendered href was `…/_apis/git/repositories/<repoId>/Items?path=/.attachments/<file>&download=false&$format=octetStream…`.
+    - Fix: `https://dev.azure.com/<org>/<projectId>/_apis/git/repositories/<wikiRepoId>/items?path=/.attachments/<file>&versionDescriptor.version=wikiMaster&download=true&api-version=7.1`. Tested before writing: HTTP 200, 1,881,476 bytes, `Content-Disposition: attachment`. Applied to page 2302 and the index row on page 2056; both read-backs match, and the rendered href was checked in the browser.
+    - Side note: updating a page by ID is `PATCH …/pages/{id}` with `If-Match`; `PUT …/pages/{id}` returns HTTP 405 and writes nothing. `PUT` works only with `?path=`.
+  - **How to apply:**
+    - Extends #2494: the relative `/.attachments/` link is fine for files the browser cannot display (zip, docx, xlsx, pdf opens inline). For `.html`, `.txt`, `.json`, `.md`, `.csv` and similar, use the absolute `download=true` URL.
+    - "Test the rendered link" means checking what a reader gets when clicking it (download vs. inline text), not only HTTP 200 and size. Check the response's `Content-Disposition`.
+  - Related: #2494, #2318, #3091.
