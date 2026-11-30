@@ -15125,3 +15125,22 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Before the first keystroke and again before Send, assert that `document.title` contains the full target name, including any "(Internal Team)" or "(Internal Channel)" suffix.
     - After any layout change (a banner, a resize), take a new screenshot before clicking by coordinates.
   - Related: #3073 (deep link + web app), #3055 and #2447 (opening Teams in the in-app browser), #2730 (re-check the chat title before Send).
+
+3091. **When a generated status page must show a fact that is not on the board (a Business Owner's "complete and ready" announcement, a go-live date), keep that fact in a small hand-maintained data file. The generator renders it next to live counts from the board, and the same fact goes into the generator's chat draft. Record the announcement as "announced", never as "done", and let the live count show what is still open.**
+  - **Evidence:** 30 Nov 2026, KhairStore.
+    - **The announcement:** Mohamed Salah Basha emailed management on 29 Nov that Phase 1 is "complete and ready for operation" (Arabic, with a 1.9 MB HTML presentation). The live board showed 17 of 29 PBIs Done, and 12 Ready For QC (all 11 BMS PBIs moved there on 26 Nov in two minutes, plus #45924). No go-live date was set.
+    - **The request:** the owner asked for "a section or something like that" on page 2119, which `khairstore_readiness.py` regenerates every Tuesday, so a hand edit would be lost (#2760).
+    - **What was built:**
+      - `Readiness Report\release_status.json`, a hand-maintained file holding the claim, the source email, Phase 1 and 2, `go_live_date` (null = "not agreed yet") and the presentation page path.
+      - `release_status()`, which renders "## Release status" after the state line with "N PBI(s) not Done, of which M are Ready For QC", counted live.
+      - Later the same day `release_line()` was added to `teams_draft()`. The owner deferred the Teams post to the next weekly progress post, and without it that post would have missed the announcement.
+    - **The rest of the same batch:**
+      - The presentation was extracted from the saved `.msg` to the scratchpad (not OneDrive), secret-gated (CLEAN) and render-checked on 127.0.0.1 (22 slides, RTL, 61 of 61 images).
+      - It was published as its own wiki page (2302) with the file attached (GET 200, byte-exact), plus an index row.
+      - Epic #45885 comment 21502395, labelled "announced; go-live date not agreed". It asks the BMS cover who runs QC; the BMS QC owner (Mostafa Ahmed) was found from the report's action list, not guessed.
+  - **How to apply:**
+    - Facts about state go to the board. Facts from people (announcements, agreed dates) go into a data file with their source. Never type a board count into the data file.
+    - When adding such a section, add the matching line to every output the generator writes (wiki page and chat draft) in the same change, and check it on sample data.
+    - Label an owner's "complete" by its evidence: "announced" plus the live open count, until the board agrees.
+    - When the owner defers a post that a standing rule says should go out immediately, record it as a one-off exception, mark the unsent draft as superseded, and make sure the next post carries the content.
+  - Related: #2760, #2956, #2905.
