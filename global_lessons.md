@@ -15304,3 +15304,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Keep two columns in the review: "assigned to X (source, date)" and "done by Y (source, date)". A manager's earlier statement is the first, never the second.
     - When a later comment or note repeats a superseded assignment, propose a corrective comment to the owner instead of leaving two versions.
   - Related: #2764, #2775, #1780, #3082.
+
+3106. **Every request in an outgoing draft must trace to a named source and ask only for the gap between what exists and what is needed. Look in the project folder before asking a person for an artefact, and keep gaps found by your own sweeps in the internal review.**
+  - **Evidence:** 30 Nov 2026, HR / Abdelrahman Samir, reply to the leaver.
+    - The first draft asked him for an inventory of everything tied to his personal account (tokens, connections, permissions, secrets). It was my own addition from the checklist's "could not check" list; no email or rule asked for it. The owner asked "why do we need to list this point?" and it was removed from the email and the HTML attachment.
+    - The draft also asked for "handover notes and recordings", although the kickoff summary `… - 17-11-2026.docx` in the same folder showed the kickoff had been recorded and transcribed. The owner asked "did you need this docx or you request another things?". The request was narrowed to written notes only, and it now says the kickoff recording exists but its transcript is of low quality and records no decisions, owners or dates.
+  - **How to apply:**
+    - Next to each request write its source (an email, a decision, a rule). If it has none, leave it out, or mark it as optional and put the question to the owner first.
+    - Before asking for an artefact (notes, recordings, a list), search the project folder and the owner's links. Acknowledge what exists and ask only for what is missing.
+    - Gaps that only my own sweeps found stay in the internal review (here: "not inventoried") unless the owner asks for the request.
+  - Related: #2771, #2764, #3048.
