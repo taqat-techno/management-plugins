@@ -15260,3 +15260,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Show the owner the numbers and the choice.
     - Test the degrade path in the self-test.
   - Related: the 18-Nov-2026 card at 34,812 bytes (Resolved bugs shown as a count), the 11-Nov "no line is ever cut" rule.
+
+3102. **A draft handed over by a scheduled check is not ready for approval until it is read against the owner's standing rulings in memory; and any wording fix made to a draft must be re-read as a sentence and shown before approval, not patched at compose time.**
+  - **Evidence:** 30 Nov 2026, Maein. The 10:30 `maein-check` drafted v20 with point 1 "…post the decision here; I will then set the dates on the board", although the owner ruled on 26 Nov that Mariem and Salah agree sprint dates and the PM only informs the board dates (memory `maein-sp-and-sprint-dates`, lesson #3051).
+    - The main session caught it and saved v20 r2 ("…set the dates on the board, and post the decision here"), but the string replacement dropped a comma ("with its dates) set the dates"); it was noticed only while building the post and fixed as punctuation, then reported to the owner.
+    - Posted 11:01 Doha (message 1796025681183), read back exact, 9 mentions, 12 links.
+  - **How to apply:**
+    - Before showing a hand-off draft, check each point against the project memory rulings (who sets dates, who is never asked for Story Points, closed questions never re-asked).
+    - After any programmatic text replacement, print the whole changed sentence and read it before presenting the draft.
+    - Feed repeated rule breaks back into the scheduled task's instructions (proposed to the owner as a config change, not edited unasked).
+  - Related: #3051, #3070, #2969.
