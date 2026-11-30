@@ -15435,3 +15435,30 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Extends #2494: the relative `/.attachments/` link is fine for files the browser cannot display (zip, docx, xlsx, pdf opens inline). For `.html`, `.txt`, `.json`, `.md`, `.csv` and similar, use the absolute `download=true` URL.
     - "Test the rendered link" means checking what a reader gets when clicking it (download vs. inline text), not only HTTP 200 and size. Check the response's `Content-Disposition`.
   - Related: #2494, #2318, #3091.
+
+3118. **A Teams chat's message list from the Graph connector can miss new messages too. Before a Teams post or "no reply" report, read both the list (`read_resource` on the chat) and a date-window `chat_message_search` filtered to that chat's id. Treat a message found by either as real. This corrects the "no lag" claim in #2884.**
+  - **Evidence:** NAFLA, Mon 30 Nov 2026.
+    - The list (sorted by last update) did not show three new messages for about 40 minutes:
+      - Mariem Helmy, 12:51 Doha;
+      - Mohamed Salah Basha, 12:52 Doha;
+      - Mohamed Salah Basha, 13:01 Doha, naming the client contact.
+    - The NAFLA check run at 11:32 Doha and two later main-session reads reported "no new messages".
+    - Three draft revisions were built on that wrong read before the owner asked: "did you check the team message correctly today?"
+    - A `chat_message_search` with `*` and `afterDateTime` found them. Opening each by message id worked. The list showed them later.
+  - **Second finding, same day:** the built-in browser's Teams session can expire silently.
+    - Signs:
+      - the chat view is stale: today's messages are missing, so it agrees with the wrong read;
+      - a sent message stays on "Retrying…" with only a client id (`data-mid` of about 18 digits instead of the 13-digit server id);
+      - the banner "We need you to sign in again" comes and goes;
+      - the banner's **Sign in** button opens nothing in the pane.
+    - Fix that worked:
+      - navigate the pane to `login.microsoftonline.com`;
+      - the owner signs in there (never Claude);
+      - reload `teams.cloud.microsoft/v2/`.
+    - The queued copy survived closing the tab and sent by itself after the fresh sign-in. **Do not paste it again.** Confirm one copy by its server id with `read_resource`.
+    - The `teams.microsoft.com/l/chat/...` deep link and `/v2/` failed ("navigation denied or failed"); `teams.cloud.microsoft` loaded.
+  - **How to apply:**
+    - Before any Teams draft, re-read and Send, run both reads. Report the newest message's id and time from each read.
+    - Before trusting the browser view, check it shows the newest message the connector shows. If not, suspect an expired session.
+    - After Send, record the server id (13 digits, `read_resource` on it), not the browser's client id.
+  - Related: #2759, #2766, #2804, #2884, #2993 (which read to trust), #2140 (sign-in loop), #3073 (deep link, fresh sign-in).
