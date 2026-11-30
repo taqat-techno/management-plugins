@@ -15199,3 +15199,11 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Take attendance from the transcript speakers, and say that silent attendees cannot be seen there.
     - Check that each person can be mentioned in the target chat before promising a mention.
   - Related: #2755, #2725.
+
+3097. **Before posting an announcement in a Teams channel, list the channel's recent posts. If the same text already went out, tell the owner when and how (subject, Important flag, replies) and ask whether to post again or reply in that thread.**
+  - **Evidence:** 30 Nov 2026, Pear Pixels Egypt Team › Egypt Team channel. The owner pasted the "Final year-end report" text to post. `teams_list_channel_messages` showed the same text already posted on 18 Nov (no subject) and on 25 Nov 08:00 (subject, Important, team mention, no replies). Told before posting, the owner chose a new post, which went out at 08:48 (message 1796021334030) with the same subject, the Important flag and the team mention.
+  - **How to apply:**
+    - Read the newest 5–10 top-level posts with `teams_list_channel_messages` (teamId + channelId from the channel link) before showing the draft.
+    - For a repeat, show both options in the approval question (new post vs reply in the earlier thread), with the exact text as the preview, so one answer approves both the wording and the form.
+    - Copy the earlier post's form (subject, Important, team mention) unless the owner says otherwise.
+  - Related: #2558, #2732.
