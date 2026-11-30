@@ -15369,3 +15369,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Use the named writer tool, never an edit of the file. Check `ListAgents` for a parallel session on shared state, back the file up first, and prove afterwards that only the new row changed.
     - If it is still not found, tell the owner what was searched.
   - Related: #3103, #2901.
+
+3112. **The Azure DevOps wiki MCP tool cannot open pages whose file name carries a literal hyphen (`%2D`). Read such pages with REST, using the wiki GUID and the title form of the path.**
+  - **Evidence:** 30 Nov 2026, KhairGate (HUB) wiki, while preparing a wiki edit.
+    - `wiki_get_page_content` answered "page could not be found" for "H2 Decisions DR-083" (file `H2-Decisions-DR%2D083.md`) with the hyphen form, the `%2D` form, the wiki name and the wiki GUID, and for `4-Who-Does-What`. The URL form returned an empty body.
+    - REST returned both pages: `GET _apis/wiki/wikis/{wiki-guid}/pages?path=/KhairGate R1 Execution Guide/Governance and Decisions/H2 Decisions DR-083&includeContent=true&api-version=7.1` gave page 2285, and the "4 Who Does What" path gave page 475 (26 KB).
+  - **How to apply:**
+    - In a wiki file path a hyphen stands for a space and a literal hyphen is written `%2D`. The API path uses the title form (spaces, literal hyphens).
+    - Run `search_wiki` first: it gives the page id, the wiki GUID, the file path and the matching passages.
+    - For a long page, print only the lines you need.
+  - Related: #1991.
