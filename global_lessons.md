@@ -15379,3 +15379,10 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Run `search_wiki` first: it gives the page id, the wiki GUID, the file path and the matching passages.
     - For a long page, print only the lines you need.
   - Related: #1991.
+
+3113. **Recurrence of #1968 / #1583 (30 Nov 2026): a `SyntaxWarning: invalid escape sequence` printed on the very command that wrote the record, I carried on, and a `\t` in a Windows path became a TAB in two project files. A warning on a write command stops the report until the written bytes are checked.**
+  - **Evidence:** the HR session recorded the stand-up tracker path in `HISTORY.md` and in the sync batch file with `py - <<'EOF'`. Python printed `SyntaxWarning: invalid escape sequence '\H'` and the files held `standup`, a TAB character, then `racked.json`. I treated the warning as noise and only found the damage when I grepped the recorded line in the next step. I repaired both files with `chr(9)` and `chr(92)`, so nothing could collapse again.
+  - **How to apply:**
+    - Treat the warning as a defect at once. Do not go on to the summary: grep the written text for TAB characters and for the path as it should read.
+    - Text that contains a Windows path goes in with the file tool, or the backslash is built with `chr(92)`. Do not put paths inside a `py - <<'EOF'` string.
+  - Related: #1968, #1583.
