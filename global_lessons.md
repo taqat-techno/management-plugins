@@ -15561,3 +15561,15 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Keep each run cheap: ask the store only for unprocessed items (Restrict on "no category"), and read the rules' condition objects only when such an item waits. Reading every condition of 154 rules cost about 30 s, while `GetRules()` alone took 1 s.
     - Put any fix that must happen "at the moment" in the persistent OS task; a session-only check job runs only while its session runs.
   - Related: #3026 (sweep after a rule save), #3034 (no partial auto-fix), #3033 and #2823 (session jobs die or stop with the session), #2839 (test each condition against the missed mail), #3045 (measure the delay, not only the end state).
+
+3128. **Copying an existing pattern includes its links. Read the model item with its relations and copy its parent, not only its fields. A Task that spans several sprints also needs a stated iteration rule. To find when a link was added, read the work item's `/updates` relations, because a link-only change sets no field value in the revisions.**
+  - **Evidence:** 30 Nov 2026, PM Time Tracking.
+    - The owner's 24 time Tasks copied Basha's `EM-TimeLog` Tasks for title, area, OE = CW and description (#2994). But the plan said "no parent", although every one of Basha's 41 Tasks sits under its project's General PBI (or "Prototype 1" where none exists).
+    - When the owner asked which Tasks have a parent, 23 had none. He then asked to "link them with correct parent and iteration path". The fix took a second write (23 parent links, two sprint moves) and a change to the month-end script.
+    - One Task (#65401) already had a parent. `System.Parent` in the revisions showed none. Only the `/updates` relations showed the link being added on 24 Nov at 08:50 Cairo, under the owner's identity, so who added it (the owner or another session) cannot be told.
+    - Adding a parent link to a Done Task passed validateOnly and was written: only the estimate fields are locked once Done (TF401320).
+  - **How to apply:**
+    - When modelling new items on existing ones, fetch one model item with `$expand=relations` and list its parent and child links next to its fields. Copy both, or state a reason for each difference.
+    - For a cumulative item that crosses sprints, write the iteration rule down: here, the sprint containing the last day counted, moved at each update. Make the update script apply it.
+    - For "who and when" on a link, read `/_apis/wit/workitems/<id>/updates` and look at `relations.added` and `relations.removed`.
+  - Related: #2994, #3109.
