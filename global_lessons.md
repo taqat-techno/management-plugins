@@ -15218,3 +15218,17 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - After a channel post, check the element id. A Graph message id is a 13-digit millisecond timestamp close to the send time; a longer number is a temporary client id. If it is temporary, or the listing still shows the older post, search by subject and sender with `afterDateTime` set to the send time, then read the message back by the id the search returns.
     - Never report a message id until it has been read back through `read_resource`.
   - Related: #2857, #2894, #2534.
+
+3099. **A wiki page read straight after its PUT can return the old copy, just like the ACL reads in #1858 and #2094. A publisher that stops on the first read-back mismatch and says "run rollback" would revert a correct page. Poll the read-back for a few seconds. On a mismatch, re-read the page by hand before any rollback, then resume the run, which skips the pages already done.**
+  - **Evidence (30 Nov 2026, Pipeline Cancellation Notifications wiki v5, 8 project wikis):**
+    - `publish_wiki_v5.py apply` wrote HUB and Electronic Services and read them back as v5.
+    - On Textile Factory the PUT returned 200, but the read in the next statement returned v4. The script stopped with "STOP: Textile Factory read-back mismatch - run rollback".
+    - A separate read about a minute later showed the page held v5.
+    - The re-run skipped the 3 done pages and wrote the other 5. All 8 read back as v5.
+    - A rollback would have reverted 3 correct pages and needed a second publish.
+  - **How to apply:**
+    - In any wiki or ACL publisher, poll the read-back (for example 4 reads, 5 s apart) before calling it a mismatch.
+    - Never print "run rollback" as the next step. Print "re-read first".
+    - Keep the run resumable: per-page `done` in a state file, and skip a page that already holds the new text.
+    - Done in `publish_wiki_v5.py` the same day. Copy that file, not v3 or v4, for a v6.
+  - Related: #1858, #2094, #2805.
