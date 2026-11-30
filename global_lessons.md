@@ -15176,3 +15176,13 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - If the live page does not match that copy, stop and read the page: someone edited it.
     - Record the skipped version (v18 here) as "never published" in the generator's VERSION comment and in the state file.
   - Related: #2625.
+
+3095. **An image-only Teams message reads back through Graph as an empty body (`<p></p>`), with no attachments. Open it in the browser before you report that an answer is missing; the answer may be in the picture.** Apiary and Honey, 29–30 Nov 2026: on 29 Nov at 06:53 UTC Basha posted a picture with no text (`1795935206112`). I logged it as "image only, not readable", and kept asking Lakosha for the new trial's end date. The owner asked me to check that message. Opened in the browser, it was an odoo.sh screenshot: `apiary-honey`, Trial, "Prod (25 days left)", so the trial ends about Thu 24 Dec 2026.
+  - **Evidence:**
+    - The chat listing showed `bodyPreview` with a `hostedContents` image URL. Reading the message by id returned `body.content = "<p></p>"` and `attachments: []`.
+    - In the Teams pane I scrolled to `message-body-<id>` and zoomed the screenshot region; the card text was legible.
+    - The answer changed the batch: comment 21502473 recorded the end date on #50167, Lakosha was dropped from the Teams note, and Basha was thanked.
+  - **How to apply:**
+    - When a chat read finds a message whose body is empty or only an image, open it in the browser pane: `getElementById('message-body-<id>').scrollIntoView()`, then zoom. Do this before writing "no answer" or chasing someone.
+    - Work out dates from relative screenshot text ("N days left") using the message time. Label the result as computed.
+  - Related: #2675, #1340.
