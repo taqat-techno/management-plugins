@@ -15207,3 +15207,14 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - For a repeat, show both options in the approval question (new post vs reply in the earlier thread), with the exact text as the preview, so one answer approves both the wording and the form.
     - Copy the earlier post's form (subject, Important, team mention) unless the owner says otherwise.
   - Related: #2558, #2732.
+
+3098. **Do not take a Teams chat's or a new channel post's existence or id from the listings. Open 1:1 chats through New message › To, which reopens an existing chat. Find a just-posted channel message through `chat_message_search` by its subject, because the page first shows a temporary client id.**
+  - **Evidence:** 30 Nov 2026, time-recording reminders and the Egypt Team announcement.
+    - `teams_list_chats` (two pages, 50 chats, ordered by last message) showed no 1:1 chat with Shehab Gamal or Mostaf Labib. New message › To reopened the existing chats, whose history went back to May and June.
+    - After the channel post was sent, the page element id was `1781657379480787458`, a temporary client id. `teams_list_channel_messages` still listed the 25 Nov post first. `chat_message_search` for "Final year-end report" returned the real id, `1796021334030`, within seconds. `read_resource` on that id confirmed the subject, importance high, the team mention and the full body.
+    - In 1:1 chats the element id did equal the Graph id (Shehab 1796019403135, Labib 1796019466162), as #2857 says.
+  - **How to apply:**
+    - For a 1:1 message, use New message, type the person's name in To and pick the directory entry. Then run the newest-message guard on the chat that loads; if it has history, that is the existing chat.
+    - After a channel post, check the element id. A Graph message id is a 13-digit millisecond timestamp close to the send time; a longer number is a temporary client id. If it is temporary, or the listing still shows the older post, search by subject and sender with `afterDateTime` set to the send time, then read the message back by the id the search returns.
+    - Never report a message id until it has been read back through `read_resource`.
+  - Related: #2857, #2894, #2534.
