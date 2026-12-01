@@ -15906,3 +15906,10 @@ Related: #2989, #3130.
     - A sweep result is a list, not a work queue: scope the fix list to the session's project before showing it.
     - Never leave an uncommitted edit in another project's repo. Never ask the owner, in this session, to decide on another project's repo.
   - Related: #2819, #2549, #3155.
+
+3159. **A line-by-line grep cannot prove that a call lacks an argument. Calls that run over two lines put the argument on the next line. Before reporting a missing timeout, flag or parameter, read the whole call, with an AST parse or a multi-line read, and only then put the file on the fix list.**
+  - **Evidence:** 1 Dec 2026, Electronic Services session. A `grep "urlopen("` check that counted `timeout` on the same line listed the Apiary and Cattle `status_page_v1.py` and `kpi_engine.py` as having no timeout. All three already had one on the continuation line (30 s, 300 s and 120 s). It was found only when the fix step read the lines, after the owner had approved "fix the six". So the report overstated the gap: three files to fix, not six.
+  - **How to apply:**
+    - For "does every call set X", use `ast` (find each `Call` and inspect its keywords) or `grep -A2`, then read the hits.
+    - Re-count after the precise check and correct the number shown to the owner before asking for approval.
+  - Related: #3155, #2887 (copy figures literally and re-check them).
