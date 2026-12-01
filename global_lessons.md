@@ -15746,3 +15746,12 @@ Related: #3065, #3078, #2989.
     - A rejection is not an exit. After a rejection that says "proceed", fold the new requirements into the plan file and call ExitPlanMode at once. Continue only after it is approved.
     - Before any write, check whether plan mode is active: system notes saying "Plan mode is active" or "still active". If it is, stop and ExitPlanMode first.
   - Related: #1304, #889, #361.
+
+3145. **Recurrence of #1968 / #1583: a Python f-string in a quoted Bash heredoc turned `hub-claude-md\\2026-12-01` into `hub-claude-md\x826-12-01` in HISTORY.md (octal escape). Write any script that builds a Windows path with the Write tool, and scan the new text for characters below 0x20 before reporting it done.**
+  - **Evidence:** 1 Dec 2026, KhairGate (HUB). Appending the dated section to `HISTORY.md` through `py -I - <<'EOF'` printed "SyntaxWarning: invalid escape sequence".
+    - The tail check showed the backup path broken as `hub-claude-md6-12-01-…` (`\202` read as octal).
+    - Fixed with a script written by the Write tool (`fix_history.py`, dry run first, then `--apply`). Re-checked: the prefix equals the backup byte for byte, 0 control characters in the new text, 9 PR links, 4 build links.
+  - **How to apply:**
+    - Any Python that contains a Windows path or a regex goes into a scratchpad file written by the Write tool. Use `chr(92)` for a backslash when building one in code.
+    - After every scripted append, compare the file's prefix with the backup and count characters below 0x20 in the new text.
+  - Related: #1968, #1583, #2379.
