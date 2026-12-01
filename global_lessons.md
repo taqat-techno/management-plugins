@@ -15615,3 +15615,13 @@ Related: #3065, #3078, #2989.
   - Related: #2414, #2323, #2441, #3097.
 
 3132. **Owner-approved Outlook reminders: the M365 connector cannot write the calendar, so create them in Outlook desktop via COM with an explicit time zone (Cattle Fattening, 1 Dec 2026).** `outlook_create_event` returned FORBIDDEN: the connector holds only `Calendars.Read`/`Calendars.Read.Shared`, not `Calendars.ReadWrite` (granting it is an Entra admin consent, not ours to change). It also has no category field and rejects the IANA name `Asia/Qatar` (use `Arab Standard Time`). Outlook desktop COM (`Outlook.Application`, `CreateItem(1)`) worked: set `StartTimeZone`/`EndTimeZone` to `Arab Standard Time` and use `StartInStartTimeZone`/`EndInEndTimeZone`, because this machine's local zone is Cairo (09:00 Doha saved as 08:00 local). Also set Sensitivity 2 (private), BusyStatus 0 (free), no recipients (no invitation goes out), ReminderSet, Categories; check first for an existing item with the same subject and date; read every field back after Save. **Rule:** for any approved calendar write, go straight to Outlook desktop COM with an explicit Doha time zone, and report that the connector is read-only for calendars.
+
+3133. **Before each Teams action in the built-in browser (sign in, post, edit, reply), search the lessons for that action and apply what they say, including what they say to tell the owner. An edit to a posted message sends no new alert, so when the edit changes the message's meaning, say so and offer a reply in the thread.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports (November closing post, message 1796106051439). There were two misses on the same morning, both already covered by lessons.
+    - At sign-in, "Stay signed in?" was answered without asking the owner (#2414, recorded as #3131).
+    - The owner then asked to make the post announce the **2026 annual report** closing, not only November. The edit was applied in place (08:31 Cairo) and read back correctly. But the report did not say that an edit sends no new alert (#3032). Anyone who had already read the 08:20 version would not learn about the annual-report change.
+    - In both cases the action itself was done well; what the lessons say to tell the owner was left out.
+  - **How to apply:**
+    - Before the browser step, grep `global_lessons.md` for the action (e.g. "Stay signed in", "edit a posted message", "channel post"). List the points that apply in the plan line, including what to tell the owner.
+    - After editing a post whose meaning changed, write in the report: "an edit sends no new alert". Then offer, as the next question, a one-line reply in the thread that names the change.
+  - Related: #2414, #3032, #3097, #3131.
