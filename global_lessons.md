@@ -15980,3 +15980,17 @@ How to apply:
 - **PowerShell 5.1:** `$text.Split($substring)` splits on each character, not on the substring, so a "match exactly once" guard built on it fails. Use the Edit tool, `[regex]::Matches`, or `$text.IndexOf` for an exact-substring count.
 
 Related: #3122, #2989, #3146.
+
+3164. **A Workflows (Flow bot) message in a Teams group chat cannot be deleted by a chat member, not in the Teams client and not through a workflow. A workflow's Teams connection acts as the member's own account, so Graph refuses it too. The bot that posted can still edit its own cards in place. So before an alert workflow goes live, ask whether a flood can happen, and give it a rate limit or a digest; once 200 cards are posted, editing them down is the only clean-up left.**
+  - **Evidence (1 Dec 2026, KhairGate (HUB) chat):**
+    - Bulk comments on Done stories set off 209 "Comment on a Done story without a Mostafa mention" cards in 45 minutes. The owner asked to delete them.
+    - Teams web: the right-click menu on a Workflows card had no Delete and no Edit.
+    - A one-off workflow called Graph `POST /me/chats/{chat}/messages/{id}/softDelete` through the Teams connector's "Send a Microsoft Graph HTTP request" action. It got HTTP 403 `AclCheckFailed-Delete Message: Initiator (8:orgid:<owner>) is not allowed to delete message`.
+    - The Teams connector has no delete-message action.
+    - The stand-up workflow's "Update an adaptive card in a chat or channel" (Flow bot) did edit cards posted by the other workflow. All 209 were shrunk to one line, "📌 #ID — merged into the 1-Dec summary".
+  - **How to apply:**
+    - Do not promise "delete" for bot posts. Offer to edit each in place (test one first), or ask a Teams admin.
+    - Run bulk edits about 4 seconds apart. Expect some runs to fail or keep retrying (11 of 208 here), and retry those once by message id.
+    - An alert that posts one message per event needs a burst guard or a digest. HUB moved this alert into the daily stand-up card (format v5.5b).
+  - **Route:** reference `~\.claude\reference\` (Teams), skill teams-message.
+  - Related: #3100 (check who a system notifies), #3101 (size-limited cards).
