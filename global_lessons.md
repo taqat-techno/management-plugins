@@ -15940,6 +15940,6 @@ Related: #2989, #3130.
     - The close-out sync check at 14:30 found it. A second version, v42 (14:32 Doha), was needed for one line, and the page was wrong for about 7 minutes.
   - **How to apply:**
     - In the publisher, after the live-page guard and before the PUT, run a sender-filtered or list read of the project chats since the last read time. The page's change block names that time.
-    - If something new and relevant arrived, stop and add it to the draft (a small change needs no new approval round if it only brings the page up to the newest record); otherwise publish, and write "chats re-read to HH:MM" into the change block.
+    - If something new and relevant arrived, stop, add it to the draft and ask the owner again for "push approved"; otherwise publish, and write "chats re-read to HH:MM" into the change block.
     - Never claim "as read to HH:MM" for a time earlier than the last read actually made.
   - Related: #2732 (re-read the chat before Send), #2872 (whole-page refresh), #3065 (verify the live state).
