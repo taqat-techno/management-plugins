@@ -15581,3 +15581,25 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat exit code -1 after a piped child as "killed by the pipeline": check that the expected file or log line exists before using the result.
     - The same holds for a server or listener (lesson #1024, which notes it as a side remark: the pipe closing kills the server).
   - Related: #1024 (side note about a local server), #1659 and #1773 (a run that did not do its work is never a pass).
+
+3130. **Before drafting from a digest hand-off, check each of its claims at the source. Query the board for items created since the event, and read the chat message's mention IDs. A digest that has not read the board can call work "not logged" when it already is, and can spread one ambiguity over a whole list.**
+
+On 1-Dec-2026 (Relief Center) the morning Teams digest reported the client's 30 Nov Staging review with two claims:
+- the client's notes were not logged on the board;
+- "Amr" was ambiguous on the five fixes, since Basha had tagged two Amr accounts.
+
+The digest had not read the board. Two checks corrected both claims:
+- A WIQL query for items created since 29 Nov found #69976. Amr had logged four of the notes the same day, fixed them and verified them on Staging.
+- Reading Basha's message by URI showed the mention IDs. The second Amr (640a6a57) appears only on point 3; points 4–7 mention Amr Mohamed Shabara alone.
+
+The client's notes existed only as 7 screenshots with no text, so the comments said that and did not reconstruct them. The comment on #69976 asked Amr to state which notes it covers.
+
+How to apply:
+- **For each digest claim** ("not logged", "unanswered", "ambiguous owner"), run one check at the source before drafting:
+  - WIQL for items created or changed since the event;
+  - `read_resource` on the cited message, to see its mentions and attachments.
+- **Thank and narrow when work was already done.** If the work turns out to be done, the draft thanks the person and asks only for the gap: which notes are covered, the parent link, QA.
+- **When the substance sits in screenshots,** say so on the item, and ask the owner of the work to map the notes to items. Never guess the content from the reply alone.
+- **When a written ask has gone unanswered twice,** still post the third reminder if the owner approves, but tell the owner that a direct call, or the team lead, may work better (#3065).
+
+Related: #3065, #3078, #2989.
