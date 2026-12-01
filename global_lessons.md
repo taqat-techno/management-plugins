@@ -15637,10 +15637,10 @@ Related: #3065, #3078, #2989.
     - Compare the final `getData()` text with the approved file before Send (#3114).
   - Related: #3114, #3133, #2266.
 
-3135. **Before inserting a signature into an Outlook reply built by script, check whether Outlook already put its own signature above the quote, and count the signatures in each draft before it is shown. Since about 25 Nov 2026 `MailItem.Reply()` adds signature M by itself, so a script that also adds it sends the signature twice.**
+3135. **Before inserting a signature into an Outlook reply built by script, check whether Outlook already put its own signature above the quote, and count the signatures in each draft before it is shown. Since 19 Nov 2026 `MailItem.Reply()` has sometimes added signature M by itself, so a script that also adds it sends the signature twice.**
   - **Evidence:** 1 Dec 2026, Monthly Reports (time-recording follow-ups).
     - The draft scripts (`create_*drafts.ps1`) inserted the body plus signature M (with cid pictures) at the top of `Reply().HTMLBody`.
-    - A read-back of the Labib draft showed two "Thanks & Best Regards" blocks above the quoted thread. Sent Items then showed the same on 11 sent replies: 25 Nov 07:41 Lakosha, all six on 26 Nov 10:04–10:05, and four on 30 Nov. The 25 Nov 07:52–08:41 replies have one.
+    - A read-back of the Labib draft showed two "Thanks & Best Regards" blocks above the quoted thread. A full Sent Items scan then showed the same on 15 sent replies, from 19 Nov (three on 19 Nov, one on 22 Nov, Lakosha on 25 Nov 07:41, all six on 26 Nov, four on 30 Nov). Other replies on those days have one, so it is intermittent. My first count (11, "since 25 Nov") came from a partial scan.
     - The earlier read-backs checked recipients, links, the picture count and the closing line, but never how many signatures there were.
     - The Labib draft was replaced. The script now adds signature M only when no "Thanks & Best Regards" appears before the quote separator, and it fails the read-back unless the count is exactly 1.
   - **How to apply:**
