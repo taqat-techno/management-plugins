@@ -15932,3 +15932,14 @@ Related: #2989, #3130.
     - When the banner shows, do not rely on its Sign in button. Clear the Teams site data first (it keeps the Microsoft sign-in cookies) and then compose. Expect the editor draft to be lost.
     - Put every pre-send check and the Send click in one script that returns `stopped: <reason>` instead of sending. Count delivery only on POST 201 plus "Sent".
   - Related: #2559, #2848, #2732, #2715.
+
+3161. **Re-read the source chats just before a wiki PUT, not only before the draft. Read each chat from the time of the last read up to now. If a new message changes a fact the page states, fold it in before publishing. The rule that a Teams draft is re-read before Send (#2732) applies to wiki publishes too.**
+  - **Evidence:** 1 Dec 2026, Electronic Services, readiness page 2049.
+    - The sync read ended at 14:15 Doha. The owner said "push approved", and v41 was built and published at about 14:25 Doha, saying the new design-request routing issue was open ("Ibrahim will review and reply").
+    - At 14:16 Doha, between the read and the publish, Shahad had written in the client chat that it was solved by configuration (the approver was made the executor).
+    - The close-out sync check at 14:30 found it. A second version, v42 (14:32 Doha), was needed for one line, and the page was wrong for about 7 minutes.
+  - **How to apply:**
+    - In the publisher, after the live-page guard and before the PUT, run a sender-filtered or list read of the project chats since the last read time. The page's change block names that time.
+    - If something new and relevant arrived, stop and add it to the draft (a small change needs no new approval round if it only brings the page up to the newest record); otherwise publish, and write "chats re-read to HH:MM" into the change block.
+    - Never claim "as read to HH:MM" for a time earlier than the last read actually made.
+  - Related: #2732 (re-read the chat before Send), #2872 (whole-page refresh), #3065 (verify the live state).
