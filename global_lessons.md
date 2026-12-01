@@ -15811,3 +15811,11 @@ Related: #2989, #3130.
     - Status: progress seen elsewhere → 🔵 with its source; the asked fact stated → 🟢; nothing → overdue follow-up.
     - The sync batch cites the email (sender, time, subject) as the source and does not record a decision that was only requested.
   - Related: #2159 (agreement on another channel), #3118 (both chat reads), #2884, #2993.
+
+3151. **When the owner asks for a check by hand, the fix is the deliverable and the owner is waiting: run every follow-up check only on the window since the last clean run (`-From` / `-Since`), not over its full history, and report as soon as the fix is verified. A full-history re-run proves again what the last clean run already proved and can take minutes per check.**
+  - **Evidence:** 1 Dec 2026, Outlook category check ("check" at 10:18 Cairo). The two missing categories were fixed, with their rules, by 10:32. Then the Teams check ran from its default start of 1 Oct (about 4 minutes), and the header check over all Azure DevOps mail since the rule cut-offs ran for more than 5 minutes. The owner moved the run to the background and stopped it, then asked "why you still now didn't finshed?". The same checks limited to mail since 09:00, the previous clean run, took 4 s (header: 15 mails, all OK), 4 s (BMS / Wallet), 3 s (ClickUp), 4 s (recording notices) and 2 s (Teams). The full-history numbers had been clean at 09:07, so the slow runs could not have found anything new.
+  - **How to apply:**
+    - For a hand check, pass the time of the last clean run to every checker that takes a window (`check_header_rules.ps1 -From`, `check_bms_wallet_rules.ps1 -Since`, `check_sender_rule.ps1 -Since`, `check_teams_extra_categories.ps1 -Since`, `measure_recording_notices.ps1 -Since`). Leave full-history runs to the scheduled jobs, or to a request for an audit.
+    - Before any step that may take more than about a minute, say so and say why it is needed. If it adds nothing to the answer, skip it.
+    - Report the fix first. Run optional confirmation after the report, or not at all.
+  - Related: #3045 (measure the event-to-fix delay), #2874 (check output: totals, delays, one log line per run), #3129 (a run that did not finish proves nothing).
