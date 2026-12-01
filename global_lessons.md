@@ -15648,3 +15648,15 @@ Related: #3065, #3078, #2989.
     - In every read-back, print "signatures above the quote = N" and stop unless N = 1. When checking pictures, ignore `filelist.xml` and `editdata.mso`, which are not pictures.
     - When a defect like this is found, count the sent emails it already affected and tell the owner. Sent emails cannot be changed.
   - Related: #2424, #3114.
+
+3136. **Repeat of #2875, generalised: when a Teams post or work-item comment sets a deadline, check the scheduled-task list in the same turn. If the project's next regular check runs after that deadline, create a one-time, read-only deadline check for just after it, without waiting to be asked. A deadline nobody reads at the deadline is not a follow-up.**
+  - **Evidence:** 1 Dec 2026, Apiary and Honey.
+    - Teams v15 (10:17 Doha) asked Basha, Eslam and Mariem to answer by Thu 3 Dec 12:00 Doha, and v13 (30 Nov) asked Eslam for his estimate on #69936 by Wed 2 Dec 12:00 Doha.
+    - `apiary-check` runs only Sun + Tue, so the next run was Sun 6 Dec, after both deadlines. NAFLA and Archiving already had one-time deadline checks (`nafla-testcases-check-2026-12-02`, `archiving-read-2026-12-01-1200`); Apiary had none.
+    - The owner had to ask "did you plan for it?". The fix was `apiary-reply-check-2026-12-03` (fireAt Thu 3 Dec 12:15 Doha, read-only; reads chat, ADO and Outlook, records in the state file and HISTORY, drafts v16 only if something is still open).
+  - **How to apply:**
+    - After posting any ask with a deadline, run `list_scheduled_tasks` and compare the project's next regular run with the deadline (MENA week: Wed and Thu deadlines fall between Sun/Tue checks).
+    - If the regular run is later, create a one-time task 15 minutes after the deadline, modelled on an existing deadline check. Its prompt lists each ask (owner, deadline, message id), the sources to read and the records to update, and forbids posting.
+    - Say in the reply that the task runs only while the app is open, and that its runs start in the default permission mode.
+    - Record it in the project's memory and state file, so later sessions know it exists.
+  - Related: #2875, #3031, #2930.
