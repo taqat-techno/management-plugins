@@ -15994,3 +15994,16 @@ Related: #3122, #2989, #3146.
     - An alert that posts one message per event needs a burst guard or a digest. HUB moved this alert into the daily stand-up card (format v5.5b).
   - **Route:** reference `~\.claude\reference\` (Teams), skill teams-message.
   - Related: #3100 (check who a system notifies), #3101 (size-limited cards).
+
+3165. **When a script builds a Teams card, check each mention's `mentioned.id` before posting: it must be the person's AAD object id, a plain string. A whole people-map entry (email plus id) in that field makes the Bot Framework fail. The workflow retries for about 20 minutes, then fails with a vague "BotServerError" (HTTP 502), which looks like a Teams outage.**
+  - **Evidence (1 Dec 2026, KhairGate HUB summary card):**
+    - `done_comment_summary.py` passed `standup_data.PEOPLE` (values `(email, id)`) straight to `standup_card.Card`. The daily card passes `{name: id}`.
+    - The 209-story summary card failed twice, at 13:37 and 14:02 Cairo: 8 retries of "BotServerError … internal server error from the Bot framework".
+    - Split into two cards, part 1 (no mentions) posted and part 2 (with Mostafa and Salah mentioned) failed. That isolated the cause.
+    - With the ids fixed (`{k: v[1]}`), part 2 posted at 14:50 Cairo.
+  - **How to apply:**
+    - Print the payload's `msteams.entities` in the dry run and check each `mentioned.id` is a 36-character GUID.
+    - When a card fails with BotServerError, first post the same card without mentions. If that goes through, the mentions are the fault, not the network.
+    - Reuse the card builder's own people map instead of building a new one.
+  - **Route:** tool done_comment_summary.py (fixed 1-Dec), skill teams-message.
+  - Related: #3101 (card size), #3103 (dry runs).
