@@ -15868,3 +15868,13 @@ Related: #2989, #3130.
     - Give every `urlopen` a timeout (the HUB toolkit uses 120 s), so a stalled read raises and the retry can run. A run that has printed nothing for minutes is a hang, not slow work.
     - Keep writes un-retried: a wiki page update, a comment or a field change must never be sent twice.
   - Related: #3065 (verify live state), the HUB toolkit's 10-Nov retry notes in `lib/ado.py`, the R1 rule (one heavy Azure DevOps job at a time).
+
+3156. **Recurrence of #1583 / #3148: a `printf` FORMAT string with Windows paths, appended with `>>` to hooks-history.md, turned `\tests` into a TAB and `\fixtures` into a form feed. The notes-file guard (H3) never saw it, because it watches Write and Edit, not shell redirects. Only printf's format (and `echo -e`) interprets escapes; text passed through `%s` is written as is.**
+  - **Evidence:** 1 Dec 2026, Global Lessons Phase 6, the same session that built the guards. The append ran right after the hook test pass. A control-character scan found the TAB and FF; it was repaired by a Write-tool script (`chr(92)`). A first W5 draft that flagged any printf or echo with a backslash redirected to `.md` hit 102 of 13,558 commands in the 30-day replay. Nearly all were `printf '%s\n' "text"`, which is safe. Narrowed to backslash escapes other than `\n` in the format or in `echo -e` text, it hits 0 in the replay and catches this case.
+  - **How to apply:**
+    - To append record text, write it with the Write tool and `cat file >> target`, or use `printf '%s\n' "$text"`. Never put paths or other backslashes in a printf format.
+    - A guard on a file type must cover every way the file is written. H3 covers Write and Edit; H2 W5 now covers shell redirects into `.md`.
+    - Before trusting a new pattern check, sample its replay hits for false alarms (W5: 102 down to 0; W4: 26 down to 3).
+  - Related: #1583, #1968, #3029, #3113, #3148.
+  - **Recurs:** #1583, #3148
+  - **Route:** hook script_guard (W5)
