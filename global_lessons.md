@@ -15660,3 +15660,11 @@ Related: #3065, #3078, #2989.
     - Say in the reply that the task runs only while the app is open, and that its runs start in the default permission mode.
     - Record it in the project's memory and state file, so later sessions know it exists.
   - Related: #2875, #3031, #2930.
+
+3137. **When you read back an Azure DevOps work-item comment you just posted, compare the visible text, links and mentions, not the raw HTML. The comments API normalises the HTML (attributes, entities, list and `<code>` markup), so an exact `text == sent` check reports false on a correct comment.**
+  - **Evidence:** 1 Dec 2026, Apiary and Honey, comment 21509255 on #69936 (sync batch F1). The script's read-back printed `identical: false`. A second read that stripped tags showed the approved wording, 2 mentions (`data-vss-mention`), 3 links (PR 2235, PR 2234, #69880) and 7 list items, all as sent. The dry run had also caught a stray space ("( 30 Nov") from string concatenation, fixed before posting.
+  - **How to apply:**
+    - Read back by comparing: the tag-stripped, whitespace-collapsed text; the list of `href` values; the count of `data-vss-mention`; the count of `<li>`.
+    - Always run the script's `check` mode first and read the rendered HTML for joins between pieces (spaces, brackets, apostrophes escaped as `&#x27;`).
+    - Keep the duplicate guard (a marker phrase) so a re-run after a false mismatch cannot post the comment twice.
+  - Related: #2625, #3114.
