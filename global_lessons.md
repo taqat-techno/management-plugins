@@ -16007,3 +16007,14 @@ Related: #3122, #2989, #3146.
     - Reuse the card builder's own people map instead of building a new one.
   - **Route:** tool done_comment_summary.py (fixed 1-Dec), skill teams-message.
   - Related: #3101 (card size), #3103 (dry runs).
+
+3166. **When a new Power Automate flow is built by copying another flow's trigger, strip or rewrite the trigger's `conditions` before the first run. A copied condition (here `@equals(triggerBody()?['eventType'], 'workitem.commented')`) makes the new trigger answer HTTP 202, record "Succeeded, fired: false", and start no run. That looks like a slow or broken flow when it is a filter.**
+  - **Evidence (1 Dec 2026):**
+    - The one-off "HUB delete Done-comment alerts" flow reused the trigger of `cb392536` (kind TeamsWebhook, triggerAuthenticationType All).
+    - The test POST got 202, but no run appeared for minutes. The trigger history showed `fired: false`.
+    - After PATCHing the definition without `conditions`, the next POST started a run at once.
+  - **How to apply:**
+    - When copying a trigger, print its `conditions` and decide on each.
+    - After the first test POST, read `triggers/manual/histories`: `fired: false` means a condition, not a delay.
+  - **Route:** reference `reference-power-automate-flow-api` (memory).
+  - Related: #2613 (payload shapes differ between real events and test samples).
