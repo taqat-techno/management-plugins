@@ -15687,3 +15687,14 @@ Related: #3065, #3078, #2989.
     - Wait about 3 s after "@" and after each name fragment; if no `[role=option]` appears, do not continue placing mentions: clear the draft and start again.
     - For a sprint whose stories were moved in mid-sprint, expect no baseline; state it on the Close-Out and list the actions by hand; publish page by page with ETag and read-back.
   - Related: #2697, #3068, #3052.
+
+3140. **Verify a send by fields that only the new message has (sent date of today, the one recipient, a phrase from its body), never by subject alone. Treat a send call's error as "not confirmed", whatever the next line prints. `MailItem.Send()` is refused while the owner has the draft open inline in Outlook, yet the message can still go out from there.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports, reply to Mostafa Labib.
+    - `$d.Send()` threw "This method can't be used with an inline response mail item". The script went on, printed "sent", and its Sent Items check matched the 30 Nov 09:08 Shehab email, which has the same subject "RE: Recording your time in Azure DevOps…".
+    - Meanwhile the draft left Drafts and the Outbox count went to 1. A loop over the newest Sent Items, filtered to today plus the recipient mlabiib@ plus "160 hours in total", found the real message at 09:45:09, Outbox 0. The Outbox was never opened.
+    - `Restrict("[SentOn] >= '12/01/2026 12:00 AM'")` returned old items too. Sorting Items by `[SentOn]` descending and comparing `SentOn -ge (Get-Date).Date` worked.
+  - **How to apply:**
+    - Run send scripts with `$ErrorActionPreference='Stop'` so an error ends the run.
+    - Before `Send()`, check the draft is not open inline (or just ask the owner to send it). Afterwards, match Sent Items on date, recipient and a body phrase.
+    - If the Outbox count changes, wait and re-check Sent Items. Never open the Outbox.
+  - Related: #3135, #2441.
