@@ -15755,3 +15755,18 @@ Related: #3065, #3078, #2989.
     - Any Python that contains a Windows path or a regex goes into a scratchpad file written by the Write tool. Use `chr(92)` for a backslash when building one in code.
     - After every scripted append, compare the file's prefix with the backup and count characters below 0x20 in the new text.
   - Related: #1968, #1583, #2379.
+
+3146. **Before asking someone to move a work item to a state, check that its type has that state. If it doesn't, take the type change to the owner. After the change, check the parent: a type change can leave the item under a parent of the same backlog level, where the Backlog does not show it.**
+
+On 1-Dec-2026 (Relief Center) the Business Owner (Basha) wrote on #61915 that the client had agreed to defer the Google social login. The owner asked me to tell him he could move it to Deferred.
+- The item was #61935, an Enhancement. In Relief Center that type has no Deferred state (New, Committed, Return, Closed, Done, Removed). Only the PBI type has Deferred and the Deferral Reason field. A reply saying "you can move it to Deferred" would have sent him to a state he could not pick.
+- On the owner's yes I changed #61935 to a Product Backlog Item first (state New; child task and attachments kept), and only then replied with the reason text ready to paste.
+- The new PBI still sat under PBI #61915. A PBI under a PBI does not show on the Backlog the way #61936 (deferred 24 Nov) did. On a second owner yes I moved it under Feature #13424 "Phase 3", the same parent #61936 has.
+
+How to apply:
+- **Before drafting a "please move it to X" ask,** read the type's states (`_apis/wit/workitemtypes/<type>/states`) or a sibling item that already reached X.
+- **If the state is missing,** propose the type change to the owner as its own step. The PM does not change type, state or parent on a team item without that yes, and never sets the state itself (here only the Business Owner can defer).
+- **After a type change,** read the parent and children. If the parent is now at the same backlog level, propose the re-parent that matches the precedent (here the sibling's Feature), and record a rollback for each step.
+- **Give the person the exact reason text** to paste into the reason field, with the source and date of the decision.
+
+Related: #2989, #3130.
