@@ -95,6 +95,35 @@ def is_dashboard_file(file_path):
     return any(kw in normalized for kw in dashboard_keywords)
 
 
+def hook_output(event, deny_reason=None, context=None):
+    """Build the hook JSON that Claude Code actually reads (hooks reference, Nov 2026).
+
+    - PreToolUse block: hookSpecificOutput.permissionDecision "deny" + permissionDecisionReason
+      (the reason is shown to Claude). Exit code stays 0.
+    - Advisory text (PreToolUse or PostToolUse): hookSpecificOutput.additionalContext.
+    Returns None when there is nothing to say. A top-level "description" field is NOT read
+    by Claude Code; v1.x hooks used it, so their advice never reached the model.
+    """
+    if not deny_reason and not context:
+        return None
+    out = {"hookEventName": event}
+    if deny_reason and event == 'PreToolUse':
+        out["permissionDecision"] = "deny"
+        out["permissionDecisionReason"] = deny_reason
+    if context:
+        out["additionalContext"] = context
+    return {"hookSpecificOutput": out}
+
+
+def emit(event, deny_reason=None, context=None):
+    """Print the hook JSON (if any) to stdout. Callers then exit 0."""
+    import json
+    import sys
+    payload = hook_output(event, deny_reason, context)
+    if payload:
+        sys.stdout.write(json.dumps(payload))
+
+
 def read_file_safe(file_path, max_size=500_000):
     """Safely read a file, returning empty string on failure."""
     try:

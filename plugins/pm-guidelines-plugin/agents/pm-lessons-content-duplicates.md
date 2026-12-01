@@ -7,28 +7,6 @@ description: >-
   for full audit coverage. NEVER edits files. Returns a ranked pair list with
   shared keywords. Conservative bias — flag only confident pairs (false positives
   are worse than false negatives in editorial audits).
-
-
-  <example>
-  Context: User starts a refinement pass on global_lessons.md
-  user: "Find duplicate-content lessons in global_lessons.md"
-  assistant: "I'll launch the pm-lessons-content-duplicates agent to scan for same-topic lessons under different numbers and produce a pair list with shared keywords."
-  <commentary>Direct invocation as the semantic step of a refinement audit. Output feeds Section B of the decision sheet.</commentary>
-  </example>
-
-  <example>
-  Context: /pm-guidelines:PM-lessons-refine orchestrator delegates the semantic step
-  user: "/pm-guidelines:PM-lessons-refine"
-  assistant: "Phase 2 of the refinement pass spawns this agent in parallel with /pm-guidelines:PM-lessons-audit to produce both structural and semantic findings."
-  <commentary>Orchestrator delegation. The agent returns its pair list to the calling skill.</commentary>
-  </example>
-
-  <example>
-  Context: User suspects a duplicate but isn't sure
-  user: "Are there any lessons that say roughly the same thing as #222 about archiving versions?"
-  assistant: "I'll launch pm-lessons-content-duplicates to find any pairs that overlap on the topic 'archive old versions, keep latest in root', focused around #222."
-  <commentary>Targeted query mode. Agent supports a 'focus around lesson N' option.</commentary>
-  </example>
 model: opus
 tools: Read, Grep, Glob
 skills:

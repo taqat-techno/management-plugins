@@ -20,7 +20,8 @@ Action:
   - BLOCK on renderer-side fetch('http://localhost:...) or fetch('http://127.0.0.1:...) (#746b)
   - WARN (do not block) on newly-added ipcMain.handle( in main-process file (#746c)
 
-Exit codes: 0=pass/warn-only, 2=block
+Output (v2.0.0): block = hookSpecificOutput.permissionDecision "deny"; warn = additionalContext.
+Exit code is always 0.
 """
 
 import json
@@ -99,42 +100,34 @@ PATTERN_RENDERER_LOCALHOST_FETCH = re.compile(
 PATTERN_IPCMAIN_HANDLE = re.compile(r'\bipcMain\.handle\s*\(')
 
 
-def main():
-    try:
-        input_data = json.load(sys.stdin)
-    except (json.JSONDecodeError, EOFError) as e:
-        print(f"pm-guidelines:electron_renderer_check: {type(e).__name__}: {e}", file=sys.stderr)
-        sys.exit(0)
-
+def check(input_data):
+    """Return ('deny', reason), ('context', text) or None."""
     tool_name = input_data.get('tool_name', '')
     tool_input = input_data.get('tool_input', {}) or {}
     file_path = tool_input.get('file_path', '')
 
     if not file_path or tool_name not in ('Write', 'Edit', 'MultiEdit'):
-        sys.exit(0)
+        return None
+    # Cheap path test first, so the package.json walk only runs for code files
+    is_renderer = is_renderer_file(file_path)
+    is_main = is_main_process_file(file_path)
+    if not (is_renderer or is_main):
+        return None
 
     # Scope guard: only Electron projects (mitigation per plan risk #1)
     pkg_json = find_nearest_package_json(file_path)
     if not pkg_json or not project_uses_electron(pkg_json):
-        sys.exit(0)
+        return None
 
     content = extract_changed_content(tool_input, tool_name)
     if not content:
-        sys.exit(0)
-
-    is_renderer = is_renderer_file(file_path)
-    is_main = is_main_process_file(file_path)
-
-    if not (is_renderer or is_main):
-        sys.exit(0)
+        return None
 
     # === Renderer-only checks (BLOCK) ===
     if is_renderer:
         m = PATTERN_BROWSER_DIALOG.search(content)
         if m:
-            result = {
-                "decision": "block",
-                "reason": (
+            return ('deny', (
                     f"[pm-guidelines #746a] window.{m.group(1)} is silently NO-OP in Electron renderers — "
                     f"returns null without rendering any dialog. Code depending on it hangs the UI in "
                     f"whatever state was set just before.\n\n"
@@ -142,16 +135,11 @@ def main():
                     f"For inline fallbacks, use per-row state to switch between 'button' and "
                     f"'input + submit + cancel' (autoFocus + onKeyDown Enter, keyboard-accessible). "
                     f"For yes/no confirms, use a modal component or dialog.showMessageBox via main-process IPC."
-                )
-            }
-            print(json.dumps(result))
-            sys.exit(2)
+            ))
 
         m = PATTERN_RENDERER_LOCALHOST_FETCH.search(content)
         if m:
-            result = {
-                "decision": "block",
-                "reason": (
+            return ('deny', (
                     f"[pm-guidelines #746b] Renderer-side fetch() to localhost is silently blocked by "
                     f"Chromium's loopback CORS even with Access-Control-Allow-Origin: *. "
                     f"Chromium evaluates the origin pair before consulting CORS headers; the fetch "
@@ -160,25 +148,36 @@ def main():
                     f"window.api.net.fetch (main-process proxy via ipcRenderer.invoke('devops:fetch', ...)). "
                     f"Node's fetch in main doesn't enforce browser origin policy. "
                     f"Copy from existing helpers (sidecar-fetch.ts, devops-fetch.ts) — don't write fetch() from scratch."
-                )
-            }
-            print(json.dumps(result))
-            sys.exit(2)
+            ))
 
     # === Main-process check (WARN — don't block) ===
+    # v1.x printed this to stderr with exit 0, which Claude never sees; v2.0.0 returns it as context.
     if is_main and PATTERN_IPCMAIN_HANDLE.search(content):
-        # WARN via stderr — does NOT block. Exit 0 so the edit proceeds.
-        print(
+        return ('context', (
             "[pm-guidelines #746c] WARN: ipcMain.handle channel detected in main-process code.\n"
             "  Vite HMR does NOT propagate to the main process — `npm run dev:all` needs a FULL RESTART\n"
             "  to register a new IPC handler. Pair with renderer-side typeof guard + graceful fallback\n"
             "  for the case where the handler isn't registered yet (typeof check + try/catch on invoke +\n"
             "  error-message regex 'No handler registered'). The fallback should be a real working\n"
-            "  alternative (inline input, manual path entry), not just an error message.",
-            file=sys.stderr,
-        )
-        # exit 0 — warn only
+            "  alternative (inline input, manual path entry), not just an error message."
+        ))
+    return None
 
+
+def main():
+    """Standalone entry point (the registered hook is pre_write_dispatcher.py since v2.0.0)."""
+    try:
+        input_data = json.load(sys.stdin)
+    except (json.JSONDecodeError, EOFError) as e:
+        print(f"pm-guidelines:electron_renderer_check: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(0)
+    result = check(input_data)
+    if result:
+        from pm_utils import emit
+        if result[0] == 'deny':
+            emit('PreToolUse', deny_reason=result[1])
+        else:
+            emit('PreToolUse', context=result[1])
     sys.exit(0)
 
 

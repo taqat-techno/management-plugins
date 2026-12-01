@@ -2,91 +2,24 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|Bash",
+        "matcher": "Write|Edit|MultiEdit|Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/pat_token_guard.py\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/source_file_protection.py\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/electron_renderer_check.py\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/html_version_naming.py\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Read",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/git_pull_before_analysis.py\"",
-            "timeout": 5
+            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/pre_write_dispatcher.py\"",
+            "timeout": 20
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           {
             "type": "command",
             "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/post_write_dispatcher.py\"",
-            "timeout": 15
-          },
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/version_drift_detector.py\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/search_index_rebuild.py\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py \"${CLAUDE_PLUGIN_ROOT}/hooks/session_end_lessons.py\"",
-            "timeout": 5
+            "timeout": 20
           }
         ]
       }

@@ -4,7 +4,7 @@
 Before writing a deliverable file, checks if the filename uses
 version suffixes (_v2, _v3) when a previous version already exists.
 
-Exit codes: 0=pass (with optional description)
+Advisory only: returns hookSpecificOutput.additionalContext (v2.0.0). Exit code is always 0.
 """
 
 import json
@@ -24,18 +24,15 @@ except ImportError:
         return os.path.splitext(p)[1].lower() in {'.html', '.htm', '.md'}
 
 
-def main():
-    try:
-        input_data = json.load(sys.stdin)
-    except (json.JSONDecodeError, EOFError) as e:
-        print(f"pm-guidelines:html_version_naming: {type(e).__name__}: {e}", file=sys.stderr)
-        sys.exit(0)
-
-    tool_input = input_data.get('tool_input', {})
+def check(input_data):
+    """Return ('context', advice) when a Write overwrites an unversioned PM deliverable, else None."""
+    if input_data.get('tool_name', 'Write') != 'Write':
+        return None
+    tool_input = input_data.get('tool_input', {}) or {}
     file_path = tool_input.get('file_path', '')
 
     if not is_pm_deliverable(file_path):
-        sys.exit(0)
+        return None
 
     path = Path(file_path)
     stem = path.stem
@@ -43,11 +40,11 @@ def main():
 
     # Already has version suffix — fine
     if re.search(r'_v\d+$', stem):
-        sys.exit(0)
+        return None
 
     # Check if file already exists (overwrite without versioning)
     if not path.exists():
-        sys.exit(0)
+        return None
 
     # File exists and new write has no version suffix — warn
     # Find existing versions
@@ -61,10 +58,22 @@ def main():
         next_num = 2
 
     suggestion = f'{stem}_v{next_num}{ext}'
-    result = {
-        "description": f"[pm-guidelines] Overwriting '{path.name}' without version suffix.\n\nSuggestion: use '{suggestion}' to preserve version history.\nKeep old versions in versioned folders (v1/, v2/) for audit trails."
-    }
-    print(json.dumps(result))
+    return ('context', f"[pm-guidelines] Overwriting '{path.name}' without version suffix.\n\n"
+                       f"Suggestion: use '{suggestion}' to preserve version history.\n"
+                       f"Keep old versions in versioned folders (v1/, v2/) for audit trails.")
+
+
+def main():
+    """Standalone entry point (the registered hook is pre_write_dispatcher.py since v2.0.0)."""
+    try:
+        input_data = json.load(sys.stdin)
+    except (json.JSONDecodeError, EOFError) as e:
+        print(f"pm-guidelines:html_version_naming: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(0)
+    result = check(input_data)
+    if result:
+        from pm_utils import emit
+        emit('PreToolUse', context=result[1])
     sys.exit(0)
 
 

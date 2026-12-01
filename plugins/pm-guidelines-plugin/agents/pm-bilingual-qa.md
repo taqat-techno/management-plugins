@@ -5,29 +5,6 @@ description: >-
   completeness, RTL CSS correctness, language toggle functionality, and font support.
   This agent is READ-ONLY and never modifies files. Use when creating or debugging bilingual
   deliverables.
-
-
-  <example>
-  Context: User just created a bilingual HTML dashboard
-  user: "Validate the bilingual structure of the new dashboard"
-  assistant: "I'll launch the pm-bilingual-qa agent to do a deep structural check — counting span pairs, verifying data-i18n keys, and checking RTL CSS coverage."
-  <commentary>Post-creation bilingual validation. The agent does comprehensive structural analysis beyond what the bilingual-parity-check hook catches.</commentary>
-  </example>
-
-  <example>
-  Context: User reports Arabic layout is broken
-  user: "The Arabic view of the report has broken alignment"
-  assistant: "I'll launch the pm-bilingual-qa agent to diagnose RTL layout issues — checking dir attributes, CSS logical properties, table direction, and font declarations."
-  <commentary>RTL debugging trigger. The agent focuses on CSS and structural issues that cause layout breaks in Arabic view.</commentary>
-  </example>
-
-  <example>
-  Context: User wants to verify translation completeness before delivery
-  user: "Are all strings translated in the bilingual report?"
-  assistant: "I'll launch the pm-bilingual-qa agent to scan all text elements, check for empty Arabic spans, and report any missing translations."
-  <commentary>Pre-delivery translation completeness check. Agent counts and reports gaps.</commentary>
-  </example>
-
 model: opus
 tools: Read, Grep, Glob
 skills:

@@ -84,7 +84,7 @@ def check_agent_skills(plugin_root):
                 if match:
                     skill_name = match.group(1)
                     total_refs += 1
-                    skill_dir = plugin_root / skill_name / 'SKILL.md'
+                    skill_dir = plugin_root / 'skills' / skill_name / 'SKILL.md'
                     if not skill_dir.exists():
                         issues.append(f'{agent_file.name} -> {skill_name}')
                 elif not line.strip().startswith('-'):
@@ -104,6 +104,12 @@ def check_orphaned_hooks(plugin_root):
         return 'FAIL', 'hooks.json not found'
 
     hooks_json_text = hooks_file.read_text(encoding='utf-8')
+    # v2.0.0: modules imported by a registered dispatcher count as registered
+    for script in re.findall(r'hooks/(\w+)\.py', hooks_json_text):
+        dispatcher = hooks_dir / f'{script}.py'
+        if dispatcher.exists():
+            hooks_json_text += ' ' + ' '.join(re.findall(r'^\s*(?:import|from)\s+(\w+)',
+                                                         dispatcher.read_text(encoding='utf-8'), re.M))
 
     skip = {'pm_utils.py', 'health_check.py', '__init__.py'}
     orphaned = []
@@ -161,7 +167,9 @@ def check_lesson_count(plugin_root):
         pdata = json.loads(plugin_json.read_text(encoding='utf-8'))
         desc = pdata.get('description', '')
         match = re.search(r'(\d+)\s+guidelines', desc)
-        claimed = int(match.group(1)) if match else 0
+        if not match:  # v2.0.0: counts are computed, never typed (global lesson #1906)
+            return 'PASS', f'{lesson_count} lesson entries; plugin.json makes no count claim'
+        claimed = int(match.group(1))
 
         if claimed != lesson_count:
             return 'FAIL', f'plugin.json claims {claimed} guidelines but global_lessons.md has {lesson_count}'
@@ -199,9 +207,13 @@ def check_lesson_metric_vector(plugin_root):
 def check_skill_directories(plugin_root):
     """Verify all skill directories have SKILL.md."""
     skill_dirs = []
-    for d in sorted(plugin_root.iterdir()):
+    skills_root = plugin_root / 'skills'  # v2.0.0: Claude Code only discovers plugin skills under skills/
+    for d in sorted(skills_root.iterdir()) if skills_root.exists() else []:
         if d.is_dir() and (d / 'SKILL.md').exists():
             skill_dirs.append(d.name)
+    stray = [d.name for d in plugin_root.iterdir() if d.is_dir() and (d / 'SKILL.md').exists()]
+    if stray:
+        return 'FAIL', f'SKILL.md outside skills/ (not discoverable by Claude Code): {", ".join(stray)}'
 
     if not skill_dirs:
         return 'FAIL', 'No skill directories found'
@@ -232,7 +244,8 @@ def check_model_declarations(plugin_root):
     missing = []
     total = 0
 
-    for d in sorted(plugin_root.iterdir()):
+    skills_root = plugin_root / 'skills'
+    for d in sorted(skills_root.iterdir()) if skills_root.exists() else []:
         skill_file = d / 'SKILL.md'
         if d.is_dir() and skill_file.exists():
             total += 1
