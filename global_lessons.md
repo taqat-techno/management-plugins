@@ -15878,3 +15878,19 @@ Related: #2989, #3130.
   - Related: #1583, #1968, #3029, #3113, #3148.
   - **Recurs:** #1583, #3148
   - **Route:** hook script_guard (W5)
+
+3157. **Once a pull-request reviewer has voted, nobody else can change his entry through the REST API: the PUT that would make him optional must send his vote, and Azure DevOps refuses it with HTTP 400 "TF401186: You cannot record a vote for someone else". Before a plan says "make X optional (vote kept)" or "remove X", read each PR's votes: an approving reviewer stays required (his approval already counts), and a rejecting one blocks the PR until he changes it himself.**
+  - **Evidence (1 Dec 2026, KhairGate (HUB), the owner's change: Mohamed Al Sum required and Abdelrahman Samir optional on Aya's and Yussef's PRs):**
+    - `pr_reviewers.py --apply` added Al Sum as required on all 6 PRs (HTTP 200, read back).
+    - It made Abdelrahman optional on 2165, 2239, 2257 and 2259, where his vote was 0.
+    - On 2130 and 2144, where he had approved (vote 10), the same PUT got HTTP 400. One retry printed the message: "TF401186: You cannot record a vote for someone else".
+    - Outcome: he stays required there with his approval, so in practice only Al Sum's approval is missing. Al Sum approved 2144 a minute later.
+    - The HUB CI step `required_reviewer.py` sends the vote back unchanged and only acts when the reviewer is not yet required. So it never met this case.
+  - **How to apply:**
+    - In any script that changes another person's reviewer entry, check the vote first:
+      - vote 0: change it;
+      - vote > 0: leave it (his approval counts);
+      - vote < 0: warn the owner that the PR is blocked until that reviewer changes his vote.
+    - Never retry such a PUT in a loop. Done in `pr_reviewers.py` the same day (self-test check 19c2).
+    - The planned 3-Dec handover removes Abdelrahman with DELETE. Whether a DELETE is refused the same way once he has voted is untested, so read its log after it runs.
+  - Related: #3142 (find a reviewer's actor from the PR thread and the build log).
