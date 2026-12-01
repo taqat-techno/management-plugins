@@ -15841,3 +15841,19 @@ Related: #2989, #3130.
     - Any address that leaves the work tenant (teams.live.com, a personal sign-in) is the end of the attempt.
   - Related: #3141, #2323, #2414.
   - **Route:** skill teams-message (section 4, posting through the browser: reachability test before permission asks; desktop-app hand-over).
+
+3154. **A notes file's status bullet is replaced, not extended: each update rewrites it to the current state in a few lines, and the day's detail goes to HISTORY.md. When the file is already over its size target, trim it by moving the whole old text verbatim into HISTORY.md, keeping a backup outside OneDrive, and proving with a grep that every load-bearing ID and rule survived.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports.
+    - Through the day I added one more sentence to the reconciliation bullet in `CLAUDE.md` at each step (email 09:45, Salah 10:11, the 3 PM check, the desktop-app send…). It reached 1,773 characters.
+    - The file had reached 90 KB (target 40 KB), with an older 2,140-character audit bullet. Hook H3 warned on each edit, but only in warn mode.
+    - On the owner's "Yes, trim it":
+      - backup copied to `~\.claude\backups\monthly-reports-claude-md-2026-12-01\` (same hash);
+      - the whole old file appended to HISTORY.md as one dated section, with headings lowered two levels and no other change;
+      - a new 10 KB `CLAUDE.md` written: status, a reports table checked against the files on disk, standing rules, data sources, build notes.
+    - A grep confirmed the four query/dashboard IDs, the consistency script, the chaining file, Retro Logged, "Stay signed in" and the scheduled-task id; the secret gate was CLEAN on both files.
+  - **How to apply:**
+    - When updating a status bullet, rewrite it to what is true now and append the history line instead. If the bullet passes about 600 characters, it is collecting history.
+    - Treat the first H3 size warning as a to-do: offer the trim in the same session.
+    - Trim only with a backup outside the project folder and a verbatim move; never summarise away the old text. List the key strings before writing, and check each one after.
+  - Related: #2093.
+  - **Route:** skill session-close (step 3, notes file: replace the status line; offer the trim when H3 warns).
