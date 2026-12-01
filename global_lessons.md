@@ -15710,3 +15710,15 @@ Related: #3065, #3078, #2989.
     - Before composing, read the composer's `getData()`. If a draft is there, compare it with the approved file and fix only what differs.
     - Before a send sequence, ask the owner to keep the pane open until the read-back, and check `tabs_context` right before each step.
   - Related: #2323, #2441, #3098, #3131.
+
+3142. **To find what put a required reviewer on a pull request, match the PR's ReviewersUpdate thread to a build log line, to the second. Never take the actor from the project records: on 1 Dec the records named pipeline 28, which had been disabled for five days.**
+  - **Evidence:** 1 Dec 2026, KhairGate (HUB), Aya Ashraf's "manual approval" on her PRs into `dev`.
+    - HISTORY (24 Nov) said pipeline 28 adds the reviewer. Live, pipeline 28 had `queueStatus: disabled`, and its last run was 26 Nov 17:30 UTC, before any of her PRs existed.
+    - The PR threads said "KhairGate (HUB) Build Service added Abdelrahman Samir as a reviewer" (PR 2165 at 06:39:45 UTC). The CI pipeline (definition 4) step `Required reviewer` logged "Abdelrahman Samir is now a required reviewer of pull request 2165" at 06:39:45 in build 5547. Builds 5625, 5725 and 5758 matched their PRs the same way.
+    - `policy/evaluations` listed only policies 30, 31, 32 and 39. A reviewer set with `isRequired: true` by script is not a policy, so the policy list never shows it. Microsoft Learn says such a reviewer can be made optional or removed by the people on the PR, author included; one set by a policy cannot.
+  - **How to apply:**
+    - For "my PR needs an approval", read three things: `reviewers[]` (`isRequired`, `vote`), the system threads (`CodeReviewThreadType` ReviewersUpdate, with author and time), and `policy/evaluations`. Keep the reviewer flag and the policies apart in the report.
+    - Find the build that ran at the thread's time (`build/builds?branchName=refs/pull/<id>/merge`), open its timeline, and quote the step's log line. Only then name the cause.
+    - Before citing a pipeline from the records, read `build/definitions/<id>` (`queueStatus`) and its last run.
+    - Check every attempt of a build: a rerun's log can say "already a required reviewer" while the first attempt did the add.
+  - Related: #2036 (verify the actor field before crediting anyone), #1690.
