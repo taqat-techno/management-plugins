@@ -15779,3 +15779,11 @@ Related: #2989, #3130.
     - Put a guard where the action really happens. For Teams posts that is the browser editor: H1 now checks the editor HTML that `getData()` returns, and warns at the Send click.
     - Correct a published figure in a new version of the report (`_vN`), saying what was wrong.
   - Related: #1906, #2238, #2559, #2730.
+
+3148. **Recurrence of #1583 / #1968 / #3029 / #3113, by the session that was building the guard for it: a one-line Python edit sent through a Bash heredoc turned `'\\n'` into a real line break and the script stopped with a SyntaxError. The guard (H2, W1) now warns on a doubled backslash in heredoc or `-c` Python under the Bash tool, and on a Windows path in a non-raw string literal.**
+  - **Evidence:** 1 Dec 2026, Global Lessons Phase 4. `py -I - <<'EOF'` replaced a line with `line.endswith('\\n')`. The file then held `endswith('` + newline + `')`: an unterminated string. It was fixed with the Edit tool (`chr(10)`). Replaying 30 days of shell commands (13,558) through the first H2 draft flagged 9.8%, mostly PowerShell one-liners with raw strings (`r'D:\...'`), which are safe. Narrowed to the two hazards above, it flagged 1.9%. The remaining samples are heredoc Python editing notes files, the pattern that broke HISTORY.md files on 25 and 30 Nov.
+  - **How to apply:**
+    - Edit scripts with the Edit or Write tool. Never patch a script through a heredoc when the new text holds a backslash.
+    - Tune a pattern guard on a replay of real commands before switching it on. Report the flag rate, and read a sample of the hits for false alarms.
+    - In PowerShell, backslashes pass through unchanged. There, only a Windows path in a non-raw Python string is a defect.
+  - Related: #1583, #1968, #2621, #2644, #3029, #3092, #3113.
