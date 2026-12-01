@@ -15676,3 +15676,14 @@ Related: #3065, #3078, #2989.
     - After typing `@` and a surname, read the editor text and the `[role="option"]` list before pressing Enter; if the text is not there, re-focus and retype.
     - In a narrow pane, emulate 1280x800 first so the chat list and composer are on screen, and reset the viewport to desktop afterwards.
   - Related: #2873, #3134, #2544.
+
+3139. **Teams web posting: confirm the chat title before composing, and when an @mention does not resolve, clear the whole draft and recompose with longer waits instead of patching it. Sprint Close-Out: when the stories joined the sprint after it started, the generator has no planned baseline; say "outcome only" on the page and publish just the pages that need the change.**
+  - **Evidence:** 1 Dec 2026, Maein.
+    - After sign-in, Teams opened on the Electronic Services chat (the last one used); the title was checked, the Maein chat opened through the deep link and "Use the web app instead" at a 1280x900 viewport.
+    - First compose: the mention picker did not open within 2 s, so "@Mariem Helmy@Mohamed Salah Basha" went in as plain text. The unsent draft was selected and deleted, the HTML re-pasted, and mentions retyped with 3-second waits; all 11 resolved. v21 posted 10:59 Doha (1796111942623), read back exact.
+    - Close-Out: `sprint_pages.py --close-out --asof 2026-11-30` refused a planned baseline ("no active work items" at sprint start: the four stories moved in on 26 Nov). The page was published as outcome-only with a note, a hand-written "Actions arising", and only the Close-Out, folder status, Build Order banner and index row were written (page 2303 plus 2262, 2264, 2121); generator folder render not used, so hand notes stayed.
+  - **How to apply:**
+    - Read `document.title` for the chat name before pasting; never compose in whatever chat Teams reopens.
+    - Wait about 3 s after "@" and after each name fragment; if no `[role=option]` appears, do not continue placing mentions: clear the draft and start again.
+    - For a sprint whose stories were moved in mid-sprint, expect no baseline; state it on the Close-Out and list the actions by hand; publish page by page with ETag and read-back.
+  - Related: #2697, #3068, #3052.
