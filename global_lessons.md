@@ -15625,3 +15625,14 @@ Related: #3065, #3078, #2989.
     - Before the browser step, grep `global_lessons.md` for the action (e.g. "Stay signed in", "edit a posted message", "channel post"). List the points that apply in the plan line, including what to tell the owner.
     - After editing a post whose meaning changed, write in the report: "an edit sends no new alert". Then offer, as the next question, a one-line reply in the thread that names the change.
   - Related: #2414, #3032, #3097, #3131.
+
+3134. **When a Teams message opens with a mention typed in front of text already set in the composer, the picker can drop the space after the mention and strip formatting from the next word. Check the composer data around `</readonly>` before Send and repair it in the editor model.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports. The reply in the thread of the Egypt Team closing post (message 1796107025203).
+    - The approved text started "@Pear Pixels Egypt Team **Update:** …". The body was set first (`setData`, starting with a space and a bold "Update:"). The team mention was then typed at the start and picked with Tab.
+    - Read back from `getData()`: the leading space was gone (`</readonly><strong>Update:`). After a typed space, the bold was gone as well (`</readonly>&nbsp;Update:`).
+    - Fixed before Send: `writer.setAttribute('bold', true, range)` on the 7 characters of "Update:" in the first paragraph. The posted reply matches the approved text. The same pattern on the 08:20 post had worked because its mention sat alone in an empty first paragraph.
+  - **How to apply:**
+    - Prefer an empty first paragraph for the mention (`<p>&nbsp;</p>` + body), as with the channel post. If the mention must share a line with text, check `getData()` around `</readonly>` right after picking it.
+    - Restore a lost space by typing one at the caret. Restore lost formatting with the editor model (`writer.setAttribute('bold', …)`); a second `setData` would remove the mention.
+    - Compare the final `getData()` text with the approved file before Send (#3114).
+  - Related: #3114, #3133, #2266.
