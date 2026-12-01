@@ -15603,3 +15603,13 @@ How to apply:
 - **When a written ask has gone unanswered twice,** still post the third reminder if the owner approves, but tell the owner that a direct call, or the team lead, may work better (#3065).
 
 Related: #3065, #3078, #2989.
+
+3131. **Repeat of #2414: before driving a Microsoft sign-in in the built-in browser, look up the owner's standing answer to "Stay signed in?". If there is none, ask once and record it, rather than answering on his behalf.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports (November closing post in the Egypt Team channel).
+    - The channel deep link led to the launcher page, "Use the web app instead", then the tenant sign-in with "Stay signed in?" for the owner's account.
+    - I answered No, telling the owner only afterwards. #2414 already says to explain the trade-off once and let him choose, because a short session makes the next browser run, scheduled or not, stop at sign-in.
+    - The post itself went out correctly (message 1796106051439) and was read back.
+  - **How to apply:**
+    - Before a Teams or Outlook web action in the built-in browser, check memory and the lessons for the sign-in prompts (#2414, #2323, #2441).
+    - Ask the owner one question with both outcomes: Yes keeps the browser signed in for later runs; No keeps the session short and means signing in again next time. Save the answer as a standing preference and apply it from then on.
+  - Related: #2414, #2323, #2441, #3097.
