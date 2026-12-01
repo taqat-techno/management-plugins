@@ -8,7 +8,7 @@ Blocks edits to files designated as either:
 Reads patterns from config file(s) in the project root or user home.
 If neither config exists, this hook is a no-op.
 
-Exit codes: 0=pass, 2=block
+Blocks via hookSpecificOutput.permissionDecision "deny" (v2.0.0); exit code is always 0.
 """
 
 import json
@@ -88,18 +88,12 @@ def is_protected(file_path, patterns):
     return None
 
 
-def main():
-    try:
-        input_data = json.load(sys.stdin)
-    except (json.JSONDecodeError, EOFError) as e:
-        print(f"pm-guidelines:source_file_protection: {type(e).__name__}: {e}", file=sys.stderr)
-        sys.exit(0)
-
-    tool_input = input_data.get('tool_input', {})
+def check(input_data):
+    """Return ('deny', reason) for a FROZEN or protected path, else None."""
+    tool_input = input_data.get('tool_input', {}) or {}
     file_path = tool_input.get('file_path', '')
-
     if not file_path:
-        sys.exit(0)
+        return None
 
     # Pass 1: FROZEN-paths check (lesson #750 — never edit FROZEN HTML; new work goes to successor system)
     frozen_config = find_config_file('.pm-frozen-paths')
@@ -108,9 +102,7 @@ def main():
         if frozen_patterns:
             matched_frozen = is_protected(file_path, frozen_patterns)
             if matched_frozen:
-                result = {
-                    "decision": "block",
-                    "reason": (
+                return ('deny', (
                         f"[pm-guidelines] FROZEN artifact — edits forbidden.\n\n"
                         f"This file is declared FROZEN (matched pattern: {matched_frozen}).\n"
                         f"All NEW feature work belongs in the successor system, not this file.\n"
@@ -119,34 +111,35 @@ def main():
                         f"See lesson #750 for the full discipline (frozen-artifact, version-bump, UI migration affordance-diff).\n\n"
                         f"To override (testing is read-only-allowed; edits are NOT), remove the path from {frozen_config}.\n"
                         f"To add a new frozen path, edit {frozen_config} (one absolute path per line, # for comments)."
-                    )
-                }
-                print(json.dumps(result))
-                sys.exit(2)
+                ))
 
     # Pass 2: PROTECTED-paths check (existing behavior — generic source-analysis block)
     config = find_config_file('.pm-protected-paths')
     if not config:
-        # No config = no enforcement
-        sys.exit(0)
-
-    # Load patterns
+        return None  # No config = no enforcement
     patterns = load_protected_patterns(config)
     if not patterns:
-        sys.exit(0)
-
-    # Check if file is protected
+        return None
     matched_pattern = is_protected(file_path, patterns)
     if not matched_pattern:
-        sys.exit(0)
+        return None
+    return ('deny', f"[pm-guidelines] Blocked: this file is a protected source analysis (matched pattern: {matched_pattern}).\n\n"
+                    f"Source analyses must remain untouched. Build consolidated output independently instead.\n\n"
+                    f"To modify protected paths, edit: {config}")
 
-    # Block the edit
-    result = {
-        "decision": "block",
-        "reason": f"[pm-guidelines] Blocked: this file is a protected source analysis (matched pattern: {matched_pattern}).\n\nSource analyses must remain untouched. Build consolidated output independently instead.\n\nTo modify protected paths, edit: {config}"
-    }
-    print(json.dumps(result))
-    sys.exit(2)
+
+def main():
+    """Standalone entry point (the registered hook is pre_write_dispatcher.py since v2.0.0)."""
+    try:
+        input_data = json.load(sys.stdin)
+    except (json.JSONDecodeError, EOFError) as e:
+        print(f"pm-guidelines:source_file_protection: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(0)
+    result = check(input_data)
+    if result:
+        from pm_utils import emit
+        emit('PreToolUse', deny_reason=result[1])
+    sys.exit(0)
 
 
 if __name__ == '__main__':

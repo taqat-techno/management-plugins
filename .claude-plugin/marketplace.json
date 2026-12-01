@@ -9,14 +9,15 @@
   "plugins": [
     {
       "name": "pm-guidelines",
-      "description": "Cross-project PM best practices enforcement - status labels, bilingual parity, secret detection, source file protection, dashboard quality, and session discipline. 10 hooks, 6 skills, 2 agents.",
+      "description": "Cross-project PM best practices: report and evidence quality, HTML dashboards, bilingual EN/AR documents, estimation, sprint-governance reports, secret and frozen-file guards, and read-only deliverable review agents.",
       "author": {
         "name": "TaqaTechno",
         "email": "info@taqatechno.com"
       },
       "source": "./plugins/pm-guidelines-plugin",
       "category": "productivity",
-      "homepage": "https://github.com/taqat-techno/management-plugins/tree/main/pm-guidelines-plugin"
+      "homepage": "https://github.com/taqat-techno/management-plugins/tree/main/plugins/pm-guidelines-plugin",
+      "version": "2.0.0"
     }
   ]
 }

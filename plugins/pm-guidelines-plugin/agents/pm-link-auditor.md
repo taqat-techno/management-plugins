@@ -9,40 +9,10 @@ description: >-
   handles moves prospectively at authoring time) — this agent handles audits
   retrospectively after moves, renames, or reorganizations have already
   happened.
-
-
-  <example>
-  Context: User inherited a project and wants to verify links are intact
-  user: "Audit all the hyperlinks in the deliverables folder"
-  assistant: "I'll launch pm-link-auditor to scan every href, src, and Markdown link across the folder and flag any that don't resolve."
-  <commentary>Post-hoc audit on an existing folder — no move happening now.</commentary>
-  </example>
-
-  <example>
-  Context: A file reorganization happened outside pm-link-integrity's workflow
-  user: "We moved a bunch of files last week without using the skill. Check what broke."
-  assistant: "I'll launch pm-link-auditor to find all broken references created by the reorganization."
-  <commentary>After-the-fact audit to recover from an unmanaged move.</commentary>
-  </example>
-
-  <example>
-  Context: pm-report-reviewer delegates link validation on a dashboard
-  user: "Review this dashboard"
-  assistant: "Reviewer will delegate hyperlink validation to pm-link-auditor for the nav and sidebar elements."
-  <commentary>Delegation from the general reviewer when nav regions are present.</commentary>
-  </example>
-
-  <example>
-  Context: User is about to send a deliverable externally
-  user: "Audit this HTML before I send it to the client"
-  assistant: "I'll launch pm-link-auditor to catch any broken internal links before external delivery. This complements pm-context-boundary's internal-term scrub."
-  <commentary>Pre-delivery link integrity check, separate from boundary scrub.</commentary>
-  </example>
-
 model: opus
 tools: Read, Grep, Glob
 skills:
-  - pm-link-integrity
+  - pm-html-deliverables
 ---
 
 # PM Link Auditor Agent

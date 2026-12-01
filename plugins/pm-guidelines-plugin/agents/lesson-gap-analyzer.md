@@ -5,29 +5,6 @@ description: >-
   Reads every SKILL.md, hook .py file, and agent .md to produce a structured coverage
   report showing which lessons are enforced and which have gaps. This agent is READ-ONLY
   and never modifies files.
-
-
-  <example>
-  Context: User wants to see lesson coverage
-  user: "Run a lesson gap analysis"
-  assistant: "I'll launch the lesson-gap-analyzer agent to map all 77+ lessons against plugin components and produce a coverage report."
-  <commentary>Direct gap analysis request. Agent reads all plugin files and produces structured coverage matrix.</commentary>
-  </example>
-
-  <example>
-  Context: User added new lessons and wants to verify coverage
-  user: "Check if the plugin covers all the new lessons I added"
-  assistant: "I'll launch the lesson-gap-analyzer agent to verify coverage of all lessons including the newly added ones."
-  <commentary>Post-update verification. Agent checks that new lessons have been routed to components.</commentary>
-  </example>
-
-  <example>
-  Context: User wants a health check of the sync system
-  user: "Are the lessons aligned with the plugin?"
-  assistant: "I'll launch the lesson-gap-analyzer agent to produce a full alignment report between global_lessons.md and all plugin components."
-  <commentary>Alignment health check. Agent produces comprehensive coverage matrix with actionable gaps.</commentary>
-  </example>
-
 model: opus
 tools: Read, Grep, Glob
 skills:
@@ -54,7 +31,9 @@ Use Glob to find all plugin files, then read each:
 **Skills** (SKILL.md files):
 
 ```
-plugins/pm-guidelines-plugin/*/SKILL.md
+plugins/pm-guidelines-plugin/skills/*/SKILL.md
+plugins/pm-guidelines-plugin/skills/*/references/*.md
+plugins/pm-guidelines-plugin/reviewer-modes/*.md
 
 ```
 

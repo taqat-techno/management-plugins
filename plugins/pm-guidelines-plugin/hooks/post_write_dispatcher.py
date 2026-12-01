@@ -10,9 +10,15 @@ Consolidates 7 individual quality checks into a single process:
 - Modal accessibility (Guideline 123)
 - Print CSS (Guideline 77)
 
-One process, one file read, one JSON output. Replaces 7 sequential hooks.
+- Version drift in standalone/kickoff folders (Guidelines 57-58; was version_drift_detector.py)
 
-Exit codes: 0=pass (with optional description)
+One process, one file read, one JSON output. Replaces 8 sequential hooks.
+
+Output (v2.0.0): hookSpecificOutput.additionalContext, which Claude Code adds to Claude's
+context. v1.x printed a top-level "description" field that Claude Code does not read, so
+none of these findings reached the model.
+
+Exit codes: always 0 (advisory only)
 """
 
 import json
@@ -26,7 +32,8 @@ if PLUGIN_ROOT not in sys.path:
     sys.path.insert(0, os.path.join(PLUGIN_ROOT, 'hooks'))
 
 try:
-    from pm_utils import is_pm_deliverable, is_html_file, is_dashboard_file, is_powershell_file, read_file_safe
+    from pm_utils import is_pm_deliverable, is_html_file, is_dashboard_file, is_powershell_file, read_file_safe, emit
+    from version_drift_detector import is_standalone_path, check_version_drift
 except ImportError as e:
     print(f"pm-guidelines:post_write_dispatcher: import failed: {e}", file=sys.stderr)
     sys.exit(0)
@@ -342,7 +349,7 @@ def check_bilingual_numeric_mirror(content):
 
 def main():
     try:
-        input_data = json.load(sys.stdin)
+        input_data = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
     except (json.JSONDecodeError, EOFError) as e:
         print(f"pm-guidelines:post_write_dispatcher: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(0)
@@ -359,9 +366,10 @@ def main():
         html = is_html_file(file_path)
         dashboard = is_dashboard_file(file_path)
         powershell = is_powershell_file(file_path)
+        standalone = is_standalone_path(file_path)
 
-        # Gate: must be PM-relevant OR a PowerShell script
-        if not (pm or html or dashboard or powershell):
+        # Gate: must be PM-relevant, a PowerShell script, or a standalone/kickoff file
+        if not (pm or html or dashboard or powershell or standalone):
             sys.exit(0)
 
         # Read file content once
@@ -410,6 +418,13 @@ def main():
             except Exception as e:
                 errors.append(f"check_ps51_dialect: {e}")
 
+        # Version drift (standalone/kickoff folders; was a separate hook process)
+        if standalone:
+            try:
+                issues.extend(check_version_drift(file_path, content))
+            except Exception as e:
+                errors.append(f"check_version_drift: {e}")
+
         # Log any check failures to stderr
         for err in errors:
             print(f"pm-guidelines:dispatcher: {err}", file=sys.stderr)
@@ -424,10 +439,8 @@ def main():
             parts.append(f'  [{len(errors)} check(s) failed — see stderr for details]')
 
         total = len(issues)
-        result = {
-            "description": f"[pm-guidelines] Quality checks ({total} issue{'s' if total != 1 else ''}):\n" + '\n'.join(parts)
-        }
-        print(json.dumps(result))
+        emit('PostToolUse', context=f"[pm-guidelines] Quality checks on {os.path.basename(file_path)} "
+             f"({total} issue{'s' if total != 1 else ''}):\n" + '\n'.join(parts))
         sys.exit(0)
 
     except Exception as e:

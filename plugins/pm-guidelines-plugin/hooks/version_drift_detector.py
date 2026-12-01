@@ -108,37 +108,34 @@ def check_footer_date(content):
     return issues
 
 
+def check_version_drift(file_path, content):
+    """Return the issue lines for a standalone/kickoff file (empty list when not applicable).
+
+    Called by post_write_dispatcher.py since v2.0.0, so the check no longer needs its own process.
+    """
+    if not file_path or not content or not is_standalone_path(file_path):
+        return []
+    folder_version = extract_folder_version(file_path)
+    issues = []
+    issues.extend(check_document_control(content, folder_version))
+    issues.extend(check_footer_date(content))
+    return [f'  [Version drift] {i}' for i in issues[:5]]
+
+
 def main():
+    """Standalone entry point (kept for manual runs; not registered in hooks.json since v2.0.0)."""
     try:
         input_data = json.load(sys.stdin)
     except (json.JSONDecodeError, EOFError) as e:
         print(f"pm-guidelines:version_drift_detector: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(0)
 
-    tool_input = input_data.get('tool_input', {})
-    file_path = tool_input.get('file_path', '')
-
-    if not file_path or not is_standalone_path(file_path):
-        sys.exit(0)
-
-    content = read_file_safe(file_path)
-    if not content:
-        sys.exit(0)
-
-    folder_version = extract_folder_version(file_path)
-
-    issues = []
-    issues.extend(check_document_control(content, folder_version))
-    issues.extend(check_footer_date(content))
-
-    if not issues:
-        sys.exit(0)
-
-    issue_text = '\n'.join(f'  - {i}' for i in issues[:5])
-    result = {
-        "description": f"[pm-guidelines] Version drift detected:\n{issue_text}\n\nEnsure Document Control tables and footers match the current folder version and use specific dates."
-    }
-    print(json.dumps(result))
+    file_path = (input_data.get('tool_input', {}) or {}).get('file_path', '')
+    issues = check_version_drift(file_path, read_file_safe(file_path) if file_path else '')
+    if issues:
+        from pm_utils import emit
+        emit('PostToolUse', context="[pm-guidelines] Version drift detected:\n" + '\n'.join(issues)
+             + "\n\nEnsure Document Control tables and footers match the current folder version and use specific dates.")
     sys.exit(0)
 
 
