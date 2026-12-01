@@ -15943,3 +15943,16 @@ Related: #2989, #3130.
     - If something new and relevant arrived, stop, add it to the draft and ask the owner again for "push approved"; otherwise publish, and write "chats re-read to HH:MM" into the change block.
     - Never claim "as read to HH:MM" for a time earlier than the last read actually made.
   - Related: #2732 (re-read the chat before Send), #2872 (whole-page refresh), #3065 (verify the live state).
+
+3162. **Recurrence of #3113 / #1583 / #3156: Windows paths written through shell heredocs damaged today's records again. `lib\ado.py` became `lib` + BEL + `do.py` in HISTORY.md and in memory, and a quoted `"push approved"` gained stray backslashes. The `SyntaxWarning: invalid escape sequence` on the write was ignored, as in #3113. Every session-close must scan its own records for control bytes before reporting them saved.**
+  - **Evidence:** 1 Dec 2026, Electronic Services session.
+    - A record script run through a bash heredoc printed `SyntaxWarning: invalid escape sequence '\S'` and `'\l'`, and I carried on.
+    - Later the H2 hook warned on another heredoc (backslash in a here-string). The HISTORY line it wrote did carry `\"push approved\"` with literal backslashes. I fixed that with a .py file built on `chr(92)`.
+    - At the next close, a control-byte scan of today's records found `\a` turned into BEL in `Sprint Execution Pages\lib\ado.py`, in two files. It also found older damage: a TAB in `data\teams_evidence.json` (memory, 22-Nov) and a bad byte from `out\2026-11-10_1255` (HISTORY, 10-Nov) that left the file invalid UTF-8. All four ES occurrences were fixed.
+    - The same scan found more of this in the Archiving sessions' sections of the shared HISTORY.md (`D:\Backups\archiving-...` and `out\2026-...`, including one appended today). Those were left for the Archiving session.
+  - **How to apply:**
+    - Write every record (HISTORY.md, CLAUDE.md, memory, data files) from a .py file made with the Write tool, building backslashes with `chr(92)`. Never put a Windows path inside a heredoc or `-c` string.
+    - A `SyntaxWarning` on a write command means stop: open the written text and check it before going on (#3113).
+    - At session close, after the writes, scan the session's own records for C0/C1 control bytes and invalid UTF-8, and fix what is yours before saying "saved".
+    - Third recurrence of this class, and the fix is still text: a structural guard is due, such as H2 in block mode for heredocs carrying Windows paths, or a post-write control-byte check on HISTORY.md and memory. That is the owner's decision.
+  - Related: #1583, #3113, #3148, #3156.
