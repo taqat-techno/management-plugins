@@ -15698,3 +15698,15 @@ Related: #3065, #3078, #2989.
     - Before `Send()`, check the draft is not open inline (or just ask the owner to send it). Afterwards, match Sent Items on date, recipient and a body phrase.
     - If the Outbox count changes, wait and re-check Sent Items. Never open the Outbox.
   - Related: #3135, #2441.
+
+3141. **When Teams web in the built-in browser keeps failing to load (blank page, "data:" error page, a stuck "Leave site?"), close the tab and open a fresh one instead of reloading it again. Teams keeps an unsent composer draft across reloads, so read the composer before recomposing; never type the message twice.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports, Teams 1:1 to Mohamed Salah Basha about Mostafa Labib (sent 10:11 Cairo, message 1796112709154).
+    - In the old tab, navigating away from the channel hung on a leave prompt, and the batch timed out after 300 s. `teams.microsoft.com/l/chat/0/0?users=…` then gave a 404 launcher page. `teams.cloud.microsoft/l/chat/0/0?users=…` asked for a separate sign-in ("Stay signed in?" answered Yes, the owner's standing answer).
+    - After that, the tab loaded the chat and then failed to "data:" about 25 s later, three times, and the owner reloaded it once.
+    - A new tab (`tabs_create`, old one closed) loaded `teams.cloud.microsoft/` straight onto Salah's chat and stayed up. The composer still held the full message with the mention and the Azure Boards preview card. It was checked against the approved text, the card was removed, and it was sent.
+    - The browser pane hid three times during the morning, and each send waited for the owner to show it again.
+  - **How to apply:**
+    - After one failed reload, close the tab and open a fresh one on `https://teams.cloud.microsoft/`. Open the 1:1 from the chat list rather than a deep link.
+    - Before composing, read the composer's `getData()`. If a draft is there, compare it with the approved file and fix only what differs.
+    - Before a send sequence, ask the owner to keep the pane open until the read-back, and check `tabs_context` right before each step.
+  - Related: #2323, #2441, #3098, #3131.
