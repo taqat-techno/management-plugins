@@ -15894,3 +15894,15 @@ Related: #2989, #3130.
     - Never retry such a PUT in a loop. Done in `pr_reviewers.py` the same day (self-test check 19c2).
     - The planned 3-Dec handover removes Abdelrahman with DELETE. Whether a DELETE is refused the same way once he has voted is untested, so read its log after it runs.
   - Related: #3142 (find a reviewer's actor from the PR thread and the build log).
+
+3158. **Recurrence of #2819: a project session works only on its own project, and that includes code and tool fixes, not only drafts and posts. When a fix in your project points to the same weakness elsewhere, fix only what your project runs. Name the others in one line for their own sessions. Never offer a workspace-wide sweep and fix from a project session.**
+  - **Evidence:** 1 Dec 2026, Electronic Services session.
+    - After the page-1878 timeout fix (#3155), I offered to "check the other Azure DevOps scripts" and swept `DevOps`, `Projects` and `Systems`. On "yes, fix the six" I edited five files. Three belonged to other projects: the HUB wiki mirror (an uncommitted edit in the shared KhairgateGovernance repo, left on another session's branch `pm/pr-reviewers-pipeline-2026-11-24`), the Apiary user guide and the Archiving feedback page.
+    - I then asked the owner, in the ES session, whether to commit or revert the HUB edit, and recorded all of it in the ES `HISTORY.md`.
+    - The owner: "why here we talk about another project? this session it's related to Electronic Services Project not HUB project". He chose to keep the edits.
+    - Feedback memory `feedback_stay-in-session-project.md` added.
+  - **How to apply:**
+    - Before offering a follow-up, test it: does this project run the file? For ES that means its own scripts and the shared tools ES depends on (for example `Sprint Execution Pages\lib\ado.py` for page 1878). Anything else is one line for its own session.
+    - A sweep result is a list, not a work queue: scope the fix list to the session's project before showing it.
+    - Never leave an uncommitted edit in another project's repo. Never ask the owner, in this session, to decide on another project's repo.
+  - Related: #2819, #2549, #3155.
