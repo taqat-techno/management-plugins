@@ -15636,3 +15636,15 @@ Related: #3065, #3078, #2989.
     - Restore a lost space by typing one at the caret. Restore lost formatting with the editor model (`writer.setAttribute('bold', …)`); a second `setData` would remove the mention.
     - Compare the final `getData()` text with the approved file before Send (#3114).
   - Related: #3114, #3133, #2266.
+
+3135. **Before inserting a signature into an Outlook reply built by script, check whether Outlook already put its own signature above the quote, and count the signatures in each draft before it is shown. Since about 25 Nov 2026 `MailItem.Reply()` adds signature M by itself, so a script that also adds it sends the signature twice.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports (time-recording follow-ups).
+    - The draft scripts (`create_*drafts.ps1`) inserted the body plus signature M (with cid pictures) at the top of `Reply().HTMLBody`.
+    - A read-back of the Labib draft showed two "Thanks & Best Regards" blocks above the quoted thread. Sent Items then showed the same on 11 sent replies: 25 Nov 07:41 Lakosha, all six on 26 Nov 10:04–10:05, and four on 30 Nov. The 25 Nov 07:52–08:41 replies have one.
+    - The earlier read-backs checked recipients, links, the picture count and the closing line, but never how many signatures there were.
+    - The Labib draft was replaced. The script now adds signature M only when no "Thanks & Best Regards" appears before the quote separator, and it fails the read-back unless the count is exactly 1.
+  - **How to apply:**
+    - After `Reply()`, look at the HTML before the first `border-top:solid #E1E1E1` separator. If the signature is already there, insert only the body.
+    - In every read-back, print "signatures above the quote = N" and stop unless N = 1. When checking pictures, ignore `filelist.xml` and `editdata.mso`, which are not pictures.
+    - When a defect like this is found, count the sent emails it already affected and tell the owner. Sent emails cannot be changed.
+  - Related: #2424, #3114.
