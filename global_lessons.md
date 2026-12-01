@@ -15913,3 +15913,22 @@ Related: #2989, #3130.
     - For "does every call set X", use `ast` (find each `Call` and inspect its keywords) or `grep -A2`, then read the hits.
     - Re-count after the precise check and correct the number shown to the owner before asking for approval.
   - Related: #3155, #2887 (copy figures literally and re-check them).
+
+3160. **Recurrence of #2848 and #2559: when the Teams "We need you to sign in again" banner shows in the automation browser, clicking the banner's own "Sign in" clears it for only a few minutes; it came back while composing and a second click did nothing. Go straight to the proven fix: clear only the `https://teams.cloud.microsoft` site data from about:blank, then reload. Load the message and click Send in one guarded step that stops on any problem.**
+  - **Evidence:** 1 Dec 2026, KhairStore weekly post, KhairGate BMS and Wallet.
+    - The 13:11 scheduled run stopped at the banner before composing. In the main session the banner showed again on opening Teams. Its "Sign in" button signed in silently and the chat list loaded.
+    - About 4 minutes later, with the approved HTML already in the editor, the guard check before Send found the banner back. A second "Sign in" click opened no window and the banner stayed.
+    - Fix: CDP `Storage.clearDataForOrigin` for `https://teams.cloud.microsoft`, storageTypes all, from about:blank (211 MB → 0). Teams signed in silently in about 70 s, with no banner. The draft in the editor was lost with the site data, so the approved HTML was loaded again.
+    - One guarded step:
+      - re-opened the chat and checked its title;
+      - stopped on any message newer than the approved read;
+      - checked that the editor was empty;
+      - called `setData`, then read the content back (17 links, 8 people, 9 mention groups, signature);
+      - re-checked the banner;
+      - clicked Send and waited for the POST.
+    - Result: POST 201, status "Sent", message 1796124520581. The Graph read-back confirmed 17 links and 9 resolved mentions, and the colours showed in the client DOM. Graph's body drops `style` colours, so check colours in the client, not through Graph.
+    - Side note: `browser_run_code_unsafe` has no `require`, so it cannot read a local file. Embed the approved HTML in the code as a `String.raw` template (it must contain no backtick or `${`).
+  - **How to apply:**
+    - When the banner shows, do not rely on its Sign in button. Clear the Teams site data first (it keeps the Microsoft sign-in cookies) and then compose. Expect the editor draft to be lost.
+    - Put every pre-send check and the Send click in one script that returns `stopped: <reason>` instead of sending. Count delivery only on POST 201 plus "Sent".
+  - Related: #2559, #2848, #2732, #2715.
