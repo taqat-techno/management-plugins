@@ -15722,3 +15722,16 @@ Related: #3065, #3078, #2989.
     - Before citing a pipeline from the records, read `build/definitions/<id>` (`queueStatus`) and its last run.
     - Check every attempt of a build: a rerun's log can say "already a required reviewer" while the first attempt did the add.
   - Related: #2036 (verify the actor field before crediting anyone), #1690.
+
+3143. **`accesscontrollists?descriptors=<person>&includeExtendedInfo=True` returned effective allow 0 and deny 0 for a developer who can plainly push and open PRs. Measure such a person from their groups' entries at each token level, and report a level you cannot read as unverified.**
+  - **Evidence:** 1 Dec 2026, KhairGate (HUB).
+    - For Aya Ashraf on Git namespace `2e9eb7ed-…`, the tokens `repoV2/{project}/{repo}` and the `dev` branch token both came back with one entry for her descriptor: explicit 0, effective 0, so every bit read as "not allowed". She has pushed branches and opened six PRs there, so the result was wrong.
+    - What worked: list her groups with `graph/Memberships/<subject>?direction=up`, applied recursively. Map them to identity descriptors with `identities?subjectDescriptors=`. Then read every entry at `repoV2/{project}`, at the repo token and at the branch token.
+    - Result: `[KhairGate (HUB)]\Contributors` is allowed Read, Contribute, Create branch and Contribute to pull requests, with no bypass bit anywhere.
+    - The organisation-level `repoV2` token returned HTTP 403 for the owner's account, and so did user entitlements (her licence). Both were reported as not verifiable.
+  - **How to apply:**
+    - Treat a per-person effective mask of all zeros as "not measured", not as "denied". Confirm with group entries or with a fact on the record, such as their pushes or PRs.
+    - Report each level read and each level refused (403) by name.
+    - Infer a licence only from actions it requires (a Stakeholder cannot use Repos), and label it an inference.
+    - The reference `wiki-access-locks.md` rule 7 says this call returns an effective mask even without a personal entry. Re-check that claim before relying on it for wiki measurements.
+  - Related: #1396, #1577, #1625, #1690.
