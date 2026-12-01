@@ -15799,3 +15799,15 @@ Related: #2989, #3130.
     - When a section is optional for the page, such as R1 PBI Tracking's section H (the Old PBIs master), let it fail alone. Publish the rest, and mark that section "not read <time>", never zero.
     - When the daily refresh fails, the owner decides whether to re-run it the same day. On 1-Dec he chose to leave it for the next day's card.
   - Related: #2993 (read the chat by URI when search lags), #3103 (a dry run is the command with no write flag).
+
+3150. **Work on a Teams ask can show up in another channel, often email to a third party, before anyone replies in the chat. Progress like that does not answer the question. A deadline check reads the project mail as well as the chat (both reads, #3118). It records an email that moves the ask forward as 🔵 progress and keeps the original question and deadline open until the asked fact (a date, a time, a name) is stated. Before relaying a run session's report of such an email, open the mail itself.**
+  - **Evidence:** NAFLA, Tue 1 Dec 2026.
+    - The v8 post (30 Nov 13:40 Doha) asked Mariem Helmy and Mohamed Salah Basha for the day and time of a meeting with Abdulaziz Khalafi, due Tue 1 Dec 13:00 Doha.
+    - The chat had nothing after Mariem's 30 Nov 13:43 Doha reply ("waiting for his response").
+    - The 11:40 Doha check found Mariem's email to Abdulaziz in the mail instead, sent 1 Dec 10:46 Doha with the subject "Meeting Request – Pending Product Images and Descriptions". It asks when he can meet this week, with Basha, Semir, Chtioui, Amr, Yussef and the PM copied. A chat-only read would have reported "no progress"; the email does not give a day or time either.
+    - The main session opened the email with `outlook_email_search` before relaying the check's report: sent 07:46:16Z, no reply in the thread.
+  - **How to apply:**
+    - Every scheduled deadline check reads the project's mail (category or keywords and the outside contact's name) after the ask's post time, as well as the chat.
+    - Status: progress seen elsewhere → 🔵 with its source; the asked fact stated → 🟢; nothing → overdue follow-up.
+    - The sync batch cites the email (sender, time, subject) as the source and does not record a decision that was only requested.
+  - Related: #2159 (agreement on another channel), #3118 (both chat reads), #2884, #2993.
