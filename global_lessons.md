@@ -15827,3 +15827,16 @@ Related: #2989, #3130.
     - Skip the Azure DevOps folders unless the question is about Azure DevOps mail.
     - Display names hold only names, not addresses. To match an address, filter on the sender address property or on the recipients of the few hits.
   - Related: #3127 (keep a sweep cheap by asking the store only for unprocessed items), #2727 (count by COM and verify the hits).
+
+3153. **When a site keeps failing in the built-in browser ("denied or failed", a "chrome-error" page), test it from the machine before blaming permissions: DNS (`Resolve-DnsName`) plus a short HTTP HEAD, compared with a site that works. If the site does not answer, stop retrying, give the owner the approved text with mention and link instructions for the desktop app, and never sign in to a fallback site that is not his work tenant.**
+  - **Evidence:** 1 Dec 2026, Monthly Reports, Teams reminder to Mostafa Labib (approved, checker CLEAN).
+    - After the 10:11 post to Salah, teams.cloud.microsoft failed in every new tab and through `preview_start`. I first took it for a blocked site and asked the owner to allow it ("Allowed, retry"), but nothing changed.
+    - The machine test settled it in one call: DNS resolved, the HTTPS HEAD timed out after 20 s, and teams.microsoft.com failed too, while dev.azure.com loaded in the pane. Teams on the web was unreachable from that PC, so this was not a permission.
+    - One fallback, `teams.microsoft.com/v2/?skipRedirect=true`, landed on consumer Teams (teams.live.com/gather). I stopped there without signing in.
+    - The owner chose to send the message from the Teams desktop app; the approved text was saved as `Q4-2026\Labib_Teams_Reminder_1Dec_v1.html`.
+  - **How to apply:**
+    - After the second "denied or failed" on one site, run `Resolve-DnsName <host>` and `Invoke-WebRequest -Method Head -TimeoutSec 20` from PowerShell, and load one known-good site in the pane.
+    - Ask the owner to change permissions only when the site does answer from the machine.
+    - If it does not answer, say it is unreachable and hand over the approved text, with how to make the mention real and which IDs to link.
+    - Any address that leaves the work tenant (teams.live.com, a personal sign-in) is the end of the attempt.
+  - Related: #3141, #2323, #2414.
