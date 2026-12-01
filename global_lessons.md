@@ -15819,3 +15819,11 @@ Related: #2989, #3130.
     - Before any step that may take more than about a minute, say so and say why it is needed. If it adds nothing to the answer, skip it.
     - Report the fix first. Run optional confirmation after the report, or not at all.
   - Related: #3045 (measure the event-to-fix delay), #2874 (check output: totals, delays, one log line per run), #3129 (a run that did not finish proves nothing).
+
+3152. **To find Outlook mail that involves a person (as sender, To or CC), ask the store with a DASL Restrict on `urn:schemas:httpmail:fromname`, `displayto` and `displaycc` (LIKE '%name%', OR-joined) per folder. Never read `.To` / `.CC` item by item: each property read is a COM round trip, and a 90-day walk over a big folder runs for minutes.**
+  - **Evidence:** 1 Dec 2026, Outlook category check. To decide the project of Mariem Helmy's meeting request (first mail to a new client contact), a scan read SenderName, To and CC of every mail in the last 90 days, including the Azure DevOps folder (thousands of mails). It ran past 400 s and was stopped. The same question as one DASL Restrict per folder (Azure DevOps folders skipped) on fromname / displayto / displaycc for "Khalafi" and "Chtioui" returned the 13 matching mails across 12 folders in seconds. It showed that Chtioui's mail is NAFLA (one August Pearl Pixels signature thread aside) and that the contact was new, so a subject pair was chosen rather than a sender rule.
+  - **How to apply:**
+    - Put the person filter in the Restrict. Read per-item properties (body, categories) only for the hits.
+    - Skip the Azure DevOps folders unless the question is about Azure DevOps mail.
+    - Display names hold only names, not addresses. To match an address, filter on the sender address property or on the recipients of the few hits.
+  - Related: #3127 (keep a sweep cheap by asking the store only for unprocessed items), #2727 (count by COM and verify the hits).
