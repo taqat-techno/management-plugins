@@ -15956,3 +15956,27 @@ Related: #2989, #3130.
     - At session close, after the writes, scan the session's own records for C0/C1 control bytes and invalid UTF-8, and fix what is yours before saying "saved".
     - Third recurrence of this class, and the fix is still text: a structural guard is due, such as H2 in block mode for heredocs carrying Windows paths, or a post-write control-byte check on HISTORY.md and memory. That is the owner's decision.
   - Related: #1583, #3113, #3148, #3156.
+
+3163. **When a developer comments "@PM ready to close" on items that are still waiting for QA, don't close or report them. Redirect the ask to QA: put a comment on each item that thanks the developer, says the item is ready for testing and not for closing, mentions QA with a deadline, and copies the coordinator. Then post one short channel note that lists the items as waiting for QA. Read the dev notes too, because they often answer open asks.**
+
+On 1-Dec-2026 (Relief Center), Amr left the same comment on 13 items within one minute (16:27 Doha): "@Mahmoud Elshahed Ready to close", with PR numbers and where each fix runs.
+- The items were 10 Bugs in Resolved and 3 Enhancements in Committed. In Relief Center those states mean "dev done, waiting for QA", and only QA (Mostafa) moves them on. The PM never closes them.
+- The owner's wording was: thank Amr, mention Mostafa next time instead of me, because the items are ready for testing, not for closing.
+- How it was done:
+  - A dry run read each item's newest comment, to confirm the same mention was on all 13.
+  - One script posted the owner's text on all 13, mentioning Amr, Mostafa and Mariem.
+  - Every comment's mention IDs were read back.
+  - On "post short message", one short channel note followed: 13 links, 3 people, a deadline in Doha and Cairo time.
+- Amr's notes also answered part of a three-times-unanswered ask:
+  - Six items are on Staging and on production (main).
+  - The other seven are on Staging only.
+  - #45911 moved to Resolved.
+
+How to apply:
+- **Bulk "ready to close" mentions to the PM:** check each item's state against the project's QA-gate states (Bug Resolved, Enhancement Committed, PBI Ready For QC = waiting for QA). Redirect to QA, and don't act on the closure.
+- **Same text, many items:** dry run first, then post, then read back every comment's mentions. Record the comment IDs in HISTORY.md and in the state file as a dated row.
+- **Follow the comments with one short channel note** that lists the items as links under 🔵 Waiting for QA, with QA as the action owner and a deadline.
+- **Fold the dev notes into the open asks** (where each fix is deployed, state changes) before the next review, instead of asking again.
+- **PowerShell 5.1:** `$text.Split($substring)` splits on each character, not on the substring, so a "match exactly once" guard built on it fails. Use the Edit tool, `[regex]::Matches`, or `$text.IndexOf` for an exact-substring count.
+
+Related: #3122, #2989, #3146.
