@@ -15787,3 +15787,15 @@ Related: #2989, #3130.
     - Tune a pattern guard on a replay of real commands before switching it on. Report the flag rate, and read a sample of the hits for false alarms.
     - In PowerShell, backslashes pass through unchanged. There, only a Windows path in a non-raw Python string is a defect.
   - Related: #1583, #1968, #2621, #2644, #3029, #3092, #3113.
+
+3149. **A long read-only run is only as strong as its retry list. On a day of dropped connections, Azure DevOps answered one late read with HTTP 203. No HTTPError is raised for a 2xx, so the toolkit's retry (429, 502, 503, 504 and connection errors) passed it straight back, and the script stopped on "not 200". Every earlier read was wasted, and the page stayed a day old. List the statuses a read can return on a bad network, decide for each whether to retry, stop, or skip a section, and make a late, optional section fail alone.**
+  - **Evidence (1 Dec 2026, KhairGate (HUB) daily stand-up):**
+    - The scheduled run had 66 connection retries in the data read and posted the card about 50 minutes late (10:23 Cairo).
+    - `R1_PBI_Tracking_v10.py --apply` read the board for about 30 minutes. Its section H read of the Old PBIs master then got HTTP 203 and raised `SystemExit("Old PBIs master ...: HTTP 203")`.
+    - Wiki 1861 was not refreshed. The card footer said "last refreshed Mon 30-Nov 09:12 Cairo", as designed, so nothing showed a wrong figure.
+    - `lib/ado.py` retries 429, 502, 503, 504 and connection errors on reads only. A 203 is not an HTTPError, so it comes back as a status, and v10 treats any non-200 as fatal.
+  - **How to apply:**
+    - In any long read run, a non-200 2xx (203) or an HTML body where JSON was expected counts as a transient read failure. Retry it like a 503 (a few tries, with waits) before stopping. A 203 from Azure DevOps usually means the answer did not come from the service itself (a sign-in page or a proxy), so never use its body.
+    - When a section is optional for the page, such as R1 PBI Tracking's section H (the Old PBIs master), let it fail alone. Publish the rest, and mark that section "not read <time>", never zero.
+    - When the daily refresh fails, the owner decides whether to re-run it the same day. On 1-Dec he chose to leave it for the next day's card.
+  - Related: #2993 (read the chat by URI when search lags), #3103 (a dry run is the command with no write flag).
