@@ -15668,3 +15668,11 @@ Related: #3065, #3078, #2989.
     - Always run the script's `check` mode first and read the rendered HTML for joins between pieces (spaces, brackets, apostrophes escaped as `&#x27;`).
     - Keep the duplicate guard (a marker phrase) so a re-run after a false mismatch cannot post the comment twice.
   - Related: #2625, #3114.
+
+3138. **In the Teams web composer, after "Reply with quote", check that the caret is in the message box below the quote before typing. A click on the `find` ref "Type a message" can land on the quote card, and the typed text then goes nowhere without any error.**
+  - **Evidence:** 1 Dec 2026, Apiary and Honey, Teams v15. After "Reply with quote" on Mariem's message, the ref click on "Type a message" was followed by `@` + "Helmy"; the editor text did not change and no mention list opened. A click on the empty line under the quote card (from a screenshot, viewport emulated at 1280x800) fixed it, and the mentions, the HTML paste and the read-back (3 mentions, 4 links, 8 bold, quote attached) then worked.
+  - **How to apply:**
+    - After the quote is attached, take a screenshot and click the empty line under the quote card.
+    - After typing `@` and a surname, read the editor text and the `[role="option"]` list before pressing Enter; if the text is not there, re-focus and retype.
+    - In a narrow pane, emulate 1280x800 first so the chat list and composer are on screen, and reset the viewport to desktop afterwards.
+  - Related: #2873, #3134, #2544.
