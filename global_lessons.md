@@ -15840,3 +15840,4 @@ Related: #2989, #3130.
     - If it does not answer, say it is unreachable and hand over the approved text, with how to make the mention real and which IDs to link.
     - Any address that leaves the work tenant (teams.live.com, a personal sign-in) is the end of the attempt.
   - Related: #3141, #2323, #2414.
+  - **Route:** skill teams-message (section 4, posting through the browser: reachability test before permission asks; desktop-app hand-over).
