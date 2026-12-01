@@ -15770,3 +15770,12 @@ How to apply:
 - **Give the person the exact reason text** to paste into the reason field, with the source and date of the decision.
 
 Related: #2989, #3130.
+
+3147. **Before building a guard on a tool, check that the tool's calls happen and succeed. Count `tool_use` blocks by id and read each call's result; a tool name found in a transcript is not a call.**
+  - **Evidence:** The 30 Nov 2026 Claude environment assessment counted "382 `teams_send_chat_message` calls in 30 days" and sized hook H1 (outbound message guard on the Microsoft 365 send tools) on that number. On 1 Dec 2026, building H1 in Phase 4, a count of `tool_use` blocks by id found 19 Teams sends and 4 Outlook drafts. The other ~360 occurrences of the name were tool definitions repeated in session records (deferred-tool listings). Every one of the 23 real calls had failed FORBIDDEN (no `ChatMessage.Send`, no `Mail.ReadWrite`). The guard as designed would have checked a path that never sends anything. Real posts go through the browser editor (`ckeditorInstance.setData`): 1,391 browser JS calls touched the Teams editor in the same 30 days.
+  - **How to apply:**
+    - Count tool use from transcripts by `"type":"tool_use"` blocks with distinct ids, never by grepping a tool's name.
+    - Pair each call with its `tool_result` and count successes and errors before calling a tool "used".
+    - Put a guard where the action really happens. For Teams posts that is the browser editor: H1 now checks the editor HTML that `getData()` returns, and warns at the Send click.
+    - Correct a published figure in a new version of the report (`_vN`), saying what was wrong.
+  - Related: #1906, #2238, #2559, #2730.
