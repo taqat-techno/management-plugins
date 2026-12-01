@@ -15735,3 +15735,14 @@ Related: #3065, #3078, #2989.
     - Infer a licence only from actions it requires (a Stakeholder cannot use Repos), and label it an inference.
     - The reference `wiki-access-locks.md` rule 7 says this call returns an effective mask even without a personal entry. Re-check that claim before relying on it for wiki measurements.
   - Related: #1396, #1577, #1625, #1690.
+
+3144. **When the owner rejects ExitPlanMode with "proceed", plan mode is still on. Call ExitPlanMode again, with the plan updated by the owner's additions, before the first write: an artifact publish, a Teams send, a file edit.**
+  - **Evidence:** 1 Dec 2026, KhairGate (HUB), Aya's PR-approval investigation.
+    - The owner rejected ExitPlanMode with "The investigation plan looks good. Proceed …" plus five extra checks.
+    - The read-only Azure DevOps reads that followed were fine inside plan mode. But the session then published the report artifact, wrote scratch files and sent the owner-approved HUB chat post (message 1796112128788) without leaving plan mode.
+    - Only at "record it" did a system note show plan mode was still active. The session then wrote the plan and called ExitPlanMode, which the owner approved before the register and HISTORY edits.
+    - Every write was owner-approved in chat, but the plan-mode gate was skipped for three of them.
+  - **How to apply:**
+    - A rejection is not an exit. After a rejection that says "proceed", fold the new requirements into the plan file and call ExitPlanMode at once. Continue only after it is approved.
+    - Before any write, check whether plan mode is active: system notes saying "Plan mode is active" or "still active". If it is, stop and ExitPlanMode first.
+  - Related: #1304, #889, #361.
