@@ -16034,3 +16034,17 @@ Related: #3122, #2989, #3146.
 
 3169. **Before a Teams ask names someone as the decision owner, check that the decision is theirs (Cattle Fattening, 6 Dec 2026).** The scheduled check's batch had marked the decision owner for the client's 2 Dec position as "to be confirmed (Ibrahim / Semir / Basha, with Aiman)", yet Teams v23 asked Mohamed Salah Basha to "share the decision and the next step by Tuesday 8 Dec". Nine minutes after posting, Basha answered that it is not his decision: the business team handles the IndoQat–farm relation with the Farm Manager, and he will relay. The deadline was lost and a correction comment (C15) was needed. **Rule:** when the ledger says the decision owner is "to be confirmed", the Teams ask must not assign the decision to one person; ask instead "who decides and by when?" (or ask the likely relay to confirm the owner), and record the confirmed owner on the work item before setting a deadline.
 - **Route:** skill teams-message
+
+3170. **Before moving dated status blocks out of a notes file (CLAUDE.md or `<FolderName>.md`), lift the standing rules buried in them into the standing-rules list first. Rules accumulate inside dated status lines, and a straight move to HISTORY.md silently drops them from the auto-loaded context. In a shared notes file, move only your own project's blocks.**
+  - **Evidence:** 6 Dec 2026, Electronic Services, owner "Yes, trim it". The shared Archiving & ES `CLAUDE.md` was 85.8 KB against the 40 KB rule.
+    - The 46 lines of ES dated status blocks (10 Nov – 1 Dec) held seven standing rules that appeared nowhere else in the file: the single developer sign-off (Lakosha optional), the smoke-test owner, Hichem's release-blocking rule, the release-page layout, the client-pending task rules (#3120, #3125), no chasing with the es-check never posting (#3121), and re-reading the chats before a 2049 publish (#3161).
+    - A grep for rule wording inside the block range, checked against the rest of the file, found them. They went into a new "Standing-rule additions (24 Nov – 6 Dec 2026)" list before the move. One rule was a duplicate and was dropped.
+    - The blocks went verbatim to the end of HISTORY.md, with a pointer line in their place and a byte-identical backup outside the project folder.
+    - The file is down to 49.3 KB. The rest is the Archiving session's dated blocks (~17 KB) and shared reference sections, which were left to that session (#3158).
+  - **How to apply:**
+    - Size the file by section and owner first.
+    - In the block range, grep for "rule", "owner decision", "never", "always", "from now on" and the names of decision owners. For each hit, check whether the rule already exists outside the range; copy the missing ones into the standing-rules list with their source and date.
+    - Move the blocks verbatim (assert the moved text is found in HISTORY.md), leave a pointer line, and keep the backup outside the project folder.
+    - Scan the result for control bytes (#3162).
+    - Report what is left over the limit and whose blocks they are.
+  - Related: #3158 (stay in the session's project), #3162 (control-byte scan), the session-close rule (notes file = status line + standing rules).
