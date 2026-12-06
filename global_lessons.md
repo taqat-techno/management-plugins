@@ -16048,3 +16048,16 @@ Related: #3122, #2989, #3146.
     - Scan the result for control bytes (#3162).
     - Report what is left over the limit and whose blocks they are.
   - Related: #3158 (stay in the session's project), #3162 (control-byte scan), the session-close rule (notes file = status line + standing rules).
+
+3171. **A one-time scheduled task (`fireAt`) runs only while the Claude app is open. If the app is closed at that time, the task fires at the next launch, possibly days later, and nothing reports the miss in the meantime. Treat a missing hand-off as a missing check: when a due check's report has not arrived, run `list_task_runs`, and if it shows 0 runs, do the read yourself. A late run must first read the newest HISTORY.md sections and report against what has happened since, not against its original brief.** Related to #2960 (a background sleep dies with the session).
+  - **Evidence:** NAFLA.
+    - `nafla-testcases-check-2026-12-02` was due Wed 2 Dec, 13:15 Doha. It showed 0 runs on 6 Dec and left no HISTORY record.
+    - The gap surfaced only because the 6 Dec 11:36 Doha project check found no 2 Dec record.
+    - The main session confirmed it with `list_task_runs` (totalRuns 0), redrafted the follow-up (v9), and posted it at 11:48 Doha.
+    - The missed task then fired at 11:50 Doha, 4 days late and 2 minutes after v9. Its brief still treated the test-case deadline as the newest ask.
+    - It handled this correctly: it read HISTORY first, recorded "ran late", saw that v9 had replaced its ask, and drafted nothing new.
+  - **How to apply:**
+    - **When you schedule a check:** tell the owner it runs only while the app is open; if the app is closed, it runs late at the next launch.
+    - **At the next turn after a due time with no hand-off:** run `list_task_runs`. If it shows 0 runs, read the chat and mail yourself now.
+    - **In every one-time check prompt:** "If this runs late, say so. Read the newest HISTORY.md sections first, and report only what is new since then."
+    - **When a stale task's question has been replaced by a newer post:** let it run read-only and keep its "ran late" record. Don't act on its draft.
