@@ -16031,3 +16031,6 @@ Related: #3122, #2989, #3146.
     - Post Teams messages with the skill's setData method and mention markup; keep typed mentions only as a fallback.
     - On a sign-in loop, ask the owner to complete the sign-in in the pane and wait for the chat list before composing.
   - Related: #3139, #3068, #2696.
+
+3169. **Before a Teams ask names someone as the decision owner, check that the decision is theirs (Cattle Fattening, 6 Dec 2026).** The scheduled check's batch had marked the decision owner for the client's 2 Dec position as "to be confirmed (Ibrahim / Semir / Basha, with Aiman)", yet Teams v23 asked Mohamed Salah Basha to "share the decision and the next step by Tuesday 8 Dec". Nine minutes after posting, Basha answered that it is not his decision: the business team handles the IndoQat–farm relation with the Farm Manager, and he will relay. The deadline was lost and a correction comment (C15) was needed. **Rule:** when the ledger says the decision owner is "to be confirmed", the Teams ask must not assign the decision to one person; ask instead "who decides and by when?" (or ask the likely relay to confirm the owner), and record the confirmed owner on the work item before setting a deadline.
+- **Route:** skill teams-message
