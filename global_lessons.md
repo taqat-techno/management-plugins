@@ -16061,3 +16061,4 @@ Related: #3122, #2989, #3146.
     - **At the next turn after a due time with no hand-off:** run `list_task_runs`. If it shows 0 runs, read the chat and mail yourself now.
     - **In every one-time check prompt:** "If this runs late, say so. Read the newest HISTORY.md sections first, and report only what is new since then."
     - **When a stale task's question has been replaced by a newer post:** let it run read-only and keep its "ran late" record. Don't act on its draft.
+  - **Route:** skill scheduled-check (one-time tasks: app-open caveat, `list_task_runs` on a missing hand-off, late-run preamble); skill project-check (late-run handling).
