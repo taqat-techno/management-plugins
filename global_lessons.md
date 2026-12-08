@@ -16065,3 +16065,13 @@ Related: #3122, #2989, #3146.
 
 3172. **When a scheduled check run and the project's main session both hold the same drafts, the owner may approve in either: re-read the live target and the state file right before every approved write (Cattle Fattening, 8 Dec 2026).** The 8 Dec check handed its drafts (status page v26, Teams v24) to the main session, and the owner then said "Push approved" and "Yes, post v24" in the run session as well as in the main session. The run session published v26 at 07:45 UTC and posted v24 at 07:49 UTC; in the main session the v26 publish was stopped only by the generator's guard (live page != published_v25), and v24 would have gone out twice without the run session's follow-up hand-off. Both sessions also wrote an "8 Dec — owner decisions" section in HISTORY.md, and the check's rewrite of the notes-file status line dropped the lessons pointer. **Rule:** before acting on an approval, (1) re-read the state file and the target itself (wiki commit history, the chat's newest messages, the work item's comments) for a write made since the hand-off; (2) if it is already done, report it and do not repeat it; (3) append to an existing dated HISTORY section instead of creating a second one with the same heading; (4) when another session rewrites the status line, check that standing pointers (lessons) survive.
 - **Route:** skill project-check
+
+3173. **Compute the weekday from the date with code before writing "on Sunday" / "yesterday" in a post or a report; and a pre-Send guard must test the full text it checks, not a truncated slice.**
+  - **Evidence:** 8 Dec 2026, Maein. The client exchange in the client chat was on 7 Dec 2026 (14:40–14:41 Doha). The main session wrote "Sun 7 Dec" to the owner and put "on Sunday" twice in the v23 draft; 7 Dec 2026 is a Monday (Sunday 6 Dec was the v22 day). The 8 Dec scheduled check caught it; v23 r2 used "yesterday" (computed against Tue 8 Dec) and was re-approved before posting (message 1796716740803).
+    - Same post: the pre-Send guard tested `/Sunday 10:47/` on the newest chat item cut to 50 characters, so it stopped with a false "newer message"; re-running it on the full text passed and the post went out.
+  - **How to apply:**
+    - Before any weekday word, run `datetime.date(y,m,d).strftime('%A')` (or equivalent) and prefer "yesterday"/"today" only after comparing with today's date.
+    - When a draft's wording changes after approval, save `_rN` and ask again.
+    - Write guards against the full value they check; if a guard stops, print what it saw before acting.
+  - **Route:** skill teams-message (pre-Send checks: weekday computation, full-text guard)
+  - Related: #3139, #3168, #3102.
