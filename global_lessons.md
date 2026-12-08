@@ -16427,3 +16427,12 @@ Related: #3160.
     - Keep both guards in every build and publish script; never remove them to "get it through".
     - When a peer session reports an owner approval for the same record, say in the main session which session will write, before either writes.
   - Related: #3195, #3202 (pending task writing a fixed version name), #3196 (append creates stray files).
+
+3209. **An owner's "yes, approve the comments" given on a peer session's one-line summary is an approval of the intent, not of the text. Before posting, find the saved wording; if no file holds it, draft it from facts read live this turn, save it as a versioned file, and get a word-for-word yes on that text.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The check-run session reported two new comments as one-liners ("#45955: record the go/no-go decision; #70447: salary-certificate case"), and the owner said in the main session "yes, approve the two comments". A grep of the project folder, the state file and HISTORY.md found no wording; the run session had saved none. The main session read both items live (#45955 Done 7-Dec 13:19 Doha with its decision box still blank per the 25-Nov comment; #70447 Resolved with one comment), drafted both texts from the v22 corrections, saved `DevOps_Comment_Drafts_2026-12-08_v1.md`, and showed them. The owner then said "Approve both as is" (18:12 Doha). Posting the run session's unseen text, or text written from memory, would have put words on the board that the owner never read.
+  - **How to apply:**
+    - When an approval names comments, posts or pages by topic only, search for the saved draft first (project folder, state file, HISTORY, the peer session's transcript).
+    - No saved draft: read the items live, draft the text, save it as a versioned file with its mention and link counts, show it in full, and record the first "yes" as given on the summary.
+    - Record the word-for-word yes, with its time, in the draft file, in HISTORY.md and on the status line, and remove any stale "not approved" phrase in the same step.
+    - A peer session's report of what it drafted is not the draft.
+  - Related: #3208 (two sessions, one record), #3201 (re-approve a post when its content changes).
