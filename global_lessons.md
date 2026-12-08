@@ -16198,7 +16198,6 @@ Related: #3160.
 3188. **Before naming anyone in a team announcement or a finding, check the live roster: an active licence and membership of the organization users. An earlier plan or memory is not enough (KhairGate HUB, 8 Dec 2026).**
   - **Evidence:** The push-prompt investigation plan (part AF, 8-Dec ≈12:10 Cairo) listed Abdelrahman Samir as a teammate who "might face it without saying so". He had left on 3-Dec, his account was closed on 6-Dec, and he held no licence and was not among the organization's users. The owner caught it before anything was posted ("Abdelrahman is already removed, check before announcing"). The live check (licence entitlement and organization users) took under a minute and also showed that Fathy Eltnany, who joined on 6-Dec, had to be added.
   - **How to apply:** Build the "who" list of any team post, finding or ask from a live read: user entitlements (licence and last access) and, for HUB, `roster-and-leavers.md`. A name that appears only in older plans, memory or push statistics is history. Also add new joiners the same way.
-  - Related: #2954, #2817.
   - **Route:** skill teams-message
 
 3189. **Extension of #3132: a Teams meeting created through Outlook COM has no join link. Read the calendar before creating "the next meeting", and save COM-made invites unsent so the owner can add the Teams link and send them (KhairGate HUB, 8 Dec 2026).**
