@@ -16279,3 +16279,17 @@ Related: #3160.
     - Before appending: `assert os.path.exists(P)`, and check that the file's newest section is the expected one.
     - Never use append mode to create a project record; a new record file is a separate, deliberate step.
   - Related: #3193 (test every guard on a known-bad sample).
+
+3197. **When the owner retires one step of a scheduled check and adds a restraint to another, list what each run still produces and tell him what disappears. Two rules together can silently remove an output he still expects.**
+  - **Evidence:**
+    - 30 Nov 2026: the owner set "no chase drafts" for overdue team items.
+    - 1 Dec 2026: he retired AUTO-POST.
+    - es-check step 5 still said "draft only if something needs saying". From then on every run reported "No Teams draft (owner rules 30-Nov and 1-Dec)" (state file notes for runs 14 and 15 on 6 Dec, and run 16 on 8 Dec).
+    - 8 Dec 2026, about 12:45 Doha, the owner asked "why you don't post update on teams channel today?" and then "so what the scheduled task doing?". He answered "yes, add the Teams draft to each run".
+    - Step 5 now saves a checked draft every run, plus a short "no change" draft when nothing moved. The task still never posts, and overdue team items stay status lines. Backup: `SKILL.md.bak-2026-12-08-teams-draft`.
+  - **How to apply:**
+    - When a rule retires or restrains a step of a scheduled task, write down before and after what each run delivers to the owner (drafts, posts, hand-offs).
+    - Name any output that stops in the same turn, and offer a replacement.
+    - A run report that says "nothing drafted" on several runs in a row is a signal to ask the owner whether that is still wanted.
+  - **Route:** skill scheduled-check
+  - Related: #3121, #2761.
