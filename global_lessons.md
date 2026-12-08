@@ -16393,3 +16393,12 @@ Related: #3160.
     - Repair each control byte by turning it back into the escape that produced it, and check a sample of restored paths by exact string.
   - Related: #1583, #3092, #3113, #3156.
   - **Route:** hook notes_file_guard (N3)
+
+3205. **A Route line is a claim that a mechanism holds the fix. Check the target before routing to it: grep the skill, hook or rule for the fix, add the fix first if it is missing, or route `none`.**
+  - **Evidence:** 8 Dec 2026, Global Lessons. Backfilling `- **Route:**` lines on 22 repeat lessons (commit `6d7d5c0`), the obvious target for #3160 (Teams sign-in banner keeps coming back) and #3077 (read the composer too soon after a paste) was the `teams-message` skill. A grep showed the skill only detected the banner and loaded HTML with `setData`; it had neither lesson's fix. Both fixes were added to the skill before the routes were written. #3158 (project-session scope) has no mechanism, so it was routed `claude-md`, which keeps it on the PROMOTE list instead of hiding it.
+  - **How to apply:**
+    - Before writing a Route, grep the target for the lesson's key step.
+    - If the step is missing, add it to the target in the same change, or route `none`. Never route to a component that lacks the fix: the weekly routing report would count the lesson as handled when it is not.
+    - `/PM-lessons-add` now says this.
+  - Related: #2714, #3089.
+  - **Route:** skill PM-lessons-add (route must be true)
