@@ -16264,3 +16264,10 @@ Related: #3160.
   - **How to apply:**
     - Every record-writing script computes its own time with `datetime.now(zoneinfo.ZoneInfo('Asia/Qatar'))` and puts it in the text; never type a time.
     - When a time is uncertain, write the bounds you can prove ("between X and Y"), never "about".
+
+3195. **When a project's check run (child session) drafts a new post for a chat where the main session already holds an approved post, put both to the owner before scheduling either. A draft's own "supersedes vN" line is the child's opinion, not the owner's decision. Likewise, an approval given in the child session does not carry over to the main session that writes: confirm its scope here.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The owner approved v19 for 09:00 Doha Wed 9-Dec in the main session. The check run, from his request there about 17:00 Doha, drafted the tracking plan v20 "superseding v19" for 09:30. Asked here, the owner chose both, v19 then v20. The run then reported that his "confirmed" there also approved seven sync-batch comments, while the main session had recorded the post text only. Asked here, he approved the seven comments.
+  - **How to apply:**
+    - On a peer hand-off that adds or replaces a post, list every post planned for that chat and time and ask which go out.
+    - Record each approval with its scope (text, dates, comments, wiki) in the session that will write; a peer's report of an approval is information, not consent.
+    - When the scheduler refuses a task in the main session, check whether a sibling task already fires at that time and hands off here (here `es-tracking-plan-refresh-2026-12-09`, 09:00 Doha) before asking for a permission change.
