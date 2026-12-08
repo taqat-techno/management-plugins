@@ -16339,3 +16339,15 @@ Related: #3160.
     - This is evidence for the 16 Dec guard review (task `guards-deny-review-2026-12-16`) on whether to move H2 W1 from warn to deny.
   - **Route:** hook H2 W1 (pre_bash heredoc guard)
   - **Recurs:** #2757, #3113
+
+3200. **Before replacing a shared notes file's status line, re-read that line and the newest HISTORY.md sections at that moment. Another session may have rewritten the line minutes earlier, and a blind replace erases its record and its decisions.**
+  - **Evidence:**
+    - 8 Dec 2026, Electronic Services. At 17:47 Doha the main session wrote the ES status line in `Archiving & Electronic Services System\CLAUDE.md`: the owner had approved v19 for 09:00 and v20 for 09:30 on Wed 9 Dec.
+    - About a minute later, the es-check run-16 session replaced the same line from its own older view: v20 only, with v19 called "superseded". It also recorded v19 as superseded in the state file.
+    - The conflict was caught when the run session read the HISTORY.md tail before its close append. The line was restored from the backup taken just before the replace (`CLAUDE.md.2026-12-08-close`), the run's addition was merged in, and the state file and memory were corrected.
+  - **How to apply:**
+    - In any session that edits a shared project's `CLAUDE.md` status line or state file, re-read the line and the last 3 HISTORY.md sections immediately before the write.
+    - If a section from another session is newer than your last read, merge its decisions into your text, or stop and ask.
+    - Always back up before the replace; that backup made the restore possible here.
+  - **Route:** skill session-close
+  - Related: #3195, #3170.
