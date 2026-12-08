@@ -16089,3 +16089,15 @@ Related: #3122, #2989, #3146.
     - A failed read-back after a successful POST means "read by ID first", never "write again" (no-retry rule for writes).
   - **Route:** skill ado-write (read-back step: normalise links before comparing)
   - Related: #3168, #3052.
+
+3177. **Before a bulk Azure DevOps write in the morning, check that today's HUB stand-up card has posted (`standup\last_post.json` dated today). The toolkit's heavy-job guard pauses a run only after it has become heavy, so its first writes still overlap the other job.**
+  - **Evidence:** 8 Dec 2026, KhairGate (HUB).
+    - `subtasks.py --apply` created 126 Appendix 1 tasks from 10:05 Cairo. The daily stand-up task (started 09:00) was still reading; it posted at 10:15 Cairo.
+    - `lib/ado.py` paused `subtasks.py` for 240 s once it passed 50 writes, so its first writes ran next to the stand-up's reads.
+    - The card's test-results reads got HTTP 500 at 10:06 and 10:10 Cairo (suites 65808 and 56169), and the card printed "Test results not read". No 429 or Retry-After was logged, so the overlap is not proven to be the cause.
+    - The same morning `selftest.py` failed one check (card v5, test results) because that check reads today's posted card, not code.
+  - **How to apply:**
+    - Before `--apply` on tens of writes between 09:00 and 10:30 Cairo, read `%LOCALAPPDATA%\HUBGovToolkit\standup\last_post.json`; if its `date` is not today, wait until the card has posted.
+    - When `selftest.py` fails the card check, read `qc` in `standup\data_<date>.posted.json` first: an `error` there is a data failure, not a code failure.
+  - **Route:** skill ado-write (pre-check before a bulk write) and the HUB Governance Toolkit notes
+  - Related: #2981 (two heavy jobs at once), the R1 rule (one heavy Azure DevOps job at a time).
