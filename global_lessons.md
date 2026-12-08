@@ -16183,3 +16183,14 @@ Related: #3122, #2989, #3146.
   - Related: #1994, #3135.
   - **Recurs:** #1994
   - **Route:** skill outlook-mail
+
+3187. **To verify that an Azure DevOps comment's @mentions resolved, read the comments list with `$expand=all`. A GET of the single comment returns an empty `mentions` array even when the mentions worked. When a Teams topic has no matching PBI, record it as a "discussed, no decision" comment on the nearest parent Feature, and leave creating a PBI to the team.**
+  - **Evidence:** 8 Dec 2026, KhairGate BMS and Wallet, Feature #5456 "Qatar Charity Integration".
+    - Basha's 7 Dec Teams request (a meeting on Qatar Charity pushing beneficiaries and on the welcome / first-top-up SMS) matched no PBI. All 15 child PBIs of #5456 were Done; the nearest items were #6461 (Done) and #13151 (New).
+    - Comment 21547090 was posted in HTML with 3 `data-vss-mention` links (DevOps identity IDs from `core_get_identity_ids`).
+    - `GET .../comments/21547090?api-version=7.1-preview.4` returned `mentions: []`. `GET .../comments?$expand=all` returned 3 `Person` mentions with the right IDs.
+  - **Rule:**
+    - Read mentions back only through the list call with `$expand=all`. An empty array from the single-comment GET is not a failure, so do not re-post.
+    - With no matching PBI, comment on the parent Feature, say "Discussed; no decision yet", link the Teams messages and ask for the outcome to be recorded there or in a new PBI. The PM creates no PBI (edit authority).
+    - An owner's "post it one to one" was read as "word for word". State that reading in the reply.
+Related: #3160.
