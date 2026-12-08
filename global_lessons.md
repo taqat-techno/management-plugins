@@ -16101,3 +16101,15 @@ Related: #3122, #2989, #3146.
     - When `selftest.py` fails the card check, read `qc` in `standup\data_<date>.posted.json` first: an `error` there is a data failure, not a code failure.
   - **Route:** skill ado-write (pre-check before a bulk write) and the HUB Governance Toolkit notes
   - Related: #2981 (two heavy jobs at once), the R1 rule (one heavy Azure DevOps job at a time).
+
+3178. **Recurrence of #3074 and #2784: a question put to the decision owner in one session can be acted on from another session before his answer is seen. Before any ask on a matter already put to the decision owner, search his replies in all chats since the question; if he has answered, his answer stands.**
+  - **Evidence:** 8 Dec 2026, KhairGate (HUB).
+    - 09:58 Cairo: this session asked Mohamed Salah Basha 1:1 whether Hatem should change a DEV test password posted in plain text in the HUB chat, and Mostafa delete that message. Salah answered at 09:59: "ignore, it is test data."
+    - 10:06–10:07 Cairo: 1:1 messages from the owner's account asked Hatem to rotate two DEV test passwords and Mostafa to delete his 7-Dec message; Mostafa agreed at 10:09.
+    - This session saw them only in its pre-post chat search (10:20 Cairo) and reported the conflict to the owner instead of acting.
+  - **How to apply:**
+    - Before posting on a topic, run `chat_message_search` with the decision owner as sender since the question's time, across all chats, not only the target chat.
+    - When a session puts a question to the decision owner, tell parallel sessions (ListAgents, SendMessage) that the topic is claimed and waiting for his answer.
+    - On a conflict, give the owner both instructions with their times and chats; never send a correction yourself.
+  - **Route:** skill teams-message (step 1: search the decision owner's replies across chats before posting on a topic already asked)
+  - Related: #3074, #2784, #3104.
