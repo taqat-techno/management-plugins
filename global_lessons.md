@@ -16113,3 +16113,16 @@ Related: #3122, #2989, #3146.
     - On a conflict, give the owner both instructions with their times and chats; never send a correction yourself.
   - **Route:** skill teams-message (step 1: search the decision owner's replies across chats before posting on a topic already asked)
   - Related: #3074, #2784, #3104.
+
+3179. **When an approved Teams post meets a session that is open in no window, stop after one try. Tell the owner, record the post as "approved, not posted", and do not create its deadline check until it is actually sent. When he reopens the session, show the pane first; if the old Teams tab still hangs, open a fresh tab and close the hung one.** Apiary and Honey, 8 Dec 2026, Teams note v18 (the production-subscription risk).
+  - **Evidence:**
+    - The first attempt: `preview_start` opened Teams, but the chat list never appeared, and screenshot, `get_page_text` and `resize_window` each timed out after 30 s. `show_pane` answered "This session isn't open in any window right now".
+    - No fallback existed. `get_granted_scopes` showed only read scopes (`Chat.Read`, `ChatMessage.Read`, no `ChatMessage.Send`), so the connector cannot post.
+    - The owner said "Opened, retry", and the second attempt failed the same way. He chose "Retry later", and the draft, batch file and state were marked APPROVED, NOT POSTED.
+    - When he typed "now", `show_pane` gave "Showing the preview pane", but the old tab's `resize_window` still timed out (the tab had hung). `tabs_create` with a navigate to `teams.cloud.microsoft/v2/` loaded the chat in about 10 s, and the post went out (`1796720964965`, read back OK). Only then was `apiary-reply-check-2026-12-13` created.
+  - **How to apply:**
+    - Before any Teams post, call `show_pane` (preview). If it says the session is in no window, tell the owner at once: it needs the desktop app, not Remote Control.
+    - Do not loop on 30-second timeouts.
+    - Keep the approval: record it with the reason it was not posted, and re-read the chat before the later retry.
+    - Create a deadline check tied to a post only after the post's read-back.
+  - Related: #2492, #2873, #3064.
