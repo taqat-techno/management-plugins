@@ -16152,3 +16152,12 @@ Related: #3122, #2989, #3146.
   - Related: #1528, #2252.
   - **Recurs:** #1528
   - **Route:** agent pm-bilingual-qa (add a check: numeric/mixed table cells without unicode-bidi in RTL pages)
+
+3183. **Colours sampled from a company logo are not a chart palette: run the palette validator before using them for chart marks.**
+  - **Evidence:** 8 Dec 2026, Monthly Reports\Annual-2026 (2026 annual report v2). The Pearl Pixels logo gives teal #066777 and gold #F3BA1A. Used as the two chart series they failed the dataviz validator (lightness band and chroma floor). The chart pair became #00849C / #D99A06, which passes; the logo teal stays for text and headings (6.6:1 on white) and the gold for accents only. Gold is under 3:1 on white, so each chart got a legend and a table view.
+  - **How to apply:**
+    - Keep logo colours for text, rules and accents; pick chart colours separately and run `validate_palette.js` on them before writing chart code.
+    - Snap to the nearest passing shade of the same hue so the charts still look on-brand.
+    - If a passing colour is still under 3:1 on the surface, add a legend and a table view.
+  - Related: none.
+  - **Route:** skill dataviz
