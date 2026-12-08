@@ -16126,3 +16126,12 @@ Related: #3122, #2989, #3146.
     - Keep the approval: record it with the reason it was not posted, and re-read the chat before the later retry.
     - Create a deadline check tied to a post only after the post's read-back.
   - Related: #2492, #2873, #3064.
+
+3180. **Recurrence of #1583 / #3113 (8 Dec 2026): a record update written as a Python heredoc with a Windows path broke on `\.`. It failed safely only because an `assert` ran before any write. Record updates that touch paths or backslashes go into a script file made with the Write tool, with backslashes built from `chr(92)`, every time, including "small" ones.** Apiary and Honey, recording the page 2171 v22 publish.
+  - **Evidence:**
+    - The heredoc anchor held `~\.claude\backups\…` and a `Status\before_v22.md` text. Python printed `SyntaxWarning: invalid escape sequence '\.'`, and the anchor no longer matched: `AssertionError: 0`. Nothing was written, because the assert came before the first write.
+    - Hook H2 had already warned about this kind of command earlier in the same session. Redone from `record_v22.py` (Write tool, `os.path.join`, `chr(92)`): ok. The two later record updates used script files as well.
+  - **How to apply:**
+    - Treat "just update the batch file and the state" as a scripted edit: Write a `.py` file and run it with `python -I`.
+    - Keep an exact-count `assert` before every replace, so a broken anchor stops the edit before it writes anything.
+  - Related: #1583, #3113, #1513.
