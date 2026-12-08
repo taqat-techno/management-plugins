@@ -16251,3 +16251,10 @@ Related: #3160.
     - On 5xx or a timeout: GET, compare with the previous vN.md and the stored ETag. Equal means the write did not land, so retry once with If-Match. Equal to the new version means it landed, so do not retry; read back and log. Anything else: stop and report.
     - Record the 5xx and the check in the publish log and HISTORY.
   - Related: the ado-write skill's wiki publishing guard (live == previous before PUT).
+
+3193. **Test every safety assertion once on a known-bad sample. A control-byte check written as `rb"[\x00-\x08...]"` inside a quoted heredoc matches a literal backslash, not control bytes, so it passes on everything and guards nothing.**
+  - **Evidence:** 8 Dec 2026, Electronic Services records. `rec08c.py` was written through `cat <<'EOF'` with doubled backslashes in a raw bytes pattern. Its `assert not re.search(...)` passed. The text happened to be clean, but the guard could never have failed. The next script, with single backslashes, was correct.
+  - **How to apply:**
+    - In a quoted heredoc, write regex escapes exactly as Python should see them (single backslash in a raw string).
+    - When a script introduces or copies a guard, run it once on a sample that must fail (for example `b"x\x07"`) before trusting a pass.
+    - Prefer building the pattern from `bytes(range(...))` or reusing a tested helper over retyping it.
