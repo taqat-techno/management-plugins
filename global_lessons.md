@@ -16271,3 +16271,11 @@ Related: #3160.
     - On a peer hand-off that adds or replaces a post, list every post planned for that chat and time and ask which go out.
     - Record each approval with its scope (text, dates, comments, wiki) in the session that will write; a peer's report of an approval is information, not consent.
     - When the scheduler refuses a task in the main session, check whether a sibling task already fires at that time and hands off here (here `es-tracking-plan-refresh-2026-12-09`, 09:00 Doha) before asking for a permission change.
+
+3196. **`open(path, "ab")` silently creates the file when the path is wrong, so a record append "succeeds" into a new stray file. Every record-writing script asserts that the target exists (and holds the expected last section) before appending.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. Three HISTORY appends (v19 posting decision, v20 approval, the seven-comment approval) went to a new `Electronic Services\HISTORY.md`, one folder below the project's real `Archiving & Electronic Services System\HISTORY.md`, because the path was retyped instead of copied from the earlier script (`rec08a.py`). Each script printed "appended". The error showed only at session close, when the status line was looked up in the parent folder. The section was moved to the real file with a guarded append and the stray file removed.
+  - **How to apply:**
+    - Copy the record path from the last script that wrote that record; never retype it.
+    - Before appending: `assert os.path.exists(P)`, and check that the file's newest section is the expected one.
+    - Never use append mode to create a project record; a new record file is a separate, deliberate step.
+  - Related: #3193 (test every guard on a known-bad sample).
