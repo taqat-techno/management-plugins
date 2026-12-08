@@ -16444,3 +16444,11 @@ Related: #3160.
     - Fix the source the build reads (the corrections file or the task's input), not only the preview, then grep that file to confirm.
     - Show the fixed line to the owner as a changed line; it needs its own yes.
   - Related: #3173 (weekday words checked against the date), #3202 (a pending task building from a fixed file).
+
+3211. **Recurrence of #1583 / #3113 (control bytes): a draft's .md and .html can differ by a control byte. Here a stray CR (0x0D) sat inside one line of the issued v21.md while v21.html was clean. Python text mode turns a lone CR into a newline, so any build from the .md splits that line in two. Before using a held draft as the base of a new version, scan both files for control bytes, and read them in binary.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The main session built a v22 preview from `Teams_Check-Note_Electronic-Services_v21.md`. One line came out split ("...after the release decision in A" / ", page update by @Mariem Helmy"). `grep` on the file matched the line whole (it treats CR as an ordinary byte), but `open(...).read()` returned `A\n, page`. Raw bytes: `decision in A\r, page`. v21.html had `A, page`. The scheduled 09:00 refresh builds v22 from v21.md, so the split would have reached the post. Fixed in the preview by reading in binary and dropping CR; the corrections file now tells the refresh to check v22 for control bytes. v21 itself, an issued file, was left unchanged.
+  - **How to apply:**
+    - Read a base draft with `open(p,'rb').read().decode('utf-8')`; assert no byte in 0x00-0x08, 0x0B, 0x0C, 0x0E-0x1F, 0x7F and no lone CR before building.
+    - When a built line looks split or joined, compare raw bytes (`repr` of the slice), not `grep` output.
+    - Never fix an issued file in place; carry the fix into the next version and record it.
+  - Related: #1583, #3113, #3202.
