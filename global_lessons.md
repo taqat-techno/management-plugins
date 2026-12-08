@@ -16229,3 +16229,18 @@ Related: #3160.
   - Related: #3118, #2993.
   - **Recurs:** #3118
   - **Route:** skill hub-governance-triage
+
+3191. **Recurrence of #838/#922, #1512 and #3112: three known tool traps came back in one afternoon because I reached for a tool without first grepping the lessons for the call shape. In the HUB, use the toolkit's own readers and run `.ps1` files through the PowerShell tool (KhairGate HUB, 8 Dec 2026).**
+  - **Evidence:** 8-Dec, 15:00–16:05 Cairo, the work on Lakosha, Senior Reviewers and #19461:
+    - Reading wiki page 475 through `wiki_get_page_content` returned "path not found"; REST `pages/475` worked (#3112).
+    - The Senior Reviewers member check via `graph/subjects/{descriptor}` returned no name ("?"); `graph/users/{descriptor}` worked (#1512).
+    - Running `Invoke-OneDriveSecretGate.ps1` from Bash as `powershell -Command "& \"$env:USERPROFILE\…\""` lost `$env`, so the path became `:USERPROFILE\…` and the gate did not run. The PowerShell tool then ran it, and it came back CLEAN (#838, #922).
+    - None of these changed data. Each cost a retry, and the gate failure could have been misread as a pass if I had not checked the exit code.
+  - **How to apply:**
+    1. Before a wiki read, a graph identity lookup or a `.ps1` run, grep `global_lessons.md` for the call shape (#3133).
+    2. HUB wiki reads go through REST by page id (`wiki_edit.py` already does). Group members are read via `graph/users/{descriptor}`.
+    3. Every `.ps1` tool (the secret gate, `gate_stage.ps1`) runs in the PowerShell tool, never through `powershell -Command` from Bash.
+    4. A gate run without `exit=0` printed is not a pass.
+  - Related: #838, #922, #1512, #3112, #3133.
+  - **Recurs:** #838, #1512, #3112
+  - **Route:** skill hub-governance-triage
