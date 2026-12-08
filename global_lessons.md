@@ -16173,3 +16173,13 @@ Related: #3122, #2989, #3146.
     - Print numbers with `ctx.direction = 'ltr'` in canvas labels, so "917.78 h" does not reorder in the Arabic view.
   - Related: #3182, #1528.
   - **Route:** skill dataviz (render check at 375 px for horizontal bar labels)
+
+3186. **Recurrence of #1994: a draft with the HTML signature carries its signature images as attachments, so a script that changes a draft's attachments must select the files by name and leave the image00N files alone.**
+  - **Evidence:** 8 Dec 2026, Monthly Reports\Annual-2026: swapping the two report attachments of the unsent annual-report draft from v2 to v3. The guard "exactly two attachments" stopped the dry run: the draft held 16 attachments, 14 of them inline signature images (image001.png to image014.png). Nothing was changed; the guard was narrowed to the two `.html` reports by name, with any other non-image attachment still a stop, and the delete loop removes only those two names. Swap done in place; body text hash unchanged; one signature.
+  - **How to apply:**
+    - When editing a draft's attachments, list them first and split them into the files you put there (by exact name) and inline images (`image\d{3}.(png|jpg|gif)`); stop on anything else.
+    - Delete by name, from the last index down; never "delete all attachments", which strips the signature images and breaks the signature.
+    - Run the script once with -DryRun so the guards are seen before any change.
+  - Related: #1994, #3135.
+  - **Recurs:** #1994
+  - **Route:** skill outlook-mail
