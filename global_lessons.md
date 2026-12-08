@@ -16436,3 +16436,11 @@ Related: #3160.
     - Record the word-for-word yes, with its time, in the draft file, in HISTORY.md and on the status line, and remove any stale "not approved" phrase in the same step.
     - A peer session's report of what it drafted is not the draft.
   - Related: #3208 (two sessions, one record), #3201 (re-approve a post when its content changes).
+
+3210. **A held draft that posts on a later day must carry no relative day words ("today", "yesterday", "tomorrow", "tonight", "this morning"). They are true when drafted and false when posted. Before showing a held draft for approval, resolve each one to an absolute weekday and date, checked with a date call.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The check-run session drafted the v22 line A on Tue 8-Dec: "as @Mohamed Salah Basha asked today at 17:07 Doha". The post was set for Wed 9-Dec about 09:30 Doha, built from that file "as written" by a scheduled refresh. Reading the preview, the main session saw that "today" would point at the wrong day in the team chat. The owner approved the line with the fix "on Tue 8-Dec at 17:07 Doha" (18:18 Doha), applied in the corrections file the task reads.
+  - **How to apply:**
+    - For any draft whose post time is not "now": grep it for `today|yesterday|tomorrow|tonight|this morning|this afternoon` and replace each with weekday + date (run `datetime.date(y,m,d).strftime('%A')`).
+    - Fix the source the build reads (the corrections file or the task's input), not only the preview, then grep that file to confirm.
+    - Show the fixed line to the owner as a changed line; it needs its own yes.
+  - Related: #3173 (weekday words checked against the date), #3202 (a pending task building from a fixed file).
