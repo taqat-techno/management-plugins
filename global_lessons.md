@@ -16305,3 +16305,15 @@ Related: #3160.
     - If the person has left, do not mention them. Put "rule X names a leaver" in the notes the owner approves.
     - Propose the replacement (the successor, or retire the rule) as a standing-rule change for the notes file.
   - **Route:** skill teams-message
+
+3199. **Recurrence of #2757: a Python edit script sent through a Bash heredoc with Windows paths broke again. Hook H2 (warn mode) flagged it twice in one session. Write such scripts to a file every time.**
+  - **Evidence:**
+    - 8 Dec 2026, es-check run-16 session. An inline heredoc edit of the es-check `SKILL.md` stopped with "SyntaxError: (unicode error) 'unicodeescape' … truncated \UXXXXXXXX escape" on a `C:\Users\...` path. Nothing was written; the backup copy had already been made.
+    - A second heredoc replacement script failed its own `assert` on a `\'` sequence and also wrote nothing.
+    - H2 printed "[W1] Python passed through a heredoc … holds a backslash escape or Windows path" both times.
+    - The same edits succeeded from Write-tool `.py` files with raw strings (`edit_task.py`, `build_v19.py`).
+  - **How to apply:**
+    - Follow #2757 with no exceptions: any Python that touches a Windows path or a backslash goes in a scratchpad `.py` file.
+    - This is evidence for the 16 Dec guard review (task `guards-deny-review-2026-12-16`) on whether to move H2 W1 from warn to deny.
+  - **Route:** hook H2 W1 (pre_bash heredoc guard)
+  - **Recurs:** #2757, #3113
