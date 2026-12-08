@@ -16293,3 +16293,15 @@ Related: #3160.
     - A run report that says "nothing drafted" on several runs in a row is a signal to ask the owner whether that is still wanted.
   - **Route:** skill scheduled-check
   - Related: #3121, #2761.
+
+3198. **A standing Teams rule that names a person (for example "always mention X") goes stale when that person leaves. Before applying it, check the leaver records. Leave the person out of the draft, say why in the approval notes, and ask the owner to retire or replace the rule.**
+  - **Evidence:**
+    - The owner's 29 Oct 2026 rule for Electronic Services says every message mentions Abdelrahman Samir together with Mohamed Al Sum.
+    - Abdelrahman's last working day was 3 Dec 2026, and his account is locked (owner mail of 6 Dec).
+    - On 8 Dec the main session flagged the rule against draft v19. The run session left him out of the tracking-plan draft v20 and listed it as a point to confirm.
+    - The owner answered "confirmed" (8 Dec 17:42 Doha) to the full v20 text, with him left out.
+  - **How to apply:**
+    - When a draft would follow a person-specific standing rule, check `roster-and-leavers.md` and the project's handover records first.
+    - If the person has left, do not mention them. Put "rule X names a leaver" in the notes the owner approves.
+    - Propose the replacement (the successor, or retire the rule) as a standing-rule change for the notes file.
+  - **Route:** skill teams-message
