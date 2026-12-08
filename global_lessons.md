@@ -16200,3 +16200,18 @@ Related: #3160.
   - **How to apply:** Build the "who" list of any team post, finding or ask from a live read: user entitlements (licence and last access) and, for HUB, `roster-and-leavers.md`. A name that appears only in older plans, memory or push statistics is history. Also add new joiners the same way.
   - Related: #2954, #2817.
   - **Route:** skill teams-message
+
+3189. **Extension of #3132: a Teams meeting created through Outlook COM has no join link. Read the calendar before creating "the next meeting", and save COM-made invites unsent so the owner can add the Teams link and send them (KhairGate HUB, 8 Dec 2026).**
+  - **Evidence:**
+    - The owner asked to "create next sprint meeting on outlook calendar". The read showed that Planning 8, the Sprint 8 Stand-up, Grooming 9 and Review 8 already existed. The owner then chose the Sprint 9 set, with the Grooming 8 attendee list.
+    - `outlook_create_event` returned FORBIDDEN again (no `Calendars.ReadWrite`).
+    - Outlook COM (`CreateItem(1)`, `MeetingStatus` 1, `StartUTC`, recipients, `Categories`) created the 4 meetings correctly, but COM cannot press the Teams add-in's "Teams Meeting" button, so the invites had no join link. All earlier HUB invites carry one. They were saved unsent, and the owner adds the link and sends.
+    - Adding attendees to an existing meeting (Planning 8) through COM `Recipients.Add` + `Send()` kept its Teams link. The server copy showed 7 attendees.
+  - **How to apply:**
+    1. Read the calendar for the window first, then ask which meeting is meant.
+    2. A new Teams meeting goes through COM as a saved, unsent item.
+    3. Say plainly that the join link and the send are the owner's.
+    4. Updates to existing meetings may be sent through COM.
+    5. Read every item back.
+  - Related: #3132.
+  - **Route:** skill outlook-mail
