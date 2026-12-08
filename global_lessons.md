@@ -16351,3 +16351,11 @@ Related: #3160.
     - Always back up before the replace; that backup made the restore possible here.
   - **Route:** skill session-close
   - Related: #3195, #3170.
+
+3201. **Before executing a "push approved" whose wiki change is also described in an approved but unposted Teams draft, read that draft's wording. If the draft gives the change to someone else ("the developer gives the wording, Mariem updates the page"), publishing makes the approved post false: ask the owner which way, and if he chooses to publish, rebuild the post as a new version and get a new word-for-word yes before it goes out.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The owner wrote "push approved" for the three v20 wiki lines. Two lines (page 2049, release notes) were gated on Salah's release decision; the third, three rules for the Business Rules Catalogue (page 76), was in the approved v20 post as an ask to the developer and Mariem. Asked, the owner chose "I publish the 3 rules now". Page 76 v2 went live (ETag c2862b91, read-back identical), and v21, which changes only section E, was built, checked (CLEAN) and approved before the 09:30 post.
+  - **How to apply:**
+    - Map each wiki line of a push to any pending approved post or sync batch that mentions the same page.
+    - Split the push into lines that can run now and lines gated on someone else's decision, and say which is which.
+    - A post changed after approval is a new version (vN+1) with its own checker run and its own yes.
+  - Related: #3195 (two sessions, one chat), #3041 (status changes: grep for phrases the change makes false).
