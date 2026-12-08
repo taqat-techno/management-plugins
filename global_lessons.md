@@ -16244,3 +16244,10 @@ Related: #3160.
   - Related: #838, #922, #1512, #3112, #3133.
   - **Recurs:** #838, #1512, #3112
   - **Route:** skill hub-governance-triage
+
+3192. **A 5xx on a wiki PUT does not tell you whether the page changed. Before retrying, GET the page and confirm that the live content and ETag still equal the previous version; only then retry with the same If-Match guard. Never retry blind, and never drop the If-Match header to "get it through".**
+  - **Evidence:** 8 Dec 2026, Electronic Services, readiness page 2049 v43 (push approved, 12:27 Doha). The first PUT returned HTTP 503. A GET showed live == v42 and the ETag unchanged (eebb04d3), so nothing had been written. The guarded retry returned 200, and the read-back matched v43 exactly (ETag daa79ca9).
+  - **How to apply:**
+    - On 5xx or a timeout: GET, compare with the previous vN.md and the stored ETag. Equal means the write did not land, so retry once with If-Match. Equal to the new version means it landed, so do not retry; read back and log. Anything else: stop and report.
+    - Record the 5xx and the check in the publish log and HISTORY.
+  - Related: the ado-write skill's wiki publishing guard (live == previous before PUT).
