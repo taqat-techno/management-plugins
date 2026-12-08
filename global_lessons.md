@@ -16258,3 +16258,9 @@ Related: #3160.
     - In a quoted heredoc, write regex escapes exactly as Python should see them (single backslash in a raw string).
     - When a script introduces or copies a guard, run it once on a sample that must fail (for example `b"x\x07"`) before trusting a pass.
     - Prefer building the pattern from `bytes(range(...))` or reusing a tested helper over retyping it.
+
+3194. **Recurrence of the estimated-time lessons cited in the scheduled-check skill (#2604, #2768, #2957, #3008): a dated record got an estimated time ("about 17:50 Doha") when the clock read 17:41. Take every time in a record from the clock or a tool stamp in the same script that writes it.**
+  - **Evidence:** 8 Dec 2026, Electronic Services HISTORY.md. The clock was read at 17:39 Doha; a later entry was written by hand as "about 17:50 Doha". The next script stamped 17:42 from `zoneinfo`, which exposed the error; it was corrected to "between 17:40 and 17:42 Doha" with a count-asserted replace.
+  - **How to apply:**
+    - Every record-writing script computes its own time with `datetime.now(zoneinfo.ZoneInfo('Asia/Qatar'))` and puts it in the text; never type a time.
+    - When a time is uncertain, write the bounds you can prove ("between X and Y"), never "about".
