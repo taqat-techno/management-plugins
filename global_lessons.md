@@ -16215,3 +16215,18 @@ Related: #3160.
     5. Read every item back.
   - Related: #3132.
   - **Route:** skill outlook-mail
+
+3190. **A list of "open points" taken from a Teams chat must be checked against the board before it is reported. Silence in the chat is not "still open" (KhairGate HUB, 8 Dec 2026).**
+  - **Evidence:** The background sweep of the HUB chat for 2–8 Dec returned 13 open points.
+    - The live check at ≈15:20 Cairo closed several of them:
+      - Bug #70137, which Al Sum promised to fix, was already Done since 7-Dec;
+      - PRs 2276 and 2312 from Hatem's PR actions had been merged that day;
+      - Hatem's request to join the two reviewer groups had been applied on 6-Dec (DR-089);
+      - Salah's reviewer question on PR 2239 was settled by DR-089.
+    - The sweep also reported that day-wide `chat_message_search` windows missed messages (3-Dec evening, 2-Dec 11:26–11:48), and it had to re-run narrower windows.
+  - **How to apply:**
+    1. For each chat point, read its work items or PRs live and classify it as open, closed on the board, or overtaken before it reaches the owner, a card or a post.
+    2. Page the chat with narrow windows (half a day or less) plus the newest-50 read, and state the coverage.
+  - Related: #3118, #2993.
+  - **Recurs:** #3118
+  - **Route:** skill hub-governance-triage
