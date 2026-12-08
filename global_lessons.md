@@ -14290,6 +14290,7 @@ How to apply:
     - For greetings, use the first name the owner used in his last sent email to that person. Fall back to the display name only when there is none, and say so.
     - After the owner sends, diff each sent copy against its draft and record any new edit as a rule (memory `feedback_email_signature_m_and_names`).
   - Related: #2424, #1994, #2998.
+  - **Route:** skill outlook-mail (section 2: no closing line under signature M)
 
 3003. **A work-item comment that mentions the IT PM is owed at least a routing reply with a due date, even when the HUB-chat version of the same message reads as addressed to someone else. Run `mentions_check.py` in every morning check, not only in the scheduled triage.**
   - **Evidence:** 24-25 Nov 2026, KhairGate (HUB). Hatem's six comments on #9826, #10685 and #10710 (24-Nov 18:36-18:37 Cairo) mentioned Mostafa and the IT PM. They asked whether Done stands, since he had moved the stories without the evidence QC asked for on 8-Nov. I read only his HUB-chat version and filed it as "information, QC's decision". The morning check skipped `mentions_check.py`, and the 15:00 triage had run before the comments. The question then sat about 14 hours with no answer and no due date, until the owner asked why I had answered #63049 and #53391 but not these. Fixed 25-Nov with comments 21487159-61 (due Sun 29-Nov 12:00 Cairo) and a register row.
@@ -14343,6 +14344,7 @@ How to apply:
     - In each record, use the stamp of the action itself: the comment's `createdDate`, the wiki edit's old-copy file time, or the tool's printed time.
     - A time written as "about" is still a clock reading rounded, never a guess.
   - Related: #2957, #2170.
+  - **Route:** hook notes_file_guard (N5); skill scheduled-check (read the clock first)
 
 3009. **A project mail check that filters on the project's Outlook category misses project mail filed under another category. Also search by the project's people and item ids, and read peer digests before calling the mailbox clear.**
   - **Evidence:** 25-Nov-2026. The morning check ("Teams and Outlook") read the KhairGate-HUB category and uncategorised "KhairGate HUB" mail and reported "no mail from a person". Hatem's email of 24-Nov 19:47 Cairo, *Re: Abdelrahman Samir handover…*, was categorised "Electronic Services; Pearl Pixels". It carried four HUB actions: a Terraform branch to drop, a PowerUserAccess grant missing from the 3-Dec removal list, Salah's DBA backup, and the approval changes. It surfaced only through the Teams-digest peer session two hours later.
@@ -14401,6 +14403,7 @@ How to apply:
     - Use `r"..."` for any text with backslashes. Build each line in a `.py` file written with the file tool, never inline in Bash.
     - Before appending, check the new bytes for `[\x00-\x08\x0b\x0c\x0e-\x1f]`. After appending, read the tail back.
   - Related: #2895, #2093.
+  - **Route:** hook script_guard (W1, W5)
 
 3015. **A scheduled run cannot be nested under a project's Main Session in the sidebar. Link it in the task instead: confirm the main session at the start of each run and hand off to it at the end. A promise a run's post makes ("I read again at 17:00") belongs to the main session, so hand it off before the run session goes quiet.**
   - **Evidence:** 24–25-Nov-2026, Electronic Services, `es-check` run session `local_5874c937`.
@@ -14562,6 +14565,7 @@ How to apply:
     - For prose with Windows paths, use the Write or Edit tool. In a script, use raw strings or chr(92).
     - After any scripted append, count TABs and C1 control characters in the new text.
   - Related: #1583, #1545, #1513.
+  - **Route:** hook script_guard (W1)
 
 3030. **A new regression check is proven only when it fails with the old bug put back, and its fake data must reach the code encoded the way the real source sends it.**
   - **Evidence:** 25-Nov-2026, HUB Governance Toolkit, self-test check 25 for `questions_reconcile.py` (offline, fake Azure DevOps).
@@ -14709,6 +14713,7 @@ How to apply:
     - When one email covers two projects, give each its own heading from the start.
     - After the owner sends, read the `.msg` he saves and record his edits (memory and HISTORY) before reporting what was sent (#3025).
   - Related: #2811, #3023, #3025, #2934.
+  - **Route:** skill outlook-mail (sections 1-3: live item, Sent Items first)
 
 3044. **A team ask carries a reply deadline only when there is a commitment: one due to the client at the sprint end, or one made on an email thread. Otherwise post the ask in bold, with no date and no red line built around a date. When the owner edits a post, apply the same edit to the matching work-item comments and register rows.**
   - **Evidence:** 26 Nov 2026, KhairGate (HUB).
@@ -14821,6 +14826,7 @@ How to apply:
   - **Evidence:** the pre-send check first tried Graph with an `az` token (HTTP 403 on chat messages), then opened `teams.microsoft.com/l/chat/<id>/conversations`. That went through the launcher to a Microsoft sign-in, and the owner had to sign in twice before Teams loaded on `teams.cloud.microsoft`. `teams.cloud.microsoft/l/chat/<id>/0` plus "Use the web app instead" then opened "Archiving System Project (Internal Team)"; the post (1795685056296) went out with 6 mentions and 8 links, read back via `read_resource` on the message URI.
   - **How to apply:** before a Teams send, grep global_lessons for `teams:///chats` and `teams.cloud.microsoft` (#2934). Read the chat through the connector; open the browser at the root `teams.cloud.microsoft/v2/` and ask the owner to sign in only if that page shows the Microsoft sign-in.
   - Related: #2884, #2447, #2934, #2143.
+  - **Route:** skill teams-message (section 1: both reads)
 
 3056. **"Linked only to the Removed item" is a claim about every link of the PR, so read each PR's full work-item list live (`pullRequests/{id}/workitems`) before writing "only", and count the PRs again from that list. A PR that also carries a live item needs no relink; asking for one is a false ask that spreads to every later message.**
   - **Evidence:** 25 to 26 Nov 2026, Electronic Services. The 25-Nov release read (lesson #3021) said "five security PRs still linked only to a Removed item" (#21263). The ES chat posts of 25-Nov and 26-Nov 09:04 Doha, the reminder, and release page 2300 (open item 3, v1 to v5) all asked to relink !1790 too. The scheduled check of 26-Nov 12:15 Doha read the links live: !1790 is on #21263 and on #61074 (Task, Closed); only !2073, !2074, !2093 and !2098 were "only" on #21263. The release page's own PR table already showed "#21263, #61074" for !1790, so the page contradicted itself for two days. The owner chose to edit the 09:04 post (correction plus a new 16:00 Doha time) instead of posting a third follow-up the same day; the page fix waits for v6.
@@ -14869,6 +14875,7 @@ How to apply:
     - The record time of any sent email is the Sent Items `sentDateTime` from the connector, first and alone; the .msg or list time may be added only as "client time". Grep lessons for `sentDateTime` before writing a send time.
     - When the owner saves a sent `.msg`, list each folder before and after (names, sizes, times) and check that every earlier message of the thread still has its file; a same-name save replaces the received message. Report it at once and suggest the `<yyyy-mm-dd hhmm> <Sender> - <Subject>.msg` naming of #2056.
   - Related: #3025, #3043, #2056, #2041.
+  - **Route:** skill outlook-mail (section 3: Sent Items sentDateTime is the record time)
 
 3062. **When loading a Teams message with `ckeditorInstance.setData(html)` (#2738), keep each mention group outside `<strong>`/`<b>`. A mention group placed inside a bold label is stored as one mention per word ("Mostafa" + "Ahmed"), not one mention of the full name.**
   - **Evidence:** 26 Nov 2026 (Archiving System), message 1795700998942. The four mention groups outside bold text were stored as full names ("Mostafa Ahmed", "Yussef Hussein Hussein", "Mariem Helmy"). The four groups inside the bold action labels ("**@Mostafa Ahmed and @Yussef Hussein Hussein:**") came back from Graph split by word, with the bold wrapped around the spaces: 14 mention entries in total instead of 8. The right people were notified and the chat shows the names the same, so the post was left unedited.
@@ -14908,6 +14915,7 @@ How to apply:
     - If `az rest` must be used, encode `(`, `)` as `%28`, `%29` and pass query parameters with `--uri-parameters`, never inside `--url`.
     - Treat a count printed after a failed `az` call as unread, not zero: check the exit code and that the JSON parsed before using any number.
   - Related: #987, #1241, #1783, #2566, Operating Discipline 7.
+  - **Route:** hook script_guard (W2); rule powershell
 
 3067. **Recurrence of #2582 / #3008 (29 Nov 2026, KhairGate HUB): I told the owner the stand-up card had posted "at 07:40 UTC, which is 08:40 Cairo", earlier than usual and possibly before the row I had added at 08:15. In fact 07:40 UTC is 09:40 Cairo (UTC+2 since 30-Oct), and the card was on time and had the row. A "now" from my previous turn goes stale, because the owner may answer an hour later: read the clock again in each turn, convert stamps with a tool, and verify before reporting an alarm.**
   - **Evidence:** the previous turn's script had printed 08:40 Cairo. The owner's next message ("read today's card back after 09:30") came about an hour later. `last_post.json` said `posted 2026-11-29T07:40:01+00:00` (file time 9:40 AM local, Egypt Standard Time). I converted it as UTC+1, matching my stale "08:40", and wrote the alarm into my reply before any check. A clock read a minute later (`[DateTime]::UtcNow` 07:41, zone Egypt Standard Time) and the card itself (read 09:17 Cairo, posted 07:40:04 UTC) showed it was on time. I corrected it in the same reply and in HISTORY.
@@ -14916,6 +14924,7 @@ How to apply:
     - Convert a UTC stamp with code (`datetime.fromisoformat(...).astimezone(ZoneInfo('Africa/Cairo'))`), not by memory of the offset.
     - Before telling the owner something ran early, late or out of order, check it against the artefact's own stamps; report the alarm only after that check.
   - Related: #2582, #3008, #2957.
+  - **Route:** skill scheduled-check (section 2: zoneinfo, never a fixed offset)
 
 3068. **Before an internal Teams post that reacts to client traffic, read the project's client chat by its id (not only a keyword search), tell the owner which client message the post rests on, and set aside look-alike messages from other projects' chats. When a page generator would also rewrite a page that carries hand-added notes, publish only the pages that need the refresh.**
   - **Evidence:** 29 Nov 2026, Maein. v19 (internal chat) asked which items passed QC because Salah had asked the client at 09:56 Doha, in the client chat, whether to move to Production.
@@ -14991,6 +15000,7 @@ How to apply:
     - For a long body, prefer loading it in one call with `setData` (#2730, #2738) over many pastes.
     - The narrow pane was not a blocker: open the chat link, choose "Use the web app instead", set the desktop preset, and type mentions as "@name minus last letter, wait, last letter, Enter".
   - Related: #2758, #2738, #2544, #3057.
+  - **Route:** skill teams-message (section 4: wait after a paste; setData)
 
 3078. **A mention ID in the saved work-item comment does not prove the person was notified. Someone without access to the project is silently not mentioned, so check membership first, and watch for the "could not mention" mail before reporting "notified".**
 
@@ -15031,6 +15041,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - At run start, record `(Get-Date).ToUniversalTime()` and convert it to Doha; write "about HH:MM" only from a stamp taken this turn.
     - Never write an end time before the last step has run. Fill it in after the hand-off result.
   - Related: #3008, #2957, #2170, #2964.
+  - **Route:** hook notes_file_guard (N5); skill project-check (step 0: read the clock)
 
 3082. **Before a post calls work items "not Done" or asks for carry-over, verify each one on the board: read its merged pull requests and its parent PBI's state, and leave Features out entirely (owner rule, 29-Nov-2026: we track Bug, PBI, Task and Enhancement only). This applies to a draft from another session too: the session that recommends posting it re-checks it first.**
   - **Evidence:** 29 Nov 2026, Electronic Services. Check note v18 (drafted by the scheduled check, recommended and posted by the main session at 12:23 Doha) asked Salah to carry over Abdelrahman's six tasks and three Features. Salah answered at 12:28 Doha: all already delivered. The board confirmed it: the PBIs had been Done since 24-Nov and the tasks' PRs (!1748, !1749, !1752, !1816, !1900) were merged 10-19 Nov; only the task states (To Do, no effort logged) were stale. A public correction and apology followed at 12:42 Doha.
@@ -15103,6 +15114,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat an empty search as "not indexed yet", never as "no message".
     - Say which read the answer rests on.
   - Related: #2993, #2439, #2559.
+  - **Route:** skill teams-message (section 1: both reads); skill project-check (step 1)
 
 3089. **Recurrence of #2792, 14 days later (30 Nov 2026, KhairGate HUB): commits linked to two Done stories again fired no Done-story card. #2792 was written only into the lessons file. It was never routed into the triage skill, the scheduled triage prompt or `done_comment_watch.py`, so the check still depends on someone reading the "Azure Devops" mail by hand. Also new: the link can come from a commit message that only names the story as background. Azure DevOps then adds a "Fixed in Commit" link, shown as a revision by the person who pushed. Read the commit message before routing, and ask QC to confirm rather than asking "new work or fix".**
   - **Evidence:**
@@ -15117,6 +15129,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Route a background reference as "QC confirms it changes nothing, or raises a Bug or a new PBI", mentioning Mostafa and the commit's author. Route a real fix as in #2792.
     - A lesson that names a missing check is not done until the check is in the skill or the tool that runs every time.
   - Related: #2792, #2774, #3088.
+  - **Route:** skill hub-governance-triage (Done-story card)
 
 3090. **Before typing anything into Teams, confirm the open chat by its exact full title, suffix included. A project's client chat and internal chat can have names that differ only by a suffix ("Electronic Services Project" vs "Electronic Services Project (Internal Team)"), and Teams may open the wrong one. Check `document.title` or the chat header against the target's exact name, not against a prefix.**
   - **Evidence:** 30 Nov 2026, Electronic Services. The owner approved a post for the internal team chat. The `teams.microsoft.com/l/chat/<internal chat id>/0` deep link 404'd on the launcher. The fallback `teams.microsoft.com/v2/` redirected to `teams.cloud.microsoft` and opened the client chat "Electronic Services Project" (Shahad's message on screen), because that was the chat last viewed. The tab title read "Chat | Electronic Services Project", which a prefix check would have passed. The difference was caught on the first screenshot, before anything was typed. A click in the chat list then opened the NAFLA chat because a banner had shifted the layout. `teams.cloud.microsoft/l/chat/<id>/0` plus "Use the web app instead" (#3073) opened the right chat, and the title then read "... Electronic Services Project (Internal Team) ...".
@@ -15156,6 +15169,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat any invalid-escape warning as a failed write, even when the escape it names looks harmless.
     - Finish every scripted edit of a notes or HISTORY file with a whole-file scan for `[\x80-\x9f\t]`.
   - Related: #3029, #1583, #1968.
+  - **Route:** hook script_guard (W1); hook notes_file_guard (N3)
 
 3093. **When a tool takes over a manual check, run it once over a window that starts before the last manual check, and report what it finds as new. The first run of the link check in `done_comment_watch.py` (30 Nov 2026, `--since 2026-11-29`) found a commit linked to Done #23961 on 29-Nov at 03:37 Cairo that no session had flagged. This morning's mail read started at 29-Nov 12:00 Cairo, and the 29-Nov sessions had not read the link notices.**
   - **Evidence:**
@@ -15283,6 +15297,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Give every write flag a format check (ids, dates, names) that runs before any data is read or any call is made.
     - When a check fails anyway, read the target system's run history and the destination before saying nothing happened.
   - Related: #3086, #2559.
+  - **Route:** skill ado-write (section 3: dry run = no write flag)
 
 3104. **When the owner can answer the same draft in two sessions, a session must re-read the chat and the shared state (last posted message) before recording "not posted", and the latest owner instruction wins; the main session reconciles the records.**
   - **Evidence:** 30 Nov 2026, Maein. The scheduled `maein-check` session showed v20 and the owner answered it "Not today" (about 10:50 Doha); a few minutes later the owner approved v20 r2 in the main session, which posted it at 11:01 Doha (message 1796025681183) and set `last_posted_message_id`.
@@ -15386,6 +15401,7 @@ Related: #2989 (comment per item), #2969 (Lakosha's double-space display name).
     - Treat the warning as a defect at once. Do not go on to the summary: grep the written text for TAB characters and for the path as it should read.
     - Text that contains a Windows path goes in with the file tool, or the backslash is built with `chr(92)`. Do not put paths inside a `py - <<'EOF'` string.
   - Related: #1968, #1583.
+  - **Route:** hook script_guard (W1); hook notes_file_guard (N3)
 
 3114. **A notice to someone about a change made to their own records covers only their items: what changed, what did not, the reason that concerns them, and whether they must act. Leave out the sender's own parallel changes. Before pressing Send, compare the composer text with the approved file character by character.**
   - **Evidence:** 30 Nov 2026, PM Time Tracking. On the owner's decision, Retro Logged was set from Yes to No on 31 of Mohamed Salah Basha's `EM-TimeLog` Tasks, and the owner asked for a message telling him.
@@ -15755,6 +15771,7 @@ Related: #3065, #3078, #2989.
     - Any Python that contains a Windows path or a regex goes into a scratchpad file written by the Write tool. Use `chr(92)` for a backslash when building one in code.
     - After every scripted append, compare the file's prefix with the backup and count characters below 0x20 in the new text.
   - Related: #1968, #1583, #2379.
+  - **Route:** hook script_guard (W1); hook notes_file_guard (N3)
 
 3146. **Before asking someone to move a work item to a state, check that its type has that state. If it doesn't, take the type change to the owner. After the change, check the parent: a type change can leave the item under a parent of the same backlog level, where the Backlog does not show it.**
 
@@ -15787,6 +15804,7 @@ Related: #2989, #3130.
     - Tune a pattern guard on a replay of real commands before switching it on. Report the flag rate, and read a sample of the hits for false alarms.
     - In PowerShell, backslashes pass through unchanged. There, only a Windows path in a non-raw Python string is a defect.
   - Related: #1583, #1968, #2621, #2644, #3029, #3092, #3113.
+  - **Route:** hook script_guard (W1)
 
 3149. **A long read-only run is only as strong as its retry list. On a day of dropped connections, Azure DevOps answered one late read with HTTP 203. No HTTPError is raised for a 2xx, so the toolkit's retry (429, 502, 503, 504 and connection errors) passed it straight back, and the script stopped on "not 200". Every earlier read was wasted, and the page stayed a day old. List the statuses a read can return on a bad network, decide for each whether to retry, stop, or skip a section, and make a late, optional section fail alone.**
   - **Evidence (1 Dec 2026, KhairGate (HUB) daily stand-up):**
@@ -15906,6 +15924,7 @@ Related: #2989, #3130.
     - A sweep result is a list, not a work queue: scope the fix list to the session's project before showing it.
     - Never leave an uncommitted edit in another project's repo. Never ask the owner, in this session, to decide on another project's repo.
   - Related: #2819, #2549, #3155.
+  - **Route:** claude-md (project-session scope; no mechanism yet)
 
 3159. **A line-by-line grep cannot prove that a call lacks an argument. Calls that run over two lines put the argument on the next line. Before reporting a missing timeout, flag or parameter, read the whole call, with an AST parse or a multi-line read, and only then put the file on the fix list.**
   - **Evidence:** 1 Dec 2026, Electronic Services session. A `grep "urlopen("` check that counted `timeout` on the same line listed the Apiary and Cattle `status_page_v1.py` and `kpi_engine.py` as having no timeout. All three already had one on the continuation line (30 s, 300 s and 120 s). It was found only when the fix step read the lines, after the owner had approved "fix the six". So the report overstated the gap: three files to fix, not six.
@@ -15932,6 +15951,7 @@ Related: #2989, #3130.
     - When the banner shows, do not rely on its Sign in button. Clear the Teams site data first (it keeps the Microsoft sign-in cookies) and then compose. Expect the editor draft to be lost.
     - Put every pre-send check and the Send click in one script that returns `stopped: <reason>` instead of sending. Count delivery only on POST 201 plus "Sent".
   - Related: #2559, #2848, #2732, #2715.
+  - **Route:** skill teams-message (section 1: sign-in banner; section 4: guarded Send)
 
 3161. **Re-read the source chats just before a wiki PUT, not only before the draft. Read each chat from the time of the last read up to now. If a new message changes a fact the page states, fold it in before publishing. The rule that a Teams draft is re-read before Send (#2732) applies to wiki publishes too.**
   - **Evidence:** 1 Dec 2026, Electronic Services, readiness page 2049.
@@ -15956,6 +15976,7 @@ Related: #2989, #3130.
     - At session close, after the writes, scan the session's own records for C0/C1 control bytes and invalid UTF-8, and fix what is yours before saying "saved".
     - Third recurrence of this class, and the fix is still text: a structural guard is due, such as H2 in block mode for heredocs carrying Windows paths, or a post-write control-byte check on HISTORY.md and memory. That is the owner's decision.
   - Related: #1583, #3113, #3148, #3156.
+  - **Route:** hook script_guard (W1); hook notes_file_guard (N3)
 
 3163. **When a developer comments "@PM ready to close" on items that are still waiting for QA, don't close or report them. Redirect the ask to QA: put a comment on each item that thanks the developer, says the item is ready for testing and not for closing, mentions QA with a deadline, and copies the coordinator. Then post one short channel note that lists the items as waiting for QA. Read the dev notes too, because they often answer open asks.**
 
@@ -16135,6 +16156,7 @@ Related: #3122, #2989, #3146.
     - Treat "just update the batch file and the state" as a scripted edit: Write a `.py` file and run it with `python -I`.
     - Keep an exact-count `assert` before every replace, so a broken anchor stops the edit before it writes anything.
   - Related: #1583, #3113, #1513.
+  - **Route:** hook script_guard (W1)
 
 3181. **Size note text inside print tables in em, not rem: rem notes printed larger than the pt-sized cell text around them.**
   - **Evidence:** 8 Dec 2026, Monthly Reports\Annual-2026 (2026 annual report v2, `scripts\annual_design.py`). The print CSS set table text in pt, while the `.basis` notes inside cells kept a rem size from the screen CSS. In the A4 PDF every note came out bigger than the figure it explains. Fixed with `.basis{font-size:.8em}` and `table.data .basis{font-size:.92em}`, so notes scale with their cell.
