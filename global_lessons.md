@@ -16402,3 +16402,12 @@ Related: #3160.
     - `/PM-lessons-add` now says this.
   - Related: #2714, #3089.
   - **Route:** skill PM-lessons-add (route must be true)
+
+3206. **Recurrence of #1906: a summary figure typed from memory into a report draft ("33 control bytes repaired") did not match the repair log (22 control bytes + 3 collapsed line breaks). Copy every figure in a report from the output that produced it, never from recollection.**
+  - **Evidence:** 8 Dec 2026, Global Lessons, `Claude_Environment_Assessment_v4.html`. The v4 callout was written after four cleanup scripts had printed their counts. The number was typed from memory and was wrong. A re-add of the per-file counts before the render check caught it (Archiving 15, NAFLA 2+1 BS plus 3 line breaks, PDOS 1+1, KPI 1, Access Level 1), and it was corrected before publishing. Canon C3.9 ("cite every load-bearing number with its source").
+  - **How to apply:**
+    - For each figure in a status callout, point to the command output it came from, and add the parts again before publishing.
+    - Count separately things that are different kinds (control bytes vs broken lines).
+  - **Recurs:** #1906
+  - Related: #1366, #1367.
+  - **Route:** reference lessons_canon.md (C3.9)
