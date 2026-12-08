@@ -16359,3 +16359,11 @@ Related: #3160.
     - Split the push into lines that can run now and lines gated on someone else's decision, and say which is which.
     - A post changed after approval is a new version (vN+1) with its own checker run and its own yes.
   - Related: #3195 (two sessions, one chat), #3041 (status changes: grep for phrases the change makes false).
+
+3202. **When the main session creates a new draft version (vN), check whether a pending scheduled task is told to write that same file name. A one-time refresh told to "save v21 if anything changed" would overwrite a v21 the main session built in the meantime. Repoint the task (base vN, output vN+1) with the owner's yes, then read the saved task file back.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. The check run created `es-tracking-plan-refresh-2026-12-09` (09:00 Doha) to compare against v20 and save v21. At 17:51 Doha the main session built v21 (section E changed after the page 76 publish). The task's prompt had "Never overwrite v20" but nothing protecting v21. With the owner's yes, the prompt was changed to base v21 and output v22; the saved SKILL.md was grepped (5 hits for v22, none writing v21) and nextRunAt stayed 06:00Z = 09:00 Doha.
+  - **How to apply:**
+    - Before saving any vN draft, grep `~\.claude\scheduled-tasks\*\SKILL.md` for the target file name.
+    - Tasks that write versioned files should pick the next free number at run time ("highest existing + 1") and assert the file does not exist, instead of a fixed name.
+    - A record guard that expects your own section at the file's tail fails when another session appended after you: check that your section exists once anywhere, then append at the end.
+  - Related: #3196 (append mode creates a stray file), #3195.
