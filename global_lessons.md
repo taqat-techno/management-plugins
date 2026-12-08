@@ -16143,3 +16143,12 @@ Related: #3122, #2989, #3146.
     - Print to PDF and compare one note against its cell text before calling the print layout done.
   - Related: none.
   - **Route:** tool annual_design.py (shared design module for the annual reports)
+
+3182. **Recurrence of #1528: table cells that mix numbers and Latin units reorder in the Arabic view unless they carry `unicode-bidi:plaintext`.**
+  - **Evidence:** 8 Dec 2026, Monthly Reports\Annual-2026 (2026 annual report v2). With the page switched to Arabic (RTL), cells such as "1,023 · 4,341.61 h · 144" were reordered by the bidi algorithm and no longer read like the English view. Fixed in `scripts\annual_design.py` with `table.data td:not(.left){white-space:nowrap;unicode-bidi:plaintext}`, keeping `white-space:normal` for the notes inside those cells.
+  - **How to apply:**
+    - In any bilingual report, give every numeric or mixed number+unit cell `unicode-bidi:plaintext` (and `nowrap` when the cell must stay on one line) from the first build, not after the Arabic check.
+    - Toggle Arabic and read each mixed cell against its English twin before hand-over.
+  - Related: #1528, #2252.
+  - **Recurs:** #1528
+  - **Route:** agent pm-bilingual-qa (add a check: numeric/mixed table cells without unicode-bidi in RTL pages)
