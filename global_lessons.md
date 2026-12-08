@@ -16135,3 +16135,11 @@ Related: #3122, #2989, #3146.
     - Treat "just update the batch file and the state" as a scripted edit: Write a `.py` file and run it with `python -I`.
     - Keep an exact-count `assert` before every replace, so a broken anchor stops the edit before it writes anything.
   - Related: #1583, #3113, #1513.
+
+3181. **Size note text inside print tables in em, not rem: rem notes printed larger than the pt-sized cell text around them.**
+  - **Evidence:** 8 Dec 2026, Monthly Reports\Annual-2026 (2026 annual report v2, `scripts\annual_design.py`). The print CSS set table text in pt, while the `.basis` notes inside cells kept a rem size from the screen CSS. In the A4 PDF every note came out bigger than the figure it explains. Fixed with `.basis{font-size:.8em}` and `table.data .basis{font-size:.92em}`, so notes scale with their cell.
+  - **How to apply:**
+    - When print CSS changes the table font size, size every element inside the table in em (relative to the cell), never rem or px.
+    - Print to PDF and compare one note against its cell text before calling the print layout done.
+  - Related: none.
+  - **Route:** tool annual_design.py (shared design module for the annual reports)
