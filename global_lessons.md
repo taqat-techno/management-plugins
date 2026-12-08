@@ -16411,3 +16411,11 @@ Related: #3160.
   - **Recurs:** #1906
   - Related: #1366, #1367.
   - **Route:** reference lessons_canon.md (C3.9)
+
+3207. **The Teams search (`chat_message_search`) lags: an empty result for "messages after time X" is not proof that nothing was posted. Before any publish or post that depends on "nothing new", read each project chat directly (`read_resource` on `teams:///chats/<id>/messages`) and check its newest messages by createdDateTime.**
+  - **Evidence:** 8 Dec 2026, Electronic Services. Between 17:47 and 17:52 Doha the main session ran `chat_message_search` with afterDateTime 2026-12-08T14:30:00Z and got no results, then recorded "no new message since 17:30 Doha" and published wiki page 76. Aya Ashraf's release-candidate message (1796740313413) had been posted at 14:31:53Z (17:31 Doha), after Salah's request at 17:07 Doha. The check run's sync audit found both; a direct read of the internal chat at 17:59 Doha listed them at the top. The page 76 publish was not affected, but the same "no change" claim was about to feed the Teams posts (line A of v21 was out of date).
+  - **How to apply:**
+    - Use the search to find older messages; use the direct chat read for "is there anything new?".
+    - The direct read is ordered by last update and capped at 50; check createdDateTime and, if the newest are older than the window, the window is truly empty.
+    - Record which read method was used and the newest message id and time (#3071).
+  - Related: #3071 (name the Teams check), #3161 (re-read before a 2049 publish).
