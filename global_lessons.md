@@ -16081,3 +16081,11 @@ Related: #3122, #2989, #3146.
 
 3175. **A record-keeping script must read every input before it writes any output (Relief Center, 8 Dec 2026).** A single Python step marked the Teams note as POSTED, and only then loaded `relief_check_state.json` with `json.load(encoding="utf-8")`. The state file starts with a UTF-8 BOM, so the load failed ("Unexpected UTF-8 BOM"). The step stopped after the note had been changed and before the state file and HISTORY.md were, leaving the records disagreeing about whether the post happened. **Rule:** (1) open JSON state files with `utf-8-sig` and write them back the same way, keeping the BOM they already have; (2) in a multi-file record update, load and parse every file first, then do all the writes, so a read error changes nothing; (3) after a failure, check which files were already written before re-running, so nothing is applied twice.
 - **Route:** skill session-close (record-update scripts)
+
+3176. **Azure DevOps rewrites links in a work-item comment it stores (for example `%3A` becomes `:` in a Teams message URL), so a read-back that compares the exact link string can report a false failure. Compare the comment ID, the text without markup, and the link target after URL-decoding; on a mismatch, read the comment by ID before any retry, never re-post.**
+  - **Evidence:** 8 Dec 2026, Maein. Comment C4 on #38898 (id 21546063) was posted with `https://teams.microsoft.com/l/message/19%3A79df…%40thread.v2/1796716839974`. The script's check `TM in text` returned False because ADO stored `19:79df…%40thread.v2`. Reading comment 21546063 by ID showed the approved text and the same target; nothing was re-posted.
+  - **How to apply:**
+    - In read-back checks, `urllib.parse.unquote` both sides before comparing links, or check the message ID only.
+    - A failed read-back after a successful POST means "read by ID first", never "write again" (no-retry rule for writes).
+  - **Route:** skill ado-write (read-back step: normalise links before comparing)
+  - Related: #3168, #3052.
