@@ -16419,3 +16419,11 @@ Related: #3160.
     - The direct read is ordered by last update and capped at 50; check createdDateTime and, if the newest are older than the window, the window is truly empty.
     - Record which read method was used and the newest message id and time (#3071).
   - Related: #3071 (name the Teams check), #3161 (re-read before a 2049 publish).
+
+3208. **Recurrence of #3195 (two sessions, one record): the owner can approve the same wiki change in two sessions within minutes. Before building a new page version, list the page folder for files newer than your base (vN+1, PRE-EDIT, publish_log) and GET the live ETag; keep the guards that make a parallel publish harmless: the output file must not exist, and the live page must equal your base.**
+  - **Evidence:** 8 Dec 2026, Electronic Services, page 2049. The owner said "push approved" in the check-run session (about 18:00 Doha) and "Yes, build v44" in the main session. The run session built and published v44 at 18:00 Doha (ETag daa79ca9 -> 0940b15e). The main session's build began a minute later; its `assert not os.path.exists(v44)` stopped it before any write, and a GET then showed live == the run's v44 file. Without that guard the main session would have overwritten the published v44 file and could have issued a second v44.
+  - **How to apply:**
+    - First step of any page build: `ls -t` the page folder and read the newest publish_log; if it is newer than your base, stop and read what was published.
+    - Keep both guards in every build and publish script; never remove them to "get it through".
+    - When a peer session reports an owner approval for the same record, say in the main session which session will write, before either writes.
+  - Related: #3195, #3202 (pending task writing a fixed version name), #3196 (append creates stray files).
