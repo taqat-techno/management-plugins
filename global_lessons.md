@@ -16367,3 +16367,16 @@ Related: #3160.
     - Tasks that write versioned files should pick the next free number at run time ("highest existing + 1") and assert the file does not exist, instead of a fixed name.
     - A record guard that expects your own section at the file's tail fails when another session appended after you: check that your section exists once anywhere, then append at the end.
   - Related: #3196 (append mode creates a stray file), #3195.
+
+3203. **When a Teams message points to other messages (quote references, forwards, a numbered list of attachments), read each referenced message before saying what it assigns. Never infer the referenced content from what sits next to it in the chat.**
+  - **Evidence:**
+    - 6 Dec 2026, ES internal chat, 14:36 Doha. Salah posted "1, 2, 3", each number quoting a message (1796557000540), then "that's all, Aya".
+    - The es-check run 16 (8 Dec) read item 1 as the client's report edit-permission question, because that question had been posted on 3 Dec just after the quoted message. Item 1 was actually Salah's forward of Ibrahim's «أخرى» print note (1796298740253, now #70190).
+    - The wrong attribution ("Salah gave the report-edit question to Aya") spread to the run report, then to wiki page 2049 v43 (line 50), then to Teams drafts v19 and v20. The owner approved both drafts.
+    - The project-sync-auditor caught it at 17:49 Doha by opening each referenced message id. Neither draft had been posted yet.
+  - **How to apply:**
+    - For every `messageReference` or `forwardedMessageReference` attachment, read its content (it is in the attachment JSON) before writing who owns what.
+    - If you cannot read it, write "assigned items not read".
+    - When an error has reached approved drafts or a wiki page, list every copy and ask for each correction.
+  - **Route:** skill teams-message
+  - Related: #3198, #3071.
