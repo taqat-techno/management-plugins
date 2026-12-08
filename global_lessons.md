@@ -16380,3 +16380,16 @@ Related: #3160.
     - When an error has reached approved drafts or a wiki page, list every copy and ask for each correction.
   - **Route:** skill teams-message
   - Related: #3198, #3071.
+
+3204. **A scan that decodes text with `errors='replace'` cannot see bytes that are not valid UTF-8. They become U+FFFD and pass every control-character check. Decode with `errors='surrogateescape'` and count `\udc80`–`\udcff` as defects, both in one-off scans and in the guard.**
+  - **Evidence:** 8 Dec 2026, Global Lessons cleanup.
+    - The notes-file scan (and hook H3, check N3) read files with `errors='replace'`. A context script that read the same file strictly crashed on byte 0x82 at position 745,936 of Archiving & ES `HISTORY.md`: a raw `\202` from a heredoc-collapsed `\2026` path, written as a bare byte.
+    - Re-read with `surrogateescape`, the file held 15 defects (4 ESC, 2 BS, 3 BEL, 6 C1/raw). 22 control bytes and 3 collapsed line breaks across 7 files were repaired back to their escapes (`\e`, `\b`, `\a`, `\f`, `\202`, `\n`).
+    - The 30-day replay had estimated "2 files with control bytes"; the live full scan found 7.
+    - N3 now reads with `surrogateescape` and reports "raw byte 0x82". A fixture plants the raw byte (the runner gained `files_bytes`).
+  - **How to apply:**
+    - Any checker for corrupted text reads with `errors='surrogateescape'` (or bytes) and flags surrogates. `errors='replace'` is fine for display, never for detection.
+    - Size a cleanup from a live full scan, not from a replay sample.
+    - Repair each control byte by turning it back into the escape that produced it, and check a sample of restored paths by exact string.
+  - Related: #1583, #3092, #3113, #3156.
+  - **Route:** hook notes_file_guard (N3)
