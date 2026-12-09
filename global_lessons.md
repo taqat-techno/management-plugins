@@ -16775,3 +16775,13 @@ Related: #3160.
     - Name the window when only part of it was read: "2 failures since 7-Dec", not "two nights in a row".
   - Related: #3092 (a new detector run once over a wider window).
 - **Route:** none (a reading habit for pipeline reports; no tool reports failure streaks yet)
+
+3242. **A service-like host name (grafana., kibana., monitor.) under a wildcard app domain may be served by the app itself. A redirect to /login or an HTTP 200 does not prove the service exists. Check what answers before you tell the owner it is there and needs a sign-in.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. The owner asked for Grafana and logs at `https://grafana.dev.khairgatehub.com/`.
+    - The host redirected to `/login`, which looks like Grafana's sign-in page. It was the KhairGate app's own sign-in.
+    - `/api/health` returned the app backend's 403 "request_not_matched_to_charity": the app read `grafana` as a charity sub-domain under its wildcard routing.
+    - DEV has no Grafana: its observability stack is paused, and restoring it is #33010. The owner was told so, and DEV logs came from pipeline 20 instead.
+  - **How to apply:**
+    - Before saying a tool or dashboard exists at a host, check that the answer is that product's. Look at the page title, a product-specific path (e.g. `/api/health` for Grafana returns `{"database":"ok"}`) and the response headers.
+    - Then look for the work item or IaC that would deploy it, and report its state.
+- **Route:** none (a checking habit; no tool involved)
