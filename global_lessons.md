@@ -16622,3 +16622,13 @@ Related: #3160.
     - Grep the wiki copy for each team member's name next to load, leave, access or departure words before publishing.
   - Related: #2079.
 - **Route:** memory feedback-no-internal-facts-in-team-posts; skill ado-write
+
+3229. **A background agent's completion notice can come with an empty output file, and its written report can arrive much later as a hand-back message. Do not wait for the report or run the job again: the files the agent wrote are the evidence. Read them and verify the headline figures yourself.**
+  - **Evidence:** 9 Dec 2026, HUB after-move link check.
+    - The output file was 0 bytes when the notice came. The comparison report it had written was already on disk (`linkcheck\after\comparison.md`: 0 broken, 0 old-path links, 147 of 147 targets kept), and the result was reported from it.
+    - The agent's own report arrived about 30 minutes later, after a second check had already been run, and matched the files.
+  - **How to apply:**
+    - Give every agent brief a fixed output folder.
+    - On the notice, read the folder; report from it, naming the file.
+    - Treat a later report as confirmation, not as news.
+- **Route:** global CLAUDE.md operating discipline 6 (subagents for deterministic sweeps)
