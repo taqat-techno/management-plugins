@@ -16598,3 +16598,16 @@ Related: #3160.
     - Name each link after its target page, or add a second link for a second target.
   - Related: #2714, #2543.
 - **Route:** skill ado-write (wiki publishing guards); skill sprint-execution-pages
+
+3227. **A wiki restructure plan must include an independent link check before and after the move. The owner rejected the first HUB restructure plan for lacking it ("Should dedicate an agent to validate that all hyperlinks are working fine after restructuring"). The baseline separates links that were already broken from links the move breaks.**
+  - **Evidence:** 9 Dec 2026, HUB wiki: 104 pages moved, 2 created and 147 path links rewritten as id links.
+    - A dedicated agent with a self-contained brief, not given my audit, cloned the wiki fresh and checked every link before the move: 28,489 links, 1 broken (Sprint 6 Close-Out, a path link).
+    - After the move it re-ran the same unchanged script and compared: 28,508 links, 0 broken, 0 left on the old path, and 147 of 147 rewritten links on the same target.
+    - Its audit and mine agreed exactly (147 links on 31 pages). A third run after the next new page: 28,638 links, 0 broken.
+  - **How to apply:**
+    - Before a wiki move: snapshot the tree, then have an agent run a baseline with a script that reads page paths live.
+    - After the move: run the same script under a new label and compare it with the baseline.
+    - Fix only what the move broke, and list what was already broken for the owner.
+    - Repeat for every new page that is linked from moved pages.
+  - Related: #1669, #2557, #3214.
+- **Route:** skill ado-write (wiki publishing guards); memory project-dec09-wiki-restructure
