@@ -16678,4 +16678,4 @@ Related: #3160.
     - When the owner points to a chart as the model, match its states and rules first; solve staleness with a refresh step that writes only on change, in the job that refreshes the source.
     - A caption states the path that works ("linked under the chart"), never a feature the platform switches off.
   - Related: #2308 (pages that record their time).
-- **Route:** toolkit home_redesign.py --roadmap; scheduled task hub-daily-standup step 1c
+- **Route:** tool home_redesign.py --roadmap; scheduled task hub-daily-standup step 1c
