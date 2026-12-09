@@ -16753,3 +16753,14 @@ Related: #3160.
     - If a commit took others' files, undo only your own unpushed commit (`git reset --soft HEAD~1`, then `git reset`), and recommit the named file.
   - Related: #2495.
 - **Route:** hook (candidate: PreToolUse Bash/PowerShell, warn on `git commit -a`/`-am` and `git add -A`/`.` under _Workspace)
+
+3240. **When pages are created ahead of their time (an exception to a standing rule), check every script that lists those pages for a bound such as "up to the running sprint". The rule had made that bound safe; the exception quietly makes it wrong, and nothing fails.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB.
+    - The planned Sprint 8–12 folders (2321, 2325, 2328, 2332, 2336) were created that morning, ahead of their sprints, by the owner's exception to the time-of-action rule.
+    - `R1_PBI_Tracking_v12.py` looked up sprint pages only for `range(R1_FIRST, latest + 1)`, so 1861's "Sprint pages" line under the timeline still linked only Sprints 1–7, while Home's roadmap, built later the same day, linked all 12.
+    - It was found only in the render check after fixing the caption. The lookup now covers Sprints 1–12; section F still lists 1..running. A dry run showed the 5 added links, 5 inert click lines and nothing else.
+  - **How to apply:**
+    - When the owner allows a page or item to exist early, grep the scripts that read that tree for `latest`, `current`, `today` or `<= running` bounds, and dry-run each one.
+    - Compare a mirrored list on two pages (Home and 1861 here) link by link after any structure change.
+  - Related: #2308, #3233.
+- **Route:** tool R1_PBI_Tracking_v12.py (pages looked up for Sprints 1-12)
