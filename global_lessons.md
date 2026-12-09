@@ -16632,3 +16632,16 @@ Related: #3160.
     - On the notice, read the folder; report from it, naming the file.
     - Treat a later report as confirmation, not as news.
 - **Route:** global CLAUDE.md operating discipline 6 (subagents for deterministic sweeps)
+
+3230. **Recurrence of #3092 (#3029, #1583, #1968, #3113, #3156), nine days later (9 Dec 2026, KhairGate HUB): a Python script passed through a quoted Bash heredoc again turned `hub-claude-md\2026-12-09-…` into byte 0x82 followed by "6-12-09-…" in HISTORY.md. The command printed `SyntaxWarning: invalid escape sequence '\B'` (the #3113 signal), and I read it only after the write. A script that writes a Windows path into a record is written with the Write tool, with forward slashes or raw strings, never in a heredoc.**
+  - **Evidence:** 9 Dec 2026, 11:00 Cairo, recording the one-to-one question to Mohamed Salah Basha about the Release 1 date.
+    - The script `rec_r1date.py` was created by `cat > … <<'PYEOF'` and appended a HISTORY line naming the backup folder `D:\Backups\hub-claude-md\2026-12-09-salah-r1date\`. Python read `\202` as an octal escape and wrote byte 0x82.
+    - A C1/control scan of the appended text found it at once. It was repaired by exact string, and whole-file scans of HISTORY.md, OPEN_DECISIONS.md and the open-asks register then showed 0 defects.
+    - The next record script (11:10 Cairo) was written with the Write tool and used forward-slash paths. Its whole-file scan of four files was clean on the first run.
+  - **How to apply:**
+    - Never write a Python or PowerShell script that holds a Windows path through a Bash heredoc. Write the file with the Write tool, and use `/` or raw strings in it.
+    - A `SyntaxWarning` printed by a command that writes a record means stop: scan the written files before reporting anything.
+    - After every scripted write to a OneDrive record, scan the whole file (not only the new text) for 0x00–0x1F and 0x80–0x9F, reading with `surrogateescape`.
+    - This is the sixth recurrence: the rule alone has not held. A PreToolUse Bash hook that warns on a heredoc whose Python body contains a backslash followed by a digit is the candidate fix.
+  - Related: #1583, #1968, #3029, #3092, #3113, #3156.
+  - **Route:** hook bash_heredoc_escape_guard (candidate, not built: PreToolUse Bash, warn on a heredoc whose Python body has a backslash followed by a digit)
