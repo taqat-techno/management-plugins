@@ -16705,3 +16705,16 @@ Related: #3160.
     - Update every place that states the time, then read `nextRunAt` back.
   - Related: #2604, #2768.
   - **Route:** skill scheduled-check (moving an existing task)
+
+3236. **A scheduled triage must not carry forward an earlier report's "still open" list when this run's tool output says otherwise. Read the tool's state file for what was answered in between, and report only what the live run lists.**
+  - **Evidence:** 9 Dec 2026, KhairGate (HUB), the midday `hub-governance-triage` run (12:40 Cairo).
+    - The 10:00 report (10:17 Cairo) listed 10 code links on 9 Done stories as unanswered.
+    - At 10:29 Cairo, KhairHub posted their guides (comments 21550608 to 21550619), recorded in `done_comment_watch.json`.
+    - The midday run's own `done_comment_watch.py` dry run found only 1 link (#16404). The report still said "11 on 10 PBIs since 6-Dec, none answered" and recommended `--since 2026-12-06 --apply-links` for all of them.
+    - The owner's "Dry-run them first" exposed the error. The report was corrected, and only #16404 was posted (comment 21551554, 12:56 Cairo, mentions checked OK).
+  - **How to apply:**
+    - For any item carried from an earlier triage, re-count it from this run's tool output. The tool's dry run lists only what is unanswered.
+    - When the counts differ, read the state file (`%LOCALAPPDATA%\HUBGovToolkit\done_comment_watch.json`, key `links`) or the item's comments, and name who answered and when.
+    - Before giving the owner an `--apply` command, dry-run it with the exact `--since` and confirm that the list matches what is being asked.
+  - Related: #2792, #3089 (link check), #3067 (re-read live state each turn).
+  - **Route:** skill hub-governance-triage (scheduled triage step 4: carried code links are re-counted from the run's tool output)
