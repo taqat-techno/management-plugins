@@ -16785,3 +16785,17 @@ Related: #3160.
     - Before saying a tool or dashboard exists at a host, check that the answer is that product's. Look at the page title, a product-specific path (e.g. `/api/health` for Grafana returns `{"database":"ok"}`) and the response headers.
     - Then look for the work item or IaC that would deploy it, and report its state.
 - **Route:** none (a checking habit; no tool involved)
+
+3243. **Before telling the owner "nothing was done about X", search with the words a solution would use (subscription, usage report, account, the cost page, the asks register's section 3, meeting action items), not only the words of the problem.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. The owner asked whether Mostafa's Claude limit (it stopped him running all test cases) had been raised and solved before.
+    - I searched HISTORY, the register and the chat for "limit", "usage limit" and "Claude limit". I found his 19-Nov message and reported "only Salah's offer of today; nothing proposed for Mostafa", and wrote that into HISTORY at 14:31 Cairo.
+    - The owner: "I make sure we make solution for it before". The solutions were in our own records under other words:
+      - Semir's *Claude Code Usage Report* of 29-Oct, with six recommendations (change log v1.39; register section 3);
+      - the USD 200 one-month Claude subscription for Mostafa, approved and bought on 29-Oct (wiki 2055, request 5);
+      - Planning 7's action items 2–3 (22-Nov: cancel the subscription, a ChatGPT account from Salah).
+    - The 14:31 line was marked WRONG and a correction was appended at 14:37.
+  - **How to apply:**
+    - For "was this solved before?", search the solution's vocabulary too: subscription, account, licence, usage report, cost request, approval. Also read wiki 2055, register section 3 and the meeting action-item posts for the period.
+    - Say "not found in <sources searched>" rather than "nothing was done" until those are read.
+  - Related: #3241 (count a streak from the last success).
+- **Route:** none (a searching habit for history questions)
