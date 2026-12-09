@@ -16693,3 +16693,15 @@ Related: #3160.
     - A task's model changes only when the owner names the model. Only the owner can reset a task to Default.
   - Related: #3147.
   - **Route:** tool usage_metrics.py (Where the tokens go); skill scheduled-check (Usage section)
+
+3235. **Before moving a scheduled task's time, read its prompt for a deliberate timing rule. A blanket "yes, move them" does not override an earlier owner decision hidden in the prompt: name the trade-off and ask.**
+  - **Evidence:** 9 Dec 2026, Global Lessons.
+    - Asked to move the Maein and NAFLA checks out of the 09:00–12:00 Cairo usage peak, a grep of `maein-check` found that on 11 Nov the owner had set it to 09:30 Cairo on purpose: 30 min after the 09:00 Cairo daily-update deadline, because Maein is live with a client. Running later would catch a missed update about 4 hours late, and it cannot run earlier.
+    - NAFLA was moved to 14:00 Cairo, and its shadow to 14:20 so the pairing held. Its title, description, prompt sentence and engine config were updated, and the next runs were read back.
+    - Maein was raised as a question; the owner chose "Keep 09:30".
+  - **How to apply:**
+    - Grep the prompt for times, deadlines and "owner" decisions before changing a cron.
+    - Move paired tasks together (a shadow, a follow-up).
+    - Update every place that states the time, then read `nextRunAt` back.
+  - Related: #2604, #2768.
+  - **Route:** skill scheduled-check (moving an existing task)
