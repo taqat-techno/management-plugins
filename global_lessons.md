@@ -16611,3 +16611,14 @@ Related: #3160.
     - Repeat for every new page that is linked from moved pages.
   - Related: #1669, #2557, #3214.
 - **Route:** skill ado-write (wiki publishing guards); memory project-dec09-wiki-restructure
+
+3228. **Publishing an owner-facing document to the team wiki: build the wiki copy with a script, not by hand. Each person-level rewrite (load, absence, departure) must match exactly once, or the script stops. Save the diff against the local file, and show it to the owner in the same message as the publish result.**
+  - **Evidence:** 9 Dec 2026, HUB pilot readiness assessment (local MD, wiki page 2353).
+    - The local file named each developer's planned load against capacity, a named absence and departed owners.
+    - The script replaced the per-developer table with sprint totals (391 · 538/600 · 586/650 · 453/640 · 196/460, plus "one developer above capacity in Sprint 10"). It also wrote the absence and departures without names, added a banner and a contents list, and linked 49 page ids.
+    - The diff was 56 lines. The owner said "Push approved" before seeing it, so it went with the publish report.
+  - **How to apply:**
+    - Do not hand-edit the wiki copy: the local file stays complete, and the wiki copy is generated from it.
+    - Grep the wiki copy for each team member's name next to load, leave, access or departure words before publishing.
+  - Related: #2079.
+- **Route:** memory feedback-no-internal-facts-in-team-posts; skill ado-write
