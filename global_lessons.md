@@ -16731,3 +16731,14 @@ Related: #3160.
   - **Recurs:** #3234
   - Related: #1178.
   - **Route:** tool usage_metrics.py (Limit and error notices)
+
+3238. **Recurrence of #2737 (shared HISTORY.md append): an Edit anchored on the last line of my own earlier section inserted the new section in the middle of the file, because a parallel session had appended its own section after mine in between. Appending at the end of a shared file means writing at the file's real end, never after text you remember as the end.**
+  - **Evidence:** 9 Dec 2026, 13:05 Cairo, KhairGate HUB `HISTORY.md`.
+    - My Edit replaced my 12:50 section's last bullet with that bullet plus the new 13:05 section. The Edit tool reported the file had changed on disk, but the edit applied anyway.
+    - A heading listing afterwards showed the HUB triage session's "Midday triage and the #16404 code-link guide" section after mine, so my section sat in the middle.
+    - A Write-tool script moved my section to the true end (it asserted that one copy remained and that no characters were lost), then the whole file was scanned clean.
+  - **How to apply:**
+    - Append to a shared history file by a script that writes after the file's current last character, or with an Edit anchored on the file's current last line, read just before the edit.
+    - When the Edit tool says the file changed on disk, list the `## ` headings before going on.
+  - Related: #2737, #2495.
+- **Route:** skill session-close (step 4: append at the real end of HISTORY.md)
