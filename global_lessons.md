@@ -16452,3 +16452,12 @@ Related: #3160.
     - When a built line looks split or joined, compare raw bytes (`repr` of the slice), not `grep` output.
     - Never fix an issued file in place; carry the fix into the next version and record it.
   - Related: #1583, #3113, #3202.
+
+3212. **An approved sync batch can promise parts of a comment that its wording table does not contain. Here the batch said each comment "mentions the owner and points to the Teams post", but the table held only the sentence and the mention, and the Teams message link cannot exist until after the post. Put every promised part into the approved draft as a placeholder (for example `[link to the posted Teams message]` and the signature), so the text posted is the text approved, with only the placeholder filled.**
+  - **Evidence:** 9 Dec 2026, Electronic Services. The owner approved 7 work-item comments on 8-Dec 17:44 Doha from the v20-v22 sync-batch table. The batch line also said "Each mentions the owner and points to the Teams post". After v22 was posted (message 1796796711790, 09:11 Doha), the main session posted the 7 comments (21549639, 21549642-21549647) with the table wording plus a link line "Tracking note in Teams: ..." and the signature. That followed the batch description, but neither line was in the text the owner saw word for word. Two smaller points from the same run: Hatem's ADO identity (03d57d25-...) was not in the cached mention list and was looked up by name before the post (#2888); the status line still said "v23 = v22 + it" after the China-office line had been folded into v22, and was corrected only when the post was recorded.
+  - **How to apply:**
+    - When a batch's description promises parts of the comment (a pointer, a link, a signature, a mention of a second person), show them in the wording table as placeholders before asking for the yes.
+    - Fill only the placeholder at post time (the message ID or link); add nothing else.
+    - Build the ADO mention list from `core_get_identity_ids` for every person in the batch before the post, not from a cached list.
+    - When a planned version is folded into an existing one (no v23), correct the notes in the same turn.
+  - Related: #2888, #3209, #3210.
