@@ -16764,3 +16764,14 @@ Related: #3160.
     - Compare a mirrored list on two pages (Home and 1861 here) link by link after any structure change.
   - Related: #2308, #3233.
 - **Route:** tool R1_PBI_Tracking_v12.py (pages looked up for Sprints 1-12)
+
+3241. **Before you report how long a pipeline has been failing, query back to its last success for that trigger. Failures counted inside the window you happened to read are not a streak.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB, pipeline 4 *KhairGate (HUB)*.
+    - The pipeline-log read covered runs since 7-Dec. Its two failures were the scheduled nightly runs 6249 and 6349, so at 13:41 Cairo I told the owner "the nightly runs failed two nights in a row".
+    - While drafting the note to Hatem, a query with `reasonFilter=schedule&resultFilter=succeeded` showed the last green nightly was run 4745 (Fri 20-Nov). Since 1-Nov, 1 of 30 nightly runs had passed. In the 12 runs read from 27-Nov, both backend test jobs were cancelled at the 150-minute limit.
+    - The correction was put to the owner in the approval question before the post. The posted note gives the full figure.
+  - **How to apply:**
+    - For any "X has been failing" statement, first read the last success for the same trigger (schedule, CI on the branch, PR). Use `builds?definitions=N&reasonFilter=...&resultFilter=succeeded&queryOrder=finishTimeDescending&$top=1`, then count the runs since it by result.
+    - Name the window when only part of it was read: "2 failures since 7-Dec", not "two nights in a row".
+  - Related: #3092 (a new detector run once over a wider window).
+- **Route:** none (a reading habit for pipeline reports; no tool reports failure streaks yet)
