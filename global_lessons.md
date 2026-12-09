@@ -16718,3 +16718,16 @@ Related: #3160.
     - Before giving the owner an `--apply` command, dry-run it with the exact `--since` and confirm that the list matches what is being asked.
   - Related: #2792, #3089 (link check), #3067 (re-read live state each turn).
   - **Route:** skill hub-governance-triage (scheduled triage step 4: carried code links are re-counted from the run's tool output)
+
+3237. **Read the exact limit notice before diagnosing a usage limit. Claude Code records it in the transcript as an assistant message with model `<synthetic>`. The owner's short paraphrase ("Current session limit reached") hid the second cause: an org monthly spend cap that only the Claude org admin can raise.**
+  - **Evidence:** 9 Dec 2026, Global Lessons.
+    - The first diagnosis rested on the owner's paraphrase and on the docs for Pro/Max plans (5-hour and weekly limits). It led to model and schedule changes (#3234).
+    - Hours later, checking the first Sonnet run, a scan for `<synthetic>` replies found the real text 4 times between 11:53 and 12:32 Cairo: "You've hit your org's monthly spend limit · ask your admin for a higher limit · your 5-hour limit resets 12:40pm (Africa/Cairo)". The account is an organization seat; once the 5-hour window filled, extra usage stopped at the org's monthly cap.
+    - The model and schedule changes still help the 5-hour window, but the cap needs the admin.
+    - `usage_metrics.py` now lists these notices verbatim ("Limit and error notices").
+  - **How to apply:**
+    - On any limit or error report, first run `py -I %USERPROFILE%\.claude\tools\usage_metrics.py --days 7` and quote the notices section, or grep the transcripts for `"model":"<synthetic>"`.
+    - Split the causes: a 5-hour or weekly window (reduce load) vs an org spend cap (admin). Say which one the owner hit before proposing changes.
+  - **Recurs:** #3234
+  - Related: #1178.
+  - **Route:** tool usage_metrics.py (Limit and error notices)
