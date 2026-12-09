@@ -16830,3 +16830,14 @@ Related: #3160.
     - On the yes, re-run the same guarded script once: same text, same checks. Re-read the chat first if minutes have passed.
     - Never split the script, change the click method, or post another way to get past the block. If the retry is blocked too, stop and tell the owner.
 - **Route:** skill teams-message
+
+3247. **When a later answer changes a fact already published as a blocker, update every record that carries that blocker, the same set as before: the wiki pages, the cost page and the risk note. "The old line is still true" is not a reason to skip them.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. At 15:12 Cairo the QC capacity blocker went onto wiki 2287, 2353, 497, 2321, 1880 and 2055, H2 DR-067 and H3 RISK-001-R2.
+    - Salah's 15:33 answer added: no date, the machines are tied to hiring an IT support employee, and an interim laptop for QC is being arranged.
+    - My plan recorded it in H3, the register, the Teams record and HISTORY only. It left the wiki as it was, because "no date yet" stayed true.
+    - The owner rejected that plan: "Consider the same wiki page to update in past plan for this point (Urgent)". Then: "consider update those also" (2055 and H3).
+    - The same five pages, 2055 and the second H2 note were then written (tag `qcblocker2`).
+  - **How to apply:**
+    - Keep the list of records a blocker was written to (the tag on `wiki_edit.py` runs gives it).
+    - When the blocker's status, date or solution changes, plan a dated line on each record in that list, in role wording on team pages. Any record you leave out, name in the plan with its reason.
+- **Route:** skill hub-governance-triage
