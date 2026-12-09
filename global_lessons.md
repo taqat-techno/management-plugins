@@ -16799,3 +16799,14 @@ Related: #3160.
     - Say "not found in <sources searched>" rather than "nothing was done" until those are read.
   - Related: #3241 (count a streak from the last success).
 - **Route:** none (a searching habit for history questions)
+
+3244. **A status taken from an old message is not the current state. Write it as "last status on record (date)" and ask; never put it to a decision-maker as what is true now.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. In the 15:05 Cairo one-to-one to Mohamed Salah Basha about QC test-run capacity, I wrote:
+    - point 3: Planning 7 action 3 (the ChatGPT account for Mostafa) "In Progress since 23-Nov";
+    - point 4: Semir's six usage recommendations of 29-Oct, as still to apply.
+    - Our only source for both was Salah's status line of 23-Nov. He answered at 15:12: the ChatGPT account has been active since 23-Nov, renewed monthly, and the recommendations were "already applied". My reply had to say "my points 3 and 4 were out of date, sorry".
+  - **How to apply:**
+    - When a point rests on a status read days ago (a meeting action item, a register row, a "Done/In Progress" in a chat), write it as "last status on record: <status> (<who>, <date>)", then ask whether it still holds.
+    - Before a message to a decision-maker, re-read each status point at its live source where one exists (the work item, the asks register, the latest chat). Where none exists, say so.
+  - Related: #3243 (search with the solution's words before saying nothing was done).
+- **Route:** none (a drafting habit for status points)
