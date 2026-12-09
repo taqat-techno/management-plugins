@@ -16549,3 +16549,11 @@ Related: #3160.
     - When a thread already holds the decision, write the decision and who acts on it (here: the PR owner abandons it), not "decision by".
     - When the post is already out, correct it in the reply that follows, with thanks and an apology, and fix the line in the record (state file and wiki) the same turn.
   - Related: #3203, #3083.
+
+3222. **The rule "every person named is a real @mention" produces a wall of tags in a long tracking post, and readers object. Count the mention tags as the reader sees them before asking for approval, and propose mentioning each person once (at first naming or in one line at the top), with plain names after that, unless the owner has decided otherwise.**
+  - **Evidence:** 9 Dec 2026, Electronic Services. Tracking post v22 (message 1796796711790) carried 42 mention entities for 6 people (each person mentioned on every line that named them, and Teams splits each name into one entity per word). The checker passed it ("6 people, 42 mentions"), and the owner approved it. The product owner replied at 09:56 Doha (1796799403589): "15 تاج في رسال واحدة , احنا هنحارب" ("15 tags in one message, we're going to fight"). The follow-up reply drafted the same morning mentions each of its 4 people once ("4 IDs, 4 links · 4 mentions").
+  - **How to apply:**
+    - Before showing a draft, report the number of visible tags per person, not only "N people, N mentions".
+    - Default for long lists: one mention per person per message; every other occurrence of the name is plain text.
+    - The owner's Teams rule (every person named is mentioned) is the owner's to change. Put the choice to the owner once and record the decision as a standing rule; until then, show both counts with the draft.
+  - Related: #2337, #2441.
