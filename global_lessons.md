@@ -16516,3 +16516,15 @@ Related: #3160.
     - If the composer still has text, read the chat on the server (search by sender since the send time) before any second click.
   - Related: #2330, #2725, #2738.
 - **Route:** skill teams-message (send step)
+
+3219. **When one morning's batch includes item comments and a tracker rebuild, publish the status page last. A status page published before them describes them as missing and goes stale within the hour.**
+  - **Evidence:** 9 Dec 2026, Archiving:
+    - Page 2065 v39 was published at about 09:13 Doha. Item comments followed at 09:18 Doha, and tracker 2233 was rebuilt at 09:53 Doha.
+    - v39 still said "#70423 to #70435 have no comment" and named the old Phase-1-only tracker build in five places.
+    - The 7-point sync check at session close found it, and a second publish (v40, about 10:40 Doha) was needed with a second "push approved". The owner's approval for v39 had been given before the other writes existed.
+  - **How to apply:**
+    - Order the batch: item comments first, then the tracker or other derived pages, then the status page that cites them, then the Teams note.
+    - If the status page must go first, write its lines as plans ("comments follow at …") rather than as facts that the next write will contradict.
+    - Before the status page is published, grep its draft for every claim about records that a later step in the same batch will change.
+  - Related: #2901, #2902, #3161.
+- **Route:** skill ado-write (publish order within a sync batch); skill session-close (sync check catches it)
