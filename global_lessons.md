@@ -16645,3 +16645,15 @@ Related: #3160.
     - This is the sixth recurrence: the rule alone has not held. A PreToolUse Bash hook that warns on a heredoc whose Python body contains a backslash followed by a digit is the candidate fix.
   - Related: #1583, #1968, #3029, #3092, #3113, #3156.
   - **Route:** hook bash_heredoc_escape_guard (candidate, not built: PreToolUse Bash, warn on a heredoc whose Python body has a backslash followed by a digit)
+
+3231. **Recurrence of #3230 (#3092, #3145, #2379, #1968) on the same day #3230 was saved (9 Dec 2026, KhairGate HUB): a scripted write of the toolkit notes turned `wiki_old\183.homeredesign.old.md` into byte 0x01 followed by "83.homeredesign" (Python read `\01` as an octal escape). The written rule was hours old and still did not hold, so the fix has to be a guard, not more text.**
+  - **Evidence:** 9 Dec 2026, about 12:45 Cairo, recording the Home 183 redesign.
+    - The line added to `DevOps\HUB Governance Toolkit\HUB Governance Toolkit.md` named the rollback copy `wiki_old\183.homeredesign.old.md`. In a normal Python string, `\01` is an octal escape, so the file got 0x01.
+    - A whole-file scan by decoded code points found it at index 515. A raw-byte scan of another file had flagged UTF-8 continuation bytes of "—" and "–" as false hits, so only the code-point scan is reliable.
+    - It was repaired by a Write-tool script that built the backslash with `chr(92)`, then rescanned: 0 bad code points. The record script written earlier with the Write tool had doubled every backslash and was clean.
+  - **How to apply:**
+    - In any Python that writes a Windows path into a record, write the path with `/`, a raw string, or `chr(92)`; never a single backslash before a digit.
+    - Scan every written record by decoded code points (U+0000–U+001F except tab, LF, CR, and U+0080–U+009F), not by raw bytes.
+    - Seventh recurrence: build the candidate hook from #3230 (PreToolUse Bash, warn on a heredoc whose Python body has a backslash followed by a digit), and add the same check to the toolkit's `notes_update.py` after each write.
+  - Related: #1583, #1968, #2379, #3092, #3145, #3230.
+- **Route:** hook bash_heredoc_escape_guard (candidate, owner's go-ahead needed); toolkit notes_update.py post-write scan
