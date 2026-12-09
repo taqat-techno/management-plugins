@@ -16472,3 +16472,8 @@ Related: #3160.
     - If the plan leaves a page of that tree out, say so in the plan's first lines, not only under "Not in this plan".
     - Create parents first (folder, Build Order), then children; set each `order` with `pagemoves` (#1762) and check the tree in the browser.
   - Related: #1766, #1762, #2267.
+
+3215. **Recurrence of #3199 / #2757 (Python through a Bash heredoc): in one session a heredoc edit script turned `\r\n` inside a Python string into real line breaks and broke a print line, and a `split('\')` came out as a different escape. Both were caught only when the script failed. Write every Python script that holds a backslash to a file with the Write tool, or build such characters with `chr(13)`, `chr(10)`, `chr(92)`.**
+  - **Evidence:** 9 Dec 2026, KhairGate (HUB) toolkit. `closeout_s7.py` could not be created through a heredoc at all (parse failure) and was written with Write. A later heredoc patch to a scratch script split one line at the `\r\n`; it was repaired with `chr(13)+chr(10)`. A path split on `\` failed and was rewritten with `BS=chr(92)`. Nothing wrong reached the wiki: every publish was read back.
+  - **How to apply:** before any heredoc that carries Python, grep the body for a backslash; if one is there, use the Write tool instead.
+  - Related: #3199, #2757, #1583.
