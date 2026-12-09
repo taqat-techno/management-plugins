@@ -16679,3 +16679,17 @@ Related: #3160.
     - A caption states the path that works ("linked under the chart"), never a feature the platform switches off.
   - Related: #2308 (pages that record their time).
 - **Route:** tool home_redesign.py --roadmap; scheduled task hub-daily-standup step 1c
+
+3234. **When the owner hits "Current session limit reached", measure where the tokens go before cutting anything. Count usage per session from the transcripts, find scheduled runs by their `<scheduled-task name=…>` tag (not by matching prompt text), and report the average context per reply: long sessions that re-send 250k–690k tokens with every reply cost more than all the scheduled checks together.**
+  - **Evidence:** 9 Dec 2026, Global Lessons.
+    - The first count matched scheduled runs by their prompt's opening text and found only 16% of output from tasks. Several daily tasks (digests, Maein, ES) start with a system reminder or the tag, so they were counted as interactive. Using the tag gave the true split: interactive 57%, scheduled 31%, subagents 11%, all on Opus 5.5.
+    - Average context per reply: 419k interactive (one HUB session made 1,212 replies at about 476k), 273k scheduled. Peak 10:00 Cairo.
+    - Docs (via claude-code-guide): one 5-hour session limit plus a weekly limit, shared by everything; `/clear` costs nothing, `/compact` is itself a large request; Sonnet costs less than Opus (no ratio published).
+    - On the owner's word, 12 routine checks moved to Sonnet 5.5 and the NAFLA check moved to 14:00 Cairo.
+    - `usage_metrics.py` now prints this split ("Where the tokens go") in every run, including the monthly task.
+  - **How to apply:**
+    - Run `py -I %USERPROFILE%\.claude\tools\usage_metrics.py --days 7` and read "Where the tokens go" before proposing changes.
+    - Recommend in order of effect: shorter interactive sessions (`/clear`, a fresh session per task), Sonnet for routine read-and-draft tasks, keeping new runs out of 09:00–12:00 Cairo, fewer runs.
+    - A task's model changes only when the owner names the model. Only the owner can reset a task to Default.
+  - Related: #3147.
+  - **Route:** tool usage_metrics.py (Where the tokens go); skill scheduled-check (Usage section)
