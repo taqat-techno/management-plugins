@@ -16575,3 +16575,15 @@ Related: #3160.
     - Record names as the owner confirms them; keep a quoted name in a comment as written.
   - **Route:** reference project-sync-ssot.md (sync check: wiki lines affected by a reply) and skill project-check (reply handling)
   - Related: #3223, #3052.
+
+3225. **Azure DevOps wiki REST: updating a page by id (`PUT …/pages/{id}`) returns HTTP 405. An update is `PUT …/pages?path=<its current path>` with `If-Match` set to the ETag from a GET by id. Write multi-step wiki scripts so that a re-run checks the live state of each step first and skips what is already done.**
+  - **Evidence:** 9 Dec 2026, HUB wiki restructure.
+    - The first `--moves --apply` created the parent page (2349) and the R2 guide (2351) and moved 470. It then stopped on HTTP 405 when it put the new contents list on a page by id.
+    - The fix: look up the page's current path by id, then PUT by path with If-Match.
+    - The re-run finished cleanly because each step first checked whether its page already existed and where it sat, so nothing was created twice.
+  - **How to apply:**
+    - Read by id; write by the current path, with If-Match.
+    - Before any create or move in a batch, check the live state (exists? where?), so a failed run can be resumed by running it again.
+    - Keep a step log and the tree snapshot as the rollback manifest.
+  - Related: #1669, #2557.
+- **Route:** skill ado-write (wiki publishing guards); HUB Governance Toolkit lib/ado.py
