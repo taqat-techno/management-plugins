@@ -16810,3 +16810,14 @@ Related: #3160.
     - Before a message to a decision-maker, re-read each status point at its live source where one exists (the work item, the asks register, the latest chat). Where none exists, say so.
   - Related: #3243 (search with the solution's words before saying nothing was done).
 - **Route:** none (a drafting habit for status points)
+
+3245. **When a reply follows a numbered list, map each line of the reply to the question it answers before recording it. An unnumbered closing line usually answers the whole issue, not the last point, and separate items stay separate on every record.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. Salah's 15:12 reply had five numbered answers and an unnumbered closing line: "the most important thing now is new machine to him, not new ai account".
+    - Point 5 of my message was the DEV blockers (Hatem's work; Mostafa giving each blocked test case its blocker). Salah's "5. Hatem is working on them now" answered only its first half.
+    - My wiki drafts merged the closing line with point 5 as "causes on record" of one blocker. The owner corrected it: the machine is the solution to Mostafa's capacity issue and is not related to point 5.
+    - The drafts were rewritten before anything was published: the blocker lines carry only the capacity issue and its solution, and the unanswered half of point 5 was noted, not re-asked.
+  - **How to apply:**
+    - Build a small table before drafting the records: reply line → the question it answers → what it settles → what it leaves open.
+    - An unnumbered line after a numbered list is read against the message's subject, not against the last number.
+    - Keep each item in its own record line; never join two items as one cause.
+- **Route:** none (a reading habit for replies)
