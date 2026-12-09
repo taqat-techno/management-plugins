@@ -16566,3 +16566,12 @@ Related: #3160.
     - Report each reply with its message id and time, so a missing one is easy to spot.
   - **Route:** skill teams-message (reading a chat for replies: list the chat, do not rely on sender search)
   - Related: #3104, #3070.
+
+3224. **When a reply settles a point, scan every wiki page of the project for lines it makes stale (open notes, "still being arranged", "pending") and propose all of them in the same sync batch as the work-item comments. Editing only the line the reply names leaves other lines on the same page out of date.**
+  - **Evidence:** 9 Dec 2026, Maein. Salah replied to v24 twice (11:04 Doha: the client meets "Hassan" directly, Salah not coordinating; 11:05 Doha: criterion 26 on #56668 accepted as is). The batch had C5 (#38898), C6 (#56668) and W17, which changed only the criterion 26 line on Close-Out 2303. The 9 Dec note on the same page still said the meeting "is still being arranged". The owner said "should update wiki pages if reply of salah reflect to it"; a scan of all 14 Maein pages found that one line, fixed by W18 (a new dated note). The owner also confirmed "Hassan" is Hacene Meziani.
+  - **How to apply:**
+    - After reading replies, fetch all wiki pages of the project (`pages?path=/&recursionLevel=full`, then each page's content) and grep for the topic words (person, item IDs, meeting, criterion, pending).
+    - Put every affected line in the same batch: close open notes in place, and add a new dated note instead of rewriting older dated notes.
+    - Record names as the owner confirms them; keep a quoted name in a comment as written.
+  - **Route:** reference project-sync-ssot.md (sync check: wiki lines affected by a reply) and skill project-check (reply handling)
+  - Related: #3223, #3052.
