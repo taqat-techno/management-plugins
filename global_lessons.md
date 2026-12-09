@@ -16821,3 +16821,12 @@ Related: #3160.
     - An unnumbered line after a numbered list is read against the message's subject, not against the last number.
     - Keep each item in its own record line; never join two items as one cause.
 - **Route:** none (a reading habit for replies)
+
+3246. **Auto mode's safety check can block a guarded Teams Send even after the plan holding the message was approved. Ask the owner for an explicit go-ahead in the same turn, retry once, and never work around the block.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. The owner approved the plan holding the word-for-word reply to Mohamed Salah Basha (1:1). The guarded script that runs the pre-send checks and clicks Send was blocked by the auto-mode check.
+    - I asked with AskUserQuestion. The owner answered "Yes, send it now", the same script ran once more, and the reply was sent ("Sent" confirmed, read back from the server).
+  - **How to apply:**
+    - On a blocked Send: stop, show the owner the exact text again and ask for a go-ahead in this turn (AskUserQuestion).
+    - On the yes, re-run the same guarded script once: same text, same checks. Re-read the chat first if minutes have passed.
+    - Never split the script, change the click method, or post another way to get past the block. If the retry is blocked too, stop and tell the owner.
+- **Route:** skill teams-message
