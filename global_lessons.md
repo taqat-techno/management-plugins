@@ -16742,3 +16742,14 @@ Related: #3160.
     - When the Edit tool says the file changed on disk, list the `## ` headings before going on.
   - Related: #2737, #2495.
 - **Route:** skill session-close (step 4: append at the real end of HISTORY.md)
+
+3239. **In a git repository that other sessions also write to (Global Lessons, the toolkit, project folders), commit only the files you changed, by name. `git commit -a` (or `-am`) also commits every tracked file another session has changed and not yet committed, under your message.**
+  - **Evidence:** 9 Dec 2026, Global Lessons repository.
+    - After correcting the route line of lesson #3233, I ran `git commit -qam "Lesson #3233: route kind tool"`. The commit also took `CLAUDE.md`, `Ragtools_Evaluation_Report.md` and `Session_Logs_Compression_Sheet.md` (73 insertions, 53 deletions) that other sessions had changed.
+    - It was seen at once in `git show --stat`. A soft reset of my own local commit and an unstage put the three files back to uncommitted, exactly as they were. `global_lessons.md` was then committed alone. Nothing was pushed.
+  - **How to apply:**
+    - Commit with `git add <file> && git commit -m …`. Never use `-a` or `-am`, or `git add -A` / `git add .`, in a shared folder.
+    - Read `git status --short` before committing, and `git show --stat HEAD` after it.
+    - If a commit took others' files, undo only your own unpushed commit (`git reset --soft HEAD~1`, then `git reset`), and recommit the named file.
+  - Related: #2495.
+- **Route:** hook (candidate: PreToolUse Bash/PowerShell, warn on `git commit -a`/`-am` and `git add -A`/`.` under _Workspace)
