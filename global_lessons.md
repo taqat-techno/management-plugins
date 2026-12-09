@@ -16667,3 +16667,15 @@ Related: #3160.
     - Reset the viewport to desktop afterwards.
   - Related: #2548 (a narrow pane hides the Teams sidebar).
 - **Route:** skill ado-write (wiki publish: render check)
+
+3233. **When one page shows a state that another page already derives (which sprints are closed, running or ahead), take it from the same source and refresh it in the same job, writing only when it changes. Do not drop the state to avoid it going stale: the owner asked for Home's roadmap to match the 1861 timeline after I had left the states out for that reason.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB.
+    - Home 183's first roadmap (12:40 Cairo) drew all 12 sprints in one section, with no done/active tags, so that nothing on Home would go out of date.
+    - The owner then asked for 1861's "Closed, Running, Ahead in R1" sections on Home.
+    - Fix: `home_redesign.py --roadmap` rebuilds only Home's roadmap block. It uses v12's rule: Closed = a close row in `PBI_Tracking\close_history.json`; Running = started, not closed; Ahead = not started. It writes only when a state changed (If-Match, read back), and the daily stand-up task runs it right after the 1861 refresh (step 1c). It was published at 12:50 Cairo, read back identical, and render-checked.
+    - The 1861 caption says "click a sprint to open its page", but Azure DevOps disables Mermaid click links (tested 1-Dec). Home's caption instead points to the working path: the "Sprint pages" line under the chart.
+  - **How to apply:**
+    - When the owner points to a chart as the model, match its states and rules first; solve staleness with a refresh step that writes only on change, in the job that refreshes the source.
+    - A caption states the path that works ("linked under the chart"), never a feature the platform switches off.
+  - Related: #2308 (pages that record their time).
+- **Route:** toolkit home_redesign.py --roadmap; scheduled task hub-daily-standup step 1c
