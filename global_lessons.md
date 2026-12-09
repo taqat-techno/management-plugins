@@ -16587,3 +16587,14 @@ Related: #3160.
     - Keep a step log and the tree snapshot as the rollback manifest.
   - Related: #1669, #2557.
 - **Route:** skill ado-write (wiki publishing guards); HUB Governance Toolkit lib/ado.py
+
+3226. **On an Azure DevOps wiki page a plain `#12345` becomes a work-item link, but ids joined by a slash do not: in "#70075/#70076" the second id stays plain text, and the link checker skips it too. Separate work-item ids with a comma or "and". A link's text must also name the page it opens.**
+  - **Evidence:** 9 Dec 2026, HUB wiki page 2353 (pilot readiness assessment).
+    - The render check found 77 work-item links, plus "#70076" as plain text in "funder API #70075/#70076". The fix was "#70075 and #70076".
+    - The dedicated link-check agent also counted 78 of the 79 "#number" texts; it skips a number that follows "/".
+    - On page 2311 the links "Sprint 8" to "Sprint 12" opened each sprint's PBI Index, so the check warned that the text did not match the page. They now open the sprint page, with a "PBI Index" link beside each.
+  - **How to apply:**
+    - After publishing, count in the rendered page any `#\d+` text that sits outside a link, and fix each one.
+    - Name each link after its target page, or add a second link for a second target.
+  - Related: #2714, #2543.
+- **Route:** skill ado-write (wiki publishing guards); skill sprint-execution-pages
