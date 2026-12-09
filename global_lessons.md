@@ -16541,3 +16541,11 @@ Related: #3160.
     - Before sending a closing report, scan it for other projects' names, chats and items.
   - Related: #3158, #2819, #3068.
 - **Route:** skill project-check and skill session-close (filter chat-search results to the project's chat ids); claude-md (Archiving standing rule)
+
+3221. **Before a tracking post names someone as the decision owner on a pull request, read the PR's comment threads, not only its status, votes and linked items. The decision may already be there. Here a PR still showed "active, approved" while the approver had written "Please don't merge this" two days earlier, so the post asked him for a decision he had already made.**
+  - **Evidence:** 9 Dec 2026, Electronic Services. Teams tracking post v22 (internal chat, message 1796796711790, 09:11 Doha) said "!2302, the earlier fix for #70190, is still open: owner Mohamed Al Sum, decision by Mohamed Salah Basha". Salah answered at 10:20 Doha (1796800825728): "I wrote comment already two days ago in the PR with my decision." The PR threads show his vote (7-Dec 12:28 Doha) and the comment "Please don't merge this as Aya handled it in another PR" (7-Dec 12:31 Doha); Aya's !2311 (merged 7-Dec) covers #70190. The state file had read only the PR status and vote ("still active (Salah approved)").
+  - **How to apply:**
+    - For every PR named in a post, list its threads (`repo_list_pull_request_threads`) and quote the newest human comment before writing who decides.
+    - When a thread already holds the decision, write the decision and who acts on it (here: the PR owner abandons it), not "decision by".
+    - When the post is already out, correct it in the reply that follows, with thanks and an apology, and fix the line in the record (state file and wiki) the same turn.
+  - Related: #3203, #3083.
