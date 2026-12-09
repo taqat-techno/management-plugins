@@ -16657,3 +16657,13 @@ Related: #3160.
     - Seventh recurrence: build the candidate hook from #3230 (PreToolUse Bash, warn on a heredoc whose Python body has a backslash followed by a digit), and add the same check to the toolkit's `notes_update.py` after each write.
   - Related: #1583, #1968, #2379, #3092, #3145, #3230.
 - **Route:** hook bash_heredoc_escape_guard (candidate, owner's go-ahead needed); toolkit notes_update.py post-write scan
+
+3232. **A Mermaid chart on an Azure DevOps wiki page that renders while the browser pane is narrow comes out about 19 px wide and looks broken. Before a render check, set the viewport to desktop width (1400x900), reload the page, then measure the chart's SVG; a narrow-pane render is not evidence that the chart is wrong.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB, render check of the new Home 183 roadmap (gantt).
+    - The first measure of `svg[aria-roledescription="gantt"]` gave 19 px wide, in the narrow built-in browser pane.
+    - After resizing to 1400x900 and reloading, the same chart measured 978x412 with 12 bars, the milestone and the today line. The later check of the Closed / Running / Ahead version measured the same size, with 6 done bars, 1 active bar and 4 section titles.
+  - **How to apply:**
+    - Resize to 1400x900, reload, wait about 4 seconds, then read the SVG: size, bar count, the done/active classes, section titles, the today line, and any "Syntax error" text.
+    - Reset the viewport to desktop afterwards.
+  - Related: #2548 (a narrow pane hides the Teams sidebar).
+- **Route:** skill ado-write (wiki publish: render check)
