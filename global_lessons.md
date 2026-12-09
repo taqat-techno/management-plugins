@@ -16528,3 +16528,16 @@ Related: #3160.
     - Before the status page is published, grep its draft for every claim about records that a later step in the same batch will change.
   - Related: #2901, #2902, #3161.
 - **Route:** skill ado-write (publish order within a sync batch); skill session-close (sync check catches it)
+
+3220. **Recurrence of #3158 / #2819: a project session reports only its own project, and that includes what a cross-chat search returns. `chat_message_search` with "*" returns every chat the owner is in. Filter the results to the project's own chat ids before reading them, and never report, offer or record anything from the others.**
+  - **Evidence:** 9 Dec 2026, Archiving System main session.
+    - In the closing report of a sync re-check, I added a line about Salah's remark in an Electronic Services chat (a reaction to a message with 15 mentions), taken from the same search results.
+    - The owner: "the ES chat not related to this project, so don't merge two projects in one session".
+    - Earlier the same day, this session had also offered "fix the same status rule in the ES tracker tool too?" and changed the ES tool on the owner's yes. Under #3158 that offer belonged to the ES session.
+    - Feedback memory `feedback-one-project-per-session.md` added; nothing from the ES chat had entered the Archiving records.
+  - **How to apply:**
+    - After every cross-chat search, keep only results whose chatUri matches the project's chat ids (Archiving: `19:beaf84…` internal, `19:2a11caab…` client) and drop the rest without comment.
+    - When a fix here would also apply to another project's tool or page, say nothing in this session. If it matters, the owner raises it in that project's session.
+    - Before sending a closing report, scan it for other projects' names, chats and items.
+  - Related: #3158, #2819, #3068.
+- **Route:** skill project-check and skill session-close (filter chat-search results to the project's chat ids); claude-md (Archiving standing rule)
