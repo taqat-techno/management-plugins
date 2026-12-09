@@ -16492,3 +16492,15 @@ Related: #3160.
     - Diff the statuses before and after any rule change, and rebuild from the same board data (`--reuse-ado`) so the difference comes only from the rule.
   - Related: #2829, #3019.
 - **Route:** tool `DevOps\Stakeholder Feedback Report*\fbr\ingest.py` (fixed); skill project-check (compare tracker counts with the client summary before a publish)
+
+3217. **A Teams chat file downloaded with `?download=1` in the browser pane can report "navigation denied or failed" and still arrive in the working folder, sometimes twice. List the target folder before retrying or asking the owner to save the file again. Never open a colleague's OneDrive library to look for the file: the auto-mode classifier blocks that as unauthorised access.**
+  - **Evidence:** 9 Dec 2026, Archiving. Emad's four reports, attached to Salah's messages in the internal chat:
+    - Each direct link after the first reported a failed navigation, yet the 7-Dec file arrived, twice (`…_6064.docx` and a byte-identical `…_6064_1.docx`), and both 8-Dec files arrived about a minute after the retry.
+    - A probe of Salah's `Documents/Forms/All.aspx` was blocked by the classifier as unauthorised access.
+    - The owner's own "saved them" attempts did not reach the folder. Two rounds were lost before the files' contents were compared with what was expected.
+  - **How to apply:**
+    - After each download, poll the target folder for up to about 60 seconds, whatever the pane reports.
+    - Check each file by name, size, a zip test and the release numbers it mentions (open `word/document.xml`), not by the file count.
+    - Report duplicates and leave them for the owner to remove.
+  - Related: #2370, #2800.
+- **Route:** skill teams-message (chat file download section)
