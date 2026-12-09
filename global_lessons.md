@@ -16479,3 +16479,16 @@ Related: #3160.
   - **How to apply:** before any heredoc that carries Python, grep the body for a backslash; if one is there, use the Write tool instead.
   - Related: #3199, #2757, #1583.
 - **Route:** hook H2 W1 (pre_bash heredoc guard, warn mode; it already flags backslashes in heredoc Python)
+
+3216. **A rule that turns a client's free-text test report into a status must read only the status phrase, not the description that follows it. Before publishing, compare the tool's counts with the client's own count.**
+  - **Evidence:** 9 Dec 2026, Archiving tracker page 2233. The rule matched words anywhere in each status cell:
+    - TC-01-2's status was «معالجة جزئية متقدمة» (partly handled), but its description mentioned «فشل الرفع» (upload failure), so it came out *Reopened*.
+    - TC-13-2's description said «المرتبطة بـ» (linked to), so it came out *Blocked*.
+    - The tool showed 3 blocked where Emad's report and wiki 2065 v39 said 2 deferred and 11 open.
+    - The fix: the rule reads the text before the first "/" (partial, deferred and «استكمال الاختبار» govern; failed and dependency come from that phrase only). Applied in `fbr/ingest.py` of both the Archiving and the ES tracker tools.
+    - Result: only those two cases changed (Phase 1 23, Phase 2 11 in progress + 2 blocked), and none of the ES tool's 281 cases changed.
+  - **How to apply:**
+    - After every tracker build, set the per-stage counts beside the client's own summary line (for example "11 open, 2 deferred of 13") and stop on any difference.
+    - Diff the statuses before and after any rule change, and rebuild from the same board data (`--reuse-ado`) so the difference comes only from the rule.
+  - Related: #2829, #3019.
+- **Route:** tool `DevOps\Stakeholder Feedback Report*\fbr\ingest.py` (fixed); skill project-check (compare tracker counts with the client summary before a publish)
