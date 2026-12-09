@@ -16557,3 +16557,12 @@ Related: #3160.
     - Default for long lists: one mention per person per message; every other occurrence of the name is plain text.
     - The owner's Teams rule (every person named is mentioned) is the owner's to change. Put the choice to the owner once and record the decision as a standing rule; until then, show both counts with the draft.
   - Related: #2337, #2441.
+
+3223. **A Teams search filtered by sender can return fewer messages than were sent: it may say `moreResults` and then return nothing at the next offset. Before reporting "no reply" or "one reply" from someone in a project chat, also read the chat's own message list (`read_resource teams:///chats/<chatId>/messages`) and count every message after the post being tracked.**
+  - **Evidence:** 9 Dec 2026, Maein. To check the replies to v24 (1796803033561, 10:57 Doha) I searched with `sender = Mohamed Salah Basha` after 07:57Z. The search returned only 1796803461760 (11:04 Doha, the meeting) with `moreResults: true`; offset 1 returned nothing. I reported that points 2 and 3 had no answer. The owner pointed out Salah's second message: reading the chat's message list showed 1796803557636 (11:05 Doha), "for #56668, story already done, it is accepted as it is", which answered point 3 (criterion 26).
+  - **How to apply:**
+    - For "check the replies to vN", read the chat's message list and take every message newer than the post's id; use sender searches only to find messages in other chats.
+    - If a search says `moreResults` and the next page is empty, treat the result as incomplete, not as the full list.
+    - Report each reply with its message id and time, so a missing one is easy to spot.
+  - **Route:** skill teams-message (reading a chat for replies: list the chat, do not rely on sender search)
+  - Related: #3104, #3070.
