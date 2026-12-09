@@ -16504,3 +16504,15 @@ Related: #3160.
     - Report duplicates and leave them for the owner to remove.
   - Related: #2370, #2800.
 - **Route:** skill teams-message (chat file download section)
+
+3218. **A scripted `.click()` on Teams' Send button (`newMessageCommands-send`) can do nothing in a narrow browser pane. After any Send, check the composer is empty and read the message from the server before trying again; if it did not go, click the real button once.**
+  - **Evidence:** 9 Dec 2026, Archiving internal chat.
+    - After `setData` and a full `getData()` read-back (9 mentions, 9 links), the JavaScript click left the composer holding 1,602 characters, and the server showed no new message.
+    - A real click on the "Send" button sent it once (msg 1796797531745). The server read-back showed 9 mentions and 9 links.
+    - Checking before retrying avoided a double post.
+  - **How to apply:**
+    - Send with a real click.
+    - Then read the composer length and the newest message id.
+    - If the composer still has text, read the chat on the server (search by sender since the send time) before any second click.
+  - Related: #2330, #2725, #2738.
+- **Route:** skill teams-message (send step)
