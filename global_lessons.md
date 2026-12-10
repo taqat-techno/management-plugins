@@ -17016,3 +17016,16 @@ Related: #3160.
   - Related: #3258, #3180, #3113, #1583.
 - **Route:** hook H2 W1 (deny); evidence for guards-deny-review-2026-12-16
 - **Recurs:** #3258, #3180, #3113, #1583
+
+3261. **Before telling the owner that wiki pages "still say" something, search the wiki for it. A pending item invented from the expected pattern becomes the next task he gives you.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB. After Sprint Review 7 moved to 15:30 Cairo, I told the owner twice that "Sprint 7 (wiki 2287) and other pages still give 10:00" and that changing them needed "push approved". I also wrote it into HISTORY twice, as a pending item.
+    - I had not searched the wiki; I assumed it from the Sprint 6 page's pattern (a "Sprint Review 6 — … 10:00–11:00 Cairo" heading).
+    - The owner then asked: "update the wiki pages with the new Review 7 time".
+    - A fresh wiki clone showed twelve pages naming Review 7, all by date only (Thu 10-Dec). None gave a clock time.
+    - I told the owner the earlier claim was wrong, corrected both HISTORY lines, and added one approved dated line on 2287 instead of editing pages that were right.
+  - **How to apply:**
+    - A claim that a page carries an outdated fact is a finding. It needs the search result behind it: page id, line, quoted text.
+    - Without a search, write "not checked" in the pending list. Never write "pages still say X".
+    - Before planning an edit, grep a fresh wiki clone (`git pull` with the az token, read-only) for the exact fact. List what it finds per page.
+  - Related: #3244 (an old status is not the current state), #3247 (update every record that carries a fact — the records come from a search, not from memory).
+- **Route:** skill hub-governance-triage
