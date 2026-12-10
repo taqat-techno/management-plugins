@@ -17310,3 +17310,14 @@ Related: #3160.
     - Record the owner's send-time edits (here: To Basha + Semir, CC Mariem, greeting "Dears,") as the defaults for the next version (#3007).
   - Related: #2670, #3007, #3282.
   - **Route:** skill outlook-mail
+
+3285. **Recurrence of #2725, in a scheduled task: a draft that the owner approves must already pass the Teams message check. The HUB triage drafted its chat reply with the older HUB sign-off "IT PM (Coordinator / Recorder)", no legend or status colours, and two people named without a mention; it failed `check_message.py` after the owner's "yes", so the text had to be reformatted and approved a second time.**
+  - **Evidence:** 10 Dec 2026, KhairGate (HUB), scheduled triage of 15:00 Cairo (report `HUB_Triage_2026-12-10_1520.md`, draft A).
+    - The task file (`scheduled-tasks\hub-governance-triage\SKILL.md`, step 7) and the HUB notes file (*Signatures by channel*, 15-Oct) still give the HUB chat sign-off "IT PM (Coordinator / Recorder)". The owner's recent HUB posts (e.g. 1796804936931, 9-Dec) and #2725 use "— Mahmoud Elshahed, IT Projects Manager".
+    - The draft named Hatem and Al Sum in plain text and had no legend. The owner answered "Yes, post both"; the check before posting found the gaps, and the revised text (legend, colours, signature, Al Sum mentioned, Hatem's name left out) went back for word-for-word approval before it was posted (16:43 Cairo, message 1796913807526, 6 links, 5 mentions).
+  - **How to apply:**
+    - Build every chat draft in a report or wrap-up to the `teams-message` rules and run `check_message.py` on it before it is shown; give the counts beside it.
+    - If a project file and the global rules disagree on the sign-off, use the owner's newest practice (read his latest post in that chat) and name the conflict to the owner as a standing-rule question; do not edit the rule yourself.
+    - Never post a text that differs from the approved one, even for format only: show the changed text and ask again.
+  - Related: #2725, #2619, #3269.
+  - **Route:** skill teams-message; scheduled task hub-governance-triage (step 7)
