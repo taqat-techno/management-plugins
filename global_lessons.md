@@ -17029,3 +17029,17 @@ Related: #3160.
     - Before planning an edit, grep a fresh wiki clone (`git pull` with the az token, read-only) for the exact fact. List what it finds per page.
   - Related: #3244 (an old status is not the current state), #3247 (update every record that carries a fact — the records come from a search, not from memory).
 - **Route:** skill hub-governance-triage
+
+3262. **Recurrence of #3230 / #3092 (#3029, #1583, #1968, #3113, #3156), one day later: a Windows path written inside a one-line `py -c "…"` command again turned `\\20…` into a control byte (0x82) in HISTORY.md. Any text with a backslash goes into a script written with the Write tool, never into an inline `-c` or heredoc.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB. The session-close section was appended with `py -I -X utf8 -c "…"`. Its f-string held the backup path written as `D:\\\\Backups\\\\hub-claude-md\\\\2026-12-10-…`.
+    - Bash quoting and the Python f-string together left `\202` (octal 202), which became the byte 0x82: the file read `hub-claude-md\x826-12-10-review7-wiki-close4`.
+    - Python printed a `SyntaxWarning: invalid escape sequence '\B'`, and the byte scan reported `control 1`.
+    - The script was fixed by a Write-tool script, the scan reached 0, and the secret gate passed.
+    - The same session's other close sections, written by Write-tool scripts (`close_1209_qc.py`, `close_1210c.py`), were clean.
+  - **How to apply:**
+    - Inline `-c` and heredocs are only for text with no backslash: no Windows paths, no regex.
+    - Every append to HISTORY, the register or CLAUDE.md goes through a `.py` file written with the Write tool.
+    - Treat a Python `SyntaxWarning: invalid escape sequence` as a failed run. Repair before reporting.
+    - The text-only fix has now recurred twice in two days: a PROMOTE candidate. A hook on Bash commands could warn when `py`/`python` `-c` text contains a backslash followed by a digit or a capital letter.
+  - Related: #3230, #3092, #3253 (also a text-only rule that recurred).
+- **Route:** hook Bash inline python backslash (PROMOTE candidate)
