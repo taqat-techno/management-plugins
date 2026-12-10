@@ -16884,3 +16884,16 @@ Related: #3160.
     - Save the rule JSON before the PUT, read it back after, and leave a one-command rollback.
   - Related: #2432, #1095, #1096.
 - **Route:** reference reference_ado_rule_engine_limits
+
+3251. **Before telling the owner that a role "can" set a state, read the rules keyed on that state itself, not only the group rules. A state can be allowed and still carry side effects (copied flags, locked fields) that change what the move means.**
+  - **Evidence:** 10 Dec 2026. Asked "are you sure he can now move a Bug to Return?", the group rules alone said yes for Zarroug (Implementation team).
+    - The full read of the 113 enabled Bug rules added two facts:
+      - `Cant Re-Open Done Bugs` and `Can't Re-Open Closed Tasks` (`whenWas`) block Return for everyone once a Bug was Done or Closed;
+      - `QC Lock 1` copies `Custom.QCReturned = Yes` on any move to Return when Effort is filled, whoever makes it; QC Lock 2 then makes Effort and Completed Work read-only.
+    - So a Return by a non-QA person counts as a QC return in the quality numbers and freezes the hours. The owner got that caveat in the answer, and it went into the Teams reply to Zarroug ("use Return only for real rework").
+  - **How to apply:**
+    - For "can X set state S?": (1) list X's live groups; (2) list every enabled rule that disallows S, group-based and `whenWas`; (3) list every rule whose condition is `State = S` and say what it does to fields and flags.
+    - Answer with the allowed states, the exceptions, and the side effects.
+    - Say that a rule read is not a save as that person. Only their own attempt proves it.
+  - Related: #3250, #2432.
+- **Route:** reference reference_ado_rule_engine_limits
