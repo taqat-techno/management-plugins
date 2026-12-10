@@ -17253,3 +17253,12 @@ Related: #3160.
     - `ReplyAll()` on the owner's own `FW:` in Sent Items keeps the conversation, but Outlook sets the subject to `RE: <original subject>`.
   - Related: #1703, #2033, #2424.
   - **Route:** skill outlook-mail
+
+3280. **Azure DevOps wiki page ids are one sequence across the whole organization, so "pages added since message X" is every page whose id is at or above the first id created after X. A page's commit history by path restarts when the page is moved, so it cannot date a moved page.**
+  - **Evidence:** 10 Dec 2026, Weekly Meeting with Semir, v9 status email (pages new since the FW of 22 Nov 13:08 Cairo). Ids rise across wikis (HUB 2299, ES 2300, KhairStore 2302, Maein 2303, HUB 2305). Wallet 2277 was created 22 Nov 08:18 UTC and Cattle 2278 at 14:37 UTC, so "new" = id 2278 or higher. The HUB guide was moved on 9 Dec, so the path history of HUB Sprint 7 (2287) and DR-082 (2283) begins on 9 Dec, although both pages are older.
+  - **How to apply:**
+    - Find the cut-off id: read the oldest commit on the paths of a few ids around the message time, using pages in wikis that were not reorganised.
+    - Mark a page new when its id is at or above the cut-off; for every other page, take its last-change date from its current path.
+    - Never date a page from its path history after a move or rename; use the id, or the page's own as-of text.
+  - Related: the earlier lessons of this thread, #2565–#2570 and #2942–#2945.
+  - **Route:** none (method; no tool dates pages yet)
