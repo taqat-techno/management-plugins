@@ -17172,3 +17172,15 @@ Related: #3160.
     - If the run is missing or failed, the page says "reported by <developer>, not seen in the pipeline".
   - Related: #3207, #3255, #2896.
 - **Route:** skill teams-message (both-reads check) and skill project-check (release claims are checked against CD runs before a status page cites them)
+
+3273. **A time written into a wiki page before publishing is a guess: I stamped Electronic Services page 2049 "v47 (10-Dec-2026, 12:45 Doha)" and the publish log "12:50", and the clock read after the PUT said 12:32. The page needed a second publish only to fix the time.**
+  - **Evidence:** 10 Dec 2026, Electronic Services.
+    - `build_v47.py` hard-coded "12:45 Doha" in the version note and in the "Changes since v46" heading, and the adapted publish script wrote "12:50 Doha" into the approval line of its log.
+    - `datetime.now(Asia/Qatar)`, run right after the PUT, printed 12:32:09.
+    - The owner approved a correction ("Yes, push approved"). It was republished at 12:39 Doha (ETag 2f1a9932 → 19ca9553), with only the two stamps changed.
+  - **How to apply:**
+    - A build script that writes a version time reads the clock itself (`zoneinfo` Asia/Qatar) when it runs. Never type a time into it.
+    - Publish logs take the time from the clock after the PUT, never from the approval text.
+    - If the page must carry the publish time, build the content and publish it in one run, then read the time back.
+  - Related: the scheduled-check skill's "never write an estimated time" rule, #2604, #2768, #3008.
+- **Route:** skill ado-write
