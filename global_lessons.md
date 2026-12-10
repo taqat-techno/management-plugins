@@ -17004,3 +17004,15 @@ Related: #3160.
     - Fix the memory notes that pointed to moved sections in the same pass.
   - Related: #3256, #3258.
 - **Route:** skill scheduled-check (the one-status-line clause in every check prompt it writes) and skill session-close (step 3: replace the status line, never stack)
+
+3260. **Recurrence of #3258 (and #3180, #3113, #1583) less than an hour after #3258 was written: I patched a .py file through a bash heredoc that held `\n` escapes, and the replacement text no longer matched. A lesson that is only text does not stop this. It needs the H2 W1 guard set to deny.**
+  - **Evidence:** Apiary and Honey, 10 Dec 2026, while moving the dated sections out of `CLAUDE.md`.
+    - Lesson #3258 was appended at about 08:40 UTC. A few minutes later, a heredoc patch to `move_dated.py` (`split('\n')` → strip `\r`) stopped with `AssertionError`, because the shell had collapsed the escape.
+    - The H2 hook warned (warn mode) in the same call, but the call still ran.
+    - Four edits with the Edit tool on the script file worked the first time. No project file was harmed: the patch asserted before writing.
+  - **How to apply:**
+    - Any edit to a Python file that contains a backslash uses the Edit or Write tool, never a heredoc or `sed`.
+    - Bring this and #3258 to the 16 Dec guard review (`guards-deny-review-2026-12-16`) as evidence to set H2 W1 to deny.
+  - Related: #3258, #3180, #3113, #1583.
+- **Route:** hook H2 W1 (deny); evidence for guards-deny-review-2026-12-16
+- **Recurs:** #3258, #3180, #3113, #1583
