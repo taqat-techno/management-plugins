@@ -17232,3 +17232,14 @@ Related: #3160.
     - Before writing a time that only came from the conversation, read the clock once more.
   - Related: #3273, #2604, #2768, #3008.
 - **Route:** hook H3
+
+3278. **More evidence for #2917 and #3094: I quoted "Roles v19" to the owner from an old file and a memory line, when the newest prepared and published version was v22, under a different file name. The folder listing done before the build caught it.**
+  - **Evidence:** 10 Dec 2026, Electronic Services, Roles and Responsibilities page 2067.
+    - While routing the #70771 decision, I grepped `*Roles*v19*.md` and cited "Roles page (v19)" twice to the owner. The memory index also said "Roles 2067 v19".
+    - The folder held `Roles_and_Responsibilities_2067_v20`–`v22` (26-Nov, a renamed series), and the live page matched v22.
+    - v23 was built from v22, the guard passed, and the memory pointer was corrected.
+  - **How to apply:**
+    - When quoting a page's content to the owner, list the folder by date (newest first) instead of a version-pinned glob. File names change between series.
+    - Memory version pointers are leads; check them against the folder before you cite them.
+  - Related: #2917, #3094, #3265.
+- **Route:** skill ado-write
