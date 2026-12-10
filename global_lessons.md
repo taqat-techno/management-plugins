@@ -17321,3 +17321,13 @@ Related: #3160.
     - Never post a text that differs from the approved one, even for format only: show the changed text and ask again.
   - Related: #2725, #2619, #3269.
   - **Route:** skill teams-message; scheduled task hub-governance-triage (step 7)
+
+3286. **A "yes" to post code-link guides covers the links that were shown, not what the tool lists at posting time. `done_comment_watch.py --apply-links` posts every link its scan finds and has no filter, so when new links arrive between the report and the owner's yes, post through a filter limited to the approved PBIs and commits, and offer the new ones as the next batch.**
+  - **Evidence:** 10 Dec 2026, KhairGate (HUB). The 15:00 Cairo triage showed 4 links on 3 Done PBIs (#9845, #9927, #13926). At the owner's yes the dry run listed 6 links on 5 PBIs: Fathy's commits on #10662 and #14014 had been linked at 15:16 Cairo.
+    - A scratchpad wrapper (`post_links_approved.py`) reused the tool's own `find_links`, `link_guide_html` and state file, kept only the approved PBI/commit pairs, stopped if they did not match exactly, and posted 21557353–21557355 (mentions OK). The owner then approved the other two, posted as 21557369 and 21557370.
+  - **How to apply:**
+    - Re-run the dry run when the owner says yes, compare it with the list he approved, and post only that list; never run `--apply-links` when the dry run lists more.
+    - Report the extra links in the same answer as the next batch.
+    - A `--pbi` filter in `done_comment_watch.py` would remove the need for the wrapper; that is a toolkit change for the owner to approve.
+  - Related: #3236, #2792, #3089.
+  - **Route:** skill hub-governance-triage; HUB Governance Toolkit (`done_comment_watch.py`)
