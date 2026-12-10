@@ -17082,3 +17082,14 @@ Related: #3160.
     - Say in the reply which points were taken from the digest without a read.
   - Related: #3261 (search before claiming a page still says something), the Provenance discipline (#2 in the global CLAUDE.md).
 - **Route:** skill project-check
+
+3266. **Recurrence of #3262 (and #3230, #3092, #1583), the same day: a Windows path inside a bash heredoc that wrote a .py file turned `\\E` into `\E`, and Python printed `SyntaxWarning: invalid escape sequence '\E'`.**
+  - **Evidence:** 10 Dec 2026, Electronic Services. `guard46.py`, the publish guard for page 2049, was written with `cat >> guard46.py <<'EOF'`. It held `open(P+"\\ES_Production_Readiness_…_v45.md")`.
+    - The run printed the SyntaxWarning. The path still resolved only because `\E` is not a valid escape, so Python kept the backslash.
+    - With `\2` or `\x`, the result would have been a control byte or a wrong path, as in #3262.
+    - A later heredoc in the same session (`build_v46.py`) failed outright, with "bash: unexpected end of file". The script was rewritten through the Write tool, with every path built by `chr(92).join(...)`, and it ran clean with 0 control bytes.
+  - **How to apply:**
+    - #3262's rule held for HISTORY appends but not for one-off helper scripts. It applies to every .py file: write it with the Write tool and build paths with `chr(92)`, even a 10-line guard script.
+    - A SyntaxWarning about an escape sequence is a failed run, even when the output looks right.
+  - **Recurs:** #3262
+- **Route:** hook Bash heredoc or inline python with backslash (PROMOTE)
