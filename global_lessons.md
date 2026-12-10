@@ -16869,3 +16869,18 @@ Related: #3160.
     - Ask every audit to state its read time.
   - Related: #2093 (other sessions write at the same time).
 - **Route:** skill session-close
+
+3250. **When someone says "on this work item I only see state X, but a colleague sees the other states", it is a group rule, not the item. Read both people's live group memberships (all nesting levels), then the type's `whenCurrentUserIsMemberOfGroup` rules, and count the group's members before you change anything.**
+  - **Evidence:** 10 Dec 2026, KhairGate BMS and Wallet. Mohamed Zarroug (1:1 Teams, 06:56 UTC) could pick only Return on Bugs; Faris Backer could pick In Progress and Resolved on the same item.
+    - Live Graph memberships (direction=up, walked to the top): Zarroug = `[TaqaTechno]\Implementation team` + two project Contributors groups. Faris = `All Developer` through Qatar team.
+    - Bug rule `3-Implementation Restricted States` (`198ebc64`) disallowed Resolved, In Progress, Done and Removed for Implementation team; `Closed state` leaves Closed to the PM group. That left Return only, which is exactly what he reported.
+    - Faris's group (`1-Developers`) blocks Done, Return and Removed, so In Progress and Resolved stay open to him.
+    - The group had **1 member** (Zarroug). That turned a process-wide rule edit (about 30 projects) into a one-person change. The owner chose "keep him in the group, make him able": the rule now blocks Done and Removed only; Bug rule count 113 before and after; backup and rollback in `_Workspace\DevOps\Zarroug Bug States 2026-12-10\`.
+  - **How to apply:**
+    - Compare the person who is blocked with a person who is not, on the same item. The difference in their groups is the cause.
+    - Read the rules live from `/_apis/work/processes/{id}/workItemTypes/{type}/rules` and filter on group conditions. Memory notes can be out of date.
+    - Before editing a group rule, list the group's members (direction=down). The edit reaches every member and every project on the process.
+    - Adding the person to a more permissive group does not help: refusals from all groups add up (#2432). Either edit the blocking rule or take them out of the blocking group.
+    - Save the rule JSON before the PUT, read it back after, and leave a one-command rollback.
+  - Related: #2432, #1095, #1096.
+- **Route:** reference reference_ado_rule_engine_limits
