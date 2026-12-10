@@ -16960,3 +16960,17 @@ Related: #3160.
     - In a scheduled run's report, name the one-time check you propose by the task ID it would get, so a later session can see whether it already exists.
   - Related: #3136, #3254.
 - **Route:** skill scheduled-check (before creating a one-time check, list the tasks and look for the same slot)
+
+3257. **Recurrence of #3255 and #3207: a decision message that arrived five minutes after our post went unrecorded for two days. After posting a question, re-read the chat once more before closing the session, and start every later read from the stored chat cursor.**
+  - **Evidence:** Apiary and Honey, 8-10 Dec 2026.
+    - On 8 Dec the live session posted Teams v18 at 09:09:24 UTC. It asked Basha for the production subscription date, or a fallback, by Sun 13 Dec. Its sync check ran before the post. It set the chat cursor to the post time and closed the session at about 12:10 Doha.
+    - Basha answered at 09:14:29 UTC (`1796721269663`): "هنجدد تاني بنفس الطريقة, backup/restore to new trial". That is the fallback the post had asked for.
+    - The 10 Dec session recorded the 9 Dec localization messages from the morning digest's hand-off, but not this message. The digest window had started after it.
+    - The 10 Dec session-close sync check found it by reading the chat from the stored cursor. No record held it: not ADO, page 2171, the state file or HISTORY.
+  - **How to apply:**
+    - When a session posts a question, it re-reads the chat (both reads) just before it closes. A reply that came in between is recorded, or at least noted in HISTORY as unprocessed.
+    - The session-close sync check reads from the state file's `chat_cursor_utc`, never from the last digest window, and lists every message after the cursor by id.
+    - A scheduled or one-time check that starts from the same cursor will see the message too. Say which run will process it, so it is not recorded twice.
+  - Related: #3255, #3207, #3071.
+- **Route:** skill session-close (step 5: read the chat from the stored cursor, and re-read after any post made in the session)
+- **Recurs:** #3255, #3207
