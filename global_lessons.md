@@ -17340,3 +17340,12 @@ Related: #3160.
     - Validate any replay model against the measured job waits before quoting its estimates.
   - Related: the 27-Oct-2026 HUB assessment's job-request method.
   - **Route:** reference project-sync-ssot.md none; HUB report `Sprint 7\Pipeline_Performance_Investigation_v1_2026-12-10.md` (F-11)
+
+3288. **Recurrence of #2567 and #952: in one session `python -I` again ignored `PYTHONIOENCODING` (UnicodeEncodeError printing Arabic pipeline issues on cp1252), and Git Bash again rewrote leading-slash arguments (`/backend/apps/...` became `C:/Program Files/Git/backend/...`, so 3 Azure DevOps item reads returned 404).**
+  - **Evidence:** 10 Dec 2026, KhairGate (HUB) pipeline investigation. `PYTHONIOENCODING=utf-8 python -I -` still failed; `sys.stdout.reconfigure(encoding='utf-8', errors='replace')` fixed it. `fetch_list.py /backend/...` fetched 7 of 10 files with "TF401174 item 'C:/Program Files/Git/...' not found"; `MSYS_NO_PATHCONV=1` fixed it.
+  - **How to apply:**
+    - Start every script run with `-I` with `sys.stdout.reconfigure(encoding='utf-8', errors='replace')`.
+    - Prefix Git Bash commands that pass repository paths starting with `/` with `MSYS_NO_PATHCONV=1`, or run them from PowerShell.
+    - Both fixes already failed as text twice; a script template (or a check in the H2 hook) should carry them.
+  - **Recurs:** #2567, #952.
+  - **Route:** hook H2 (warn when `python -I` is used with PYTHONIOENCODING, or a Git Bash argument starts with `/` and names a repo path)
