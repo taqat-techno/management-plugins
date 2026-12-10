@@ -16856,3 +16856,16 @@ Related: #3160.
     - Then list the wiki pages and registers, which are derived from it.
     - A plan that lists records with no work item says so in its own words, so the owner sees the gap before approving.
 - **Route:** skill hub-governance-triage
+
+3249. **A background sync audit is a snapshot taken at its read time. Start it after the last write, or check each "pending" item it reports against the writes made after its reads before passing the item on.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. The project-sync-auditor was launched at about 15:41 Cairo, while the `qcblocker2` wiki lines (Salah's 15:33 answer) were still being written (15:45–15:48).
+    - Its last read was at 15:46 Cairo. Its report said the five wiki lines still read "no date yet" and listed the 15:33 answer as pending (F8, K3, draft W1).
+    - All five were written and read back identical by then.
+    - Relaying the list as it stood would have asked the owner to approve a duplicate wiki edit.
+    - Its read time was stated in the report (the server time of its last query). That is what made the check possible.
+  - **How to apply:**
+    - Launch the audit after the last write of the task. If it must run in parallel, tell it which writes are still in flight.
+    - When the report comes back, compare each pending item with the writes made after the auditor's reads (HISTORY times, read-back times) and drop the ones already done, saying so.
+    - Ask every audit to state its read time.
+  - Related: #2093 (other sessions write at the same time).
+- **Route:** skill session-close
