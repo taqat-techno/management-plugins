@@ -17331,3 +17331,12 @@ Related: #3160.
     - A `--pbi` filter in `done_comment_watch.py` would remove the need for the wrapper; that is a toolkit change for the owner to approve.
   - Related: #3236, #2792, #3089.
   - **Route:** skill hub-governance-triage; HUB Governance Toolkit (`done_comment_watch.py`)
+
+3287. **In Azure DevOps, a build's `startTime` is not when its first job got an agent: re-running a stage (e.g. the AI review stage the next day) moves the build's start, so "build queueTime → startTime" can show a day of "queue" for a run whose job waited minutes. Measure agent wait from the pool's job requests (`assignTime − queueTime`) and keep build-level times for end-to-end only.**
+  - **Evidence:** 10 Dec 2026, KhairGate (HUB) pipeline investigation. A first sample of 160 PR builds of definition 4 (build fields) gave queue p90 104 min and max 1,441 min. In builds 6292, 6333, 6156 and 6348, `startTime` was 18–24 h after `queueTime`, but their `validate.pullrequest` job requests waited 0–53 min; the next-day value came from AI review re-attempts. On job requests the 30-day PR wait was p90 72.6, max 165.5 min (789 jobs; recomputed independently in PowerShell with the same result).
+  - **How to apply:**
+    - For any queue or wait figure, use `_apis/distributedtask/pools/<id>/jobrequests` (`assignTime − queueTime`, `finishTime − assignTime` for run) and name the job by `orchestrationId` (stage.job).
+    - Never build an SLO or dashboard on build `startTime` when stages can be re-run.
+    - Validate any replay model against the measured job waits before quoting its estimates.
+  - Related: the 27-Oct-2026 HUB assessment's job-request method.
+  - **Route:** reference project-sync-ssot.md none; HUB report `Sprint 7\Pipeline_Performance_Investigation_v1_2026-12-10.md` (F-11)
