@@ -16988,3 +16988,19 @@ Related: #3160.
   - Related: #3180, #3113, #1583.
 - **Route:** hook H2 W1 (deny a Python heredoc or -c that holds a backslash); evidence for guards-deny-review-2026-12-16
 - **Recurs:** #3180, #3113, #1583
+
+3259. **A project notes file grows past its size limit when every one-time check prompt says "insert a new status line above the current one". Write "replace the one status line, and copy the old one to HISTORY.md" into every check prompt you create. When you slim the file, move the text verbatim and prove that no line was lost.**
+  - **Evidence:** Apiary and Honey, 10 Dec 2026.
+    - `CLAUDE.md` reached 95 KB against the 40 KB target. It held 41 stacked "**Status (…)**" lines (7 Oct – 10 Dec) and 15 dated sections (7 Oct – 8 Nov). The H3 hook had warned at 89 KB and 92 KB.
+    - The cause was in the prompts. The one-time check prompts (`apiary-reply-check-2026-12-10` and others) said "insert one new line … above the current first status line". The regular check said "update only the top status line", and runs read that as "add another".
+    - The fix, on the owner's request, was a script with `check` and `apply` modes:
+      - It split the file into "keep" and "move" line ranges and asserted that the two parts together are exactly the whole file.
+      - It moved 628 lines verbatim to a section at the top of `HISTORY.md`, kept the BOM and CRLF, and asserted that every non-empty original line is in one of the two files.
+      - Result: 95,222 → 19,715 bytes.
+    - Both one-time prompts were then changed to replace the status line, with the old line copied into the run's HISTORY section.
+  - **How to apply:**
+    - Every check prompt you create (scheduled or one-time) says: keep ONE status line; replace the line that starts `**Status (`; copy the old line into this run's HISTORY section; keep the BOM and line endings (`newline=''`).
+    - To slim a notes file: back up both files outside the project folder, split it by anchor lines (not line numbers), assert the partition is exact, and run a dry run before `apply`. Keep the standing rules and reference sections (assets, permissions, folder map). Leave a pointer line to where the rest went.
+    - Fix the memory notes that pointed to moved sections in the same pass.
+  - Related: #3256, #3258.
+- **Route:** skill scheduled-check (the one-status-line clause in every check prompt it writes) and skill session-close (step 3: replace the status line, never stack)
