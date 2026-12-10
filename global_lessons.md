@@ -17403,3 +17403,5 @@ Related: #3160.
     - Do not trust a string date in `Restrict` for a send check; sort and compare `SentOn` values.
   - Related: #2243, #2811, #3189.
   - **Route:** skill outlook-mail
+
+3298. **Never send a Write and the command that runs the written script in the same parallel batch: if the Write fails, the command still runs, and it runs whatever old file already has that name.** — On 10 Dec 2026 (KhairGate HUB) I wrote `ops_review7.py` and ran it in the same message. The Write was refused because a file with that name, from the morning, existed and had not been read. The Bash call still ran, so it executed the morning's script, which only rewrote a local ops file. A stale script that writes to Azure DevOps or the wiki would have run unseen. Fix: give every new script a fresh name (a topic plus the time), run it only in the message after the Write has succeeded, and treat a refused Write as a stop for everything that depends on it.
