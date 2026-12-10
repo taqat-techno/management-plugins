@@ -16923,3 +16923,15 @@ Related: #3160.
     - The text-only rule of #3067 did not prevent this. Treat it as a PROMOTE candidate: a check in the HISTORY writer (or a hook) that warns when a Cairo time in new text is later than the current clock.
   - Related: #3067, #2582, #3008.
 - **Route:** hook HISTORY time stamps (PROMOTE candidate; text-only fix recurred)
+
+3254. **When a scheduled card or check is late, read the task's `waiting` field and its runs before calling it missed. A due run can be held by the app's global session limit and start later on its own.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB. At 09:36 Cairo the daily stand-up card (due about 09:30 Cairo) had not posted, and `last_post.json` still said 9-Dec.
+    - `list_scheduled_tasks` showed `hub-daily-standup` with `"waiting": "global_limit"`. `list_task_runs` had no run for the day yet.
+    - The run started by itself at 09:37 Cairo and posted at 10:07 Cairo (message 1796890038673), with the Sprint Review 7 time the owner wanted Salah to see.
+    - A background `until` loop on `last_post.json` gave one notification when it posted. No polling and no manual "Run now" (which would not bypass the limit) were needed.
+  - **How to apply:**
+    - For a late scheduled run, check three things in order: (1) `list_scheduled_tasks`, the task's `waiting` and `nextRunAt`; (2) `list_task_runs`, whether today's run exists and its status; (3) the task's own marker file.
+    - Report "held by the app's global session limit, starts by itself" when `waiting` says so. Never report the run as missed or failed on the marker file alone.
+    - To be told when it lands, start one background `until` loop on the marker, then read the result back from its source (the chat).
+  - Related: #3067 (the times reported while waiting must come from the clock).
+- **Route:** skill scheduled-check
