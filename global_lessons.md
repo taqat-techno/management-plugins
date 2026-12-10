@@ -17207,3 +17207,16 @@ Related: #3160.
     - Build the owner's colour decision, but word the evidence cell from the record. When the record is weaker than the row's label, say so in the change block.
   - Related: discipline #2 (provenance), #3 (build the owner's decision, show the gap); "Closed = delivered" rule.
 - **Route:** reference project-sync-ssot.md
+
+3276. **Whoever made a rule decides its scope; the RACI "Accountable" applies the rule. I sent a rule-scope question to the gate's Accountable (Ahmed Lakosha) when the owner had made the rule and Aya had asked him. The owner had to ask "why do we need to ask Ahmed?"**
+  - **Evidence:** 10 Dec 2026, Electronic Services, Bug #70771.
+    - Aya asked whether the Bug Resolution Gate's row 6 path (fixes with no code change, decided by the owner on 08-Nov) also covers a code fix documented as a Bug after its merge. Her note asked for the IT PM's confirmation.
+    - I read Roles v19, where row 6 lists A = Ahmed and I = PM. Applying the saved rule "PM only C/I → ask the Accountable" literally, I rewrote the draft to ask Ahmed.
+    - The same page records the 08-Nov rule as the owner's decision and lists the PM as owner of the DevOps Workflow pages. The owner chose "I confirm, Ahmed FYI".
+    - Comment 21556894 was posted, and Roles 2067 v23 was published with row 6 extended.
+  - **How to apply:**
+    - First ask which kind of decision it is. Applying a rule to one case goes to the RACI's Accountable. Changing what a rule covers goes to whoever made the rule (look in the page's decision log for "decided … by").
+    - When the two differ, the draft goes to the rule-maker and mentions the Accountable for information.
+    - Show the owner both readings before rewriting a draft away from what was asked.
+  - Related: memory "check the Roles page before drafting", #3121, discipline #4 (edit authority).
+- **Route:** skill teams-message
