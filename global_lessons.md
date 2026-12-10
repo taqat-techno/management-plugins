@@ -17136,3 +17136,15 @@ Related: #3160.
     - Say why something is urgent before asking for it. Never phrase a nice-to-have as the next step.
   - Related: #3261 (unchecked claims became tasks), #3245.
 - **Route:** skill hub-governance-triage
+
+3270. **Before drafting a chase after a deadline, read each open ask's work item comments for the decision owner's reply. A digest or check that did not read the board can say "no replies" when the reply is already on the item.**
+  - **Evidence:** 10 Dec 2026, Relief Center.
+    - The 08:30 Doha Teams digest hand-off said "No replies seen as read", but it also said "board NOT read".
+    - At the 12:00 Doha deadline check, the batch read of the 16 items showed #65401 last changed by Basha. His comment 21551147 (9 Dec 12:39 Doha, 20 minutes after R7 was sent) said Amr should create the Cluster6 work item.
+    - Teams v24 therefore passed Basha's answer to Amr instead of chasing Basha again.
+  - **How to apply:**
+    - Batch-read the items behind every open ask (State, ChangedDate, ChangedBy).
+    - For any item changed by someone other than the PM since the ask, read its newest comments before drafting.
+    - Treat a hand-off that says it did not read the board as Teams and mail only.
+  - Related: #2884 (both reads), #3174 (a waiting draft goes stale).
+- **Route:** skill project-check
