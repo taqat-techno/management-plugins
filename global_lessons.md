@@ -17055,3 +17055,17 @@ Related: #3160.
     - A row inside a collapsed `<details>` block is not in `innerText`: render-check it through `textContent` or the row's table cells.
   - Related: #3041 (grep every page that repeats a changed fact), #3261 (search the wiki before saying a page still says something).
 - **Route:** skill ado-write
+
+3264. **When the work item named for new follow-up work is Closed, the owner wants a new Task under the same parent, assigned to the person who will do the work. Comment on the closed item or reopen it only if the owner asks. Mentions in a description notify nobody, so add a comment to notify people.**
+  - **Evidence:** 10 Dec 2026, Electronic Services. The owner asked to record Hichem Mansour's 9-Dec security decisions (items due 16-Dec) on #53902.
+    - A read first showed #53902 Closed and still assigned to Abdelrahman Samir, who left on 3-Dec. The PM drafted a comment.
+    - The owner instead directed: "create new task under same parent of 53902 and assign it to hatem with this draft, as long as the 53902 is closed".
+    - #70815 was created under PBI #4640: validate-only, then create, then GET. It is in Sprint 6, assigned to Hatem, with no estimate, and its description is the approved draft.
+    - The description kept the @-mention anchors, but a description is not a comment, so nobody was notified except the assignee. The owner then asked for a comment mentioning Hatem and Salah, comment 21556216.
+    - A GET of that single comment returned an empty `mentions` array. The comment list, `wit_list_work_item_comments`, showed both mentions. Verify mentions through the list, not the single-comment GET.
+  - **How to apply:**
+    - Before recording new work on an item, read its State and Assigned To. If it is Closed, or assigned to a leaver, tell the owner and propose a new Task under the same parent, assigned to the doer, before drafting a comment.
+    - A new task that must reach people needs a comment with real mentions; the description alone does not notify.
+    - Never reopen a Closed item for this.
+  - Related: #2888 (Azure DevOps identity IDs for mentions), "Closed = delivered" (global rules).
+- **Route:** skill ado-write
