@@ -17118,3 +17118,21 @@ Related: #3160.
     - Ask once where he saw it. Never answer "none" from the connector alone when he implies one exists.
   - Related: #2884 (both reads), #2678 (search lag), #2323 / #2441 (opening a 1:1 chat in the browser).
 - **Route:** skill teams-message
+
+3269. **Before offering the owner a new team post as the next step, check three things: is the evidence direct, is the item ours, and does a meeting soon cover it? If the answer is no, no or yes, offer a line in that meeting's notes instead of a post.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB. While checking the stand-up card, I found that PR 2340 (the QA hub-admin account fix) is in the DEV build deployed at 08:47 Cairo. I then offered, as the one next step: "Shall I draft a HUB chat question asking Mostafa to confirm QA's account now works?"
+    - The owner asked: "why you need to do that now?"
+    - On review, the evidence was indirect. The build contains the PR, but the setup step that links the accounts was not checked.
+    - The item is Mostafa's and Hatem's, and Hatem reports DEV releases himself.
+    - Sprint Review 7 was five hours away and would raise the blocked test cases anyway.
+    - A post would have added a message on the busiest day of the sprint.
+    - I recommended no post, and one line in the Review notes instead. The owner said yes, and point 5 went on wiki 2287 (`review7pr2340`).
+  - **How to apply:**
+    - Before a wrap-up question that proposes a post, comment or email, check three things:
+      - (a) Is the fact proven directly, or only implied?
+      - (b) Is the follow-up ours, or does the item's owner already report it?
+      - (c) Is there a meeting or a scheduled card soon that will surface it?
+    - If (a) is implied, (b) is someone else's, or (c) is yes, offer "a line in the meeting notes" or "no action", not a post.
+    - Say why something is urgent before asking for it. Never phrase a nice-to-have as the next step.
+  - Related: #3261 (unchecked claims became tasks), #3245.
+- **Route:** skill hub-governance-triage
