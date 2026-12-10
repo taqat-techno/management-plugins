@@ -17105,3 +17105,16 @@ Related: #3160.
     - Above all, query before telling the owner that a team member has not done something.
   - Related: #3265 (a digest is a lead, not a source), #3261, #3121 (no PM chase).
 - **Route:** skill project-check
+
+3268. **Before answering "no new message" to the owner's "check X's message", add a third read in Teams on the web. The connector's direct read lists the 50 messages most recently *updated*, not sent, and says that a recently sent message can be missing. The search also lags.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB. The owner asked "check Salah's message one to one" at about 11:00 Cairo, which implied a new message.
+    - The connector's direct read of the 1:1 chat showed nothing after 9-Dec 15:43 Cairo. Its own note said: "Messages are ordered by when they were last updated, not when they were sent, so a recently sent message can be missing from this page."
+    - The date-window search (sender Salah, today) returned only his two HUB-chat messages. Its newest overall result was from 10:38 Cairo, about 20 minutes behind.
+    - A third read in the signed-in built-in browser (deep link, then "Use the web app instead", about 9 s wait, `[data-tid="chat-pane-item"]`) showed the same newest message: 15:43 yesterday, with a 👍. There was no sign-in banner.
+    - Only then was "no new one-to-one message today" reported. It gave the newest message's time and content, said where his messages today were (the HUB chat, 08:33 and 08:38), and asked the owner where he saw the message if he meant another one.
+  - **How to apply:**
+    - When the owner's words imply a message the two connector reads do not show, read the chat in Teams on the web before answering, and check that the chat title and sign-in state are right.
+    - Report "none" with the newest message's id or time from each read, and say which reads were used.
+    - Ask once where he saw it. Never answer "none" from the connector alone when he implies one exists.
+  - Related: #2884 (both reads), #2678 (search lag), #2323 / #2441 (opening a 1:1 chat in the browser).
+- **Route:** skill teams-message
