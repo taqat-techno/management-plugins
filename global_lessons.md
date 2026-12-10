@@ -17043,3 +17043,15 @@ Related: #3160.
     - The text-only fix has now recurred twice in two days: a PROMOTE candidate. A hook on Bash commands could warn when `py`/`python` `-c` text contains a backslash followed by a digit or a capital letter.
   - Related: #3230, #3092, #3253 (also a text-only rule that recurred).
 - **Route:** hook Bash inline python backslash (PROMOTE candidate)
+
+3263. **To correct a row on a generated wiki page, change the generator's source data, then rebuild and publish through the tool; a hand edit of the page is undone by the next scheduled run.**
+  - **Evidence:** 10 Dec 2026, Electronic Services. Page 1878 (Stakeholder Feedback and Resolution Tracking) still said the China office was "outside this project, no hosting" after 2049 v46 corrected it.
+    - The page header says "Generated page — do not edit by hand", built by `DevOps\Stakeholder Feedback Report`, with an automatic run every Thursday 16:00 Doha whose guardrail checks the live page against `state\last_published_page.md`.
+    - A hand edit would have been overwritten at 16:00, or would have made the run abort as "edited by hand".
+    - The row lived in `data\post_signoff.json`. It was changed there (backup beside it), then `build` → `check` (PASS) → `dryrun` (15 lines: the row, the as-of stamps, one change-history row) → `publish --confirm "push approved"` → `verify` (identical). The render check showed the new row and no old wording.
+  - **How to apply:**
+    - Before changing any wiki page, read its first lines for a "generated" notice and find the generator (grep the row's text across `DevOps\`).
+    - Change the source the generator reads, not the page; show the owner the dry-run diff; publish with the tool's own publish and verify steps.
+    - A row inside a collapsed `<details>` block is not in `innerText`: render-check it through `textContent` or the row's table cells.
+  - Related: #3041 (grep every page that repeats a changed fact), #3261 (search the wiki before saying a page still says something).
+- **Route:** skill ado-write
