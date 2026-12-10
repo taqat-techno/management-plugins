@@ -16841,3 +16841,18 @@ Related: #3160.
     - Keep the list of records a blocker was written to (the tag on `wiki_edit.py` runs gives it).
     - When the blocker's status, date or solution changes, plan a dated line on each record in that list, in role wording on team pages. Any record you leave out, name in the plan with its reason.
 - **Route:** skill hub-governance-triage
+
+3248. **When you plan where a blocker or decision is recorded, list the work item first. Azure DevOps is the source of truth, so a set of records with no work item is incomplete, however many wiki pages it covers.**
+  - **Evidence:** 9 Dec 2026, KhairGate HUB. The QC test-run capacity blocker and Mohamed Salah Basha's decision (a new QC test machine) were recorded on:
+    - six wiki pages (2287, 2353, 497, 2321, 1880, 2055);
+    - the H2 and H3 registers;
+    - the stand-up card and the asks register.
+
+    No work item got it. The owner's 19-Nov rule (work items are the authoritative record; the wiki is derived from them) was not applied when the plan picked the pages.
+    - The project-sync-auditor flagged the gap at the session close ("the authoritative record is missing").
+    - The owner then approved a comment on #64359 *[QC Bug Fixing] - Sprint 7*, posted at 15:55 Cairo (comment 21552041).
+  - **How to apply:**
+    - In every recording plan, the first line is the work item that carries the fact: an existing item (the sprint's QC or general task, the story, the Bug), or a statement that none fits and a question to the owner.
+    - Then list the wiki pages and registers, which are derived from it.
+    - A plan that lists records with no work item says so in its own words, so the owner sees the gap before approving.
+- **Route:** skill hub-governance-triage
