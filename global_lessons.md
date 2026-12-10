@@ -17069,3 +17069,16 @@ Related: #3160.
     - Never reopen a Closed item for this.
   - Related: #2888 (Azure DevOps identity IDs for mentions), "Closed = delivered" (global rules).
 - **Route:** skill ado-write
+
+3265. **A digest from another session is a lead, not a source. Re-read each point live before acting on it, and never copy a role or decision attribution from the digest into a record unless you have read its source.**
+  - **Evidence:** 10 Dec 2026, Electronic Services. The morning Teams digest session handed off six points.
+    - One was already done. It asked Mariem to extend Sprint 6 to 14-Dec, but the iteration had read 01-Nov to 14-Dec since 9-Dec 12:19 Doha, when the PM set it.
+    - One was outdated. It reported China as allowed, but #70769 was already Closed and Salah's answer of 12:51 Doha settled it.
+    - Its line "Salah owns the decision, Hatem follows up" (Salah, Wed 10:20) was about to go into the #53902 comment draft. The only Salah message read directly in this session was the 12:51 one, and it was about China. The sentence was removed and the owner was told why.
+    - The security facts came from the digest. They went onto the wiki and the work item only after Hichem's email of 9-Dec 16:59 Doha had been read in full.
+  - **How to apply:**
+    - For each digest point, re-read its primary record: the work item, the iteration, the chat message, the email. Report "already done" or "stale" points as such.
+    - A fact goes into a wiki page, work item or message only from a source read in this session. A digest's paraphrase of who owns what is never enough.
+    - Say in the reply which points were taken from the digest without a read.
+  - Related: #3261 (search before claiming a page still says something), the Provenance discipline (#2 in the global CLAUDE.md).
+- **Route:** skill project-check
