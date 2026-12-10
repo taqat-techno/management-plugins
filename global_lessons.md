@@ -17093,3 +17093,15 @@ Related: #3160.
     - A SyntaxWarning about an escape sequence is a failed run, even when the output looks right.
   - **Recurs:** #3262
 - **Route:** hook Bash heredoc or inline python with backslash (PROMOTE)
+
+3267. **More evidence for #3265, and this time the wrong claim reached the owner: the digest said "Aya's Bug for !2282 not seen done", and I repeated it twice as "isn't created yet" without one board query. The Bug had existed since the day before.**
+  - **Evidence:** 10 Dec 2026, Electronic Services.
+    - The morning digest's item 3 read "Aya Ashraf: create the Bug … linked to !2282 … Not seen done as read"; the digest said its board was "NOT read".
+    - My first reply of the day said "Aya's Bug for !2282 … isn't created yet", and the 2049 v46 work kept it in the open list.
+    - At session close, a WIQL query for Bugs created since 9-Dec found #70771, "Department-wide steps notify only the role holder…". Aya created it on 9-Dec 13:02 Doha, assigned it to herself in Sprint 6 under parent #4640, and linked PR 2282 at 13:49 Doha.
+    - The status line and the state file were corrected before close, and the owner was told.
+  - **How to apply:**
+    - A digest that says "board NOT read" has not checked any "not done" claim about a work item. Run the WIQL query (type, created since the ask, title or linked PR) before repeating such a claim, even in a summary.
+    - Above all, query before telling the owner that a team member has not done something.
+  - Related: #3265 (a digest is a lead, not a source), #3261, #3121 (no PM chase).
+- **Route:** skill project-check
