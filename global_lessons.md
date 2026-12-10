@@ -17196,3 +17196,14 @@ Related: #3160.
     - The stale-phrase check (#3041) uses the same depth filter. Dated "as read on …" paragraphs outside `<details>` are history too: annotate them, don't rewrite them.
   - Related: #3041 (grep the whole page for phrases a change makes false), #2917, #3094.
 - **Route:** skill ado-write
+
+3275. **When the owner turns a status row green on the strength of a closed work item, the row cites what the record actually says, not what the row's title asks for. "OK with its closure" is not "go/no-go decision recorded".**
+  - **Evidence:** 10 Dec 2026, Electronic Services page 2049 v47.
+    - #45955 (UAT sign-off and go/no-go) was Closed on 9-Dec. The approver's comment 21550530 reads, in substance: an old task, production went live several times since, OK with its closure. No go/no-go decision was written on the item.
+    - Asked whether to add a note or turn the rows green, the owner chose green.
+    - Before building, I read the comment list. The rows now say "#45955 Closed (9-Dec 13:13 Doha); Salah (A) agreed to the closure in comment 21550530", and the change block states that no separate go/no-go record was added.
+  - **How to apply:**
+    - Before re-colouring a row on a closure, read the item's last comments and quote the approver's actual wording (comment ID and time).
+    - Build the owner's colour decision, but word the evidence cell from the record. When the record is weaker than the row's label, say so in the change block.
+  - Related: discipline #2 (provenance), #3 (build the owner's decision, show the gap); "Closed = delivered" rule.
+- **Route:** reference project-sync-ssot.md
