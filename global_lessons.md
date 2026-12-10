@@ -17369,3 +17369,18 @@ Related: #3160.
     - The upload step should print the `download=true` URL for text-viewable extensions, and `wiki_edit.py` should warn when an ops text contains `](/.attachments/` with `.html|.txt|.json|.md|.csv`. Both are toolkit changes for the owner to approve.
   - **Recurs:** #3117, #2494.
   - **Route:** tool HUB Governance Toolkit (`wiki_edit.py` warning; upload helper prints the download URL)
+
+3294. **Before a performance or delivery investigation proposes targets, search the board for a target that is already accepted (work items and comments with "target", "p95", "median", "SLO" on the same subject) and measure against it on its own definition. Report v1 of the HUB pipeline investigation proposed its own targets, while #38926 held the Business Owner's accepted target and his rule that only he changes it. Only the session-close sync audit found it, so a v2 had to be issued.**
+  - **Evidence:** 10 Dec 2026, KhairGate (HUB).
+    - v1 (16:53 Cairo) listed "proposed targets", including PR check queue + run p50 ≤35 / p90 ≤60 min, and a paid 4th agent (D3).
+    - The project-sync-auditor (17:02) found Closed task #38926. In comment 21414765 (7-Nov) Mohamed Salah Basha accepted median ≤15 and p95 ≤35 min from queue to result, "at no extra cost", and wrote "a target I set is changed only by me". On 14-Oct Hatem's comment quoted Salah's fallback: re-set the target rather than spend more (#24210).
+    - v2 (17:07) measured on the target's definition: finishTime − queueTime of each `validate.pullrequest` job request.
+    - The method was validated by reproducing Hatem's 4-Nov closing figures: 12.7 / 31.4 min on 32 checks, against his 13.3 / 31.6 min on 30. Only then was the 30-day result (50.8 / 146.2 min) used.
+    - D3 was re-routed to Salah first, and D7 (recover, allow a cost, or re-set) was added.
+  - **How to apply:**
+    - At the start of an investigation, run a WIQL title search plus a comment read on the closest items for an existing target or SLO, and cite it with its owner and comment ID.
+    - A target owned by someone else is reported as "met / not met", never replaced by a "proposed target". Any change is that owner's decision.
+    - Validate a metric by reproducing the owner's last published figure for the same window before comparing new data with the target.
+    - A cost option is checked against any "no extra cost" condition on the target before it is recommended.
+  - Related: #3287, #1366, #1367.
+  - **Route:** reference operating-disciplines.md (discipline 2, provenance)
