@@ -17439,3 +17439,5 @@ Related: #3160.
     - Treat a sub-agent's "approved" label as its reading, not a fact; check it against the quoted words.
   - Related: #3300, #3294.
   - **Route:** reference project-sync-ssot.md
+
+3305. **Recurrence of #3067: never write a time into a record from a sense of how long the work took. Read the clock in the same command that writes the record, or take the time from a file's mtime or the server's stamp.** — On 10 Dec 2026 (KhairGate HUB) I labelled a HISTORY close section "18:22 Cairo" and the toolkit note and HISTORY section for the tracker fix "18:35 Cairo". A clock read straight afterwards gave 18:21. The real write times, from the files' mtimes, were 18:19 and 18:20, and one register log line said 18:18 for a write made at 18:17. Five records, three of them on OneDrive, carried times that had not happened yet. Fix: put `ConvertTimeBySystemTimeZoneId(UtcNow,'Egypt Standard Time')` (or Python `zoneinfo` Africa/Cairo) inside the record-writing script and stamp from it. Correct any guessed time against the mtimes before the session closes.
