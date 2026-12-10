@@ -17297,3 +17297,16 @@ Related: #3160.
     - Afterwards re-render the held stream and `--refresh` the other stream's already-published pages; both are wiki writes that need "push approved".
   - Related: #3281, #2645.
   - **Route:** skill sprint-execution-pages
+
+3284. **Recurrence of #2670 and #3007, for email: before offering to revise a draft that a later board or wiki change made stale, check Sent Items for the thread; the owner may already have sent it. A status email that goes stale after sending is recorded in HISTORY.md and corrected in the next update, not by a separate correction email.**
+  - **Evidence:** 10 Dec 2026, Weekly Meeting with Semir.
+    - The v10 status email was an unsent draft at 15:15. While the Area Path batch was prepared and applied (15:29) and Wallet Sprint 18 published (15:37), the owner sent v10 at 15:25:53, changing To/CC and the greeting.
+    - After the publish I offered "v11 of the draft" from the session's records, without reading Sent Items. The v11 pre-check found no draft left and the sent copy in Sent Items.
+    - I then offered a short follow-up email; the owner accepted, the draft was built, and the owner then decided: "no need to send email again about this point", keep it in history only. The unsent draft was moved to Deleted Items.
+  - **How to apply:**
+    - Before offering any revision of a draft, read Sent Items and Drafts for the thread in the same turn; never offer from the session's own records alone.
+    - When a board or wiki change will make a pending email stale, say so before making the change, so the owner can hold the send.
+    - If the email has already gone, record the stale line in HISTORY.md and carry the correction into the next scheduled update; offer a separate email only if the owner asks.
+    - Record the owner's send-time edits (here: To Basha + Semir, CC Mariem, greeting "Dears,") as the defaults for the next version (#3007).
+  - Related: #2670, #3007, #3282.
+  - **Route:** skill outlook-mail
