@@ -17148,3 +17148,15 @@ Related: #3160.
     - Treat a hand-off that says it did not read the board as Teams and mail only.
   - Related: #2884 (both reads), #3174 (a waiting draft goes stale).
 - **Route:** skill project-check
+
+3271. **When an owner-set deadline falls on a day the scheduled project check does not run, check it in the session: a background timer to a few minutes after the deadline, then a board and chat read and one follow-up draft. When the Teams deep link lands on the 404 launcher, go straight to `https://teams.microsoft.com/v2/#/l/chat/<chatId>/conversations`.**
+  - **Evidence:** 10 Dec 2026, Relief Center.
+    - v22 set Thu 10 Dec 12:00 Doha as the deadline. The scheduled check runs only on Sundays and Wednesdays, so nothing would have looked at noon.
+    - At 10:55 Doha the owner said "ok". A background timer woke the session at 12:05 Doha, and the session read the 16 items and the chats. Teams v24 was drafted, approved and posted at 12:10 Doha (msg 1796893829303).
+    - After the owner signed in again, the `/l/chat/` deep link served the 404 launcher, which had no "Use the web app instead" button. Navigating to the v2 hash URL opened the chat in about 25 s.
+  - **How to apply:**
+    - Offer the in-session deadline check whenever a hand-off or draft names a deadline that no scheduled run covers.
+    - Keep the follow-up to one draft for the owner's yes.
+    - Remove the "Remove URL Preview" card before Send.
+  - Related: #3174, #2323 / #2441 (opening a chat in the browser).
+- **Route:** skill scheduled-check
