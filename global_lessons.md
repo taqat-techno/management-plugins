@@ -17272,3 +17272,14 @@ Related: #3160.
     - When the stream is held, still close its previous sprint on its index (a guarded edit of two rows), so the index shows one Current sprint.
   - Related: #2645 (shared calendars), #2646 (plan baseline pinned to the plan date).
   - **Route:** skill sprint-execution-pages
+
+3282. **Recurrence of #3140: a draft open inline in Outlook's reading pane also refuses `Move()`, and opening it inline auto-saves it, so its save time moves while its content does not. Check `ActiveInlineResponse` before moving, deleting or sending a draft, and compare content before treating a changed save time as an owner edit.**
+  - **Evidence:** 10 Dec 2026, Weekly Meeting with Semir. The owner decided the v11 follow-up would not be sent and approved moving the unsent draft to Deleted Items.
+    - `MailItem.Move(DeletedItems)` threw "This method can't be used with an inline response mail item"; `ActiveExplorer().ActiveInlineResponse` was that draft (Drafts folder selected). Nothing changed.
+    - After the owner clicked away, the guard stopped the retry: `LastModificationTime` had moved from 15:47:27 to 15:47:47. `HTMLBody` (CRLF normalised), visible text and recipients were identical to the 15:47:27 read-back, so it was Outlook's auto-save, not an edit.
+    - With the guard set to 15:47:47, the move succeeded: Deleted Items, unsent; 0 drafts on the thread; Outbox 0.
+  - **How to apply:**
+    - Before `Send()`, `Move()` or `Delete()` on a draft, read `$ol.ActiveExplorer().ActiveInlineResponse`; if it is the draft, ask the owner to click another message first.
+    - When a draft's save time changed, compare its body and recipients with your last read-back. Identical means auto-save: guard on the new time. Different means an owner edit: stop and show the difference.
+  - Related: #3140, #2441.
+  - **Route:** skill outlook-mail
