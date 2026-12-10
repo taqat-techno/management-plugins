@@ -17262,3 +17262,13 @@ Related: #3160.
     - Never date a page from its path history after a move or rename; use the id, or the page's own as-of text.
   - Related: the earlier lessons of this thread, #2565–#2570 and #2942–#2945.
   - **Route:** none (method; no tool dates pages yet)
+
+3281. **Before publishing a shared-sprint page, check how many of the sprint's items sit under neither stream's Area Path; items at the project root make a stream page understate its scope.**
+  - **Evidence:** 10 Dec 2026, KhairGate BMS and Wallet Sprint 18 (6–24 Dec). 29 items (10 PBIs, 19 Tasks, created 6–10 Dec) were filed at the root Area Path `KhairGate BMS and Wallet`, and 27 were clearly Wallet work. The tool lists such items only in hygiene and counts them on neither page (owner rule, 5 Nov), so the Wallet Build Order rendered "1 committed story" where about 11 were planned. Sprint 17 had 4 such items. The owner chose "Push, hold Wallet S18"; BMS Sprint 18 and the rest of the batch were published.
+  - **How to apply:**
+    - After the dry run, read each shared-sprint page's "under neither stream's Area Path" count before showing the batch.
+    - If it is more than a handful, group those items by Area Path, type and owner, and show the owner which stream they belong to.
+    - Offer to hold that stream's pages until the Area Path is fixed at source (a board change, proposed separately). Never re-file the items from the pages tool.
+    - When the stream is held, still close its previous sprint on its index (a guarded edit of two rows), so the index shows one Current sprint.
+  - Related: #2645 (shared calendars), #2646 (plan baseline pinned to the plan date).
+  - **Route:** skill sprint-execution-pages
