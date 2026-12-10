@@ -17220,3 +17220,15 @@ Related: #3160.
     - Show the owner both readings before rewriting a draft away from what was asked.
   - Related: memory "check the Roles page before drafting", #3121, discipline #4 (edit authority).
 - **Route:** skill teams-message
+
+3277. **Recurrence of #3273, within the hour: right after saving the lesson "read the clock, never type a time", I typed "10-Dec close 12:45" into the ES memory entry. The script that ran just before had read the clock as 13:33.**
+  - **Evidence:** 10 Dec 2026, Electronic Services session close.
+    - `rec_close_aya.py` printed "13:33 ok" (it used `zoneinfo`).
+    - The memory edit run in the same command chain hard-coded "**10-Dec close 12:45 (latest):**".
+    - I caught it from the printed clock and corrected it to 13:33 Doha. Lesson #3273 had been appended about an hour earlier.
+  - **How to apply:**
+    - #3273 covers every place a time is written, not only wiki pages: memory, HISTORY, status lines, logs.
+    - In a chained command, take the time from the first command's printed clock, or read it again in the second. Never write a time from recollection.
+    - Before writing a time that only came from the conversation, read the clock once more.
+  - Related: #3273, #2604, #2768, #3008.
+- **Route:** hook H3
