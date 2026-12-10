@@ -16974,3 +16974,17 @@ Related: #3160.
   - Related: #3255, #3207, #3071.
 - **Route:** skill session-close (step 5: read the chat from the stored cursor, and re-read after any post made in the session)
 - **Recurs:** #3255, #3207
+
+3258. **Recurrence of #3180 (and #1583, #3113): a Python edit script passed through a bash heredoc lost one backslash of `\\'`, so its find-and-replace text no longer matched the generator. Write any Python that holds a backslash to a .py file with the Write tool, and build backslashes with `chr(92)`.**
+  - **Evidence:** Apiary and Honey, page 2171 v23, 10 Dec 2026.
+    - The edit script for `Status\status_page_v1.py` was written with `cat > file <<'PYEOF'`. One replacement searched for the generator's escaped apostrophe (`team\'s`). In the saved script the backslash was gone, so the search text was `team's`.
+    - The script stopped with "NOT UNIQUE (0)" before writing anything, so the generator was not harmed. The edit cost three extra turns.
+    - The H2 hook warned only on the next command, the debug heredoc, not on the first one.
+    - Rewriting the script with the Write tool and `Q = chr(92) + "'"` matched all 9 replacements on the first run.
+  - **How to apply:**
+    - Never pass Python through a heredoc or `-c` when it holds a backslash, a Windows path or an escaped quote. Use the Write tool and `chr(92)`.
+    - Edit scripts check that each old text occurs exactly once, check that the result parses with `ast.parse`, and check for TAB/C1 bytes, all before writing.
+    - This is the third recurrence of the rule as text. It is evidence for moving H2 W1 from warn to deny at the 16 Dec guard review (`guards-deny-review-2026-12-16`).
+  - Related: #3180, #3113, #1583.
+- **Route:** hook H2 W1 (deny a Python heredoc or -c that holds a backslash); evidence for guards-deny-review-2026-12-16
+- **Recurs:** #3180, #3113, #1583
