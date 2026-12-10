@@ -17184,3 +17184,15 @@ Related: #3160.
     - If the page must carry the publish time, build the content and publish it in one run, then read the time back.
   - Related: the scheduled-check skill's "never write an estimated time" rule, #2604, #2768, #3008.
 - **Route:** skill ado-write
+
+3274. **On a wiki page that keeps its history in collapsed `<details>` snapshots, the live row also appears in the older snapshots. A "replace exactly once" guard on the whole page fails, and a plain replace-all rewrites history. Replace only the occurrence outside `<details>`.**
+  - **Evidence:** 10 Dec 2026, Electronic Services page 2049 v47.
+    - The Product Owner role row matched 3 times in the page text, and an anchor scan by depth showed 11 copies.
+    - Only line 720 was outside any `<details>`; the others sat inside the collapsed v28–v45 snapshots.
+    - The business-acceptance, R9 and condition-10 rows had the same pattern: 9, 3 and 3 copies.
+    - The fix was a `one()` helper that scans lines, tracks the `<details>` depth, and asserts exactly one match at depth 0. The snapshots stayed byte-identical (difflib showed only the intended rows; each row kept its column count).
+  - **How to apply:**
+    - On pages with collapsed history, the uniqueness assertion counts only live matches (depth 0). Report the count of hidden copies, but never edit them.
+    - The stale-phrase check (#3041) uses the same depth filter. Dated "as read on …" paragraphs outside `<details>` are history too: annotate them, don't rewrite them.
+  - Related: #3041 (grep the whole page for phrases a change makes false), #2917, #3094.
+- **Route:** skill ado-write
