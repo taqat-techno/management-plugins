@@ -17283,3 +17283,17 @@ Related: #3160.
     - When a draft's save time changed, compare its body and recipients with your last read-back. Identical means auto-save: guard on the new time. Different means an owner edit: stop and show the difference.
   - Related: #3140, #2441.
   - **Route:** skill outlook-mail
+
+3283. **Items that keep landing at a project's root Area Path come from the team's default Area Path, not from carelessness on one sprint: read `teamfieldvalues.defaultValue`, name that cause to the owner, and fix the items through a rev-tested, validate-only board batch with a rollback manifest.**
+  - **Evidence:** 10 Dec 2026, KhairGate BMS and Wallet Sprint 18.
+    - The only team, *KhairGate BMS and Wallet Team*, has `defaultValue` = the project root (values: root, `\BMS`, `\Wallet`), so 29 Sprint 18 items created from its board sat at the root.
+    - Batch `Projects\KhairGate BMS and Wallet\Sync_Batch_AreaPath_Sprint18_2026-12-10_v1.md`, built from `areapath_manifest.json` (id, rev, area). Validate-only PATCH (`validateOnly=true`, rev test, `System.AreaPath` only): 28 OK, and a re-read showed every rev unchanged.
+    - Owner: "Yes with #70461". Applied 15:29 Cairo: 27 Wallet items → `\Wallet`, #70461 → `\BMS` (its parent was in BMS); 28 OK, each GET-verified. #70749 (no owner, no parent) was left at the root.
+    - Then Wallet Sprint 18 rendered 10 stories instead of 1, and the BMS Sprint 18 page published that morning showed drift (hygiene 29 → 1, tasks 68 → 69). Both were published on "push approved", 8/8 pages read back identical.
+  - **How to apply:**
+    - When a shared sprint has more than a handful of root-area items, read the team settings' `defaultValue` before proposing anything, and report it as a change request (the default, or creators picking the area); fixing items does not stop new ones.
+    - For the items: manifest with revs → validate-only PATCH with a rev test → owner's yes on a batch file that lists every item → apply sequentially, never retried, GET-verified → read the sprint back by Area Path. Keep a rollback script that restores the manifest's areas.
+    - Assign each item by its parent's area where the title does not say; leave items with no owner and no parent at the root and name them.
+    - Afterwards re-render the held stream and `--refresh` the other stream's already-published pages; both are wiki writes that need "push approved".
+  - Related: #3281, #2645.
+  - **Route:** skill sprint-execution-pages
