@@ -16935,3 +16935,16 @@ Related: #3160.
     - To be told when it lands, start one background `until` loop on the marker, then read the result back from its source (the chat).
   - Related: #3067 (the times reported while waiting must come from the clock).
 - **Route:** skill scheduled-check
+
+3255. **Recurrence of #3207: the direct chat read can lag too, so "nothing new since X" holds only until the next read. Start every later read from the previous cursor, not from a fixed window. A hand-off window that starts at a set time (13:00) can hide a message that both earlier reads missed.**
+  - **Evidence:** Archiving System, 9-10 Dec 2026.
+    - On 9-Dec, the 7-point sync check (~10:11 Doha) and the re-check (~10:50 Doha) both reported nothing new after the PM's 09:25 note. The re-check used both reads: the message list and the search.
+    - Salah had posted Emad's answers to Yussef's questions at 10:33 Doha (message 1796801613638). That message settled "waiting for Emad" on the bundles and the five questions, but neither read showed it.
+    - The next morning's digest started its window at 9-Dec 13:00 and also missed it.
+    - It was found only on 10-Dec, when the main session read the chat directly from the stored cursor. Page 2065 v40 had said "Waiting for Emad" for a day, and v41 corrected it.
+  - **How to apply:**
+    - Treat a chat read as complete only up to about 30 minutes before it was taken. Record the read time, and say "to about HH:MM" in reports.
+    - Every next read (main session, scheduled check or digest) starts from the stored `chat_cursor_internal`, not from the previous run's start time or a fixed clock time.
+    - Before a publish, compare the newest message id in both reads with the cursor. Any id above the cursor is read in full before the publish.
+  - Related: #3207, #3161, #3071.
+- **Route:** skill project-check and skill session-close (chat window starts at the stored cursor); scheduled digest task (window from the last cursor, not 13:00)
