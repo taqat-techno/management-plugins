@@ -16909,3 +16909,17 @@ Related: #3160.
     - Put the check for the trimmed line in the guarded send script (for example "stopped: greeting still present").
   - Related: #2732, #2766, #3160.
 - **Route:** skill teams-message
+
+3253. **Recurrence of #3067 (and #2582, #3008): I typed times into project records by estimate instead of reading the clock. A record script must stamp every time with code, never with a time typed into its text.**
+  - **Evidence:** 10 Dec 2026, KhairGate HUB.
+    - I read the clock at 09:31 Cairo, then wrote three HISTORY entries by hand-typed strings in one-line `python -c` commands: "Sprint Review 7 moved … (09:45 Cairo)", "Calendar read at 09:45 Cairo" and "the owner, ≈09:50 Cairo … had not posted at 09:50 Cairo".
+    - I told the owner "Today's card hadn't posted yet (09:50 Cairo)".
+    - The clock, read at the next turn, said 09:37. The three entries were corrected to 09:35 / 09:36 / 09:37.
+    - The earlier close scripts of the same session (`close_1209_qc.py`, `close_1210_qc.py`) stamped their times with `zoneinfo` and were right. Only the hand-typed ones were wrong.
+  - **How to apply:**
+    - Every script that writes a time into HISTORY, the register or a note computes it (`datetime.now(ZoneInfo('Africa/Cairo'))`) and prints it.
+    - A time inside the text is either that computed value or a time read from a source with its source named, such as a message stamp or an event's `lastModifiedDateTime` converted with code.
+    - The same holds for the closing message: quote the time the script printed.
+    - The text-only rule of #3067 did not prevent this. Treat it as a PROMOTE candidate: a check in the HISTORY writer (or a hook) that warns when a Cairo time in new text is later than the current clock.
+  - Related: #3067, #2582, #3008.
+- **Route:** hook HISTORY time stamps (PROMOTE candidate; text-only fix recurred)
