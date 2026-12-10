@@ -17243,3 +17243,13 @@ Related: #3160.
     - Memory version pointers are leads; check them against the folder before you cite them.
   - Related: #2917, #3094, #3265.
 - **Route:** skill ado-write
+
+3279. **Recurrence of #1703: an Outlook draft's `HTMLBody` declares no charset, so its browser render shows mojibake that is not in the draft. Add `<meta charset="utf-8">` to the render copy only, and check the draft's own characters before calling the draft broken.**
+  - **Evidence:** 10 Dec 2026, Weekly Meeting with Semir, the v9 reply-all draft. The exported `HTMLBody`, served on 127.0.0.1, rendered every " · " as `Â·` and every en dash as `â€“`. The draft text held 188 real `·` and 35 real `–` and no mojibake sequences; with a UTF-8 meta in the render copy it rendered cleanly. In the same run, a guard comparing `LastModificationTime` to `[datetime]'2026-12-10 14:36:53'` stopped an unchanged draft, because the property carries sub-second precision.
+  - **How to apply:**
+    - Render an exported `HTMLBody` from a copy with `<meta charset="utf-8">` after `<head>`. Never write that meta into the draft.
+    - Before treating render mojibake as a draft defect, count the real characters and the mojibake sequences in the draft text.
+    - Compare `LastModificationTime` to the second (`ToString('yyyy-MM-dd HH:mm:ss')`) in the "unchanged draft" guard of #2033.
+    - `ReplyAll()` on the owner's own `FW:` in Sent Items keeps the conversation, but Outlook sets the subject to `RE: <original subject>`.
+  - Related: #1703, #2033, #2424.
+  - **Route:** skill outlook-mail
