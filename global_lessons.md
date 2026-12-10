@@ -17160,3 +17160,15 @@ Related: #3160.
     - Remove the "Remove URL Preview" card before Send.
   - Related: #3174, #2323 / #2441 (opening a chat in the browser).
 - **Route:** skill scheduled-check
+
+3272. **Recurrence of #3207 and #3255, same day: a replies check that reads both ways catches what the search misses. Before a status page records a developer's "released on DEV", confirm it against the CD run (#2896).**
+  - **Evidence:** Archiving System, 10 Dec 2026, replies check at ~12:30 Doha.
+    - `chat_message_search` (query `*`, after 9-Dec 19:50 Doha) returned messages from other chats up to 11:09 Doha. It did not return Yussef's message in the internal Archiving chat, posted at 12:13 Doha (1796894000319), which says DEV release 20261209.1 is ready for Emad's retest.
+    - The direct read (`read_resource` on the chat's messages, page 1) showed that message at the top. Started from the stored cursor (#3255), the check found it, recorded it and moved the cursor.
+    - Before 2065 v42 recorded the release, the Archiving System CD runs were read: 20261209.1 succeeded, 9-Dec 19:22 to 20:27 Doha, from `dev`. That gave the page a run time and a result, not only the developer's word.
+  - **How to apply:**
+    - Never report "no reply" on the search alone. The message list of each project chat is the first read, and the search is the second.
+    - When a chat message names a release ("DEV release N is ready"), read the pipeline runs (`_apis/build/builds?minTime=...`) and cite the run number, result and finish time in the status page.
+    - If the run is missing or failed, the page says "reported by <developer>, not seen in the pipeline".
+  - Related: #3207, #3255, #2896.
+- **Route:** skill teams-message (both-reads check) and skill project-check (release claims are checked against CD runs before a status page cites them)
