@@ -16897,3 +16897,15 @@ Related: #3160.
     - Say that a rule read is not a save as that person. Only their own attempt proves it.
   - Related: #3250, #2432.
 - **Route:** reference reference_ado_rule_engine_limits
+
+3252. **The pre-send re-read of a Teams chat also catches the owner's OWN messages. A line the owner sent after approving a draft can make part of the approved text a repeat. Show it and ask before sending, just as for a reply from the other person.**
+  - **Evidence:** 10 Dec 2026, Mohamed Zarroug 1:1 chat. The owner approved an Arabic reply that opened with "وعليكم السلام ورحمة الله وبركاته، صباح النور".
+    - While the browser was signed out, the owner greeted Zarroug himself (message 1796888673808, 07:44 UTC / 10:44 Doha).
+    - The direct read just before posting found it, and the send was stopped. The owner chose "drop greeting, post". The message (1796889068015, 07:51 UTC) went out with the mention as its first line; "Sent" was confirmed, the mention was checked after a reload, and the connector read showed the message with its mention.
+    - A check limited to "did the recipient write?" would have posted a double greeting.
+  - **How to apply:**
+    - In the pre-send re-read, list every message after the approval time, from anyone, the owner included.
+    - If one overlaps the draft (a greeting, an answer, a promise), show it and offer to trim the draft. Approval covers the exact text in the conversation as it stood.
+    - Put the check for the trimmed line in the guarded send script (for example "stopped: greeting still present").
+  - Related: #2732, #2766, #3160.
+- **Route:** skill teams-message
