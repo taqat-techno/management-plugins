@@ -17349,3 +17349,5 @@ Related: #3160.
     - Both fixes already failed as text twice; a script template (or a check in the H2 hook) should carry them.
   - **Recurs:** #2567, #952.
   - **Route:** hook H2 (warn when `python -I` is used with PYTHONIOENCODING, or a Git Bash argument starts with `/` and names a repo path)
+
+3289. **Recurrence of #3253 and #3067 (10 Dec 2026, KhairGate HUB): I wrote a plan's header and timing as "about 11:30 Cairo" and "finish before Sprint Review 7 (15:30 Cairo)" when the clock read 15:56. Read the clock with a command before writing any time into a plan, not only into records.** — Plan PART AS (User Guide pages) carried a stale "now", so its timing advice was already past when the owner approved it. Fix: the first tool call of any plan-writing turn prints Cairo time (`ConvertTimeBySystemTimeZoneId(UtcNow,'Egypt Standard Time')`), and every time in the plan is derived from that output.
