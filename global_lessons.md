@@ -16948,3 +16948,15 @@ Related: #3160.
     - Before a publish, compare the newest message id in both reads with the cursor. Any id above the cursor is read in full before the publish.
   - Related: #3207, #3161, #3071.
 - **Route:** skill project-check and skill session-close (chat window starts at the stored cursor); scheduled digest task (window from the last cursor, not 13:00)
+
+3256. **When the owner answers a button left by an earlier turn (for example "Create the check"), re-read the live state before acting. Another session may already have done it, and doing it again makes a duplicate.**
+  - **Evidence:** Apiary and Honey, 8-10 Dec 2026.
+    - Scheduled run 12 (8 Dec, 10:45 Doha) proposed a one-time check for Thu 10 Dec 12:15 Doha and offered "Create the check" as a button. A scheduled run may not create checks itself.
+    - Later on 8 Dec, a live session posted Teams v17 and v18. It created `apiary-reply-check-2026-12-10` (Thu 12:15 Doha, the same slot) and `apiary-reply-check-2026-12-13`.
+    - The owner pressed the old button on 10 Dec. The notes file, re-read at the start of the turn, already showed the 10 Dec check in its top status lines. `list_scheduled_tasks` confirmed it was enabled for 09:15 UTC. No duplicate was created.
+  - **How to apply:**
+    - Before acting on a reply to a button from an earlier turn or day, read the project notes' newest status lines and the live record: `list_scheduled_tasks` for checks, the work item for comments, the chat for posts.
+    - If the action is already done, say where and when, and do not do it again.
+    - In a scheduled run's report, name the one-time check you propose by the task ID it would get, so a later session can see whether it already exists.
+  - Related: #3136, #3254.
+- **Route:** skill scheduled-check (before creating a one-time check, list the tasks and look for the same slot)
