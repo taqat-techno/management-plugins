@@ -17635,3 +17635,16 @@ Related: #3160.
     - A checker rule that flags `<readonly` inside `<strong>` would catch it before posting.
   - Related: #3271 (posting route), #3270.
 - **Route:** skill teams-message
+
+3329. **A Teams post handed off by a scheduled check can be approved in two sessions at once. The last direct chat read right before Send is the only guard against posting it twice. On 13-Dec the owner said "post v25" both to the check's run session and to the main session; the main session posted it, and the run found it in the chat at its pre-Send read and stopped.**
+  - **Evidence:** 13 Dec 2026, Electronic Services, Teams note v25.
+    - The run-18 hand-off (12:22 Doha) said "to post: say yes in this session". The main session also asked the owner "Post draft v25?".
+    - The owner answered "Yes, post v25" in the main session. The main session re-read the chat and the board, loaded the note and sent it: message 1797153963416, 12:26:03 Doha.
+    - The owner had also told the run session "Post v25". It loaded the same note, but its direct chat read at 12:27 Doha found 1797153963416, so it cleared its editor without sending.
+    - Both sessions then wrote records. They were reconciled to one posts[0] entry, one HISTORY section with a one-line note from the run, and one status line.
+  - **How to apply:**
+    - A hand-off that offers a post names ONE session that posts it. The main session holds the decision, so the run says "post from the main session" and never offers to send itself.
+    - Every post runs a direct chat read immediately before the Send click, after the editor is loaded. A message from the owner's account with the same opening line means the note is already posted: stop and clear the editor.
+    - After a post, tell the other session at once ("posted, do not send; records are in X") so it writes no second record.
+  - Related: #3071 (Teams check named at close), #2901 (a write is finished when every record says so).
+- **Route:** skill teams-message
