@@ -17515,3 +17515,9 @@ Related: #3160.
     - When a sent diagnosis turns out wrong, post a correction in the same chat, saying plainly that it was wrong, and correct the status page in the next version.
   - Related: #3184 (superseded rule), #3172.
   - **Route:** skill teams-message (corrective posts); reference project-sync-ssot.md
+
+## HUB triage: overtaken draft and the link check blocked by the stand-up job (Dec 13, 2026)
+
+3314. **Before drafting a HUB chat reply from a triage, list the IT PM's own posts after the ask from a direct read of the chat; a date-window search can miss them, and the draft then repeats what was already posted (recurrence of #2884 and #2993)** — On 13-Dec-2026 the 10:00 Cairo KhairGate (HUB) triage read the chat with `chat_message_search` only, because the browser reader was stale. The search missed the owner's own post 1797149700151 (10:15 Cairo), which another session had made in reply to Hatem's items 5–7. So the triage drafted reply B, which said the same things again. The owner approved B. The re-read just before sending (`read_resource` on the chat, newest first) found the 10:15 post. B was held, and only its one new point (items 1–4) was re-drafted and posted after a fresh yes.
+  - **Why:** the search index lags, and it can drop a message that a direct read shows at once. Neither source is enough alone (#2884, #2993). A triage that skips the direct read cannot see what was already answered.
+  - **How to apply:** in the triage's step 1b, and before any HUB draft, read the chat directly (`read_resource` on `teams:///chats/<id>/messages`, first page). List the IT PM's posts after the message being answered, and treat what they cover as already handled. Always re-read just before sending. If the draft is overtaken, post only what is new, as a fresh draft the owner approves again.
