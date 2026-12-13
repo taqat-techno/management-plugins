@@ -17659,3 +17659,14 @@ Related: #3160.
     - **When the owner asks for Urgent or Important:** check the composer for delivery options first, before pasting.
     - **When they are missing:** offer (a) a "🔴 URGENT:" title prefix, which notifies only through the @mentions, or (b) the owner sends from the Teams desktop app with Urgent set there.
     - **In the records:** say which one happened, and what Graph `importance` shows.
+
+3331. **When a manager says "close the open tasks", enumerate them first and separate them, before drafting anything that closes them. The PM doesn't change states: delegate the closure to the project coordinator, list the IDs, give the official reason in the message, and do it only after the decision owner confirms. For work never delivered, name a state that doesn't count as delivery (Removed, not Closed), because Closed counts as delivered here.** Related to the owner's ADO state rules (Closed = delivered; Removed is excluded from every population).
+  - **Evidence:** NAFLA, 13 Dec 2026.
+    - Basha wrote "lets close any opened tasks, and close the project until further notice from the client".
+    - The live WIQL count of open items was 759. Of these, 741 were test cases, suites and plans (not tasks), 13 were old QC tasks (Sprint 3/4, old-theme backlog waived 19 Oct), and #44681, Epic 6561, Features 9638/35959 and the PM task #65402 made up the rest.
+    - The owner chose: only the 13 QC tasks; Mariem closes them as Removed with a reason; only after Semir confirms; the wiki update waits too.
+    - A blanket "close everything" would have marked 741 test artefacts and 13 untested tasks as delivered.
+  - **How to apply:**
+    - **Before any closure:** run a WIQL count by type and state, and group out test artefacts and parents.
+    - **Ask the owner** which groups to close, and which state to use for undelivered work.
+    - **In the post:** list each ID as a link, assign the coordinator, quote the reason text, and say it waits for the decision owner. Record nothing as closed on the work item or the wiki until the decision owner confirms.
