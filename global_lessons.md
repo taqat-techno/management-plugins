@@ -17555,3 +17555,16 @@ Related: #3160.
     - A relayed draft gets the same scan (#2693).
   - Related: #2693, #3313.
   - **Route:** skill teams-message
+
+3318. **When page scripts are blocked in the in-app browser, add Teams links with the keyboard only: select the link text with one shift+Left key per batch action, wait 2 s, then press Ctrl+K and read *Text to display* before typing the address. Extends #2463 and #2940, whose DOM-range selection needs page JavaScript.**
+  - **Evidence:** Cattle Fattening, 13 Dec 2026, Teams v28 (7 PR links, message 1797151450885). A page-opened pop-up blocked `javascript_tool`, so the #2940 DOM range could not be used.
+    - `repeat` on a key action, and several space-separated `shift+Left` chords in one action, selected only one character.
+    - Ctrl+K pressed at once after the selection opened the dialog with a stale one-character *Text to display* ("4", "2", "5").
+    - One shift+Left per batch action, a 2-second wait, then Ctrl+K gave the right text every time (PR 1619, 1620, 1625, 1631). The connector read-back showed all 7 hrefs.
+  - **How to apply:**
+    - Type the text that follows a link before selecting the link text; text typed straight after a link at the end of the line is absorbed into it.
+    - Move the caret with single `Left` actions, then select with single `shift+Left` actions, one per character.
+    - Wait 2 s, press Ctrl+K, `find` "Address": the Address textbox is ref N, Insert is N+2, Cancel is N−1. If *Text to display* is wrong, Cancel and press Ctrl+K again.
+    - After Insert, press Ctrl+End before typing on. Remove any URL preview card, and check every href with `read_page` on the composer before Send.
+  - Related: #2463, #2940, #2457.
+  - **Route:** skill teams-message (posting through the browser editor)
