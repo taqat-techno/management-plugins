@@ -17544,3 +17544,14 @@ Related: #3160.
     - Reading every changed row of a diff (#3213) checks what changed. Also read the unchanged rows that carry the same claim.
   - Related: #3184, #3313, #3172, #3213.
   - **Route:** skill project-check
+
+3317. **The owner's "no permission details in Teams" rule (10 Nov) was broken in a posted Cattle message, and the Teams checker has no rule that can see it (Cattle Fattening, 8 Dec 2026). Recurrence of #2693.**
+  - **Evidence:** Teams v25 (posted 8 Dec 08:59 UTC) told Aya the PRs "merge cleanly, and you have the rights to complete them" (`Status\Teams_Message_v25.md`, line 12). That states what a person is allowed to do, which the rule forbids in any Teams draft or post.
+    - I saw it on 13 Dec while reading the chat pane before posting v26. `check_message.py` checks IDs inside links, the signature, the colour legend, Mariem's mention, "attach…", cut-off lines, a doubled closing and mention markup (T1–T8). Nothing in it looks for wording about rights, access or locks.
+    - The sentence was also wrong in effect: the PRs were empty (#3313). But the rule breach stands whatever the facts.
+  - **How to apply:**
+    - Add rule T9 to `check_message.py`. Warn on: rights, permission, access, allowed to, can edit, can complete, locked, read-only, Contribute, admin. The warning text says: name who does the work ("Aya completes them"), not who may.
+    - Until T9 exists, read every draft once for sentences about what a person can or may do, before showing it for approval.
+    - A relayed draft gets the same scan (#2693).
+  - Related: #2693, #3313.
+  - **Route:** skill teams-message
