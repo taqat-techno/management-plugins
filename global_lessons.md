@@ -17499,3 +17499,19 @@ Related: #3160.
     - Quote dates as written (his "10 September" was right: the WAF changed on 12 Sep); do not "correct" a quoted date without checking.
   - Related: #3123, #3304.
   - **Route:** reference project-sync-ssot.md
+
+3313. **"All policies pass but I can't complete the PR": before naming a cause, check whether the developer completes PRs into that branch with the same merge type, and compare the PR's source branch with the target (ahead/behind). An empty PR looks green because its merge status is stale. Supersedes the rule of #3184.**
+  - **Evidence:** Cattle Fattening, 8–13 Dec 2026. Aya could not complete PRs 1619, 1620, 1625 and 1631 into `dev`.
+    - On 8 Dec I blamed the merge-strategy policy: `allowNoFastForward` only (#3184). Teams v25 told her to use Merge (no fast forward); v26 repeated it, and status pages v27–v28 carried it.
+    - The re-check on 13 Dec, at the owner's request, showed the diagnosis was wrong. Aya had completed PRs 1754, 1992 and 2145 into `dev`, and 1996 and 2154 into `stage`, herself with noFastForward and no bypass. Her rights and the merge type work.
+    - The real state: each source branch was **0 commits ahead of `dev`** (17–33 behind). All the commits had reached `dev` through PR 1754.
+    - The PRs' "merge succeeded" was computed against an old `dev` commit (611183d; `dev` was f9e98f9). Nothing was left to merge.
+    - The 15 Nov check state had already noted "branches 0 ahead"; the 8 Dec diagnosis did not use it.
+  - **How to apply:**
+    - First, list the PRs the same person completed into the same target. Read each one's `closedBy` and `completionOptions.mergeStrategy`: if they completed with the allowed type, the merge type and their rights are not the cause.
+    - GET `git/repositories/<repo>/diffs/commits?baseVersion=<target>&targetVersion=<source>`. With `aheadCount` 0, the PR is empty: recommend Abandon, not Complete.
+    - Compare `lastMergeTargetCommit` with the target's current head. If they differ, the PR's merge status and policy evaluations describe an old target, so do not quote them as "every policy passes, merges cleanly".
+    - Only then check policies, licence, ACL and `isLocked` (#3184's order). Ask for the exact error text before naming a cause that does not fit the developer's own history.
+    - When a sent diagnosis turns out wrong, post a correction in the same chat, saying plainly that it was wrong, and correct the status page in the next version.
+  - Related: #3184 (superseded rule), #3172.
+  - **Route:** skill teams-message (corrective posts); reference project-sync-ssot.md
