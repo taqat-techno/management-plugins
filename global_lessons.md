@@ -17590,3 +17590,16 @@ Related: #3160.
 3323. **When turning a Markdown draft with `@Name` into Teams mention HTML, put the `&nbsp;` after a mention only when a word follows; before punctuation (`,` `:` `.` `;`) the `</readonly>` must touch the punctuation. Check the built HTML for `</readonly>&nbsp;[,:.;]` before `setData`.**
 - What happened (Archiving System, 13-Dec-2026): a converter replaced `@Name ` with the mention markup plus `&nbsp;`, so "@Mostafa Ahmed, due today" and "@Mariem Helmy: Sprint 6" would have posted as "Mostafa Ahmed , due today" and "Mariem Helmy : Sprint 6". It was caught by grepping the HTML before loading the composer and fixed with a replace on `</readonly>&nbsp;,` and `</readonly>&nbsp;:`.
 - The teams-message checker (T8) catches a missing space after a mention, not an extra one before punctuation; add this grep to the pre-send checks until the checker covers it.
+
+3324. **In Azure DevOps markdown (wiki pages, work-item comments, PR descriptions), a bare "#NNNN" is a link to the work item with that number in ANY project of the organisation. Never write a pull request as "#1619": write a linked "PR 1619", and have a generated page refuse to render a "#NNNN" that is not a work item of its own project.**
+  - **Evidence:** Cattle Fattening status page (wiki page 2085), v15 to v30 (27 Oct – 13 Dec 2026). The generator wrote the four pull requests as "#1619, #1620, #1625, #1631" in 7 rows (27 mentions).
+    - Azure DevOps rendered each as a work-item link. They pointed at KhairGate (BMS) Tasks 1619, 1620 and 1625, and at Relief Center Bug 1631 ("No Rate Limiting - OTP Brute Force Attack Possible"), which carry unrelated titles and a "Closed" label.
+    - The run session's visual check of v30 found it (S47). It was confirmed by reading those ids org-wide (`_apis/wit/workitems?ids=…&errorPolicy=omit`).
+    - v31 (published 13 Dec 09:05:39 UTC) fixed it at render time. Every "#NNNN" that is a PR of the code repository becomes `[PR NNNN](…/_git/<repo>/pullrequest/NNNN)`, and any other "#NNNN" must be in the snapshot's work items or the render stops. Result: PR links went from 60 to 87, no bare 4-digit "#" was left, and all 19 remaining ids are Cattle work items. The pane shows PR 1619 (6) and PR 1631 (8) linking to the pull requests.
+  - **How to apply:**
+    - In any generated wiki page, comment or description, write pull requests as "PR NNNN" with the `pullrequest/NNNN` URL. Keep "#" for work items of the same project only.
+    - Add a render-time guard: collect every `#(\d+)` not preceded by a word character, `[`, `/` or `&`, and stop if any is not a work item of the project.
+    - When checking a page visually, hover or `find` a few "#NNNN" links and read their href. A number that looks right can still link to another project's item.
+    - The Teams composer does not auto-link "#NNNN", but the same text pasted into Azure DevOps will.
+  - Related: #2463 (Ctrl+K links in Teams).
+  - **Route:** skill ado-write (wiki publishing guards); skill sprint-execution-pages; reference project-sync-ssot.md
