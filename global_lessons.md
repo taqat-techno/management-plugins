@@ -17612,3 +17612,14 @@ Related: #3160.
 - What happened (Archiving System, 13-Dec-2026): 2065 v43 was published ~11:00 Doha citing tracker build 2026-12-09_0953, because the 13-Dec tracker dry run (1039) had the TC-13-2 "Reopened" defect. After the tool fix (#3325) build 2026-12-13_1217 went live at 12:23 Doha, so 2065 v43 now names a superseded build in about 5 places (lines 10, 11, 528, 562, 605 of v43.md).
 - Rule: after any 2233 publish, grep the live 2065 for `build 20` and, if it names an older build, prepare the next 2065 version for the owner's `push approved` in the same session.
 - **Route:** skill `project-check` (Archiving config: publish order 2233 → 2065)
+
+3327. **Build Azure DevOps URLs by string concatenation (or f-strings), never with `%`-formatting: a project or repository name encoded as `%20` turns the URL into a format string. Run every write script once without `--write` first, so the crash lands before any write. Recurrence of #2933.**
+  - **Evidence:** Cattle Fattening, 13 Dec 2026. The same `TypeError: not enough arguments for format string` came up twice in one session:
+    - `'…/Cattle%20Fattening/_apis/wit/workitems/%d?…' % i` in a read of #50165's relations;
+    - `WI % wid` with `WI = ORG + '/_apis/wit/workItems/%d/comments'`, where ORG holds `Cattle%20Fattening`, in the pre-check of the C19/C20 write script.
+    - Both crashed in the read or pre-check phase. The script was fixed (a `WI(wid)` function and concatenated links), the dry run passed, and C19 (21562417) and C20 (21562418) were then written and read back identical.
+  - **How to apply:**
+    - For URLs, use `ORG + '/_apis/…/' + str(id)` or an f-string. Keep `%` only for format strings with no URL inside. Passing a URL as an argument (`'%s' % url`) is safe.
+    - Give every write script a dry mode that runs all reads and checks, and add `--write` only after the dry run prints OK.
+  - Related: #2933.
+  - **Route:** skill ado-write (scripted writes)
