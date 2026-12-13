@@ -17473,3 +17473,16 @@ Related: #3160.
     - Put the source line on every copied page, and an index page saying which files are still to come and why.
   - Related: #2625, #2917, #3094.
   - **Route:** skill ado-write (section 4, wiki pages)
+
+3311. **Before deleting an Azure DevOps pipeline Environment, prove nothing uses it in four places, save its JSON, then delete and read the list back. The delete cannot be undone, and the environment's description may hold the only copy of old text.**
+  - **Evidence:** 13 Dec 2026, KhairGate (HUB). Hatem asked (item 7, G23 of his `docs/pipeline-access-and-dr.md`) to delete Environment 1 "KhairGate dev environment"; the owner approved.
+    - Checks before the delete: deployment records (none), check configurations (`pipelines/checks/configurations?resourceType=environment&resourceId=1`: 0), resources (none), and a code search across all five project repositories (`almsearch …/codesearchresults`, POST) for the name and its slug: no pipeline YAML deploys to it; only three Terraform docs name it.
+    - Its description still held the July "dev environment is live" announcement (sign-in path, demo tenant). The environment JSON, deployments and checks were saved to `%LOCALAPPDATA%\HUBGovToolkit\env_backup\` (local, not synced) before `DELETE _apis/distributedtask/environments/1` (HTTP 204, 10:12 Cairo).
+    - The list read back: DEV 2, STAGING 8, EMERGENCY-RELEASE 9, GO-LIVE 10. The comment on #9910 and the chat reply named the docs that still mention the deleted environment, for their owner to update.
+    - Gotcha: the HUB toolkit's `lib/ado.py` has no `post()`; use `ado.req('POST', url, body)`.
+  - **How to apply:**
+    - Check deployments, checks, resources and a code search for `environment:` uses in every repository of the project; any hit stops the delete.
+    - Save the GET result outside OneDrive before deleting; say in the approval question that it cannot be undone.
+    - After the delete, read the environment list back and name the documents that still mention it.
+  - Related: #2933, #3103.
+  - **Route:** skill ado-write (section 2)
