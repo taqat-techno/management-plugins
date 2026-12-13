@@ -17603,3 +17603,7 @@ Related: #3160.
     - The Teams composer does not auto-link "#NNNN", but the same text pasted into Azure DevOps will.
   - Related: #2463 (Ctrl+K links in Teams).
   - **Route:** skill ado-write (wiki publishing guards); skill sprint-execution-pages; reference project-sync-ssot.md
+
+3325. **In the stakeholder-feedback tracker, a status line that records a NEW requirement ("متطلب ... جديد", "لم يُختبر عمليًا", "لم يُنفذ") is not a failed retest, even when the text says the case "stays open". Map it to its own code (`new_requirement` → In Progress), and before every publish compare each case's status with Emad's own words, not only the totals. Recurrence of #3216 (status read from the wrong part of Emad's text).**
+- What happened (Archiving System, 13-Dec-2026): Emad's retest 4 of TC-13-2 (9-Dec) only documented a new permission requirement, «لم يُنفذ أو يُختبر عمليًا». `emad_canon` found no status phrase, fell through to «مفتوحة» → `open`, and `emad_code` turned open + earlier retests into `failed`, so the tracker showed TC-13-2 as **Reopened**. The 13-Dec dry run was held, the rule added to `fbr/ingest.py` and `fbr/model.py` (backup `D:\Backups\feedback-report-archiving\2026-12-13-new-requirement-rule\`), and build 2026-12-13_1217 shows TC-13-2 In Progress; Phase 2 = 11 In Progress + 2 Blocked, matching Emad's "11 open, 2 deferred".
+- **Route:** tool `DevOps\Stakeholder Feedback Report - Archiving\fbr\ingest.py`
