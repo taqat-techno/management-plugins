@@ -17568,3 +17568,13 @@ Related: #3160.
     - After Insert, press Ctrl+End before typing on. Remove any URL preview card, and check every href with `read_page` on the composer before Send.
   - Related: #2463, #2940, #2457.
   - **Route:** skill teams-message (posting through the browser editor)
+
+3319. **A page-opened pop-up in the in-app browser (here a dev.azure.com window) pauses navigation and JavaScript in every tab, and the agent cannot close it. Check `tabs_context` before asking the owner to close it, name its origin; meanwhile `preview_start` with a URL still opens a new tab, where `get_page_text`, `find` and screenshots work.**
+  - **Evidence:** Cattle Fattening, 13 Dec 2026, visual check of status page v29 (wiki page 2085).
+    - `navigate` on an existing tab and `tabs_close` on the pop-up were both refused: "page-opened popup … may not drive, navigate, or close".
+    - The owner answered "Popup closed", but `tabs_context` still listed `popup-1` (dev.azure.com), and `javascript_tool` stayed blocked.
+    - `preview_start` with the wiki URL opened tab-3 and loaded the page. The check ran on the rendered text (`get_page_text` parsed in Python), `find` and `scroll_to` for the Arabic block, and a screenshot showing it right to left.
+  - **How to apply:**
+    - When a browser tool reports a pop-up, read `tabs_context` and tell the owner which tab and origin to close, then read `tabs_context` again before saying it is gone.
+    - Do not wait on it: open the page with `preview_start` (url) and check it by text, `find` and screenshots. Say that page scripts were not used.
+  - **Route:** skill anthropic-skills:built-in-browser notes; skill teams-message (pane checks)
