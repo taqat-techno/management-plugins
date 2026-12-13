@@ -17486,3 +17486,16 @@ Related: #3160.
     - After the delete, read the environment list back and name the documents that still mention it.
   - Related: #2933, #3103.
   - **Route:** skill ado-write (section 2)
+
+3312. **When a technical owner's review says "attached" but nothing is attached, record his reported changes as his claims, ask for the file with a deadline before the decision meeting, and hold the report revision until the evidence is read.**
+  - **Evidence:** 13 Dec 2026, KhairGate (HUB). Hatem's 12-Dec message (item 8) on the Pipeline Performance Investigation v2: "My review is attached… three findings have changed" (nightly no longer fits two shards; F-05h refuted; the #38926 target requires D7). The message had no attachment, and none was found on #38926 or PR 2385.
+    - Recorded as "Technical owner, Sat 12-Dec, 21:04 Cairo, in the HUB chat, on the report: …" (#38926 comment 21562334, wiki 2287 point 6), not as established findings.
+    - The reply (HUB chat 1797148916936) asked him to re-send the file by 14:00 Cairo, before Sprint Planning 8 at 15:00, and said the report will be reissued as v3 with the changes.
+    - One claim (PR 2385, three shards at 00:00 UTC) was verifiable at once and was checked live; the refutation of F-05h was not, because the method is in the missing file.
+  - **How to apply:**
+    - Attribute each reported change to its author, with time and source; verify the ones that live records can show; leave the rest as "reported, evidence requested".
+    - Ask for the missing file in the same thread, with a deadline in both time zones that falls before the meeting that needs it.
+    - Do not edit or reissue the report until the evidence is read; then issue a new version (`_vN`), never overwrite.
+    - Quote dates as written (his "10 September" was right: the WAF changed on 12 Sep); do not "correct" a quoted date without checking.
+  - Related: #3123, #3304.
+  - **Route:** reference project-sync-ssot.md
