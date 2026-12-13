@@ -17648,3 +17648,14 @@ Related: #3160.
     - After a post, tell the other session at once ("posted, do not send; records are in X") so it writes no second record.
   - Related: #3071 (Teams check named at close), #2901 (a write is finished when every record says so).
 - **Route:** skill teams-message
+
+3330. **"Send it as Urgent" in Teams can't be promised from this setup. The Teams web composer in the built-in browser showed no delivery options (no Urgent and no Important, even with formatting expanded and a 1920-pixel window), and the M365 connector's `teams_send_chat_message` has no importance field. Look for the option before you build the post. If it isn't there, stop and give the owner the choice. Never quietly fall back to Important or to normal. Verify afterwards with Graph `importance`, because a "URGENT" title prefix doesn't change it.**
+  - **Evidence:** NAFLA, 13 Dec 2026.
+    - The owner asked for the v11 rev 2 post (Semir to confirm the hold; Mariem to close 13 old QC tasks) to go as an urgent Teams message.
+    - In the composer, "More options" held only formatting (paragraph, code, indent, table, undo). No "Set delivery options" appeared at any width.
+    - Stopped before Send and gave two options: a "🔴 URGENT:" title prefix, or the owner sending from the Teams desktop app.
+    - The owner chose the prefix. It was posted 15:31 Doha, message 1797165072949. Graph read-back showed `importance: normal`, recorded as such.
+  - **How to apply:**
+    - **When the owner asks for Urgent or Important:** check the composer for delivery options first, before pasting.
+    - **When they are missing:** offer (a) a "🔴 URGENT:" title prefix, which notifies only through the @mentions, or (b) the owner sends from the Teams desktop app with Urgent set there.
+    - **In the records:** say which one happened, and what Graph `importance` shows.
