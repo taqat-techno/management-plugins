@@ -17623,3 +17623,15 @@ Related: #3160.
     - Give every write script a dry mode that runs all reads and checks, and add `--write` only after the dry run prints OK.
   - Related: #2933.
   - **Route:** skill ado-write (scripted writes)
+
+3328. **In a Teams post, never put an @mention inside `<strong>`. Teams then stores each word of the name as a separate mention ("Mostafa", "Ahmed") with broken nested `<strong>` tags; a mention outside bold stays one full-name mention.**
+  - **Evidence:** 13 Dec 2026, Relief Center Teams v25 (msg 1797153930607), posted through `ckeditorInstance.setData(html)`.
+    - The draft wrapped four mentions in `<strong>` (Mostafa, Lakosha, Amr, Basha). The read-back showed 14 mention entries: those four came back split per word ("Ahmed", "Abdelkhaleq", "Lakosha"), with `<strong>Mostafa<strong> </strong>Ahmed</strong>` in the body.
+    - The mentions outside bold (Mariem at the top, Amr in the 🟢 line, Basha inline) came back as single full-name mentions, as in v24 (no bold, 5 entries).
+    - Every split entry still carried the right person ID, so each person was notified; the checker (`check_message.py`) passed the draft because it counts distinct IDs.
+  - **How to apply:**
+    - Write the mention first and bold only the text after it, e.g. `🔴 <readonly…>Mostafa Ahmed</readonly>: <strong>…</strong>`.
+    - After `setData`, read back the mention count per person; more than one entry per person in one place means a split.
+    - A checker rule that flags `<readonly` inside `<strong>` would catch it before posting.
+  - Related: #3271 (posting route), #3270.
+- **Route:** skill teams-message
