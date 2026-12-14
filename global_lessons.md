@@ -17956,3 +17956,15 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Neither the Playwright profile nor the built-in browser was signed in. An unattended run that finds a sign-in page records a failed render and the card falls back to ids, never to an unchecked link.
   - Related: #3101.
 - **Route:** tool HUB Governance Toolkit `query_link_check.py` (built) and skill hub-daily-standup step 1d (built)
+
+3369. **Recurrence of #740 for data files: a JSON file written by PowerShell `Set-Content -Encoding UTF8` carries a byte-order mark that Python's `utf-8` reader rejects, and PowerShell drops an empty `""` argument; both made a check look absent or fail for the wrong reason (14 Dec 2026).**
+  - **Evidence:**
+    - A preview `query_links_<date>.json` written from PowerShell was treated as "no file" by `standup_card.py` until the reader used `utf-8-sig`.
+    - `query_link_check.py --render prs_active --cols ""` stopped with "expected one argument" because PowerShell passed nothing for `""`.
+    - Both showed in the dry run and were fixed in the tool before they could reach a real run.
+  - **How to apply:**
+    - Read any file that PowerShell or a person may have written with `encoding='utf-8-sig'`.
+    - An option that may be empty takes `nargs='?'`; never rely on `""` surviving the shell.
+    - Test a tool once with a file written by the shell, not only by Python.
+  - Related: #740.
+- **Route:** tool HUB Governance Toolkit `standup_card.py` and `query_link_check.py` (built)
