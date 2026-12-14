@@ -17802,3 +17802,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Say in the draft summary which lines carry the ask, because the checker cannot confirm it.
   - Related: #3338, #3283.
 - **Route:** skill teams-message
+
+3353. **Editing a posted Teams message in the browser pane works, but it does not notify anyone, and the edit box has its own traps.**
+  - **Evidence:** 14 Dec 2026, Electronic Services, message 1797232581107.
+    - Method that worked: right-click the message, Edit, then `ckeditorInstance.setData` on the edit box, then the Done button. Graph then showed `lastEditedDateTime` 07:22:31Z (10:22 Doha), 15 mentions with the same AAD IDs, 2 links, the same message id and no new message.
+    - In edit mode there are two `[data-tid="ckeditor"]` elements: the first is the edit box, the second is the empty new-message box. The Done button carries the same `data-tid` as Send (`newMessageCommands-send`) and is told apart by `aria-label="Done"`.
+    - The mention markup (`readonly` with `mention mri`) was accepted unchanged in edit mode, so the mentions survived.
+  - **How to apply:**
+    - Guard the script before it writes: right chat title, the edit box holds the posted text (a phrase from it), and the new text has the expected mention and link counts. Click only the button whose `aria-label` is "Done".
+    - Edit the post instead of sending a follow-up when the owner asks to correct it (memory: correct the post, not a new follow-up). Tell the owner that an edit does not notify; a re-notification is a separate short message that needs their word-for-word approval.
+    - Read back through Graph: `lastEditedDateTime` set, mentions and links as expected, id unchanged.
+    - Keep the draft file versioned (`_v2.html`); never overwrite the issued `_v1`.
+  - Related: #2337, #2441.
+- **Route:** skill teams-message
