@@ -17979,3 +17979,14 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Take the target from the owner's named place (here the Dashboard folder and the Overview dashboard ids) and add a tile only for a query no widget shows.
   - Related: #2733.
 - **Route:** tool HUB Governance Toolkit `query_link_setup.py` and `query_link_tiles.py` (built: the existing Dashboard folder is fixed in the script; tiles only for queries no widget shows)
+
+3371. **A one-off scheduled check starts with no memory, so its prompt must carry the project's standing write rules (for example "never propose a comment on a work item assigned to Mahmoud"). Otherwise it drafts writes that break them, and the main session has to catch them before the owner's yes.**
+  - **Evidence:** 14 Dec 2026, Relief Center.
+    - The one-off task `relief-center-v25-deadline-2026-12-14`, created by the Main Session on 13 Dec, read the deadline correctly. But it drafted change request R8 as a comment on #65401, which is Mahmoud's own [PM] task. Its prompt listed what to read and how to report, but not the 9 Dec rule against comments on his own tasks. The regular `relief-center-check` already knows that rule ("Never #65401 or #63216").
+    - The Main Session caught it before asking the owner: R8 was retired unposted, and the ask to Basha moved into Teams v27, posted 12:14 Doha (msg 1797239663569).
+    - The Tuesday task `relief-center-v27-deadline-2026-12-15` now has the rule in its STRICT LIMITS, and it must read System.AssignedTo before proposing any comment.
+  - **How to apply:**
+    - When writing a one-off check prompt, copy the project's standing write rules from the regular check's task file (own-task ban, who may set states, wiki lock), not only the read steps.
+    - Before relaying a child's proposed comment, read the target's System.AssignedTo.
+  - Related: #3271 (in-session deadline checks), #3270.
+- **Route:** skill scheduled-check
