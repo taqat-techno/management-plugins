@@ -17892,3 +17892,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - For a sprint's end date, check the weekday as well, because the board's finish date can be a Saturday (Sprint 8: 26-Dec-2026).
   - Related: #3173, #3210, #2218.
 - **Route:** skill teams-message (its draft step already says to compute weekdays; extend that line to plans, risk tables and task descriptions; not built)
+
+3363. **A page that promises "refreshed once at Sprint Planning" needs its refresh tool built before that Planning: the planned-page tools only create pages, so Sprint 8's PBI Index and Build Order kept the 9-Dec text "PLANNED, 391 stories" for five days after Salah's final file (14 Dec 2026).**
+  - **Evidence:** on 9-Dec the pages 2323 and 2340 were built with `planned_pbi_index.py` and `planned_build_order.py`, and their banner said they would be refreshed once at Sprint Planning 8. Both tools stop when the page path exists, and no refresh tool existed. Salah's final file (13-Dec 17:12 Cairo) held 585 stories (391 planned + 194 carried over); the pages' last commit was Wed 9-Dec 09:54 Cairo (a page move). The owner noticed ("the last update was on Wednesday") and asked. `sprint_refresh_pages.py` was built the same day and applied on 14-Dec at 11:06 Cairo on "Push approved".
+  - **How to apply:**
+    - When a build tool creates a page whose text promises a later refresh, write and dry-run the refresh path at the same time, or write "no refresh tool yet" in the open items so the gap is visible.
+    - At every Sprint Planning, list the planned pages' last commit times (git commits API, itemPath in hyphenated git form, #2565) and compare them with the time of the Business Owner's file.
+    - Run the refresh once per sprint, then treat the pages as frozen. Check the lane-table layout of the next sprint's file before reusing the tool; it was written for the Sprint 8 file.
+  - Related: #3214 (build the whole set of pages), #2565 (read the commit history, not the page list).
+- **Route:** tool HUB Governance Toolkit `sprint_refresh_pages.py` (built); skill hub-governance-triage, Sprint Planning day (one line to run it and to list the planned pages' last commit times; not built)
