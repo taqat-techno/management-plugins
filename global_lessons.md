@@ -18020,3 +18020,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Do not rewrite the guard per post: save it once, with the approved HTML and the expected newest-message time as inputs.
   - Related: #3089 (a lesson recurs until it is put into a skill or a tool), #3160 (checks and the Send click in one guarded script).
 - **Route:** skill teams-message, scripts folder (a saved `guarded_send.js` with the regex normaliser, referenced from section 4; not built)
+
+3375. **A Teams post that says a point "is recorded on" a wiki page must not go out before that wiki line is approved: ask for the post and the wiki lines it cites in one question, or word the post without the claim (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, QC environment for Sprint 10. The draft said "I am recording it now on Sprint 8 and Sprint 10" with links to wiki 2321 and 2328. The approval message showed the post and described the wiki lines, but its closing question asked only about the post. The owner answered "Yes, post it", which approved the post alone. The post went out at 12:58 Cairo while the two pages did not yet carry the point; they were published at 13:06 Cairo, after a second question and a second answer ("Push approved"). For eight minutes the team could open two linked pages that said nothing about it, and the post's truth depended on an approval that had not been given.
+  - **How to apply:**
+    - When a draft cites a record that needs its own approval (a wiki line, a work-item comment, a task), show the exact lines and ask both in one question: "post it and publish the two lines?".
+    - If the owner approves only the post, either hold the post until the record is approved, or remove the sentence that claims the record and show the changed text again.
+    - Publish the record first and the post second when both are approved, so every link in the post already shows what the post says.
+    - In the closing question name every action the answer will start; a described batch that the question does not name is not approved.
+  - Related: #2902 (show the sync batch with the post; the text needs its own yes), #2901 (a sync write is finished only when every record says so).
+- **Route:** skill teams-message section 2 "Sync batch" (one line: a post that cites a record waits for that record's approval, record first, post second; not built)
