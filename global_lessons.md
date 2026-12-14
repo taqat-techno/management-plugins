@@ -17875,3 +17875,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - When the date changes after a draft was shown, change every place that carries it (description, convention, wiki, post, register) before the next approval question.
   - Related: #3044 (reply deadlines only with a commitment).
 - **Route:** tool HUB Governance Toolkit `qc_retest_task.py` and convention v1.6 now carry the deadline (built); skill teams-message (one line distinguishing reply asks from sprint work; not built)
+
+3361. **Recurrence of #3203 and #3358: I planned a "what did you mean?" question for Mostafa about his short reply "another algorithm" and did not read the message it quoted. It carried the attachment `messageReference` 1797232739123, my own 09:18 bilingual message, so he meant the Arabic version, which the owner had already removed (14 Dec 2026).**
+  - **Evidence:** the HUB chat read showed `<attachment id="1797232739123">` before his text, and a connector search summary that began with my post. I read the words alone and put the question in the draft. The owner corrected it ("he talk about the arabic version which we wned it before"), and the question was removed from the post and the wiki text before anything was sent.
+  - **How to apply:**
+    - Before interpreting or answering a short reply, read the message it quotes (`attachments[].messageReference`) and say in one line what the reply refers to.
+    - A reply that quotes my own earlier post is a reaction to that post's form or content, not to the topic of the thread; check what the post contained before asking him anything.
+    - Do not add a question to a draft about a reply whose anchor was not read.
+  - Related: #3203, #3358 (read every `messageReference` before saying who owns what).
+- **Route:** skill teams-message section 1 (one line: read the quoted message of every reply you act on; not built)
