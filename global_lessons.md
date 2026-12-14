@@ -18093,3 +18093,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Do not write a line number into a record; it is wrong by the next insert.
   - Related: #3376, #3377 (records written from a misread tool output).
 - **Route:** none (a one-off reading slip; the rule is in this lesson)
+
+3382. **In the built-in browser's narrow Teams pane, "Reply with quote" is not on the message's hover bar: it is inside "More options", and a post that links an Azure Boards work item raises a link-preview card in the composer that must be removed with its own "Remove URL Preview" button before Send (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, quoted reply 1797248975525 to message 1797245902989. The pane was 487 px wide. Clicking the message's `message-actions-menu-hidden-button` opened a bar with only reactions, Edit and `message-actions-more`; `[data-tid="message-actions-quoted-reply"]` did not exist until `message-actions-more` was clicked, and then it was a `role="menuitem"` in a list that also holds Delete. After `ck.setData(card + html)`, the composer showed `[data-tid="app-based-link-preview-permission"]` ("Azure Boards: Sign in to view card content") with two buttons, "Remove URL Preview" and "Sign in to view card content". The first was clicked by its exact label; the editor data kept the quote card, the 4 mentions and the 3 links, and the guarded Send passed first time.
+  - **How to apply:**
+    - If the hover bar has no quoted-reply button, click `message-actions-more` and take the one `role="menuitem"` whose `data-tid` is `message-actions-quoted-reply`; require exactly one match and never click by position (Delete is four rows below).
+    - Confirm the composer's card names the target `messageId` before `setData`, and again in the Send guard.
+    - After loading the text, look for `app-based-link-preview-permission` (and any `link-preview` element) in the compose area, click "Remove URL Preview" by its label, never the sign-in button, and make the Send guard stop while one is still present.
+    - Keep the guard's text comparison on regex-stripped editor data (#3374) and compare the page-built HTML to the approved file by SHA-256 before `setData`.
+  - Related: #3302 (one-call compose keeps the quote card), #3374 (no `innerHTML` in a Teams guard).
+- **Route:** tool HUB Governance Toolkit `teams_post.md` section 8b (two lines added the same day)
