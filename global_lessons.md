@@ -18135,3 +18135,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Where an issued file carries the error, do not edit it: correct it in the next version and state the correction.
   - Related: #3372.
 - **Route:** tool checks_v2.py pattern (scan CSV registers as well as Markdown for stale phrases; a scratchpad script, not built as a shared tool)
+
+3386. **Removing a double count is a recount, not new evidence: do not raise a score because negatives were counted once, unless the package's own rule for a step is met; hold the score and show the step as a sensitivity (14 Dec 2026).**
+  - **Evidence:** in the role-alignment review of Mariem Helmy's follow-up I moved competency E from 65 to 70 because sprint-dating events had been counted in three competencies and two unverified asks had been scored as timeliness failures. The independent audit showed three things: the package's own rule (two independent, verifiable new examples and no offsetting evidence) was not met; offsetting items were ignored (48 h entered and corrected on 28 Oct, the go/no-go task left In Progress from 30 Oct to 7 Dec, the slower NAFLA designer follow-up); and the 70 equalled the variant the earlier draft had rejected. The report called it a recount while the assessment and the brief called it "accuracy improved", so the reasons differed by file. E was held at 65, the overall stayed 71.5 and 72.25 was shown as a sensitivity.
+  - **How to apply:**
+    - Before raising a score, write the rule's test next to the evidence, including the offsetting items, and check that every file gives the same single reason.
+    - A change that comes only from how events are counted belongs in the sensitivity table, not in the total.
+    - Do not offset a correction in the person's favour with one against her silently; show both.
+  - Related: #3372.
+- **Route:** none
