@@ -17728,3 +17728,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     5. After Send, read the posted message by id (`read_resource`) and check `attachments[0].name` and `contentUrl`.
   - Related: #3330, #3123, #2265.
 - **Route:** skill teams-message
+
+3343. **Recurrence of #3330: when the owner asks for an urgent Teams post with a file and mentions, say in the first turn which posting path can do what, and ask which to use before any sign-in work (KhairGate HUB, 14 Dec 2026).**
+  - **Evidence:** the ask was an urgent post, all stakeholders mentioned, a file attached, in the HUB chat. The Microsoft 365 connector cannot send. The built-in browser's Teams composer can mention, link and attach, but has no delivery options (checked again on 14 Dec: the formatting toolbar and its "More options" show only formatting). Only Teams desktop sets Urgent: the 10 Dec post 1796917344313 has importance `urgent`. Seven turns then went on sign-in paths: Claude in Chrome (not connected), Teams desktop (signed in, but the agent cannot drive it), the mobile app (nothing to drive). What worked was the built-in browser: re-opening the chat URL let the Microsoft sign-in complete by itself, then the owner confirmed the pane was signed in; no credential was typed. The post went with a "🔴 URGENT:" title prefix. The server copy shows `importance: normal`, and that cannot be changed after sending.
+  - **How to apply:**
+    1. In the first reply to such an ask, state the three paths in one short table: connector = read only; built-in browser = mentions, links and attachments, no Urgent; Teams desktop = Urgent, sent by the owner from a paste-ready file. Ask which one, before anything else.
+    2. Prepare the paste-ready file (HTML and a plain-text version) from the approved text at once, so the desktop choice costs no extra turn.
+    3. For sign-in, try the built-in browser first. Do not ask for the Chrome extension unless the owner names it.
+    4. After a post, read the message back and report its `importance`. A title prefix leaves it `normal`.
+  - Related: #3330, #3160.
+- **Route:** skill teams-message
