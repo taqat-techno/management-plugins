@@ -17738,3 +17738,14 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     4. After a post, read the message back and report its `importance`. A title prefix leaves it `normal`.
   - Related: #3330, #3160.
 - **Route:** skill teams-message
+
+3344. **A code link added to a Done story is not proof that the code changed after QC: compare the commit's committer date with the Done time, resolve merge commits to their pull request, and read the file list (KhairGate HUB, 13-14 Dec 2026).**
+  - **Evidence:** the read-only post-QC investigation of 13 Dec found 178 of 1,579 Done PBIs with a code link added after their latest Done (all set Done by QC). A link check alone would flag all 178. Reading the real diffs: 151 had code authored after QC (131 in product source); 27 had only a merge commit or a late link; 10 stories were Done with no code behind them (7 already raised on 15 and 16 Nov). With a rule of more than 50 changed source lines, a new migration, a new source file, or no code at QC, 78 stories need a retest, 53 an impact assessment only, 47 no QC action; at 100 lines the retests fall to 69, at 200 to 56. One commit is often linked to several stories (130 link events were 84 commits), so alerts must group by commit.
+  - **How to apply:**
+    1. Decide "new after QC" from the committer date against the Done timestamp from the revision history, never from the date the link was added.
+    2. A merge commit is resolved to its pull request, and the PR's own commits are tested.
+    3. Classify the changed files (product source, tests, docs, ops, migration, new file) with the repo's own fast-lane and strict-tier path lists, count the lines, and compare with the files the pre-QC code touched.
+    4. Group by commit and by developer. Show how the counts move with the line threshold.
+    5. The check never changes a state and never reopens a Done story; the answer is QC's, as a comment.
+  - Related: #2792, #3089.
+- **Route:** skill hub-governance-triage
