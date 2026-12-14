@@ -17920,3 +17920,15 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Put the title, newest-timestamp and hash checks in the same script as the Send click.
   - Related: #2730, #2738 (setData, not a synthetic paste), #3134.
 - **Route:** skill teams-message section 4 (one line on re-targeting a draft and on the hash comparison; not built)
+
+3366. **Recurrence of #3101: the stand-up card went over its 28,000-byte limit again because the fit ladder covered only the sections added so far, not the list that grew with the carry-over: 79 High and Critical bug ids in Blockers. Fix the growth, not only the symptom (14 Dec 2026).**
+  - **Evidence:**
+    - Sprint 8's carry-over put 82 High and Critical bugs on the board. The 14-Dec card was 34,154 bytes against 28,000: Yussef's 48 ids took 4.2 KB and Aya's 31 took 2.8 KB.
+    - The Done-comment and cancellation fit were already at their floor, so the tool stopped and nothing was posted. My first promise to the owner (60, 30 or 10 ids a person would fit it) was wrong: the ladder needed 5 ids a line (27,756 bytes).
+    - The lasting fix is a count plus a link to a shared query: the card fell to about 26 KB, and the 13 long tracker rows were cut to one short ask each.
+  - **How to apply:**
+    - When a size-limited message holds a list that scales with the work (ids, runs, rows), give that list its own degrade path before the day it overflows, and check which lists are already at their floor.
+    - Compute the real floor on the day's data before telling the owner that a fit will work.
+    - Prefer a count plus a link to a live query over a list of ids; ids stay only for 1 to 3 items.
+  - Related: #3101.
+- **Route:** tool HUB Governance Toolkit `standup_card.py` (built: bug-id ladder `BUG_CAPS`, validated query links, short forms for PR reviews and tracker rows)
