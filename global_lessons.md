@@ -18001,3 +18001,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - State that a ledger is not exhaustive when it is built from a sweep.
   - Related: #3358 (credit a Teams message only after reading it in full and checking `from`), the quoted-posts recurrence logged earlier today.
 - **Route:** skill project-check (add one line: audit coded events against raw timestamps before scoring; not built)
+
+3373. **A meeting recorded only from its AI minutes and its meeting chat can miss an agreement: before the record is published, ask the attendee who owns the record "was anything agreed that the minutes do not show?", and check the recording's transcript only as a second source (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, Sprint Planning 8 (Sun 13-Dec-2026). The record on wiki 2321 was written from the Arabic AI minutes and the meeting chat and said "No decision was recorded". On 14-Dec the owner asked whether the agreement to prepare a QC environment separate from DEV in Sprint 10 had been recorded and planned. It was nowhere: not in the minutes, the meeting chat, the HUB chat, the wiki, the board or the notes. The 47-minute transcript could not settle it (Arabic speech transcribed as English; one fragment, "other environment"). The owner's statement was the only source, a day late, and the first written trace was a HUB chat ask for confirmation (message 1797245902989, 12:58 Cairo).
+  - **How to apply:**
+    - When a ceremony is recorded from AI minutes, put one question to the owner in the same turn, before any wiki line: what was agreed or promised that the minutes do not show (dates, environments, people, scope)?
+    - Write what he adds as "agreed in the meeting, recorded on the IT PM's word as an attendee", and ask the decision owner to confirm it in writing; it is not an H2 decision until then.
+    - Say on the record which sources were read (minutes, meeting chat, transcript) and that the minutes may be incomplete. "No decision was recorded" describes the minutes, not the meeting.
+    - Check who was on the call (the participant list): an action for someone who was not there needs a direct ask, not a line in the minutes.
+  - Related: #2487 and #3301 (AI minutes are "heard, to confirm"): those cover what the minutes say; this one covers what they leave out.
+- **Route:** skill hub-governance-triage, Sprint Planning day and Sprint Review day (one step: ask the owner what was agreed beyond the minutes before publishing the record; not built)
