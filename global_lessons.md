@@ -17755,3 +17755,8 @@ Apply: every project check or owner session that inherits a drafted batch: open 
   - **How to apply:** put no double quote and no non-ASCII character (a middle dot, an em dash) in text passed on a command line; use plain words or a slash. Read each call's own output ("added TB-nn"), never assume that a batch of calls all wrote. After a batch, read the file back and check the count and the ids. Back up a tracker file before a batch of rows.
   - Related: #1857, #1484, #3103.
 - **Route:** tool standup_data.py (a `--text-file` option would remove the cause; not built)
+
+3346. **A browser-pane download of a colleague's Teams chat file can land truncated in `Downloads` while the pane shows a sign-in page, so before using any downloaded .docx, check it is a complete zip (end-of-central-directory record present, `zipfile.testzip()` clean). Never take a file already in `Downloads` as the owner's good copy. Recurrence of #3217.**
+- What happened (Archiving System, 14-Dec-2026): the first pane attempt (09:20 Doha) stopped at login.microsoftonline.com for SharePoint, yet a 34,730,800-byte copy of Emad's retest-5 report appeared in `Downloads`. It starts with `PK` but has no end record (BadZipFile). It was first taken for the owner's own download. After the owner signed in, the retry saved the complete 70,745,698-byte file (336 images) to `Client Feedback`.
+- Rule: after every download, poll both `Downloads` and the target folder; validate size, CRC and `word/document.xml`; compare with the size of any earlier copy; record sha256. A truncated copy is reported to the owner, never deleted silently and never fed to the tracker. Same failure as the damaged 9-Dec part 2 file.
+- **Route:** skill `project-check` (Archiving config: Emad file intake)
