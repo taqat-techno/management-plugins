@@ -18169,3 +18169,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
   - **How to apply:** quote the worked example of #3388, not of #3387; after a recode, re-test the remaining events against the same deadline test before writing them down as an example.
   - Related: #3387, #3388.
 - **Route:** none
+
+3390. **A zero from a sign-off collector, or a first page of an all-chat search, is not "no sign-offs": on 14-Dec both under-reported while the ES chat held all five.**
+  - **Evidence:** 14 Dec 2026, Electronic Services, release 20261208.1 · 03e2d55f.
+    - At 16:31 Doha `chat_message_search` with query `*` and `afterDateTime` 07:00Z returned 25 results across many chats and "moreResults: true". The first page ran newest to 08:40Z, so Aya's sign-off of 11:04 Doha (08:04Z, 1797235443710) was on the next page; only the ES-chat results of 13:26–13:30Z showed (Hatem, Mostafa, Salah).
+    - `Release Notes\tools\collect_signoffs.py 2416 03e2d55f "<authors>"` printed "comments 0 | sign-offs 0" and listed every role as MISSING, although Hatem, Mostafa and Aya had signed in the chat. The direct read of the chat (`read_resource` on the chat) showed all of them.
+    - Later, a search with `*` and a window starting after the last known message returned nothing at 16:41 and 16:43, though the PM's own post was already in the chat; the same search found it a minute later.
+  - **How to apply:**
+    - Evidence of a sign-off, or of its absence, is the direct read of the chat, matched on sender, text and createdDateTime, before it goes into a page, a post or a reply.
+    - An all-chat search (`*`) is a cross-chat, newest-first, paged list: if the result says `moreResults`, keep paging or switch to the direct read; never conclude from page one.
+    - Treat "0 found" from a collector as "tool did not match" until the direct read agrees, and say which read the table rests on.
+    - An empty search just after a post is lag, not proof that nothing was posted (#3338, #2678).
+  - Related: #3338, #2678, #2766, #3207.
+- **Route:** skill teams-message
