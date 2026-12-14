@@ -18182,3 +18182,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - An empty search just after a post is lag, not proof that nothing was posted (#3338, #2678).
   - Related: #3338, #2678, #2766, #3207.
 - **Route:** skill teams-message
+
+3391. **A routine guide whose wording predates a ruling is re-derived from the ruling before any batch is posted, and the batch is first split by the ruling's own trigger: on 14-Dec that turned 40 guides into 6.**
+  - **Evidence:** 14 Dec 2026, KhairGate (HUB), `done_comment_watch.py`.
+    - The 15:00 triage found 53 code links on 40 Done stories. The tool's guide was the 30-Nov form ("Mostafa, please confirm they do not change what #N delivered"). That morning the Business Owner had ruled (H2 DR-090) that there is no retest rule and that a pull request on a Done story links the Done story and a Bug: the Bug is QC's trigger, so the old ask was obsolete, and the 10:45 clarifications on that morning's batch had already walked it back.
+    - Each commit was traced to its pull requests and to the Bugs on the same commit or pull request with five read calls (`POST wit/artifacturiquery` for the work items that link an artifact; `POST git/repositories/{repo}/pullrequestquery` with type `lastMergeCommit` and `commit` for the pull requests of a commit; then each pull request's work items). Result: 17 links with a Bug, 30 with no Bug added before the rule was accepted, 6 with no Bug added after it.
+    - On the owner's "Draft new wording" and "Approve, change tool", the tool now tags every link with its case, posts a guide only for the third case, addressed to the link's author (Mostafa mentioned, asked nothing), and records the other two so they are not listed again (`--record-links`). Offline self-test check 38 fails when any case is broken (six mutations tried).
+  - **How to apply:**
+    - Before posting a batch from a tool, ask whether a decision made since the wording was approved changes who must act. If it does, stop: show the owner the new wording and the cases first, then change the tool, then post on a separate yes.
+    - Split the batch by the decision's own trigger (here: is a Bug linked, and was the link added before or after the rule) with a read-only trace, and give the counts per case. A count of "N items found" is not the number that needs a guide.
+    - Make the tool record the no-action cases, or the next run lists them again and the list never gets shorter.
+    - State what the trace cannot tell (here: whether a commit changed product code or only tests; whether the Bug sits under the Done story) as open points, and leave them to the person who can answer.
+  - Related: #3286, #3236, #2792, #3089.
+- **Route:** tool done_comment_watch.py (done 14-Dec-2026); skill hub-governance-triage (step 1 and the scheduled task's step 4, done 14-Dec-2026)
