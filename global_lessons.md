@@ -18075,3 +18075,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - A claim that something was "not asked" or "open" in a record needs that grep as its evidence; without it, say "not checked".
   - Related: #244, #770 (check before you ask), #3377 (read what the item already says before citing it).
 - **Route:** skill hub-governance-triage step 3 (one line: grep wiki 160/475 and the standing rules for the verb before a record calls a role new or open; not built)
+
+3380. **Recurrence of #3321, #3376, #3008 and #3067: I typed "13:20 Cairo" into a register Log line inside a record script; the file stamp read 13:23:37, so the record was wrong by three minutes and had to be corrected after the write (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the Open Asks Register, the Log line for the reminder to Hatem. The script had the text with a typed time, and nothing in it read the clock. The `ls --time-style` stamp afterwards gave 13:23:37 and the line was fixed in the same turn, before the report to the owner. #3321 already says a time typed into a record script is a guess and must be computed inside the script; it recurred a fourth time in four days, so text alone has not stopped it.
+  - **How to apply:**
+    - A record script computes its time itself: `datetime.now(ZoneInfo("Africa/Cairo"))`, with Doha as +1 h, and writes both; no hand-typed times, no "about".
+    - For the time of a write on a server, take it from the server's `createdDateTime` or the tool's saved copy, as #3376 says.
+    - If a time was typed, read the stamp straight after the write and fix the line before reporting.
+  - Related: #3321, #3376, #3008, #3067, #2582.
+- **Route:** tool HUB Governance Toolkit (a shared `now_cairo()` helper that every record script imports, printing Cairo and Doha; not built)
