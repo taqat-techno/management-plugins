@@ -18030,3 +18030,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - In the closing question name every action the answer will start; a described batch that the question does not name is not approved.
   - Related: #2902 (show the sync batch with the post; the text needs its own yes), #2901 (a sync write is finished only when every record says so).
 - **Route:** skill teams-message section 2 "Sync batch" (one line: a post that cites a record waits for that record's approval, record first, post second; not built)
+
+3376. **Recurrence of #2582, #3008 and #3067: a record written before the clock was read carried a guessed time ("about 13:10 Cairo") for a wiki publish that happened at 13:06; take the time of a write from the write's own stamp (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, wiki 2321 and 2328. The HISTORY section was drafted with "about 13:10 Cairo" in its text, and the same script then read the clock (13:08) for the notes status line, so two records of one publish disagreed with each other and with the fact. The old copies that `wiki_edit.py` saves at apply time gave the real times (13:06:43 and 13:06:48 Cairo), and both records were corrected in the same turn, before the report to the owner.
+  - **How to apply:**
+    - Never type a time into a record from memory or as "about": read it from the write's stamp (the tool's saved old copy, the server's `createdDateTime`, the commit) and compute Cairo and Doha from it.
+    - Build the record text after the stamp is read, in the same script, so one value feeds every record of that write.
+    - The clock at the moment of recording is not the time of the write; use it only for "recorded at".
+  - Related: #3025 (record from the server copy, not from the client).
+- **Route:** tool HUB Governance Toolkit `wiki_edit.py` (print the apply time in Cairo and Doha on the APPLIED line, so records can copy it; not built)
