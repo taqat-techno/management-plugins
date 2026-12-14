@@ -17821,3 +17821,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
   - **How to apply:** when a notes file has a status block, an update replaces it and copies the old one into `HISTORY.md` in the same step (#3259), whether or not a size warning has appeared. After every edit of a notes file, count the blocks: `grep -c '^\*\*Status (' <file>` must print 1. A stacked older block that disagrees with the new one is a stale fact in the file that loads first, so it counts as a defect even under the size limit.
   - Related: #3259 (it names #3180, #3113, #1583 as earlier recurrences).
 - **Route:** hook H3 (warn when a notes file has more than one `**Status (` block, not only when it is over 40 KB; not built)
+
+3355. **When two sessions handle the same draft (a scheduled check and the project's main session), the owner can give them opposite answers minutes apart. Right before Send, re-read the project's state file and the newest HISTORY.md section for a newer owner decision on that draft (hold, cancel, re-date); if one is there, stop and ask.**
+  - **Evidence:** 13 Dec 2026, Maein. The scheduled check drafted v25 and handed it off. The owner said "Post v25" in the main session; the first attempt stalled because the session was not open in a window (the hidden pane stayed on the Teams loading screen). Meanwhile the owner told the check session "Wait until Monday", recorded in the state file at 08:04:38Z (`v25_owner_decision`). After the owner said "Opened, post", the main session sent v25 at 08:04:59Z (message 1797149099721), 21 s after the hold. The main session's pre-Send checks covered the chats only, not the state file. The owner then chose "Keep it"; the records were corrected and the Mon 14 Dec check told not to re-post.
+  - **How to apply:**
+    - In the pre-Send step, read the state file's entries for that draft (`drafts`, `*_owner_decision`) and the last HISTORY.md section; a hold newer than the approval wins until the owner confirms.
+    - When an approval waits on something (sign-in, opening the pane), re-read those records again once the wait ends; the approval may be stale.
+    - After posting, tell the other session at once (SendMessage) so it does not re-date or re-post.
+  - **Route:** skill teams-message (pre-Send gate: check the state file for a newer owner decision) and skill project-check (record holds where the main session reads them)
+  - Related: #3104, #3223.
