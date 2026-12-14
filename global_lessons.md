@@ -17884,3 +17884,11 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Do not add a question to a draft about a reply whose anchor was not read.
   - Related: #3203, #3358 (read every `messageReference` before saying who owns what).
 - **Route:** skill teams-message section 1 (one line: read the quoted message of every reply you act on; not built)
+
+3362. **Recurrence of #3173: the plan for the retest task wrote "Wed 17-Dec" for 17-Dec-2026, which is a Thursday; it was corrected before anything was published (14 Dec 2026).**
+  - **Evidence:** the plan file named the date as a Wednesday from memory. A date call gave Mon 14-Dec, Thu 17-Dec, Sun 20-Dec and Sat 26-Dec, and the plan was corrected. The wrong weekday never reached the wiki, the task or Teams.
+  - **How to apply:**
+    - Every weekday word next to a date in a plan, a risk table, a task description or a post comes from `datetime.date(y,m,d).strftime('%A')`, run in the same step that writes it.
+    - For a sprint's end date, check the weekday as well, because the board's finish date can be a Saturday (Sprint 8: 26-Dec-2026).
+  - Related: #3173, #3210, #2218.
+- **Route:** skill teams-message (its draft step already says to compute weekdays; extend that line to plans, risk tables and task descriptions; not built)
