@@ -17789,3 +17789,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
   - **How to apply:** when the owner says a meeting happened, record the outcome as the owner's statement and take the date from the calendar event at the moment of writing, not at close. If the event's date differs from the owner's words, record both with their sources and ask which is right. A calendar event shows when a meeting was scheduled, not that it was held, so say "held (owner)" and "scheduled for <date> (calendar)" separately.
   - Related: #2218, #3349.
 - **Route:** skill session-close (a calendar read before a meeting is recorded as held; not added yet)
+
+3352. **A Teams post meant to collect actions must ask for them, line by line; the checker passes a status list that asks nothing.**
+  - **Evidence:** 14 Dec 2026, Electronic Services, release 20261208.1 · 03e2d55f.
+    - Salah asked for the release page and for the team's sign-offs. I posted at 10:16 Doha (1797232581107) a message that listed the three open sign-offs, each with the exact text to send ("Signed off: QA/QC, build 03e2d55f"), but with no verb: it read as a status table.
+    - `check_message.py` said CLEAN (1 ID, 2 links, 15 mentions) because it tests IDs, links, mentions, colours and signature, not whether the message asks anyone to do something.
+    - The owner pointed it out: the message should be a request to the team to sign off. I edited the same message at 10:22 (heading "Please send your sign-off for build 03e2d55f today…", each open line "please send: …", and what happens once all three are in). Nobody had answered in between.
+  - **How to apply:**
+    - For any post whose purpose is an action (sign-off, answer, decision, deployment), add a step before showing the draft: read each open line as its recipient and check that it has the person, a verb, the exact thing to send or do, and when.
+    - A line that only repeats the exact text to send is not a request.
+    - Put the request first, in one bold sentence, then the lines.
+    - Say in the draft summary which lines carry the ask, because the checker cannot confirm it.
+  - Related: #3338, #3283.
+- **Route:** skill teams-message
