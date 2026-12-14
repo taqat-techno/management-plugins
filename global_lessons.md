@@ -18116,3 +18116,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Keep the original package unchanged, show previous and revised values with the reason, and run an independent audit against the raw records before issue.
   - Related: #3372 (audit a scored assessment against raw records), #3350 to #3351 (support owed under a plan).
 - **Route:** skill project-check (add one line: map duties and deliverables to the official Job Description and count each negative once before scoring a person; not built)
+
+3384. **"At creation" must be measured on the first revision of the work item, not on its current state, and "her own tasks" must be defined by who created them for whom: 25 items gave 40% and 88%; her 11 own tasks gave 91% and 91% at creation (11 of 11 only by 25 Nov) (14 Dec 2026).**
+  - **Evidence:** the 45-day plan asked Mariem Helmy for her own tasks with a parent and an estimate. The first measure took all 25 items she created in the window (estimate at creation 10 of 25, parent 22 of 25). A first correction used her 11 own tasks and reported "parent 100% at creation", which was wrong: task 65383 (Maein) was created without a parent and linked later, and task 45955 had been created for Basha and reassigned to her. The update history (revision 1 of each item) gives: 10 tasks created for herself plus 1 reassigned; estimate at creation 10 of 11, all 11 within about ten minutes; parent at creation 10 of 11, 11 of 11 by 25 Nov. Of the 14 tasks created for others she added an estimate within about ten minutes on 6, the assignees on 6 later, and 2 never had one, so "the assignee estimates" was not how she worked either.
+  - **How to apply:**
+    - Read the first revision of each item for any "at creation" claim; a current-state check answers "now", not "at creation".
+    - Define the population from the plan's wording and split it by who the task was for; list the item ids so a reader can recount.
+    - Report both the at-creation and the now figure when they differ, and say who owns the field on tasks created for others without assuming it.
+    - When the first measure is wrong, record both numbers in the adjustment register and fix the register text, not only the report.
+  - Related: #3372.
+- **Route:** none
