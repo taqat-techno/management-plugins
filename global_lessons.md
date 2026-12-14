@@ -17848,7 +17848,7 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Before analysing, check one number: the creations in the window (the updates whose field list holds `System.CreatedDate`) must equal the items whose `System.CreatedDate` falls in the window. A far larger count of creations means the dates are wrong.
     - A link or parent change can appear under the wrong actor (#2182). The wrong-way parent link on #50165 appeared under Mariem's name in the field list, but the Task's own creation record shows the developer made the link.
   - Related: #2336, #2182, #3128.
-- **Route:** the HUB Governance Toolkit (`lib/ado.py` has no `wi_updates()` helper that returns true dates and actors; adding one is the owner's decision; not built)
+- **Route:** tool HUB Governance Toolkit `lib/ado.py` (no `wi_updates()` helper returns true dates and actors; adding one is the owner's decision; not built)
 
 3358. **Recurrence of #3203: in my notes for the follow-up pull I credited Mariem with status-colour posts (30 Nov) and a 6 Dec escalation. They were the owner's own posts, quoted in her short replies. In a Teams search result a `summary` that begins with names and the colour legend is the quoted message. Open each message and check `from` and `attachments[].messageReference` before crediting or blaming a person (14 Dec 2026).**
   - **Evidence:** `chat_message_search` returned messages with `from` = Mariem whose `summary` began with the owner's post and its legend line. Reading them with `read_resource` showed that the owner's text was the `messageReference` and that her own words were a short reply. I caught it while building the register and removed both items before the report was written; they had been listed as her evidence in my working summary.
@@ -17857,7 +17857,7 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Read every message you will cite with `read_resource`. Keep its `from` and its `messageReference` apart, and put only the author's own words in the register.
     - Count a quoted post once, as its author's, not as the replier's.
   - Related: #3203 (read every `messageReference` before saying who owns what).
-- **Route:** the `teams-message` and `project-check` skills (one line on search summaries and quoted text; not built)
+- **Route:** skill teams-message (one line on search summaries and quoted text, also for project-check; not built)
 
 3359. **A follow-up evidence pull on a development plan starts with the support the plan commits the line manager to (checklist, template, audience, weekday, 1:1s) and with whether a record of it exists. An objective whose inputs were not given is "no evidence, not testable", not "not met" (14 Dec 2026).**
   - **Evidence:** the 45-day plan for Mariem Helmy (probation report, section 13) makes the report template, the audience, the weekday, the verify-before-send checklist and the Azure DevOps walkthrough the line manager's input "by day 7", with weekly spot checks and a weekly 1:1 for 30 days. In the 15 Oct to 14 Dec pull no weekly report, RAID log or utilisation snapshot exists, and no record was found that those inputs were given. On record are an 18 Nov time-recording guide and a 26 Oct review meeting; no weekly 1:1 appears in the calendar. Reading objective 2 as "failed" would have blamed her for an input the plan owed her.
@@ -17865,3 +17865,4 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Build the "support owed and record found" table before reading any objective against the person.
     - Mark an objective "no evidence" and name the missing input. Let the line manager say whether it was given verbally before the gap is read against her.
     - State that the assessor is also a source, and list the assessor's own corrections separately so they are not counted against the person.
+- **Route:** none (judgment guidance; recorded in this lesson only)
