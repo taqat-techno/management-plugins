@@ -18011,3 +18011,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Check who was on the call (the participant list): an action for someone who was not there needs a direct ask, not a line in the minutes.
   - Related: #2487 and #3301 (AI minutes are "heard, to confirm"): those cover what the minutes say; this one covers what they leave out.
 - **Route:** skill hub-governance-triage, Sprint Planning day and Sprint Review day (one step: ask the owner what was agreed beyond the minutes before publishing the record; not built)
+
+3374. **Recurrence of #2301, #2991 and #3365: a Teams send-guard script written fresh used `innerHTML` and threw on the page's Trusted Types rule; keep the guard as one saved script in the teams-message skill instead of rewriting it for each post (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB chat post 1797245902989. The guard that compares the composer with the approved text and then clicks Send normalised HTML with `document.createElement('div').innerHTML = …`. The Teams page refused it ("This document requires 'TrustedHTML' assignment") and the script stopped before the Send click, so nothing went out wrong. The same session had written #3365 three hours earlier, which says to strip tags with a regex. The second run, with a regex normaliser, passed its checks (chat title, no sign-in banner, newest message unchanged, text equal, 6 mentions in order, 5 links) and sent.
+  - **How to apply:**
+    - On the Teams page never use `innerHTML`, `outerHTML`, `insertAdjacentHTML` or `DOMParser` in a helper script. Strip tags with a regex and decode the few entities by hand.
+    - Put every check before `send.click()` so that an error stops the script unsent; this is what made the failure harmless.
+    - Do not rewrite the guard per post: save it once, with the approved HTML and the expected newest-message time as inputs.
+  - Related: #3089 (a lesson recurs until it is put into a skill or a tool), #3160 (checks and the Send click in one guarded script).
+- **Route:** skill teams-message, scripts folder (a saved `guarded_send.js` with the regex normaliser, referenced from section 4; not built)
