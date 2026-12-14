@@ -18126,3 +18126,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - When the first measure is wrong, record both numbers in the adjustment register and fix the register text, not only the report.
   - Related: #3372.
 - **Route:** none
+
+3385. **A text fix must be applied and checked in every artefact that carries the text. "Never twice in one week" stayed in the evidence register CSV after I told the owner it was removed, because the checker scanned only the Markdown (14 Dec 2026).**
+  - **Evidence:** for Mariem Helmy's follow-up, I corrected the claim "hours were never entered twice in one week" in the assessment Markdown (the update history shows entries on 28, 29 and 30 Oct and 22, 23 and 25 Nov) and reported it as fixed. The register CSV (R51), its generator script and a scratch copy still carried the old sentence; `checks.py` read only `.md` files. The role review found it while re-reading the register. The same review also had to fix the register text of R31, R37, R47, R50 and R28 after later checks.
+  - **How to apply:**
+    - After a correction, grep every output type (Markdown, CSV, HTML, scripts that generate them) for the old phrase before saying "fixed". List the files checked.
+    - A facts checker scans all deliverables, including CSV registers, for known stale phrases, and asserts counts (rows, categories) from the CSV itself. Exempt only the adjustment register's "previous" column, which quotes the old wording on purpose.
+    - Where an issued file carries the error, do not edit it: correct it in the next version and state the correction.
+  - Related: #3372.
+- **Route:** tool checks_v2.py pattern (scan CSV registers as well as Markdown for stale phrases; a scratchpad script, not built as a shared tool)
