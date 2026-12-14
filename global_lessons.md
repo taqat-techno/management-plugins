@@ -18144,3 +18144,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Do not offset a correction in the person's favour with one against her silently; show both.
   - Related: #3372.
 - **Route:** none
+
+3387. **Compare like with like before reporting a change, and code compliance against the rule's own deadline: "+48 points (66% to 114%)" mixed two different checks, and a sprint dated before the old sprint ended was coded as a post-rule lapse because a reminder preceded it (14 Dec 2026).**
+  - **Evidence:** the draft reported Mariem Helmy's time recording as a rise of 48 points, from 66% on 18 Nov to 114% on 26 Nov. The first figure was a provisional check over closed tasks (289 h against 440 h expected, before a leave deduction); the second a total against 408 h after four days of recorded leave. Like for like, 289 of 408 is 71%, and 142 h of the 466 h were entered within five minutes on 25 Nov; the line manager had accepted the 26 Nov total. Separately, the Maein Sprint 2 event was counted among three sprint-dating lapses "after the 27 Oct rule", but Sprint 2 was dated on 11 Nov, before Sprint 1 ended on 12 Nov; only NAFLA Sprint 8 and Cattle Sprint 3 were late after the rule, and the rule itself was on record in the NAFLA chat only.
+  - **How to apply:**
+    - Put numerator, denominator, population and date of each side of a comparison next to each other; if any differ, do not subtract.
+    - Code an event against the rule's own test (the deadline and the project it applied in), not against the presence of a reminder; record "prompted but on time" as its own reading.
+    - State a rule's scope per project when it was stated in one chat only.
+  - Related: #3372.
+- **Route:** none
