@@ -17932,3 +17932,14 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Prefer a count plus a link to a live query over a list of ids; ids stay only for 1 to 3 items.
   - Related: #3101.
 - **Route:** tool HUB Governance Toolkit `standup_card.py` (built: bug-id ladder `BUG_CAPS`, validated query links, short forms for PR reviews and tracker rows)
+
+3367. **Recurrence of #2468 and #2251: the stand-up run read the HUB chat at 09:12 Cairo and posted the card at 09:46, so the Business Owner's 09:31 answer was missing and the card still asked him to decide what he had already decided (14 Dec 2026).**
+  - **Evidence:**
+    - A 10-minute refresh of the R1 tracking page and a 10-minute data pull (Azure DevOps throttling) sat between the chat read and `--post`.
+    - Salah answered the post-QC review at 09:31 (message 1797233494019) and Mostafa replied at 09:32. The card posted at 09:46 still listed TB-25 (Salah: decide the retest rule) and TB-24 as open. I found it only when I read the chat again to confirm the post.
+    - The rows were closed afterwards in the tracker; the posted card was not edited.
+  - **How to apply:**
+    - When more than about 10 minutes passed since the step 2 chat read, read the HUB chat again (the direct read) immediately before `--post`. For each newer human message, update the highlights and resolve the tracker rows it answers, with evidence, then re-run the dry run.
+    - Put in the report when the last chat read was and the newest message ID it saw.
+  - Related: #2468, #2251, #2623, #2865.
+- **Route:** skill hub-daily-standup (a chat re-read step before `--post`; not built, waiting for the owner's yes)
