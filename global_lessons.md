@@ -18084,3 +18084,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - If a time was typed, read the stamp straight after the write and fix the line before reporting.
   - Related: #3321, #3376, #3008, #3067, #2582.
 - **Route:** tool HUB Governance Toolkit (a shared `now_cairo()` helper that every record script imports, printing Cairo and Doha; not built)
+
+3381. **A number printed by `grep -n` is a line number, not an identifier: the Open Asks Register has no row numbers, and a line moves whenever another session inserts a row; name a row by its person and subject (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB. A chained `grep -n "Hatem" file | grep -in "template"` printed `75:161:| Hatem ...`. I read 161 as the register's row number and wrote "register row 161" into HISTORY, OPEN_DECISIONS, the project memory and my answer to the owner. Only when I opened the file to edit did it show that 161 was the file line, and that the first number (75) came from the second grep. The records were corrected in the same turn.
+  - **How to apply:**
+    - When a command prints a number before the match, say what it is before using it; with a pipe of two `grep -n`, the left number belongs to the last grep.
+    - Cite a register row by the person and the subject (or by an id column if the table has one), never by a line number in a file that other sessions edit.
+    - Do not write a line number into a record; it is wrong by the next insert.
+  - Related: #3376, #3377 (records written from a misread tool output).
+- **Route:** none (a one-off reading slip; the rule is in this lesson)
