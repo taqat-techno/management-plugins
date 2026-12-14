@@ -18163,3 +18163,9 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Verify each audit finding against the raw data before acting; keep the ones the data supports and say which were not supported.
   - Related: #3372, #3387.
 - **Route:** none
+
+3389. **Correction to #3387: the sprint-dating example in its evidence was itself wrong; NAFLA Sprint 8 and Cattle Sprint 3 were not late, which #3388 shows (14 Dec 2026).**
+  - **Evidence:** #3387 says only NAFLA Sprint 8 and Cattle Sprint 3 were late after the 27 Oct rule once the Maein event was recoded as compliant. The later audit and the raw records showed that both were also within the deadline the prompting post set (NAFLA Sprint 8 about a minute after the post and before its 25 Nov deadline; Cattle Sprint 3 within minutes of a post asking for 29 Nov). The lesson of #3387 (compare like with like; code against the rule's own deadline) stands; its worked example does not.
+  - **How to apply:** quote the worked example of #3388, not of #3387; after a recode, re-test the remaining events against the same deadline test before writing them down as an example.
+  - Related: #3387, #3388.
+- **Route:** none
