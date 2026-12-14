@@ -17830,3 +17830,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - After posting, tell the other session at once (SendMessage) so it does not re-date or re-post.
   - **Route:** skill teams-message (pre-Send gate: check the state file for a newer owner decision) and skill project-check (record holds where the main session reads them)
   - Related: #3104, #3223.
+
+3356. **A project's General PBI (the umbrella `<Project> - General` item) has no owner by design. Never report it as unassigned, never ask anyone to assign it, and never carry its owner as an open question. The owner made this a standing rule for all projects on 14 Dec 2026.**
+  - **Evidence:** Maein #38898 "MAEIN Center - General" was carried as "In Progress, no owner" in v24 (9 Dec), v25 (13 Dec) and the v26 draft (14 Dec), and was escalated as OVERDUE. On 14 Dec 10:45 Doha (message 1797234340827) Mohamed Salah Basha answered: "#38898 is the General PBI, no owner is normal". NAFLA already had the same rule for #44681 (24 Nov), but only in NAFLA's config, so the Maein check never applied it. One question was repeated across three posts for nothing.
+  - **How to apply:**
+    - Before any "no owner" or "unassigned" finding, check the title: an item titled `... - General` is excluded.
+    - Report the General PBI only when its state, sprint or scope changes. Its child Tasks still need owners.
+    - When an owner states a rule for one project's item and it applies by kind (a General PBI, a deferred item), put it in the shared engine (project-check SKILL.md section 4), not only in that project's config.
+  - **Route:** skill project-check (section 4, General PBI rule, added 14 Dec) and the maein-check task (Hard rules)
+  - Related: #3355, #3070.
