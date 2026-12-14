@@ -17990,3 +17990,14 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Before relaying a child's proposed comment, read the target's System.AssignedTo.
   - Related: #3271 (in-session deadline checks), #3270.
 - **Route:** skill scheduled-check
+
+3372. **A scored HR assessment I drafted from a compacted context had 18 unsupported or wrong statements; an independent audit against the raw records caught them before it left the session, and two of them moved the headline coding (independence 53% became 50%). Audit every scored assessment against raw timestamps and ids before it goes anywhere, and recode "direct request" events as INSTRUCTED, never SELF (14 Dec 2026).**
+  - **Evidence:** I wrote the full follow-up assessment for Mariem Helmy (14 Oct to 14 Dec 2026) after a context compaction, citing a 66-row register. A read-only auditor given only the file and the raw ledgers (Teams rows, ADO update history, audit log, calendar, mail dump) found: an Apiary follow-up coded SELF-LOOP that answered the line manager's direct request 3 hours earlier; an hours-reminder pair (19 and 25 Nov) hidden behind a PROMPT-1 code; "never twice in one week" contradicted by the entry days (28 to 30 Oct, 22 to 25 Nov); "8 cancellations" where the calendar shows 5; a 138 count that was 149; "seven tasks within 27 minutes" that was the next morning after a 21 Oct request; a Sprint 2/3 mix-up; a 13-meeting count that included 5 cancelled events. I verified each against the raw data before editing, then corrected the Markdown, the register and the checker, and rebuilt.
+  - **How to apply:**
+    - After compaction, treat every specific in a half-written deliverable (counts, times, ids, "within N minutes") as unverified until it is re-read from the raw record; the summary does not carry the evidence.
+    - Run an independent audit that sees only the document and the raw records, not my conclusions, before building or sending. Verify each finding yourself before applying it.
+    - Code an event SELF only when no request, reminder or standing ask precedes it in the records read; a same-day answer to a direct request is INSTRUCTED. Give the date and time of the ask next to every coded event.
+    - A "never", "always" or "first time" claim needs the full list of dates behind it.
+    - State that a ledger is not exhaustive when it is built from a sweep.
+  - Related: #3358 (credit a Teams message only after reading it in full and checking `from`), the quoted-posts recurrence logged earlier today.
+- **Route:** the `project-check` skill (one line: audit coded events against raw timestamps before scoring; not built)
