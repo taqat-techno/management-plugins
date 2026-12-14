@@ -17800,7 +17800,7 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - A line that only repeats the exact text to send is not a request.
     - Put the request first, in one bold sentence, then the lines.
     - Say in the draft summary which lines carry the ask, because the checker cannot confirm it.
-  - Related: #3338, #3283.
+  - Related: #3353 (editing the posted message), #3338.
 - **Route:** skill teams-message
 
 3353. **Editing a posted Teams message in the browser pane works, but it does not notify anyone, and the edit box has its own traps.**
