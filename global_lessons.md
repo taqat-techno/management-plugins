@@ -17692,3 +17692,15 @@ Related: #3160.
 Context: the one-time deadline check of 13 Dec 12:15 Doha drafted batch 3 with comment S10 on #69936. At 12:35 Doha Eslam closed #69936 as Done, and at 12:38 Doha he named #70816 the single source of truth for the localization. By 19:06 Doha he had also set #70816's finish date and moved its build to stage 6 of 6. The draft would have asked for an estimate and finish date on a closed item, about a question already answered elsewhere. The 14 Dec morning Teams digest surfaced the 12:38 message. The same digest also reported "no reply" from Basha and Mariem, but both had replied before its window opened.
 Lesson: before putting a batch drafted in an earlier run to the owner, re-read each target item (state, iteration, finish date, its last revisions) plus the chat (both reads) since the draft time. Retarget or drop a comment whose item has closed, and remove any ask that has been answered elsewhere. Treat a peer digest's "no reply" as a lead only: check it against the project's own records, because the digest's window can start after the reply.
 Apply: every project check or owner session that inherits a drafted batch: open the inherited Sync_Batch file, re-read its targets with `ado.get` (`/workitems/<id>` and `/updates`), and mark the old batch SUPERSEDED when it is redrafted.
+
+3338. **More evidence for #2678, #2766 and #3207: a Teams search miss is not only a lag of minutes. On 14-Dec, three filtered `chat_message_search` calls could not find Salah's release decision, which was about 19 hours old; the direct chat read showed it at the top.**
+  - **Evidence:** 14 Dec 2026, Electronic Services, release approval for 20261208.1.
+    - The morning digest reported Salah's internal-chat message of 13-Dec 13:03 Doha ("as per client confirmation, lets prepare prod release with build 20261208.1").
+    - To verify it on 14-Dec, around 08:55 Doha, I ran three searches, and each returned nothing: sender "Mohamed Salah Basha" with a 13-Dec 09:50–10:30Z window, the phrase "prod release" after 13-Dec 09:30Z, and a client-phrase search. That last search did find the client's 12:58 message, from the other chat.
+    - `read_resource` on the internal chat showed 1797156209858 (13-Dec 10:03:29Z) as its newest message. The #45901 comment 21565766 and wiki 2049 v48 were built on the direct read.
+  - **How to apply:**
+    - Treat an empty filtered search (sender, phrase or window) as "unknown" at any age, not only for messages minutes old.
+    - Verify a quoted message by reading the chat directly and matching its createdDateTime and text before citing it in a comment, wiki page or post.
+    - When a hand-off quotes a message the search cannot find, say which read confirmed it.
+  - Related: #2678, #2766, #3207, #3071.
+- **Route:** skill teams-message
