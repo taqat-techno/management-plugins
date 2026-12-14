@@ -17858,3 +17858,10 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Count a quoted post once, as its author's, not as the replier's.
   - Related: #3203 (read every `messageReference` before saying who owns what).
 - **Route:** the `teams-message` and `project-check` skills (one line on search summaries and quoted text; not built)
+
+3359. **A follow-up evidence pull on a development plan starts with the support the plan commits the line manager to (checklist, template, audience, weekday, 1:1s) and with whether a record of it exists. An objective whose inputs were not given is "no evidence, not testable", not "not met" (14 Dec 2026).**
+  - **Evidence:** the 45-day plan for Mariem Helmy (probation report, section 13) makes the report template, the audience, the weekday, the verify-before-send checklist and the Azure DevOps walkthrough the line manager's input "by day 7", with weekly spot checks and a weekly 1:1 for 30 days. In the 15 Oct to 14 Dec pull no weekly report, RAID log or utilisation snapshot exists, and no record was found that those inputs were given. On record are an 18 Nov time-recording guide and a 26 Oct review meeting; no weekly 1:1 appears in the calendar. Reading objective 2 as "failed" would have blamed her for an input the plan owed her.
+  - **How to apply:**
+    - Build the "support owed and record found" table before reading any objective against the person.
+    - Mark an objective "no evidence" and name the missing input. Let the line manager say whether it was given verbally before the gap is read against her.
+    - State that the assessor is also a source, and list the assessor's own corrections separately so they are not counted against the person.
