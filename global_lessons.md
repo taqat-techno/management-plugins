@@ -18000,4 +18000,4 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - A "never", "always" or "first time" claim needs the full list of dates behind it.
     - State that a ledger is not exhaustive when it is built from a sweep.
   - Related: #3358 (credit a Teams message only after reading it in full and checking `from`), the quoted-posts recurrence logged earlier today.
-- **Route:** the `project-check` skill (one line: audit coded events against raw timestamps before scoring; not built)
+- **Route:** skill project-check (add one line: audit coded events against raw timestamps before scoring; not built)
