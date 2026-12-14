@@ -17910,3 +17910,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Name the pairs you dropped and why.
   - Related: #3214.
 - **Route:** none (method; recorded in the project memory)
+
+3365. **When a Teams draft made for the group chat is moved to a one-to-one chat, rebuild its mentions for that chat's two members and prove the composer holds the approved text with a hash computed the same way on both sides (14 Dec 2026).**
+  - **Evidence:** the owner approved a draft with 8 mentions for the HUB chat, then said "one to one". In Salah's chat only he can be a real mention: the other five names became plain text, the three per-developer headings could then be bold (the checker forbids a mention inside bold), and `check_message.py` was re-run with the one-to-one chat id (65 IDs, 66 links, 1 mention, CLEAN). The first comparison of the composer with the file looked wrong (4,881 against 4,891 characters): Python counts code points, JavaScript counts UTF-16 units (each coloured circle is two), and `getData()` has no whitespace between paragraphs. With the same normalisation the SHA-256 matched. `DOMParser` is blocked on the Teams page (TrustedHTML), so tags were stripped with a regex.
+  - **How to apply:**
+    - After the owner changes the target chat, take the members from `teams_list_chats`, keep real mentions only for them, write the others as plain text and tell the owner.
+    - Re-run the checker with the new chat id before showing or posting.
+    - Before Send, compare the composer with the approved file by one hash: strip tags, decode entities, join paragraphs without separators, collapse whitespace, hash the UTF-8 bytes. A length difference alone is not a finding; a hash difference is.
+    - Put the title, newest-timestamp and hash checks in the same script as the Send click.
+  - Related: #2730, #2738 (setData, not a synthetic paste), #3134.
+- **Route:** skill teams-message section 4 (one line on re-targeting a draft and on the hash comparison; not built)
