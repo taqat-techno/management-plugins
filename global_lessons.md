@@ -18049,3 +18049,17 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Run the read-only sync check before a post that changes scope or environments goes out, not only at the close.
   - Related: #3373 (the same day's missed agreement), #3375 (a post ahead of its record).
 - **Route:** skill teams-message section 2 (one line: an item cited as an existing thing needs its comments read first; not built)
+
+## HUB post-QC session: a quote lost on load, a role called new, a typed time, a line read as a row (Dec 14, 2026)
+
+3378. **Recurrence of #3302: a Teams quoted reply attached before `setData` is wiped, and a guarded send that finds the quote with the first `[data-tid="quoted-reply-card"]` in the page reads an old card from the message list (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the reminder to Hatem, a quote-reply to Salah's 11:15 message (sent as message 1797246849435, 13:14 Cairo).
+    - I attached the quote first (hover, quote icon), then loaded the approved text with `ckeditorInstance.setData(html)`. The screenshot afterwards showed the quote gone from the composer. My own read-back looked fine, because the `quoteEls` I listed came from the message list, not the composer.
+    - The first guarded send stopped (nothing was sent) with "wrong quote": its check read the first quote card in the document, a 13-Dec 16:50 message. #3302 already says both things (keep the card in the data, and do not take the first card in the page). I did not grep the lessons for the action before posting, which the teams-message skill asks for in its step 0.
+    - Fix that worked: attach the quote after the text is loaded; scope the check to cards outside a message (`!c.closest('[data-tid="chat-pane-item"]')`), assert exactly one, and match its text ("11:15 AM", Salah's words); send. The server copy carries a `messageReference` attachment for 1797239710968, two mentions and two links.
+  - **How to apply:**
+    - Before any quoted reply, grep the lessons for `quoted-reply-card` and `setData`, then use #3302's method (read the composer's data, keep its card, `setData(card + html)`) or attach the quote after the text.
+    - After `setData`, look at the composer (a screenshot or the composer's own card) before Send; a read-back of `getData()` alone does not show a lost quote when the quote is a separate card.
+    - In a guarded send, the quote check is part of the script: one card inside the composer, with the quoted message's id or words.
+  - Related: #3302, #3160.
+- **Route:** skill teams-message section 4 (one line on the quote and a saved `guarded_send.js` with the composer-scoped quote check; not built)
