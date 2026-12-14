@@ -17849,3 +17849,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - A link or parent change can appear under the wrong actor (#2182). The wrong-way parent link on #50165 appeared under Mariem's name in the field list, but the Task's own creation record shows the developer made the link.
   - Related: #2336, #2182, #3128.
 - **Route:** the HUB Governance Toolkit (`lib/ado.py` has no `wi_updates()` helper that returns true dates and actors; adding one is the owner's decision; not built)
+
+3358. **Recurrence of #3203: in my notes for the follow-up pull I credited Mariem with status-colour posts (30 Nov) and a 6 Dec escalation. They were the owner's own posts, quoted in her short replies. In a Teams search result a `summary` that begins with names and the colour legend is the quoted message. Open each message and check `from` and `attachments[].messageReference` before crediting or blaming a person (14 Dec 2026).**
+  - **Evidence:** `chat_message_search` returned messages with `from` = Mariem whose `summary` began with the owner's post and its legend line. Reading them with `read_resource` showed that the owner's text was the `messageReference` and that her own words were a short reply. I caught it while building the register and removed both items before the report was written; they had been listed as her evidence in my working summary.
+  - **How to apply:**
+    - For an evidence pull about one person, never take a search `summary` as that person's text.
+    - Read every message you will cite with `read_resource`. Keep its `from` and its `messageReference` apart, and put only the author's own words in the register.
+    - Count a quoted post once, as its author's, not as the replier's.
+  - Related: #3203 (read every `messageReference` before saying who owns what).
+- **Route:** the `teams-message` and `project-check` skills (one line on search summaries and quoted text; not built)
