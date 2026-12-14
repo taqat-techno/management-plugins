@@ -18039,3 +18039,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - The clock at the moment of recording is not the time of the write; use it only for "recorded at".
   - Related: #3025 (record from the server copy, not from the client).
 - **Route:** tool HUB Governance Toolkit `wiki_edit.py` (print the apply time in Cairo and Doha on the APPLIED line, so records can copy it; not built)
+
+3377. **Before a message or a wiki line cites a work item as something that exists (an environment, a feature, a decision), read the item's comments, not only its title, description and state: a Done story can have closed on a ruling that changed what was built (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB. The HUB chat post 1797245902989 and wiki 2321 point 7 offered "the testing environment of #23966" as one of three options for a QC environment separate from DEV. #23966 is titled "Provision the Testing Environment from the Shared Environment Template" and is Done, and only its title, description and state had been read. Its comments say the opposite: the Business Owner ratified on 11-Oct-2026 (comment 21299292) that for Release 1 the testing environment is DEV and no separate testing environment is built, after the architecture owner's notes of 20-Sep and 7-Oct. The plan draft had carried the doubt ("whether that environment exists today is Hatem's to say"), and the post dropped it. The read-only sync auditor found it about 20 minutes after the post; the comments were then read live and confirmed.
+  - **How to apply:**
+    - For every item a draft cites as an existing thing, read its comments (the newest five at least) and look for "ratified", "change to this story", "per decision" before the draft is shown.
+    - A caveat written in the analysis goes into the message too, or the claim comes out; an option list in a team post holds only options that were checked.
+    - When a meeting agreement touches an earlier ruling recorded on an item, name the ruling with its date and comment, and ask the decision owner whether it is replaced: a conflict between records is raised with its source, never left for the reader to find.
+    - Run the read-only sync check before a post that changes scope or environments goes out, not only at the close.
+  - Related: #3373 (the same day's missed agreement), #3375 (a post ahead of its record).
+- **Route:** skill teams-message section 2 (one line: an item cited as an existing thing needs its comments read first; not built)
