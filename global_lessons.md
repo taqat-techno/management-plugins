@@ -17968,3 +17968,14 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Test a tool once with a file written by the shell, not only by Python.
   - Related: #740.
 - **Route:** tool HUB Governance Toolkit `standup_card.py` and `query_link_check.py` (built)
+
+3370. **Before creating a folder, a query or a dashboard tile, look at what already exists and put the new item there; create the container only after its first child succeeded, and remove what a failed run created (14 Dec 2026).**
+  - **Evidence:**
+    - My plan made a new folder "Stand-up (live)" and new tiles. The owner answered: create them in this dashboard, not a new dashboard, as long as the query is not already shown in a current chart, and put new queries in `Shared Queries/Dashboard`.
+    - The first `--apply` had already created the empty folder when the first query was refused (a colon in its name), so a stray folder was left. It was checked empty and deleted the same hour (it goes to the query recycle bin).
+  - **How to apply:**
+    - List the existing folders, dashboards and widgets that show the same data before planning a new one, and say in the plan which will be reused.
+    - Create a folder only after its first child passes, or put the children in the existing folder; after a failed run, delete only what that run created and say so.
+    - Take the target from the owner's named place (here the Dashboard folder and the Overview dashboard ids) and add a tile only for a query no widget shows.
+  - Related: #2733.
+- **Route:** tool HUB Governance Toolkit `query_link_setup.py` and `query_link_tiles.py` (built: the existing Dashboard folder is fixed in the script; tiles only for queries no widget shows)
