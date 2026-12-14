@@ -18063,3 +18063,15 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - In a guarded send, the quote check is part of the script: one card inside the composer, with the quoted message's id or words.
   - Related: #3302, #3160.
 - **Route:** skill teams-message section 4 (one line on the quote and a saved `guarded_send.js` with the composer-scoped quote check; not built)
+
+3379. **Before a record says who does a verb ("who raises the Bug", "who creates", "who removes") is new, open or "not asked", grep wiki 160, wiki 475 and the notes file's standing rules for that verb: a role already written there is a fact, not a question (14 Dec 2026).**
+  - **Evidence:** KhairGate HUB, after Salah's yes on "a code change on a Done story starts with a Bug".
+    - At 12:59 Cairo, on the owner's "Push approved", I published three records (wiki 160 row 4, wiki 2419 section 5, a DR-090 note) saying that Mostafa raising the Bug was "the IT PM's direction" and "the Business Owner has not been asked", and I proposed asking Salah to confirm it.
+    - At 13:05 the owner said: "I said before Mostafa Ahmed this responsibility for him to raise bugs and his roles". Wiki 160 *Who creates tasks and QA blockers* row 2 (12-Nov-2026: a QA blocker raised during the sprint is created by Mostafa Ahmed as a Bug) and wiki 475 already said it, and the HUB notes file holds it as a standing rule.
+    - The correction cost a second publish at 13:08 (wiki 160, wiki 2419, a DR-090 correction note) and corrections in memory, HISTORY, OPEN_DECISIONS and the status line, and a proposed question to the Business Owner that should never have been drafted.
+  - **How to apply:**
+    - Before drafting a record, a question or a "not asked" line about who does something, grep wiki 160 and 475 and the notes file's *Key Standing Rules* for the verb and the role; put the hit (page and row) in the draft as its basis.
+    - When the owner says a role belongs to a person, write it as that person's role and cite the existing rule; do not describe it as a direction of the IT PM or as awaiting the decision owner.
+    - A claim that something was "not asked" or "open" in a record needs that grep as its evidence; without it, say "not checked".
+  - Related: #244, #770 (check before you ask), #3377 (read what the item already says before citing it).
+- **Route:** skill hub-governance-triage step 3 (one line: grep wiki 160/475 and the standing rules for the verb before a record calls a role new or open; not built)
