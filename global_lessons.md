@@ -17901,3 +17901,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Run the refresh once per sprint, then treat the pages as frozen. Check the lane-table layout of the next sprint's file before reusing the tool; it was written for the Sprint 8 file.
   - Related: #3214 (build the whole set of pages), #2565 (read the commit history, not the page list).
 - **Route:** tool HUB Governance Toolkit `sprint_refresh_pages.py` (built); skill hub-governance-triage, Sprint Planning day (one line to run it and to list the planned pages' last commit times; not built)
+
+3364. **Before using a parsed dependency list, reproduce the source file's own totals; and count dependencies that exist only in a story's text as well as the board links, because a message that says "the board shows none" is false when the text names them (14 Dec 2026).**
+  - **Evidence:** Salah's Sprint 8 file states 588 dependencies, 381 on the board and 207 in text only. My parse of its lane tables and of the board's Predecessor/Successor links gave exactly 588, 381 and 207, so the rest of the analysis could be trusted. A scan of the 391 new stories' descriptions and acceptance criteria for "planned in Sprint 7, #id" then found 36 pairs naming a carried-over story; "Split from #9863" is not a dependency and was dropped. Result: 33 cross-developer hand-offs, 10 as board links and 23 only in text.
+  - **How to apply:**
+    - Find the source's own summary counts and reproduce them first; stop and re-read the source if they differ.
+    - Count both kinds (link and text-only) and say how many are each in the message, so the reader sees what the board cannot show.
+    - Name the pairs you dropped and why.
+  - Related: #3214.
+- **Route:** none (method; recorded in the project memory)
