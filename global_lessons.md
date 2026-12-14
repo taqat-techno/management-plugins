@@ -18153,3 +18153,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - State a rule's scope per project when it was stated in one chat only.
   - Related: #3372.
 - **Route:** none
+
+3388. **Before writing "not on record" or "late", read the baseline already sent to the reader and the deadline written in the prompting post itself (14 Dec 2026).**
+  - **Evidence:** the second independent audit of Mariem Helmy's role-aligned follow-up found two statements that the raw records contradicted. (1) The package said the report template, audience and weekday "were owed" and "not on record", so the weekly-report gap was "shared"; the first assessment already sent to HR says (E86) that the format, audience and weekday were given verbally and only the written template is missing, so an HR reader would have seen a conflict. (2) Two sprint events were coded "late after the 27 Oct rule" (NAFLA Sprint 8, Cattle Sprint 3); the audit log and the posts show NAFLA Sprint 8 was created about a minute after the post, on the last day of Sprint 7 and before the post's own deadline (25 Nov 12:00), and Cattle Sprint 3 was dated within minutes of a post that asked for it by 29 Nov (the 24 Nov date was only the line manager's later statement). The audit also found a missed positive: the Cattle sprint was updated 70 minutes after the 27 Oct post, although the register said no Cattle reply was found. One audit claim (that the "email review ended" statement was unsupported) was wrong: the first assessment G1 records it, so I kept it.
+  - **How to apply:**
+    - When a new document characterises an expectation or an input, open the earlier issued document on the same point and make the wording agree with it or say explicitly what changed.
+    - Code "late" against the deadline stated in the prompting post and the audit-log timestamp, and say when the date comes only from a later statement; a rule's literal wording ("before the current one ends") is read the same way in every project.
+    - For a "no reply found" in one chat, check the system record (audit log, work-item history) for an action the same day before recording it as absence.
+    - Verify each audit finding against the raw data before acting; keep the ones the data supports and say which were not supported.
+  - Related: #3372, #3387.
+- **Route:** none
