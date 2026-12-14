@@ -17839,3 +17839,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - When an owner states a rule for one project's item and it applies by kind (a General PBI, a deferred item), put it in the shared engine (project-check SKILL.md section 4), not only in that project's config.
   - **Route:** skill project-check (section 4, General PBI rule, added 14 Dec) and the maein-check task (Hard rules)
   - Related: #3355, #3070.
+
+3357. **Recurrence of #2336 and #2182: I wrote an `/updates` puller that dated each update by `revisedDate`, so about 124 old August items showed as created in the window and Mariem's updates came out at 413 instead of 268. Before writing any `/updates` code, read #2336 and #2182; date an update by `System.ChangedDate.newValue`, and test the date logic on the creations count first (14 Dec 2026).**
+  - **Evidence:** the follow-up evidence pull for Mariem Helmy (15 Oct to 14 Dec 2026) dated each update by the time it was superseded (`revisedDate`). The first analysis gave 413 updates by her and counted about 124 "[QC Test Execution]" tasks, created in August, as new creations in the window. After the date was read from `System.ChangedDate.newValue` (and the previous update's `revisedDate` for a link-only update), the rerun gave 268 updates on 134 items and 25 creations. Sixteen of her updates are link-only with no change date and stay undated. The wrong figures had already reached my working notes before the rerun.
+  - **How to apply:**
+    - Before any `/updates` script, read #2336 and #2182.
+    - Date an update by `System.ChangedDate.newValue`. For a link-only update use the previous update's `revisedDate`. Never use an update's own `revisedDate` as its time.
+    - Before analysing, check one number: the creations in the window (the updates whose field list holds `System.CreatedDate`) must equal the items whose `System.CreatedDate` falls in the window. A far larger count of creations means the dates are wrong.
+    - A link or parent change can appear under the wrong actor (#2182). The wrong-way parent link on #50165 appeared under Mariem's name in the field list, but the Task's own creation record shows the developer made the link.
+  - Related: #2336, #2182, #3128.
+- **Route:** the HUB Governance Toolkit (`lib/ado.py` has no `wi_updates()` helper that returns true dates and actors; adding one is the owner's decision; not built)
