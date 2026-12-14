@@ -17943,3 +17943,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Put in the report when the last chat read was and the newest message ID it saw.
   - Related: #2468, #2251, #2623, #2865.
 - **Route:** skill hub-daily-standup (a chat re-read step before `--post`; not built, waiting for the owner's yes)
+
+3368. **A link for the team is validated for the people who will click it, not for the person who made it: compare what it returns with the card's own logic, check each member's Read permission, and read the posted card back (14 Dec 2026).**
+  - **Evidence:**
+    - The stand-up card now replaces 79 bug ids with "open the list". The validator checks that the saved query returns the same ids as the card's own WIQL at that moment (82 = 82) and that its count is within max(3, 5%) of the data file.
+    - Returned by QC read 62 against the card's 114 an hour later: the board moves, so a stale data file fails that check on purpose.
+    - It checks that Yussef, Aya, Fathy, Hatem, Salah and Mostafa each can Read the query through their groups (identities with `queryMembership=Expanded` against the folder ACL), that the URL has `%28 %29`, and that the page opens in a signed-in browser with the right rows and columns.
+    - A test post to the owner's private chat was read back (`read_resource` returns the card JSON); the link text and target were intact.
+  - **How to apply:**
+    - A check made in the owner's browser proves the page exists; add the permission check for each reader.
+    - Facts met on the way: query-folder ACL tokens are hierarchical (`$/<project>/<Shared Queries>/<folder>/<query>`; a token without its ancestors answers 403); a saved query name cannot hold a colon (HTTP 400); the Query Tile widget takes only 1x1 (VS402508); the REST query type is "flat", the MCP tool shows 1.
+    - Neither the Playwright profile nor the built-in browser was signed in. An unattended run that finds a sign-in page records a failed render and the card falls back to ids, never to an unchecked link.
+  - Related: #3101.
+- **Route:** tool HUB Governance Toolkit `query_link_check.py` (built) and skill hub-daily-standup step 1d (built)
