@@ -17749,3 +17749,9 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     5. The check never changes a state and never reopens a Done story; the answer is QC's, as a comment.
   - Related: #2792, #3089.
 - **Route:** skill hub-governance-triage
+
+3345. **Recurrence of #1857: a double quote inside text passed to a Python tool from PowerShell 5.1 splits the argument, so the tool stops with an argparse error and writes nothing; check every row's output line and read the file back (KhairGate HUB, 14 Dec 2026).**
+  - **Evidence:** four stand-up tracker rows were added in a row with `standup_data.py --add-blocker --text`. The third text held a quoted sentence ("this story is already Done: ..."). PowerShell 5.1 dropped the quotes, argparse printed `unrecognized arguments: story is already Done ...` and the row was not written; the other three printed `added TB-24`, `TB-25` and `TB-26`. The text was reworded without double quotes and re-run (`added TB-27`). A read-back of `tracked.json` then showed 27 rows, the four new ones open and held, and no duplicate id. The tracker had been copied to `D:\Backups\hub-claude-md\2026-12-14-postqc\` first.
+  - **How to apply:** put no double quote and no non-ASCII character (a middle dot, an em dash) in text passed on a command line; use plain words or a slash. Read each call's own output ("added TB-nn"), never assume that a batch of calls all wrote. After a batch, read the file back and check the count and the ids. Back up a tracker file before a batch of rows.
+  - Related: #1857, #1484, #3103.
+- **Route:** tool standup_data.py (a `--text-file` option would remove the cause; not built)
