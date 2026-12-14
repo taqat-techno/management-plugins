@@ -17866,3 +17866,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Mark an objective "no evidence" and name the missing input. Let the line manager say whether it was given verbally before the gap is read against her.
     - State that the assessor is also a source, and list the assessor's own corrections separately so they are not counted against the person.
 - **Route:** none (judgment guidance; recorded in this lesson only)
+
+3360. **A sprint-bound work item states the end of its sprint as its deadline; the "no reply deadline without a commitment" rule (#3044) covers team asks for a reply, not work the Business Owner put inside a sprint (14 Dec 2026).**
+  - **Evidence:** the QC retest task #71813 was created in Sprint 8 on the Business Owner's ruling, and its description, the plan and the Teams draft all said "No due date", copied from #3044. The owner corrected it ("No deadline is wrong, cause should be tested within this sprint so we have deadline the sprint 8 duration"). The task description was replaced (rev 3), and the convention, the wiki text and the post were fixed to say "Deadline: the end of Sprint 8, Sat 26-Dec-2026".
+  - **How to apply:**
+    - Before writing "no due date" on anything, ask which kind it is: a reply to an ask (no date unless a commitment exists, #3044) or work placed in a sprint (the sprint's end is its date).
+    - Read the sprint's finish date from `work/teamsettings/iterations` and give the last working day beside it when it falls on a weekend (Sprint 8 ends Sat 26-Dec-2026; the last working day is Thu 24-Dec). The Task type has no due-date field, so write it in the description.
+    - When the date changes after a draft was shown, change every place that carries it (description, convention, wiki, post, register) before the next approval question.
+  - Related: #3044 (reply deadlines only with a commitment).
+- **Route:** tool HUB Governance Toolkit `qc_retest_task.py` and convention v1.6 now carry the deadline (built); skill teams-message (one line distinguishing reply asks from sprint work; not built)
