@@ -18224,3 +18224,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Test a guard that stops a write in three steps: the real failing input stops and writes nothing; the corrected input passes; each deliberate break fails the self-test. Use a fake API for the write path.
     - Limits to state when relying on it: the guard is in the two tools only. The scripts that write pages themselves (`R1_PBI_Tracking_v12.py`, `sprint_refresh_pages.py`, `planned_*`, `home_redesign.py`, `r2_deferrals.py`, `user_guide_pages.py`) are not covered, a digits-only colour such as `#333` is flagged, and a number inside a fenced code block is flagged. The render check stays the final test.
 - **Route:** tool HUB Governance Toolkit `wiki_edit.py` and `h2_wiki_page.py` (bare-number guard, `selftest.py` check 39; built 15 Dec 2026). This also routes lesson #3393, whose route line was missing.
+
+3395. **Recurrence of #2214 and #3350: I again used Git Bash `grep -c $'\r'` as a line-ending check, and it counted every line of LF-only files. Count `b'\r\n'` on the bytes with Python, or read `file`, and decide nothing from that grep.**
+  - **Evidence:** 15 Dec 2026, HUB Governance Toolkit, before patching four Python files and two notes files.
+    - `printf "%s crlf=%s" ... "$(grep -c $'\r' "$f")"` printed 110 for `wiki_edit.py` (110 lines), 1120 for `selftest.py` (1,120 lines) and 293 for `README.md`. Python on the bytes counted 0 CRLF in the Python files and 3 in `README.md`. `file` had already said plain UTF-8 text for the Python files.
+    - On a two-line LF test file, `grep -c $'\r'` and `grep -Uc $'\r'` both printed 2 and `grep -cP '\r'` printed 0: inside the command substitution the pattern did not reach grep as a carriage return.
+    - No harm: the patch script read each file's bytes, stopped on mixed endings, and wrote back with the endings it found. Had the grep number been believed, four LF files would have been rewritten as CRLF.
+  - **How to apply:**
+    - Line endings are read with Python (`b.count(b'\r\n')` against `b.count(b'\n')`) or with `file`. A `grep -c` with a quoted carriage return is not printed next to a hash as if it were evidence.
+    - A script that rewrites a file detects the endings itself and stops on a mix, as this one did.
+- **Route:** hook H2 (a warning on `grep -c $'\r'` used as a line-ending check; proposed in #3350, still not built; third occurrence)
