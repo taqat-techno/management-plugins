@@ -18234,3 +18234,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - Line endings are read with Python (`b.count(b'\r\n')` against `b.count(b'\n')`) or with `file`. A `grep -c` with a quoted carriage return is not printed next to a hash as if it were evidence.
     - A script that rewrites a file detects the endings itself and stops on a mix, as this one did.
 - **Route:** hook H2 (a warning on `grep -c $'\r'` used as a line-ending check; proposed in #3350, still not built; third occurrence)
+
+3396. **After adding a guard, scan what is already published for the defect it stops: the bare "#number" problem was live on five HUB wiki pages, and on three of them helpdesk ticket numbers had been drawn as another project's work items, titles included, since October.**
+  - **Evidence:** 15 Dec 2026, KhairGate (HUB) project wiki, on the owner's "Yes, scan" after the guard of lesson #3394.
+    - One read of each of the 185 page files through the Git items API (187 calls, no write): 4,368 bare "#number" tokens on 86 pages, 2,780 distinct. One batch lookup per 200 numbers (14 calls) showed 2,773 are HUB work items, 3 belong to other projects and 4 do not exist.
+    - Ten stray tokens on five pages. On *Cost and Approval Requests (tracking)* (2055) and *H2 Decisions DR-044 to DR-054* (1813), "helpdesk requests #582 and #583" is drawn as "582 [Fix] Correct indentation in product data ..." and "583 Knowledge Hub": two Relief Center work items, with their titles put into the sentence. "#653" and "#643" (helpdesk tickets; 2055, 1813, 1827) are drawn as dead work-item links.
+    - The other two pages are not the IT PM's to edit: a story title on the frozen Sprint 7 PBI Index (2291) ends "on #1646", and the read-only mirror page *E9* (1307) holds "Ref: #12345" and "Water Well #47" in sample texts.
+    - Every earlier render check of these pages had passed: the checks looked at headings, tables and links by id, not at what each work-item link said.
+  - **How to apply:**
+    - A new guard covers new writes only. Run its detector once over what is already published, the same day, and report what it finds with the owner of each page.
+    - Check every number against the service (does the id exist, and in which project) instead of judging by eye: 4,358 of 4,368 were real ids, and the ten wrong ones looked the same.
+    - A helpdesk ticket, an invoice, a pull request or any other number that is not a work item is written `\#N` on the wiki, or without the hash.
+    - In a render check, read the text of every work-item link, not only its presence.
+- **Route:** tool HUB Governance Toolkit (the scan ran from the scratchpad with `textedit.bare_hash_numbers`; a `wiki_hash_scan.py` is not built)
