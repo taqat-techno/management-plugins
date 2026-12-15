@@ -18295,3 +18295,13 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - In the message that says "draft saved", list what in the attachment or text is sensitive for the recipients and offer the reduced version then, not at the end.
     - Never write "unsent draft" in a final report without a Drafts and Sent Items read made after your last tool call that touched the thread.
 - **Route:** skill outlook-mail section 3 (one line: re-read Sent Items and Drafts before reporting a draft's state); not built.
+
+3403. **Claude in Chrome's Teams is signed in as the app account (ClaudeEgTechno2), not the owner: read the profile name before any Teams read or post in a browser, and post only from the in-app Browser pane after the owner signs in (15 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the notice asking eight people to check their inbox.
+    - The Chrome deep link to the HUB chat answered "We can't take you to that message because it's in a chat you're not in"; the profile was ClaudeEgTechno2 with almost no chats. The in-app Browser pane's session had expired (Microsoft sign-in page); I typed nothing there and asked the owner.
+    - After his "Yes, post it" the pane was signed in as Mahmoud Elshahed. The newest message was re-read (1797336082127), the three missing mention ids (Al Sum, Yussef, Fathy) came from the people picker (real keystrokes, `#autocomplete-picker-item0`), the guarded send checked the newest message id and the mention count, and the message (1797339806775, 15:02 Cairo) was confirmed after a reload with 8 mentions.
+  - **How to apply:**
+    - First check in a browser Teams: the profile picture's name, then the chat title and the newest message id. A "not in the chat" dialog means the wrong account, not a missing chat.
+    - A click that fails with "page changed, take a screenshot" must be repeated after the screenshot: the typed text that followed it went to the page body, not the composer.
+    - A mention id is not shown in the rendered DOM; get it from `getData()` after picking from the picker, and store the people and ids in a note for next time.
+- **Route:** skill teams-message section 4 (one line on the profile check and the picker route for ids); not built.
