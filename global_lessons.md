@@ -18211,3 +18211,16 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - In the render check, list every link whose target is `_workitems/edit/<n>` and compare those ids with the ids the text means. Wait until the page has finished loading before reading.
     - A quote stays word for word: the escape changes the markup, not what the reader sees.
   - **Routing:** a guard in `wiki_edit.py` and `h2_wiki_page.py` (warn on an added bare `#N`) is proposed to the owner; not built on 15 Dec 2026.
+
+3394. **A read-back that compares source text cannot see a render defect, so lint the text before the write: the HUB wiki tools now stop an edit that adds a bare "#8". Prove such a guard by replaying the real failing input against a fake API and by deliberate breaks, never with `--apply` on the live wiki.**
+  - **Evidence:** 15 Dec 2026, HUB Governance Toolkit, on the owner's "Yes, add it" after lesson #3393 (a quoted "#8" on wiki pages 2421 and 2321 was drawn as a link to work item 8; both tools had read back identical).
+    - `lib/textedit.py` got `bare_hash_numbers(lines)`. `wiki_edit.py` and `h2_wiki_page.py` print a WARNING for a bare "#<number>" and stop `--apply` before any write unless `--allow-bare-hash` is given. `wiki_edit.py` counts only numbers the edit introduces, and `--restore-from` only warns.
+    - Not flagged: an escaped `\#8`, a whole Markdown link (`[#38926](url)`), a URL fragment, an HTML tag, a code span, an entity (`&#8212;`), a colour with a letter (`#37797B`).
+    - The proof used the morning's own files: the ops file and the page text that had gone out with bare numbers, replayed in a scratch copy of the tools with a fake `lib/ado.py` that logs every write. Nine cases: the bare edit warned on a dry run and stopped on `--apply` with no write and the page unchanged; the escaped edit and the morning's fix went through with no warning; the override and the rollback wrote with the warning.
+    - Eleven deliberate breaks of the detector and of the two stops each made self-test check 39 fail; the unbroken copy passed. Offline self-test: 44 PASS, 0 FAIL.
+    - Two dry runs against the live wiki (reads only) gave the same warning. No `--apply` was run on the live wiki to test the stop.
+  - **How to apply:**
+    - When a defect shows only in the rendered page, add a check on the text before the write, next to the read-back. The toolkit now has three: a relative link to a text attachment, a wiki link by path, a bare "#<number>".
+    - Test a guard that stops a write in three steps: the real failing input stops and writes nothing; the corrected input passes; each deliberate break fails the self-test. Use a fake API for the write path.
+    - Limits to state when relying on it: the guard is in the two tools only. The scripts that write pages themselves (`R1_PBI_Tracking_v12.py`, `sprint_refresh_pages.py`, `planned_*`, `home_redesign.py`, `r2_deferrals.py`, `user_guide_pages.py`) are not covered, a digits-only colour such as `#333` is flagged, and a number inside a fenced code block is flagged. The render check stays the final test.
+- **Route:** tool HUB Governance Toolkit `wiki_edit.py` and `h2_wiki_page.py` (bare-number guard, `selftest.py` check 39; built 15 Dec 2026). This also routes lesson #3393, whose route line was missing.
