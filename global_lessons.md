@@ -18286,3 +18286,12 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - To see what a `.msg` holds without Outlook, read its bytes and search UTF-16LE text; never `OpenSharedItem` a OneDrive-reparse `.msg` in the foreground.
   - Related: #2056, #2585, #2779, #2807.
 - **Route:** skill outlook-mail section 4 already says it; no new rule. Reference only.
+
+3402. **An unsent Outlook draft can be sent by the owner at any moment: put the warning about what it contains in the message that announces the draft, and re-read Sent Items and Drafts in the same turn before the final report (15 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the follow-up reply-all carrying report v4. The first email had left out v4 on purpose because its Section 10A names people and gaps (Hatem as the single holder of every technical role, an unconfirmed cover, Lakosha still on two production approvals).
+    - I saved the follow-up as an unsent draft with v4 attached and planned to give the warning in my final message. The owner sent it at 14:52:06, before that message; the same final-report check (Drafts: 0) is what showed it had gone.
+    - The sent copy was right (v4's hash equals the source; Outlook's `Attachment.Size` of 168,579 bytes against 162,568 on disk is the wrapper, so compare the hash, not the size), but the whole report, with those sections, was already with eight people and Semir.
+  - **How to apply:**
+    - In the message that says "draft saved", list what in the attachment or text is sensitive for the recipients and offer the reduced version then, not at the end.
+    - Never write "unsent draft" in a final report without a Drafts and Sent Items read made after your last tool call that touched the thread.
+- **Route:** skill outlook-mail section 3 (one line: re-read Sent Items and Drafts before reporting a draft's state); not built.
