@@ -18274,3 +18274,15 @@ Apply: every project check or owner session that inherits a drafted batch: open 
   - **Fix:** when an instruction can be read as "mention" or "do not mention" (dropped "no", "so" after "closed"), state the reading in the first line of the reply ("I read this as: leave the title history out") and build on that; where the two readings produce different documents and the cost of the wrong one is a re-issue, ask once.
   - **Why:** in a personnel document a wrongly included point is worse than a missing one, and each wrong version leaves a file that must be marked or deleted.
 - **Route:** CLAUDE.md operating discipline 1 (Intent) already covers it; no new rule. Reference only.
+
+## HUB pipeline email session: dated .msg copies, a draft sent before its warning, the wrong Teams account (Dec 15, 2026)
+
+3401. **Recurrence of #2056, #2585, #2779, #2807: the owner saved the sent thread message under Outlook's default name, over the earlier record, twice in 30 minutes; a dated `_SENT.msg` copy made at once and the 15-Sep message restored from Sent Items kept every record (15 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the pipeline capacity email on the September thread "Urgent Approval Required – Azure DevOps Hosted Build Capacity".
+    - The default-name file held my 15-Sep 08:14:51 message (cited by report v4 as a source). At 14:26:31 the owner saved the 14:24 email over it; at 14:53:32 he saved the 14:52 follow-up over it again.
+    - I found the first overwrite by reading the file's raw bytes (UTF-16 phrase search), because `OpenSharedItem` on the OneDrive file hung for over 3 minutes. I restored the 15-Sep message from Sent Items with `SaveAs(path, 9)` as a new dated file, and saved a dated copy of each sent message the same minute it was sent (text secret-scanned first).
+  - **How to apply:**
+    - When a reply is drafted to a thread whose `.msg` a record cites, say once in the draft message: "save the sent copy as `<date time> <Sender> - <Subject>_SENT.msg`". Then, after "I sent it", save the dated copy yourself before the next message.
+    - To see what a `.msg` holds without Outlook, read its bytes and search UTF-16LE text; never `OpenSharedItem` a OneDrive-reparse `.msg` in the foreground.
+  - Related: #2056, #2585, #2779, #2807.
+- **Route:** skill outlook-mail section 4 already says it; no new rule. Reference only.
