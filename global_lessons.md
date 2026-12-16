@@ -18419,3 +18419,12 @@ Related: #3067, #2582, #3008.
     - In session-close step 5 (sync check), list every other project the session touched and confirm both of its records.
 - **Route:** skill scheduled-check §3a (add: "when the task belongs to another project, update that project's notes and HISTORY in the same turn"); skill session-close step 5 candidate.
 Related: #2549, #3404, #3409.
+
+3414. **Recurrence of #3346 and #2298: a scheduled run's hand-off must list each source file the tracker tool marked UNREADABLE and say that its counts are incomplete. "Counts unchanged" from a build that skipped a file is not a finding the main session can act on.**
+  - **Evidence:** Archiving System, 16 Dec 2026. The board check built tracker 1216 (check PASS, Phase 2 still 23 / 12 / 1) and handed off "counts unchanged". The build had skipped Emad's 15-Dec part 2 (`…-15-جزء-2_3212.docx`, 9,788,151 bytes, BadZipFile: truncated), and the hand-off did not name it. The main session found it only by validating the folder itself before acting on the hand-off.
+  - **How to apply:**
+    - The tracker tool prints every UNREADABLE file; the run copies that list, with sizes, into its hand-off under "Missing inputs", and labels any count drawn from that build "incomplete".
+    - The main session validates the Client Feedback folder (zip test on every .docx and .zip) before it offers a rebuild or a publish of 2233, whatever the hand-off says.
+    - A build with an unreadable input is never offered for `push approved`.
+  - **Route:** skill project-check (hand-off: Missing inputs section); Archiving board-check task prompt.
+  - Related: #3346, #2298, #3412.
