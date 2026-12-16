@@ -18317,3 +18317,17 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - In the receiving session, verify a hand-off's claimed writes on disk (a grep and LastWriteTime) before relaying them.
 - **Route:** tool scheduled-tasks/khairstore-readiness-weekly/SKILL.md step 0 (done 16 Dec); candidate for the scheduled-check skill for every publishing task.
 Related: #3160, #3187.
+
+3405. **The Claude desktop app keeps the sidebar session list and the scheduled-task list per signed-in account, and on opening it catches up every slot the list in front of it thinks was missed: when returning to an account, merge the lists while the app is closed and before it first opens under that account (16 Dec 2026).**
+  - **Evidence:** return from the temporary account to the basic account, Global Lessons session.
+    - The two lists live in `%LOCALAPPDATA%\Claude-Data\claude_pzs8sxrjxfjjc\claude-code-sessions\<account>\<org>\` (`local_*.json` records and `scheduled-tasks.json`, the latter also under `scheduled-task-grants\`). The conversations themselves are shared (`~\.claude\projects`).
+    - The app opened under the basic account at 11:02 with its task list frozen at 15 Dec 09:05. By 11:19 eight checks that had already run under the temporary account ran again: four one-time checks, KhairStore readiness (posts to Teams), Archiving board check, HUB triage and the stand-up card (posts a card).
+    - Editing the task file while the app runs does not hold: the app keeps the list in memory and rewrites the file every minute. The merge applied at 11:32 with the app closed held: reopened 11:36 with 46 tasks, 24 enabled, no repeat run and no skip.
+    - A stale sidebar record loses no work. The app continues a conversation from the transcript's newest entry, not from the record: in Khair Store and Relief Center the first entry written today has yesterday's last reply as its parent.
+  - **How to apply:**
+    - Order for a switch back: quit Claude fully, run the merge, then sign in and open. A plan that says "sync, then switch" must name the quit as a step.
+    - Merge rule for tasks: start from the list of the account worked in last, take the later of `lastRunAt` and `lastScheduledFor` per task, keep tasks that exist on one side only, then empty the list of the account being left (owner decision, 15 Dec).
+    - Session records: copy records that exist only on the other side (drop `pinCopyId`); update a record only when the other side's `lastActivityAt` is later, and keep this account's own `pinCopyId`, `bridgeSessionIds` and `remoteMcpServersConfig`.
+    - New record files show in the sidebar only after a restart.
+  - Related: #3033 (session-only jobs vanish at a restart), #1366 (a copy is a snapshot).
+  - **Route:** tool `D:\Backups\claude-account-switch-2026-12-16\sync_back.py` (built for the temporary-to-basic direction; dry run by default, refuses to apply while the app runs).
