@@ -18525,3 +18525,11 @@ Related: #2549, #3404, #3409.
   - **Evidence:** on 16 Dec I edited `standup_card.py` (blocked-id caps, old-asks collapse) and kept a backup. By the evening dry run the card format differed from my edits ("Blocked Tasks by Assigned To" summary, "Live lists" line, per-person counts): another session had changed the file. Nothing was lost because I read the dry run before `--update`, but my notes described a layout the tool no longer produced.
   - **How to apply:** before a dry run on a shared toolkit file, compare its size and modified time with the last value you saw; if it changed, diff against the backup, note what the other session changed, and describe the layout from the dry run, not from memory. Record the change in the toolkit change log.
   - **Route:** HUB Governance Toolkit change log; skill hub-governance-triage.
+
+3428. **Record a decision on the CURRENT sprint's wiki page, even when the topic began in an earlier sprint. A closed sprint's folder page is a record of its time; a new ruling goes on the running sprint's page, and messages link that page.**
+  - **Evidence:** HUB, 16 Dec 2026. Salah's 18:49 Cairo answers and his pipeline-changes rule were published on wiki 2287 (Sprint 7) point 6, because the report v3 thread had lived there since Sprint Review 7, and Teams message 1797441876983 linked "Sprint 7, point 6". Sprint 8 had been current since 13-Dec, and its page 2321 already held the pipeline section. The owner: "we are in sprint 8 not 7". The record was moved to 2321 (tag `s8salah16`), 2287 was restored (`--restore-from`, tag `s7salah16undo`), and the Teams message was edited in place.
+  - **How to apply:**
+    - Before any wiki write about a ruling, read the current iteration (Azure DevOps or the HUB notes "Sprint N current") and pick that sprint's folder page.
+    - Older pages get at most a pointer line, never the new content.
+    - In a Teams draft, name the sprint page by the current sprint and check it in the checker step.
+  - **Route:** skill hub-governance-triage (record step: pick the current sprint page)
