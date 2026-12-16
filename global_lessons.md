@@ -18456,3 +18456,13 @@ Related: #2549, #3404, #3409.
   - **Evidence:** the 15-Dec card was posted with a "chat not read" note (connector down). On 16 Dec I read back to 14-Dec 07:46 UTC, the last card that read the chat. That found open points from 14 and 15 Dec that no card had shown, such as Fathy's Construction dependencies with #11577 due on 16-Dec. Starting at `last_post.json` (15-Dec 08:43 UTC) would have missed them.
   - **How to apply:** in step 2, read the previous `highlights_<date>.json`. If its note says the chat was not read, start at that file's `read_since`, keep it in today's file, and say so in the report.
   - **Route:** scheduled task hub-daily-standup step 2.
+
+3419. **Before a plan tells the owner to give a role to a pipeline or service account, check three things: how wide the role is, who else runs with that account, and whose decision it is under the owner's own rules.**
+  - **Evidence:** HUB "Run next", 16 Dec 2026. My plan said "Access: open the pool's Security page, then Add, role Administrator, Save" and "No approval is needed from IT". The role is on the organization's agent pool (33 projects), a pool administrator can give others access, and the HUB build service is shared by every HUB pipeline, also while pull request code and outside packages run. The global rules send organization-level changes to Semir Worku. The automated commit security review found it (two HIGH findings), not I, and I had to retract the instruction. The owner then decided it himself with the risk in front of him.
+  - **How to apply:**
+    - Pool roles exist at two levels, organization and project (#1689): say which one it is.
+    - Read the role's scope live (the role assignments of the resource) and count the projects it reaches, before the plan is shown.
+    - Name the account, what else runs with it, and how to undo it. Turning a feature off does not remove its role.
+    - An approval of the pull request is not an approval of the role: ask for the role by name.
+    - Save the list of assignments before the write, and read back that only that account changed.
+  - **Route:** skill ado-write (permission changes); memory project-ai-review-run-next.
