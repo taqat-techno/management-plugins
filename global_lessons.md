@@ -18474,3 +18474,11 @@ Related: #2549, #3404, #3409.
     - Health = the age of the last run against the clock, plus `NumberOfMissedRuns`, never the last exit code alone.
     - System log events 42 (sleep, with its reason) and 1 from Power-Troubleshooter (wake) explain a gap.
   - **Route:** skill scheduled-check section 1 (mechanisms); memory project-ai-review-run-next.
+
+3421. **A watcher that polls Azure DevOps for more than about an hour must sign in again for each check; one long Python process dies when its token expires.**
+  - **Evidence:** HUB "Run next", 16 Dec 2026. `waitrun.py` kept the toolkit's `lib/ado.py` loaded in one process and ended with the "Azure DevOps Services | Sign In" page instead of the result of run 7084. `lib/ado.py` caches the token for the life of the process. The replacement started a new Python process for each poll.
+  - **How to apply:**
+    - Put the loop in the shell and the single check in a short script, so each check gets a new token.
+    - A sign-in page (HTTP 203) in a watcher means an expired token, not an outage and not a result.
+    - Claude Code can also stop an idle watcher when memory is low, so never let a needed step depend on the watcher: set the server-side part (auto-complete, the pipeline variable) first.
+  - **Route:** HUB Governance Toolkit README (long watches); skill scheduled-check section 1.
