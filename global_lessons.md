@@ -18507,3 +18507,11 @@ Related: #2549, #3404, #3409.
     - Keep the scheduled-check skill's rule "a missing hand-off is a missing check": a failed run counts as missing too.
   - **Recurs:** #3171
   - **Route:** skill scheduled-check (section 4, failed runs)
+
+3425. **The desktop app cannot merge sessions, and it refuses to archive a pinned session. To "merge" sessions, write one hand-over section in the project's HISTORY.md and name one surviving session. Check `pinned` with get_session before offering to archive.**
+  - **Evidence:** HUB, 16 Dec 2026. The owner asked to merge the Sprint 8 "Run next" session with "DevOps pipeline runs investigation" and "KhairGate-HUB pipeline performance investigation". A "MERGED HAND-OVER" section at the end of the HUB HISTORY.md carried the three streams, and the next session resumed from it. The owner then said "Archive both". archive_session refused both ("kept for the user (pinned or in use)"), and get_session showed `pinned: true` on both. I had offered archiving without checking.
+  - **How to apply:**
+    - Read `pinned` and `state` (get_session) before putting an archive question to the owner. A pinned session needs the owner to unpin it, or my explicit question about unpinning it first.
+    - In the hand-over, list each session's open items with their source, and say which session continues.
+    - Remember that a parallel session can keep writing to the same records after the merge (it did at 17:45 Cairo), so tell the owner which one should stop.
+  - **Route:** reference session merge (none: no tool supports it)
