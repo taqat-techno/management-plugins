@@ -18366,3 +18366,15 @@ Related: #3160, #3187.
     - A refusal on one call of a batch is a verdict on the batch: stop, report which calls went through, and offer to undo them.
   - Related: operating discipline 4 (edit authority), #3172 (the same drafts held in two sessions).
   - **Route:** none (covered by operating discipline 4; recorded as evidence).
+
+3409. **When adding a same-slot guard to a task, choose a "done" marker that every completed run reliably leaves. A local file that a run writes only sometimes is not one; when no file is reliable, use the published output itself (the post in the chat) as the marker, and check it again right before sending. Count a task as already guarded only if it already suppresses repeats: a per-item "same follow-up already posted" check, or a per-day post limit.**
+  - **Evidence:** 16 Dec 2026, review of the 12 enabled recurring scheduled tasks after lesson #3404.
+    - 9 tasks can post. Six project checks (Cattle, Apiary, Maein, NAFLA, Relief Center, Archiving) already skip a follow-up that was already posted, and Maein, NAFLA and Relief Center also use `last_posted_utc` over 2 working days. hub-governance-triage allows one AUTO-POST per day (`lastAutoPostUtc`). None of these needed a change.
+    - `hub-daily-standup` posts a card every working day and had no guard. Its local `standup\card_post_<date>.txt` existed for only 4 of 26 report days, so it was not a usable marker. The guard instead reads the HUB chat for a card titled with today's date (and checks `report_<today>.md`), and checks the chat again right before `--post`.
+    - Today's stand-up run was already running when the task file changed. A task reads its prompt at start, so the guard takes effect from the next firing.
+  - **Rule:**
+    - Before using a file as the done marker, count how often completed runs actually left it (files ÷ runs). Below 100%, use the live output instead.
+    - In a guard review, classify each task by what it actually posts (scheduled card, conditional follow-up, nothing) and by the repeat check it already has. Change only the tasks with no repeat check.
+    - Say in the report that a task already running keeps its old prompt.
+- **Route:** skill scheduled-check §3a (add the marker-reliability check); tool scheduled-tasks/hub-daily-standup/SKILL.md same-day guard (done 16 Dec).
+Related: #3404.
