@@ -18490,3 +18490,11 @@ Related: #2549, #3404, #3409.
     - After any append, grep for your own first words and check that the match is at the start of its line. Do not rely on `tail -n 1` alone.
     - When two sessions are writing to the same project at once, say so to the owner and keep to one writer for HISTORY, the register and #38926-style records.
   - **Route:** skill session-close (step 4 append check)
+
+3423. **A manually queued run of `refs/pull/<N>/merge` does not satisfy the pull request's build policy. Before queuing one to "speed up" a PR, read the PR's policy evaluations: only the run named there completes the PR.**
+  - **Evidence:** HUB PR 2472, 16 Dec 2026. The owner queued run 7106 (reason Manual, empty triggerInfo) at 17:24 Cairo while the policy build 7097 waited. `az devops invoke --area policy --resource evaluations` listed only build 7097 for "KhairGate (HUB) CI". 7106 only added about 40 agent-minutes to a full shared pool, and was cancelled at 17:47 Cairo. The pool queue read (`distributedtask/jobrequests`, pool 9) also showed that 7097 was already second in line, so "Run next" would not have helped.
+  - **How to apply:**
+    - Read the policy evaluations for the PR (artifactId `vstfs:///CodeReview/CodeReviewId/<projectId>/<PR>`) and the pool queue before queuing or raising any run.
+    - To re-run a policy build, use "Queue" on the PR's policy panel, which keeps the PR trigger, never "Run pipeline" on the merge ref.
+    - Auto-complete runs on the server: a PR merges when its policy build passes even with the laptop off.
+  - **Route:** reference HUB Governance Toolkit README (PR policy builds)
