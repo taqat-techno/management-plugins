@@ -18399,3 +18399,12 @@ Related: #3402, #3284, #2670, #3007.
     - Header times of drafts are written last, after the last content change, and are compared with the newest tool stamp inside the document before the file is called ready.
 - **Route:** none new; #3067 already carries it. Noting the repeat only.
 Related: #3067, #2582, #3008.
+
+3412. **When a scheduled check reads only the board (because the Microsoft 365 connector is missing in its session, or the browser pane is stuck at sign-in), its "no change" says nothing about the chats. Treat the chat read as a missed check: do it in the main session the same day, through the connector or through Teams web after the owner signs in. Never record "no reply" or "nothing new" from a board-only run.**
+  - **Evidence:** Maein, 15 Dec 2026. The 10:30 Doha check had no Microsoft 365 tools, and its browser pane stopped at "Trying to sign you in", so it read only the board and drafted v27 ("no change, asks nothing"). In the main session the connector also failed (404 on every call, then it dropped out). After the owner signed in to the browser pane, a read of the internal chat in Teams web found Salah's forward of 14 Dec 11:08 Doha (1797235708285): the client is preparing the Production move and has notes and a permissions (roles) question to come. It had arrived after the 14 Dec read, and no record had it. v27 was superseded, and C8 and W20 recorded the fact the same day. Without the main-session read, it would have waited for the 16 Dec run.
+  - **How to apply:**
+    - A hand-off that says "Teams NOT read" or "mail NOT read" is a missing check (scheduled-check section 4): run that read in the main session before presenting any draft.
+    - Fallback order: the connector, then Teams web in the browser pane (owner signs in; the PM never types credentials). Read the chat's `[id^="content-"]` elements with their `time` datetime (UTC).
+    - Until that read is done, a board-only "no change" draft stays unshown.
+  - **Route:** skill scheduled-check (section 4, missing check) and skill project-check (hand-off: name an unread channel as a missing check for the main session)
+  - Related: #3171, #3333, #3072, #3223.
