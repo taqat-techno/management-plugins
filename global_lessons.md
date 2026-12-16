@@ -18541,3 +18541,11 @@ Related: #2549, #3404, #3409.
     - After any scripted edit, count `\r\n` in the file and compare the changed line numbers with the backup. Expect only the lines you meant to change.
     - Treat a diff count far above the edit as a line-ending change until proven otherwise.
   - **Route:** reference HUB Governance Toolkit README (editing text files) and skill session-close step 4
+
+3430. **The IT PM does not build pipeline changes, even helpful ones. Send the idea to the pipeline owner as a proposal; a pull request from the IT PM on the pipeline is withdrawn whatever the owner's earlier "yes" in a private conversation.**
+  - **Evidence:** HUB, 16 Dec 2026. PR 2472 added a "Run next" step to pipeline 4, with an Administrator role on the shared agent pool for the build account. The owner had approved it, and it was reported as verbally agreed with the Business Owner. Mohamed Salah Basha cancelled its validation run at 18:57 Cairo and ruled: "we propose solutions and Hatem implements them" (pipeline changes are implemented only by Hatem with the developer, in his own PR). The PR was abandoned at 19:14 Cairo, the role removed and the variable deleted. The rule is now wiki 160 build pipeline rule 12.
+  - **How to apply:**
+    - For any pipeline, YAML, agent-pool or build-account change, draft a proposal for the pipeline owner (Hatem). Never open the PR from the IT PM's account.
+    - A verbal agreement reported only by the owner is not written authority for a pipeline change; get the pipeline owner's written yes first.
+    - Keep laptop-side helpers (queue order only) clearly separate, and stop them when the pipeline owner says so.
+  - **Route:** claude-md HUB standing rule (Pipeline changes) and skill hub-governance-triage
