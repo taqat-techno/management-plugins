@@ -18533,3 +18533,11 @@ Related: #2549, #3404, #3409.
     - Older pages get at most a pointer line, never the new content.
     - In a Teams draft, name the sprint page by the current sprint and check it in the checker step.
   - **Route:** skill hub-governance-triage (record step: pick the current sprint page)
+
+3429. **On Windows, never rewrite a project text file with Python `open(p, "w")`. It silently converts every LF to CRLF. Read and write bytes (`open(p, "rb")` / `"wb"`), and compare line endings with the backup before and after.**
+  - **Evidence:** HUB, 16 Dec 2026. Three edits in one session (splitting two glued HISTORY lines; the CLAUDE.md status line; the open-asks register rows) used text mode. HISTORY.md (7,034 lines), CLAUDE.md (322) and the register (640) all became CRLF, so a diff against the backup showed 1,280 changed lines instead of 6. Found only because the register diff count looked wrong. All three were restored to LF, and the byte-level line diff then showed only the intended lines.
+  - **How to apply:**
+    - Use `d = open(p, "rb").read().decode("utf-8")` and `open(p, "wb").write(d.encode("utf-8"))`, or `newline=""`.
+    - After any scripted edit, count `\r\n` in the file and compare the changed line numbers with the backup. Expect only the lines you meant to change.
+    - Treat a diff count far above the edit as a line-ending change until proven otherwise.
+  - **Route:** reference HUB Governance Toolkit README (editing text files) and skill session-close step 4
