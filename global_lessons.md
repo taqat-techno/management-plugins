@@ -18595,3 +18595,15 @@ Related: #2549, #3404, #3409.
     - Check `get_granted_scopes` once instead of trying the connector's send tool.
   - Related: #2439, #2559 (a signed-out client shows stale chats with no warning), #3160.
   - **Route:** skill teams-message (section 1 point 5 and section 4: the three signals, both browsers)
+
+3436. **When usage limits keep stopping work, read the user-level defaults in `~\.claude\settings.json` (`model`, `effortLevel`, `alwaysThinkingEnabled`) before cutting tasks. They apply to every interactive session, and interactive sessions are usually the largest share, so one settings change does more than moving or slimming scheduled checks.**
+  - **Evidence:** 16 Dec 2026, Global Lessons.
+    - `usage_metrics.py --days 7` (16 Dec 16:48 Cairo): interactive sessions 61% of output at about 307k context per reply (this session about 821k), scheduled runs 24%, subagents 13%.
+    - The settings had `effortLevel: high`, `alwaysThinkingEnabled: true` and no default model, so every new session ran on the top model with extended thinking. Nobody had looked at them in the 9 Dec round (#3234), which cut only scheduled tasks.
+    - On the owner's choices (AskUserQuestion), the defaults became Sonnet 5.5, medium effort, thinking off (backup `D:\Backups\claude-usage-2026-12-16\settings.json.pre`); HUB triage moved to Sonnet at 2 runs a day.
+  - **How to apply:**
+    - After the "Where the tokens go" split (#3234), read the three settings and report them next to the split.
+    - Offer the defaults as an owner choice with the trade-off (harder work may need effort or the model raised per session). Never change them unasked.
+    - Back up `settings.json` outside OneDrive first and read the values back after the change.
+  - Related: #3234, #3237.
+  - **Route:** skill scheduled-check (Usage section)
