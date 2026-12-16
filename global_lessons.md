@@ -18305,3 +18305,15 @@ Apply: every project check or owner session that inherits a drafted batch: open 
     - A click that fails with "page changed, take a screenshot" must be repeated after the screenshot: the typed text that followed it went to the page body, not the composer.
     - A mention id is not shown in the rendered DOM; get it from `getData()` after picking from the picker, and store the people and ids in a note for next time.
 - **Route:** skill teams-message section 4 (one line on the profile check and the picker route for ids); not built.
+
+3404. **A scheduled task can fire twice for one slot, so any task that publishes or posts needs an idempotency guard at step 0: when this slot's output files already exist, run read-only. A run's hand-off claim "appended a section to HISTORY.md" is not a record; check the file on disk before relying on it.**
+  - **Evidence:** 15–16 Dec 2026, `khairstore-readiness-weekly`, KhairStore.
+    - The Tue 15 Dec 13:00 Cairo slot ran and finished: page 2119 republished, Teams post 1797333631062 sent, `snapshots\2026-12-15.json` and `Teams_Final_2026-12-15.md` written.
+    - The task fired again on Wed 16 Dec 11:07 Cairo, labelled as the same slot, and the 15 Dec run was missing from the task's run list. The second run chose to stay read-only by its own judgment, so a duplicate post to a 31-member chat was avoided only by luck.
+    - Its hand-off said it had appended "2026-12-16: weekly readiness run, late duplicate firing" to HISTORY.md. On disk the file was last written 15 Dec 13:23 and held no such section; the Main Session wrote it from the hand-off.
+  - **Rule:**
+    - Every publishing scheduled task starts with a guard: work out the slot date (here, this week's Tuesday). If the slot's artefacts (snapshot and final post file) exist, run read-only: dry run, no publish, no post. Still do the reads, the record and the hand-off.
+    - After any append to a records file, read back its last write time and the new heading before reporting it.
+    - In the receiving session, verify a hand-off's claimed writes on disk (a grep and LastWriteTime) before relaying them.
+- **Route:** tool scheduled-tasks/khairstore-readiness-weekly/SKILL.md step 0 (done 16 Dec); candidate for the scheduled-check skill for every publishing task.
+Related: #3160, #3187.
