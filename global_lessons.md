@@ -18585,3 +18585,13 @@ Related: #2549, #3404, #3409.
     - Never type a range's end by hand before the work has ended; write the start from the first tool stamp and the end from the clock.
     - After a records script runs, compare the times in its text with the time it printed.
   - **Route:** skill session-close (step 4: times from the clock or tool stamps; add the compare step)
+
+3435. **Do not call a browser "signed out" on its first redirect, and do not post from one that only looks signed in. Load the site, wait, and read three signals: the profile status, the console's sign-in errors, and the date of the newest message on screen.**
+  - **Evidence:** HUB, 16 Dec 2026, a one-to-one Teams post. The built-in browser's first load of Teams passed through the Microsoft sign-in page, and I reported it as not signed in and noted "not sent" in the draft file. On the second load it was signed in and live (status Offline, no sign-in errors, newest message of the same minute), and the post went from it. The automation profile looked usable (chat list, editor) but was signed out for Teams: status "Unknown", AADSTS50058 seven times and InteractionRequired 39 times in its console log, and the chat pane showing 24 Nov as the newest message. A post from it could have failed silently. The Microsoft 365 connector's granted scopes are read-only, so its send tool cannot be used.
+  - **How to apply:**
+    - After the first navigation, wait and navigate once more before judging the sign-in state; never enter anything on a sign-in page.
+    - Before composing: status is not "Unknown"; the console has no AADSTS50058 or InteractionRequired; the newest message on screen matches the connector's direct read.
+    - If one browser fails these checks, try the other before telling the owner no route exists.
+    - Check `get_granted_scopes` once instead of trying the connector's send tool.
+  - Related: #2439, #2559 (a signed-out client shows stale chats with no warning), #3160.
+  - **Route:** skill teams-message (section 1 point 5 and section 4: the three signals, both browsers)
