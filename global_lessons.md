@@ -18428,3 +18428,11 @@ Related: #2549, #3404, #3409.
     - A build with an unreadable input is never offered for `push approved`.
   - **Route:** skill project-check (hand-off: Missing inputs section); Archiving board-check task prompt.
   - Related: #3346, #2298, #3412.
+
+3415. **In Teams web, a `location.reload()` inside a browser-pane JavaScript call cuts that call off, and its return value is lost. For the post-send check (teams-message step 8), reload in one call, then open the chat and count links and mentions in a separate call.**
+  - **Evidence:** Archiving System, 16 Dec 2026, 12:53 Doha (message 1797414825222). A single script that reloaded, reopened the internal chat and counted links and mentions returned only "the page navigated while this script was running". A second call that waited about 8 s, clicked the chat's treeitem and counted found 15 links, 11 mentions and the signature. The same minute `chat_message_search` for the title phrase returned nothing, while `read_resource` on the chat already listed the message (#2678).
+  - **How to apply:**
+    - Step 8: call 1 = reload (or `navigate` to the same URL); call 2 = wait, click the chat's `[role="treeitem"]` whose text equals the chat name exactly, check `[data-tid="chat-title"]`, then count `a[href*="dev.azure.com"]` and `[itemtype*="Mention"]` inside the `[data-tid="chat-pane-message"]` that holds the title.
+    - Confirm the message ID with `read_resource` on the chat, not with the search.
+  - **Route:** skill teams-message, section 4 step 8.
+  - Related: #2715, #2678, #2759.
