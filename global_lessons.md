@@ -18577,3 +18577,11 @@ Related: #2549, #3404, #3409.
     - A cited ruling that is not in the register is written "he cites a ruling of <date>; its source is not in this register", never as a fact, and its source is asked on the item.
   - Related: #2066 (a notification list is a sample of a decision).
   - **Route:** skill hub-governance-triage (step 2 read live: sweep the batch; step 3 three-source check)
+
+3434. **Recurrence of #3008 and #3194 (and #2957, #2604, #2768): I wrote a read window ending at 12:35 Cairo into three records while the clock read 12:31. A time range is written only after the work, from the clock, never as a planned end.**
+  - **Evidence:** HUB, 16 Dec 2026. A draft file, a HISTORY section and the CLAUDE.md status line said the HUB chat was read "12:27 to 12:35 Cairo". The script that wrote them printed 12:31. All three were corrected to "about 12:25 to 12:31" in the next call, before the owner saw the reply.
+  - **How to apply:**
+    - Build every record's times inside the writing script from `datetime.now(ZoneInfo("Africa/Cairo"))`, or from a tool's own stamp (a comment's createdDate, a wiki write's log line).
+    - Never type a range's end by hand before the work has ended; write the start from the first tool stamp and the end from the clock.
+    - After a records script runs, compare the times in its text with the time it printed.
+  - **Route:** skill session-close (step 4: times from the clock or tool stamps; add the compare step)
