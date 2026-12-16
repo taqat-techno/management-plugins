@@ -18498,3 +18498,12 @@ Related: #2549, #3404, #3409.
     - To re-run a policy build, use "Queue" on the PR's policy panel, which keeps the PR trigger, never "Run pipeline" on the merge ref.
     - Auto-complete runs on the server: a PR merges when its policy build passes even with the laptop off.
   - **Route:** reference HUB Governance Toolkit README (PR policy builds)
+
+3424. **A one-time deadline check can fail at once on a usage limit and leave only a "failed" session row. After a check's due time, open its session (or list_task_runs) and read what it actually said before relying on it.**
+  - **Evidence:** HUB, 16 Dec 2026. The check `hub-pipeline-v3-replies-1405` was due at 14:05 Cairo for Hatem's and Salah's answers to report v3. Its session holds just two messages: the prompt, then "You've hit your org's monthly spend limit … your 5-hour limit resets 4pm (Africa/Cairo)". Nobody read the replies until the merged session did, at 17:04 Cairo. The other sessions whose rows were marked "failed" that afternoon were not opened.
+  - **How to apply:**
+    - When resuming, or at a session's first turn after a check was due, list the sessions marked failed or the task runs. Read the last message: a limit message means the check did not happen.
+    - Then do the read in the main session, report it as late with the original due time, and record it in HISTORY.
+    - Keep the scheduled-check skill's rule "a missing hand-off is a missing check": a failed run counts as missing too.
+  - **Recurs:** #3171
+  - **Route:** skill scheduled-check (section 4, failed runs)
