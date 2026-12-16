@@ -18568,3 +18568,12 @@ Related: #2549, #3404, #3409.
     - Put the read time next to the "active since" statement.
   - Related: #1366, #1367 (a report is an as-of snapshot).
   - **Route:** skill hub-governance-triage (record step: live read before "in effect")
+
+3433. **A notification about one item is a sample of a batch. When the notified item carries a tag, a code or a creation minute it shares with others, read the whole batch before answering; and when a decision cites "the ruling of <date>", look for that ruling in the register before recording it.**
+  - **Evidence:** HUB, 16 Dec 2026. The owner pasted three Azure DevOps mails. One was the Business Owner's decision D8 on the retest task 71813 (37 of 78 stories may finish after the sprint), mentioning the IT PM, unanswered for five hours and in no record. Reading the tag QA-Blocker-1216 showed sixteen decision tasks created in the same two minutes: fifteen answered the same afternoon, three of them replacing earlier rulings (rule R9, the Odoo trial's place, the merge-screen test), none in the decision register. D8 and D6 each cited a ruling "of 14 Dec" that was in no record. Result: a note on DR-090, a new row DR-092 for the fourteen others, and the two cited rulings recorded as cited, with the source asked of their author.
+  - **How to apply:**
+    - From the notified item, query its tag, its title prefix and its creator and minute; list the siblings with state and comment count.
+    - Answer the item that names you first; bring the rest to the owner as one batch.
+    - A cited ruling that is not in the register is written "he cites a ruling of <date>; its source is not in this register", never as a fact, and its source is asked on the item.
+  - Related: #2066 (a notification list is a sample of a decision).
+  - **Route:** skill hub-governance-triage (step 2 read live: sweep the batch; step 3 three-source check)
