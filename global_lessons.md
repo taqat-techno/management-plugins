@@ -18559,3 +18559,12 @@ Related: #2549, #3404, #3409.
     - Record each filename in HISTORY.
   - **Recurs:** #3401
   - **Route:** skill outlook-mail (send-check step: dated copies for every send of the day)
+
+3432. **An approval is not yet a fact on the system. Record "approved by X at T" and "active since T2" as two separate statements, and write the second only after reading the live system this turn.**
+  - **Evidence:** HUB, 15 to 16 Dec 2026. The Sponsor answered "Approved." to the request for a fourth hosted build agent on 15-Dec at 12:54 Cairo. The drafts for wiki 2055, H2 DR-091 and task 38926 read as if the agent existed, while Azure DevOps still showed three hosted jobs at 15:31 Cairo. The owner objected: "the 4th didn't reflect on DevOps till now". A live read on 16-Dec at 11:44 Cairo showed four jobs and the agent created 15-Dec 16:00 Cairo; only then were the records published, each with both facts and the read time.
+  - **How to apply:**
+    - For any approval of something that must then be switched on (capacity, a licence, a permission, a policy), read the system's own count or setting before writing the record.
+    - If it is not there yet, the record says "approved, not yet active (read at T)", and names who switches it on.
+    - Put the read time next to the "active since" statement.
+  - Related: #1366, #1367 (a report is an as-of snapshot).
+  - **Route:** skill hub-governance-triage (record step: live read before "in effect")
