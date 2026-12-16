@@ -18607,3 +18607,14 @@ Related: #2549, #3404, #3409.
     - Back up `settings.json` outside OneDrive first and read the values back after the change.
   - Related: #3234, #3237.
   - **Route:** skill scheduled-check (Usage section)
+
+3437. **When the owner rejects the tool call that switches a built feature on (a hook registration, a settings change, a task), stop at that step: do not retry it, re-word it or reach it another way. Keep what was built, record it as "built, not registered" with its tests, and after a restart or "please continue" resume the other steps and ask once whether to switch it on.**
+  - **Evidence:** 16 Dec 2026, Global Lessons.
+    - The owner chose a context-size warning; `context_size_guard.py`, its fixture and 2 unit tests were built and passed (39 fixtures, stub run, 35 unit tests). The owner rejected the call that added it to `settings.json`.
+    - The app was then quit. On "Please continue", the settings and HUB triage changes were read back and finished, the hook was not re-registered, and one question was asked. The owner answered "Leave it off".
+    - The files stay in `~\.claude\hooks\` unused; the suites still cover them, so switching on later needs only the registration.
+  - **How to apply:**
+    - A rejected call is the owner's answer for that action, even when an earlier choice asked for the feature.
+    - Record the state in HISTORY.md and the notes file in words a later session cannot misread ("built and tested, stays off, owner: …").
+    - Do not delete the built files unless the owner asks.
+  - **Route:** CLAUDE.md (operating disciplines, intent) — no change; covered by the harness rule on denied calls
