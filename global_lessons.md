@@ -18389,3 +18389,13 @@ Related: #3404.
     - A body that refers to a second file ("the second attachment has the table") must not be written until the file is attached and the state read back.
 - **Route:** skill outlook-mail section 3 (one line, already proposed in #3402); not built. A repeat after #3402's own proposal means the line should now be added.
 Related: #3402, #3284, #2670, #3007.
+
+3411. **Recurrence of #3067: a time written into a plan header from assumption ("16:05 Cairo (17:05 Doha)") was 30 minutes ahead of the machine clock (15:35 Cairo). Read the clock with a tool before writing any "as at" time into a file, not once per session (15 Dec 2026).**
+  - **Evidence:** KhairGate HUB, `Parallel_Jobs_Optimization_Implementation_Plan_v1_DRAFT_2026-12-15.md`.
+    - The header said 16:05 Cairo while the evidence scripts, run in the same hour, stamped 15:19 and 15:36. I carried a stale "now" from earlier in the session into the file header. It was fixed at 15:39 by a `sed` on the text, only because I re-read my own header while preparing the next step.
+    - A time on a plan is evidence: the queue read it cites (15:36) would have looked like it was taken in the future.
+  - **Rule:**
+    - Every "as at" time in a deliverable comes from a tool stamp (`Get-Date`, the script's own output or an API timestamp) read in the same step that writes it.
+    - Header times of drafts are written last, after the last content change, and are compared with the newest tool stamp inside the document before the file is called ready.
+- **Route:** none new; #3067 already carries it. Noting the repeat only.
+Related: #3067, #2582, #3008.
