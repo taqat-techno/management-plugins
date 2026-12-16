@@ -18378,3 +18378,14 @@ Related: #3160, #3187.
     - Say in the report that a task already running keeps its old prompt.
 - **Route:** skill scheduled-check §3a (add the marker-reliability check); tool scheduled-tasks/hub-daily-standup/SKILL.md same-day guard (done 16 Dec).
 Related: #3404.
+
+3410. **Recurrence of #3402 and #3284: I called a draft "unsent" in my final report, and offered to add an attachment to it, 7 minutes after the owner had sent it. Every statement about a draft's state needs a Drafts and Sent Items read made after the last tool call that touched the thread (15-16 Dec 2026).**
+  - **Evidence:** KhairGate HUB, the cumulative parallel-jobs email on the thread *Urgent Approval Required – Azure DevOps Hosted Build Capacity*.
+    - I saved the reply-all as an unsent draft (audit HTML attached). The owner sent it at 15:51:05 Cairo. My report at about 15:58 still said "unsent draft" and asked whether to add the P1-3 table. I found out on the next turn, when the Drafts query returned 0 and Sent Items showed the 15:51:05 message with 15 attachments.
+    - The P1-3 table therefore never went with that email. A second reply-all draft was needed, and the first one's body had already told eight people and Semir that the failed-job table existed.
+  - **Rule:**
+    - Before a draft's state is written in any message (saved, unsent, ready, "add X to it"), run one query for Drafts and Sent Items on the thread (same turn, after the last tool call) and quote the result.
+    - When an owner's instruction depends on a draft ("add this to the draft"), re-read before acting, even when the same session saved it minutes ago.
+    - A body that refers to a second file ("the second attachment has the table") must not be written until the file is attached and the state read back.
+- **Route:** skill outlook-mail section 3 (one line, already proposed in #3402); not built. A repeat after #3402's own proposal means the line should now be added.
+Related: #3402, #3284, #2670, #3007.
