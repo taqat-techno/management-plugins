@@ -18444,3 +18444,10 @@ Related: #2549, #3404, #3409.
     - Sign the built-in browser in to Azure DevOps before step 1d, or the v6 links can never pass.
     - Tool fix for the owner: `query_link_check.py` should refuse `--rows 0` for a page link.
   - **Route:** tool query_link_check.py (refuse rows 0 for page links); scheduled task hub-daily-standup step 1d.
+
+3417. **Don't quote the saving of a card fit step from an estimate. Measure it in a throwaway copy of the tool before offering it as an option.**
+  - **Evidence:** HUB stand-up, 16 Dec 2026. I told the owner that capping the Blocked-task ids would save about 4.5 KB. It saved 2,380 bytes (33,487 to 31,107), so the card still did not fit and a second decision was needed. Measured options then got the right decision in one step: PR ids count-only 29,002; that plus three chat points 28,077; collapsing asks older than a week 28,021, and 27,970 after I trimmed my own wording. About 90 bytes of JSON go to each text block (132 blocks, about 12 KB of a 30 KB card), so removing ids saves less than their text length suggests.
+  - **How to apply:**
+    - On a size STOP, build a per-section byte table from the dry-run payload.
+    - Test each candidate cut in a copy of `standup_card.py` (delete the copy afterwards), then give the owner measured numbers. Label any estimate as an estimate.
+  - **Route:** scheduled task hub-daily-standup step 5 (on STOP); memory project-standup-card-v6.
