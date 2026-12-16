@@ -18617,4 +18617,4 @@ Related: #2549, #3404, #3409.
     - A rejected call is the owner's answer for that action, even when an earlier choice asked for the feature.
     - Record the state in HISTORY.md and the notes file in words a later session cannot misread ("built and tested, stays off, owner: …").
     - Do not delete the built files unless the owner asks.
-  - **Route:** CLAUDE.md (operating disciplines, intent) — no change; covered by the harness rule on denied calls
+  - **Route:** none (covered by the harness rule on denied calls)
