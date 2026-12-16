@@ -18482,3 +18482,11 @@ Related: #2549, #3404, #3409.
     - A sign-in page (HTTP 203) in a watcher means an expired token, not an outage and not a result.
     - Claude Code can also stop an idle watcher when memory is low, so never let a needed step depend on the watcher: set the server-side part (auto-complete, the pipeline variable) first.
   - **Route:** HUB Governance Toolkit README (long watches); skill scheduled-check section 1.
+
+3422. **Before appending to a shared HISTORY.md, check that the file ends with a newline and start your text with one. Another session may have just appended without a trailing newline, and your section then runs straight on from the end of its line.**
+  - **Evidence:** HUB, 16 Dec 2026, about 17:55 Cairo. The stand-up session's addendum ("Addendum 17:55 Cairo …") ended without a newline. My `printf '%s\n' "- **Run 7106 cancelled …" >> HISTORY.md` landed on the same line, and a later `tail -n 1` showed only their text. A grep for my line found it at the end of their line 7007. I split the two lines again with a one-off script.
+  - **How to apply:**
+    - Append with a leading newline: `printf '\n%s\n' "…" >> HISTORY.md`, or check the last byte first (`tail -c 1 | od -c`).
+    - After any append, grep for your own first words and check that the match is at the start of its line. Do not rely on `tail -n 1` alone.
+    - When two sessions are writing to the same project at once, say so to the owner and keep to one writer for HISTORY, the register and #38926-style records.
+  - **Route:** skill session-close (step 4 append check)
