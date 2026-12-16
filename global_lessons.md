@@ -18451,3 +18451,8 @@ Related: #2549, #3404, #3409.
     - On a size STOP, build a per-section byte table from the dry-run payload.
     - Test each candidate cut in a copy of `standup_card.py` (delete the copy afterwards), then give the owner measured numbers. Label any estimate as an estimate.
   - **Route:** scheduled task hub-daily-standup step 5 (on STOP); memory project-standup-card-v6.
+
+3418. **When the previous stand-up card went out without reading the HUB chat, the next card reads the chat from the last card that did read it, not from the time in `last_post.json`.**
+  - **Evidence:** the 15-Dec card was posted with a "chat not read" note (connector down). On 16 Dec I read back to 14-Dec 07:46 UTC, the last card that read the chat. That found open points from 14 and 15 Dec that no card had shown, such as Fathy's Construction dependencies with #11577 due on 16-Dec. Starting at `last_post.json` (15-Dec 08:43 UTC) would have missed them.
+  - **How to apply:** in step 2, read the previous `highlights_<date>.json`. If its note says the chat was not read, start at that file's `read_since`, keep it in today's file, and say so in the report.
+  - **Route:** scheduled task hub-daily-standup step 2.
