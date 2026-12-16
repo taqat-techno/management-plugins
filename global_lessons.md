@@ -18331,3 +18331,16 @@ Related: #3160, #3187.
     - New record files show in the sidebar only after a restart.
   - Related: #3033 (session-only jobs vanish at a restart), #1366 (a copy is a snapshot).
   - **Route:** tool `D:\Backups\claude-account-switch-2026-12-16\sync_back.py` (built for the temporary-to-basic direction; dry run by default, refuses to apply while the app runs).
+
+3406. **A background job started from a Claude session's shell is closed together with the app, and a job started through the Windows management service cannot show a message box: for work that must run after Claude quits, start it with `Invoke-CimMethod Win32_Process Create`, prove it with a log line, and promise the owner only a signal that was tested (16 Dec 2026).**
+  - **Evidence:** the account-switch sync, which had to run in the seconds after the app closed.
+    - First try: `Start-Process pythonw … --wait --popup` from the PowerShell tool. Its parent was the session's shell. A job-object check said it was in no job, and I took that as proof it would survive. The owner quit at about 11:25; the job died with the app and wrote nothing. The owner reopened, reported "didn't receive the message", and the app had opened once more on the old lists.
+    - Second try: the same command through `Invoke-CimMethod -ClassName Win32_Process -MethodName Create` (parent `WmiPrvSE`, outside the app's process tree). It logged "waiting", survived the quit and applied at 11:32:06 to 11:32:08.
+    - Its message box never appeared, although the process was in session 1. I had promised that message twice without testing it, so the owner reported the same missing message a second time when the work had in fact succeeded.
+  - **How to apply:**
+    - Check the parent process of the waiting job, not only its job object: a parent inside the app's tree means it ends with the app.
+    - Make the job write a "waiting" line at once and a "DONE" line at the end, and read the log before answering the owner's next message.
+    - Tell the owner what to do in steps that need no signal ("quit, wait 30 seconds, reopen"). Offer a message only after seeing one appear from the same launch path.
+    - Use `MessageBoxTimeoutW`, never a plain message box, in an unattended job, so it cannot hang unseen.
+    - The fallback that always works is one command in a terminal outside the app; the Run button in the app's own terminal ends with the app too.
+  - **Route:** tool `D:\Backups\claude-account-switch-2026-12-16\sync_back.py` (the `--wait` path; the launch command is recorded in the Global Lessons `HISTORY.md`, 16 Dec 2026 section).
