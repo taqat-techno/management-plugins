@@ -18408,3 +18408,14 @@ Related: #3067, #2582, #3008.
     - Until that read is done, a board-only "no change" draft stays unshown.
   - **Route:** skill scheduled-check (section 4, missing check) and skill project-check (hand-off: name an unread channel as a missing check for the main session)
   - Related: #3171, #3333, #3072, #3223.
+
+3413. **Recurrence of #2549: when a session changes something that belongs to another project, such as that project's scheduled task, record it in that project's notes file and HISTORY.md in the same turn. Don't wait for the owner to ask. Text-only lesson #2549 did not stop this, so the rule now sits in the scheduled-check skill, where the change is made.**
+  - **Evidence:** 16 Dec 2026, Khair Store main session.
+    - On the owner's "Yes, check them", the session added a same-day guard to `hub-daily-standup` (a KhairGate (HUB) task) and recorded it only in the Khair Store HISTORY.md and in the lessons.
+    - The HUB notes (`KhairGate (HUB)\CLAUDE.md`, the daily stand-up card rule) and the HUB HISTORY.md were updated only after the owner asked: "update the HUB notes file with the stand-up guard".
+    - Until then, a HUB session reading its own notes would not have known why tomorrow's card might be skipped.
+  - **Rule:**
+    - Before closing a change to a task, tool or page owned by another project, update that project's notes in the same turn. The notes get a standing-rule line next to the related rule; HISTORY gets a dated section naming the session that made the change. Say so in the reply.
+    - In session-close step 5 (sync check), list every other project the session touched and confirm both of its records.
+- **Route:** skill scheduled-check §3a (add: "when the task belongs to another project, update that project's notes and HISTORY in the same turn"); skill session-close step 5 candidate.
+Related: #2549, #3404, #3409.
