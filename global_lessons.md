@@ -18515,3 +18515,8 @@ Related: #2549, #3404, #3409.
     - In the hand-over, list each session's open items with their source, and say which session continues.
     - Remember that a parallel session can keep writing to the same records after the merge (it did at 17:45 Cairo), so tell the owner which one should stop.
   - **Route:** reference session merge (none: no tool supports it)
+
+3426. **Before saying a shared list or query "does not exist", read the registry file and the dashboard it feeds, not only the run's own output.**
+  - **Evidence:** on 16 Dec the stand-up run's `query_links` result showed 3 links and I told the owner the Blocked query was "not created" and needed his word. The owner answered that it already exists on the project dashboard. It was the existing "Blocked Tasks" query (b432cf20), registered in `query_links.json` as `existing: true`, re-saved at 13:14 Cairo by another session, after my 12:06 run had read the registry. I had also written the wrong claim into CLAUDE.md, memory and HISTORY, and had to correct all four.
+  - **How to apply:** a claim of absence about a query, page or widget is checked live against the registry (re-read it that turn), the dashboard and the saved queries folder before it is said or written to a notes file. When another session may have changed the registry, re-read it. Never write the claim into the notes until the check is done.
+  - **Route:** scheduled task hub-daily-standup step 1d; skill hub-governance-triage.
