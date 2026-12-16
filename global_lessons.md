@@ -18344,3 +18344,14 @@ Related: #3160, #3187.
     - Use `MessageBoxTimeoutW`, never a plain message box, in an unattended job, so it cannot hang unseen.
     - The fallback that always works is one command in a terminal outside the app; the Run button in the app's own terminal ends with the app too.
   - **Route:** tool `D:\Backups\claude-account-switch-2026-12-16\sync_back.py` (the `--wait` path; the launch command is recorded in the Global Lessons `HISTORY.md`, 16 Dec 2026 section).
+
+3407. **Recurrence of #2388 and #2025: a plan the owner approved for the next day, with its undo manifest and two backup files, lived only in a session scratchpad and a reboot cleared it before it was needed (16 Dec 2026).**
+  - **Evidence:** the plan for returning to the basic account, written 15 Dec by a terminal session to `%LOCALAPPDATA%\Temp\claude\s\403031909334\scratchpad\plan-for-review.md`, beside `added-manifest.txt` and the two `backup-*-scheduled-tasks.json` files.
+    - On 16 Dec the folder was gone. The plan itself said backups would go to `D:\Backups`, but the plan and the first backups were never put there.
+    - The plan and the owner's four decisions were recovered from that session's transcript (`~\.claude\projects\…Desktop\a20586f8-….jsonl`): the `Write` and `Edit` tool calls hold the full text. It took about five minutes, during which repeat scheduled runs were starting. The two backup files were not recoverable (they were not needed in the end).
+  - **How to apply:**
+    - Anything a later day depends on is written to a durable local folder at the moment it is created: `D:\Backups\<topic>-<date>\` for app-state backups, scripts and undo manifests, the project folder for plans. The scratchpad is for files of the same turn only.
+    - When a message tells the owner "to undo, the files are in …", that path must not be a scratchpad.
+    - When a scratchpad file is gone, search the transcript of the session that wrote it for its `Write` and `Edit` calls before rebuilding from memory.
+  - Related: #3109 (a later scheduled run needs its scripts in a fixed place).
+  - **Route:** skill session-close step 4 (one line: list any scratchpad file a later day needs and move it to a durable folder before closing); not built.
