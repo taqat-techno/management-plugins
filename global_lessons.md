@@ -18436,3 +18436,11 @@ Related: #2549, #3404, #3409.
     - Confirm the message ID with `read_resource` on the chat, not with the search.
   - **Route:** skill teams-message, section 4 step 8.
   - Related: #2715, #2678, #2759.
+
+3416. **A browser render that shows a sign-in page is a failed render. `query_link_check.py --render <page key> --rows 0 --cols ""` records it as OK anyway, so never record a page link's render unless the page itself was shown.**
+  - **Evidence:** HUB stand-up run, 16 Dec 2026, 12:06 Cairo. The built-in browser was not signed in to Azure DevOps, and both URLs went to login.microsoftonline.com. `--render returned --rows 0` failed, correctly. `--render prs_active --rows 0 --cols ""` printed "render ok, ok=True": a page link with no columns passes on any row count. I caught it and reset it by re-running the API checks, which put every render back to pending. No link was used on the card.
+  - **How to apply:**
+    - On a sign-in page, record nothing and leave the link pending; the card then lists ids.
+    - Sign the built-in browser in to Azure DevOps before step 1d, or the v6 links can never pass.
+    - Tool fix for the owner: `query_link_check.py` should refuse `--rows 0` for a page link.
+  - **Route:** tool query_link_check.py (refuse rows 0 for page links); scheduled task hub-daily-standup step 1d.
