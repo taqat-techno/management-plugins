@@ -18466,3 +18466,11 @@ Related: #2549, #3404, #3409.
     - An approval of the pull request is not an approval of the role: ask for the role by name.
     - Save the list of assignments before the write, and read back that only that account changed.
   - **Route:** skill ado-write (permission changes); memory project-ai-review-run-next.
+
+3420. **"Sleep: never" does not keep a laptop automation running: a sleep command still stops it. Compare the last run with the clock before saying it works.**
+  - **Evidence:** HUB "Run next" Windows task, 16 Dec 2026. The power settings read "sleep never", and I told the owner that keeping the laptop on was enough. At 15:57:47 Cairo the laptop went to sleep ("Sleep Reason: Application API", for example Start > Sleep) and woke at 16:45:43. Ten runs were missed, and the review of run 7070, back in the queue at 16:02, was not moved up. `last_run.json` still said exit 0, 0 failures.
+  - **How to apply:**
+    - Tell the owner plainly: on, online, signed in, and not put to sleep. Locking the screen is fine.
+    - Health = the age of the last run against the clock, plus `NumberOfMissedRuns`, never the last exit code alone.
+    - System log events 42 (sleep, with its reason) and 1 from Power-Troubleshooter (wake) explain a gap.
+  - **Route:** skill scheduled-check section 1 (mechanisms); memory project-ai-review-run-next.
