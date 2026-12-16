@@ -18549,3 +18549,13 @@ Related: #2549, #3404, #3409.
     - A verbal agreement reported only by the owner is not written authority for a pipeline change; get the pipeline owner's written yes first.
     - Keep laptop-side helpers (queue order only) clearly separate, and stop them when the pipeline owner says so.
   - **Route:** claude-md HUB standing rule (Pipeline changes) and skill hub-governance-triage
+
+3431. **Recurrence of #3401 (and #2056, #2585, #2779, #2807, #3061): the owner again saved a sent thread message under Outlook's default name, over that file's earlier contents. When the owner says "saved the copy here", always save a dated copy from Sent Items as well, and also check the thread's other sends of the day for a missing dated copy.**
+  - **Evidence:** HUB, 16 Dec 2026. The owner sent the rewritten reply-all at 19:32:56 Cairo and saved `RE Urgent Approval Required  Azure DevOps Hosted Build Capacity.msg` at 19:33, the same default name already overwritten at 12:17 the same day. Sent Items held the message. It was saved as `2026-12-16 1932 … - PR 2472 withdrawn_SENT.msg` after a secret scan of its text. The check found that the 14:09:57 "Run next" email had no dated copy either; it was saved too.
+  - **How to apply:**
+    - Never cite the default-name file as a record.
+    - Read Sent Items by `SentOn` for every send on the thread that day, and save a dated, never-overwriting copy for each one missing (`YYYY-MM-DD HHMM <sender> - <subject> - <topic>_SENT.msg`).
+    - Scan the body text with the OneDrive secret gate before saving into OneDrive.
+    - Record each filename in HISTORY.
+  - **Recurs:** #3401
+  - **Route:** skill outlook-mail (send-check step: dated copies for every send of the day)
