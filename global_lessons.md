@@ -18618,3 +18618,16 @@ Related: #2549, #3404, #3409.
     - Record the state in HISTORY.md and the notes file in words a later session cannot misread ("built and tested, stays off, owner: …").
     - Do not delete the built files unless the owner asks.
   - **Route:** none (covered by the harness rule on denied calls)
+
+3438. **Recurrence of #1098: renaming an Azure DevOps dashboard tile by PATCH fails with `WidgetETagConflictException` (HTTP 409) whether the eTag is in the body or sent as `If-Match`. Before the first call, search the lessons for "widget" and use DELETE then POST, as the toolkit's chart tool already does.**
+  - **Evidence:** 17 Dec 2026, KhairGate HUB stand-up session.
+    - After the saved query behind the Overview tile "Returned by QC" was changed to New and Return, I tried to rename the tile with `PATCH .../widgets/{id}`: first with the widget eTag in the body, then with `If-Match` set to the dashboard eTag. Both returned HTTP 409 and changed nothing.
+    - #1098 gives the fix (DELETE the widget, POST a fresh one) and `dashboard_test_widgets.py` already does it. I did not search the lessons before the first call, so the tile was left with its old title and flagged to the owner.
+    - The dashboard JSON had been saved first: `D:\Backups\hub-claude-md\dashboards\overview_2026-12-17_101011_pre-returned-tile-rename.json` (28 widgets).
+  - **How to apply:**
+    - Before any dashboard widget write, search the lessons for "widget" and "dashboard".
+    - Save the dashboard JSON, then DELETE the widget and POST it again with the same position, size, contributionId and settings (new name and query name), and read the dashboard back: same widget count, same position.
+    - Do not retry PATCH or PUT with other eTag placements.
+    - A tile that counts a changed query is renamed in the same step as the query. Add a rename option to `query_link_tiles.py` (it only adds today) instead of retrying PATCH.
+  - Related: #1098.
+  - **Route:** tool query_link_tiles.py (a rename by DELETE and POST; not built yet)
