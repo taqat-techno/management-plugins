@@ -18661,3 +18661,13 @@ Related: #2549, #3404, #3409.
     - Rename the query and the tile when the name would no longer be true.
   - Related: #3416.
   - **Route:** skill hub-daily-standup (step 5 now carries the Focus rule and the re-render rule)
+
+3441. **A card format change that removes a section also removes the mentions inside it: compare the card's `mentions:` line before and after, and tell the owner who stops being notified.**
+  - **Evidence:** 17 Dec 2026, KhairGate HUB stand-up card, edited in place at 09:51 Cairo on the owner's request ("just write the name of the employee and the number").
+    - Blocked tasks and High and Critical bugs moved from the 👤 person groups to two "by Assigned To" lines. Yussef Hussein Hussein (49 items), Aya Ashraf (27) and Fathy Eltnany (12) had no asks, so their groups disappeared and they were no longer mentioned.
+    - The dry run's `mentions:` line showed it (Yussef and Aya gone). It was caught from that line, put in the run report and in the closing message; the owner had not said anything about mentions.
+  - **How to apply:**
+    - Before posting or editing a card after a format change, compare the `mentions:` line with the last posted card.
+    - Write each person who loses or gains a mention in the report and in the closing message; ask when a person who owns 25 items or more is affected.
+    - Name people in bold on a count line, as the Blocked Tasks line does, when no mention is wanted.
+  - **Route:** skill hub-daily-standup (step 5: compare the mentions line with the last posted card)
