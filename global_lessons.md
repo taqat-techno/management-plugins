@@ -18643,3 +18643,21 @@ Related: #2549, #3404, #3409.
     - A heading with a state word ("still New") lists that state.
   - Related: #3416.
   - **Route:** tool standup_card.py (a lint of query and dashboard links against the validated set; not built yet)
+
+3440. **Changing a saved query that a card, a checker and a dashboard tile all use touches at least seven places: list them before the first write, change one registry entry only, and re-render the link.**
+  - **Evidence:** 17 Dec 2026, KhairGate HUB stand-up. The owner chose to edit the query behind the Focus "open the list" link (Return only) to hold New and Return. The change reached:
+    - the saved query itself (WIQL and name, renamed because "Returned" would mislead) in `query_link_setup.py`;
+    - the registry hash: a changed WIQL voids the old render record, so the link would have been dropped from the card until a real render in a signed-in browser;
+    - the checker's logic and expected counts in `query_link_check.py` and `query_link_setup.py`;
+    - the card lines, the "How to read" definition and the live read of the numbers in `standup_card.py`;
+    - the Overview tile title (not changed: see the recurrence of #1098);
+    - the self-test (the old v4 check failed until the new rule was asserted, and a new check was added; 46 PASS, 0 FAIL);
+    - the scheduled task text, the project notes file and the memory note.
+    - The generic `--apply` of the setup tool rewrites the whole registry; a new `--only <key>` option replaced one entry and left the others untouched. The old query JSON and registry were saved first in `D:\Backups\hub-claude-md\2026-12-17-standup-card-blockers-by-name\`.
+  - **How to apply:**
+    - Grep the toolkit for the query id and the query name; list every consumer before the edit.
+    - Save the old query JSON, the registry and the render store; change one query with `--only`.
+    - Re-run the link check, open the page in the built-in browser (rows, columns), record the render, then run the self-test and edit the posted card in place.
+    - Rename the query and the tile when the name would no longer be true.
+  - Related: #3416.
+  - **Route:** skill hub-daily-standup (step 5 now carries the Focus rule and the re-render rule)
