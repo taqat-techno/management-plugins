@@ -18631,3 +18631,15 @@ Related: #2549, #3404, #3409.
     - A tile that counts a changed query is renamed in the same step as the query. Add a rename option to `query_link_tiles.py` (it only adds today) instead of retrying PATCH.
   - Related: #1098.
   - **Route:** tool query_link_tiles.py (a rename by DELETE and POST; not built yet)
+
+3439. **A link on a card can pass every check and still mislead: the checks counted rows and ids and tested the URL, but never compared the words around a link with what its page shows, and one link was never in the validated set at all.**
+  - **Evidence:** 17 Dec 2026, the KhairGate HUB daily stand-up card. The owner caught both on the live card.
+    - "Blocked Tasks by Assigned To" linked to the Overview dashboard (constant `DASH` in `standup_card.py`), not to the validated query. The card lint only tests that each link is well formed and on an allowed host; nothing lists the links of the card against the validated set. It stood on the cards of 16 and 17 Dec.
+    - Under "Focus today: stories planned for day 5 or earlier and still New" the link "open the list" opened a query that held only Return PBIs. The render record said 52 rows and the card said 52, so it passed.
+    - Fixes: the label now opens the validated query; the saved query was edited to hold New and Return and the card shows both states with each person's number.
+  - **How to apply:**
+    - Lint the payload: every `_queries/query/<guid>` link must be in the validated registry or in a short allow-list of fixed page links, and every `_dashboards/` link must be on that allow-list.
+    - At the render step, compare the state words of the line and its heading with the State column of the opened list, not only the row count.
+    - A heading with a state word ("still New") lists that state.
+  - Related: #3416.
+  - **Route:** tool standup_card.py (a lint of query and dashboard links against the validated set; not built yet)
