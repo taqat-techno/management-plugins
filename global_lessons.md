@@ -19218,3 +19218,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Push the named branch only. Never push to main, and never open a PR unless asked (global PR workflow).
   - Related: #2093, #3480.
 - **Route:** reference global CLAUDE.md "Shared repos: PR workflow" (first push of a branch = whole history); skill session-close step 1 (a hand edit to the lessons file is pending until a checkpoint or commit); built 20-Dec-2026 (session-close step 1)
+
+3500. **Teams web: the first navigation to a chat deep link (`teams.cloud.microsoft/v2/#/l/chat/<id>/conversations`) after a pane restart can land on the bare `/v2/` chat list with no conversation and no editor; navigate to the same link a second time before reading or loading a post.**
+  - **Evidence:** 20 Dec 2026, Relief Center v33 correction (msg 1797779181014). The first navigate + 10 s wait showed URL `/v2/`, zero `[data-mid]` and no `.ck-editor__editable`. A second navigate to the same link opened "Relief Center Internal Channel" with the editor and the expected last message (v33). Clicking Send by CSS selector was refused (the click tool takes only `ref_N` or coordinates); `find "Send"` gave the button ref.
+  - **How to apply:**
+    - After navigating, assert the chat header name, a non-empty `[data-mid]` list and the editor before `setData`; if any is missing, navigate once more.
+    - Get the Send button through `find` (ref) rather than a CSS selector in the click call.
+  - Related: the 15 Dec deep-link launcher lesson in the teams-message route.
+  - **Route:** skill teams-message (browser post route: header/editor assert, re-navigate)
