@@ -18696,3 +18696,15 @@ Related: #2549, #3404, #3409.
     - If a needed reader (Graph chat, Outlook) is unavailable at post time, record the unread channel next to the write.
   - Related: #3337.
 - **Route:** skill project-check (final refresh gate already says re-read Outlook; add "state the search time"); not built.
+
+3444. **A plan file that comes back after a context compaction is a record of an old intention, not an instruction: check whether its steps are already done before continuing it, especially for an edit of a posted message.**
+  - **Evidence:** 17 Dec 2026, Electronic Services session. After a compaction the harness re-attached plan file `we-need-to-guide-jolly-swing.md` with "if this plan is relevant and not already complete, continue".
+    - It described the edit of Teams message 1797232581107 (the 14-Dec sign-off request, `_v2.html`). That edit had been done on 14-Dec and recorded in HISTORY.
+    - It was judged complete from the session summary and not continued. Its completion was not re-read from the message's `lastEditedDateTime`, so this lesson records a judgment, not a measured check.
+    - Replaying it would have loaded the old v2 text into a message that was edited afterwards and would not have notified anyone.
+  - **How to apply:**
+    - On a re-attached plan, read its date and compare it with the newest HISTORY sections and the state file before any step.
+    - For a posted-message edit, read the message back (`lastEditedDateTime`, text) and stop if it already matches the plan's target text.
+    - Say in one line that the plan was found complete and where the evidence is; never replay a step "to be safe".
+  - Related: #3338, #3390.
+  - **Route:** skill teams-message (before editing a posted message from an older plan, read `lastEditedDateTime` and the HISTORY record first)
