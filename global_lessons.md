@@ -18671,3 +18671,15 @@ Related: #2549, #3404, #3409.
     - Write each person who loses or gains a mention in the report and in the closing message; ask when a person who owns 25 items or more is affected.
     - Name people in bold on a count line, as the Blocked Tasks line does, when no mention is wanted.
   - **Route:** skill hub-daily-standup (step 5: compare the mentions line with the last posted card)
+
+## Apiary and Honey: a hand-off's state claim, a mail search outrun by a new email (Dec 20, 2026)
+
+3442. **Recurrence of #2286: a scheduled check's hand-off said "the PM closed #69936 and #70816"; the /updates read showed Done→Closed (closure date 31 Dec) and a Done→In Progress on #82159 under the owner's account, made by no session I could name. Read revisedBy and the field diff before relaying any state claim, and ask the owner instead of repeating it as fact (Apiary and Honey, 20 Dec 2026).**
+  - **Evidence:** Apiary and Honey, 20 Dec 2026, hand-off from scheduled run 15 (apiary-check).
+    - `/updates` read: #69936 revs 13–14 and #70816 revs 38–39, 16 Dec 09:19–09:23 UTC, revisedBy Mahmoud Elshahed: `Custom.ClosureDate` set, then State Done→Closed. #82159 (created by Basha 16 Dec 13:16 UTC, To Do→Done) moved Done→In Progress at 13:19 UTC under the same account.
+    - The standing rule says the PM never changes state. The hand-off had already written "the PM closed" into the wiki draft v30 as plain fact; I relayed the finding as a question to the owner before he approved v30.
+  - **How to apply:**
+    - For any "X changed state" claim in a hand-off, run the per-item `/updates` read and quote rev, time, revisedBy and old→new values.
+    - When revisedBy is the owner's account, say "under your account" and ask whether he made it; never attribute it to "the PM" or a session without transcript evidence (#2286).
+  - Related: #2286, #3337.
+- **Route:** skill project-check (hand-off verification step: state claims carry rev and revisedBy); not built.
