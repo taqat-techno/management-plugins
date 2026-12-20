@@ -18960,3 +18960,13 @@ Related: #2549, #3404, #3409.
     - A "still pending" list belongs to the section whose time it describes; never leave one under a newer section.
   - Related: #3457.
   - **Route:** skill session-close (step 4: after the append, read the last header and the last 3 lines; move stray lines before closing); not built
+
+3470. **A role change is recorded in many places, and a sweep that edits one mention per file leaves the rest: grep each file for every mention before calling the sweep done.**
+  - **Evidence:** 20 Dec 2026, Lakosha role handover. The local-notes sweep (14:24 Doha) updated his row in the org-authority memory, added one "State at 20 Dec 2026" bullet to the roster file, and listed the global CLAUDE.md reporting-chain line as "not changed". At 14:33 a grep for the old chain found it still written in three places: the global line (line 111), the roster file (line 6, the 16 Sep chain, and line 7, "Development lead = Ahmed Lakosha") and the same memory file the sweep had edited (line 48, "Full chain: Elshahed + Lakosha").
+    - Over the whole handover his name sat in: 3 Electronic Services wiki pages, 2 production branch policies, the team notice, 4 active scheduled-check prompts (and 7 finished one-time ones), the project notes file, the team table, the roster file, the global rule line and 3 memory files. The scheduled-task list shows only a cut description, so those prompts were found by reading each SKILL.md.
+  - **How to apply:**
+    - When a person's role changes, grep for the name across the kinds of place (rules files, roster, memory, team tables, notes files, scheduled prompts, wiki pages, branch policies, mail rules). Keep a list with one line per hit: changed, kept as history, or the owner's call.
+    - After editing a file, grep that same file for every other mention; a file that names the person twice is changed twice, or the second mention is listed as kept.
+    - The decision maker's scope (Salah named three projects) limits what changes; hits outside it go to the owner as a list.
+  - Related: #2549, #3413.
+  - **Route:** reference roster-and-leavers.md (a "role-change sweep" list); not built
