@@ -19235,3 +19235,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - A year or month in a reply with no year is asked for, not supplied (the year 2027 came from the owner).
   - Related: none checked (an earlier reference to #3152 was wrong: that lesson is about Outlook DASL searches).
   - **Route:** none
+
+3502. **Do the chat re-read after the last post and before the closing report: a reply that arrives minutes after your post makes "pending" in the report false.**
+  - **Evidence:** 20 Dec 2026 (Cattle Fattening). Teams v37 was posted at 14:38:35 UTC. Basha answered at 14:43:04 UTC. My first closing report (about 14:55 UTC) listed his four answers as "due Monday" because my last chat read was at 14:35, before the post. The project-sync-auditor, launched as part of the close, found the reply; I re-read it by id, then drafted Teams v38 and C26 and pushed v39 the same afternoon. Nothing wrong was recorded, but the first report would have been wrong if the audit had not run.
+  - **How to apply:**
+    - Before the closing report, run both chat reads again (direct read, then a dated search) and report the newest message id and time from each, after the last write of the session.
+    - When a post asks for an answer, say in the report how long ago the post was and that the read was taken after it.
+  - Related: #3071, #2884, #3295.
+  - **Route:** skill session-close (step 5: re-read the chat after the last write and before the report)
