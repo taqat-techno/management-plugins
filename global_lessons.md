@@ -19217,4 +19217,4 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
       - report all three.
     - Push the named branch only. Never push to main, and never open a PR unless asked (global PR workflow).
   - Related: #2093, #3480.
-- **Route:** reference global CLAUDE.md "Shared repos: PR workflow" (first push of a branch = whole history); skill session-close step 1 (a hand edit to the lessons file is pending until a checkpoint or commit); not built
+- **Route:** reference global CLAUDE.md "Shared repos: PR workflow" (first push of a branch = whole history); skill session-close step 1 (a hand edit to the lessons file is pending until a checkpoint or commit); built 20-Dec-2026 (session-close step 1)
