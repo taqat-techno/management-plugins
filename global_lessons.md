@@ -18749,3 +18749,12 @@ Related: #2549, #3404, #3409.
     - Read the product's help pages and the app's own usage reading first; mark what the pages do not answer as unconfirmed.
     - For a spend-cap stop, prepare a request for the org Owner (usage credits for the seat, a cap, temporary with a review date), and reduce usage in parallel.
   - **Route:** skill scheduled-check (before moving a check to another product, confirm local file access, connectors, model and limits)
+
+3449. **When the owner answers "signed in" on a browser-pane login, read the tab first. A navigate call on a tab that is still on the Microsoft sign-in page cuts his sign-in short. (Recurrence of #2997.)**
+  - **Evidence:** 20 Dec 2026, HUB chat post. The owner said "signed in". I called `navigate` to Teams at once. The tab was still on the login page, the tool note said "the user clicked or pressed keys in a page the tab has since left", and I had to ask him to sign in a second time.
+  - **How to apply:**
+    - After "signed in", call `tabs_context` or `get_page_text` on the tab and look at the title and URL. Do not call `navigate` or `reload`.
+    - Navigate only when the page is still the login page and he has said he is not typing; then say so before trying again.
+    - Never type credentials or click a sign-in prompt.
+  - Related: #2997, #2534, #2196.
+  - **Route:** skill teams-message (section 4, before opening the chat in the browser)
