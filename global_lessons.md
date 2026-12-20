@@ -18847,3 +18847,16 @@ Related: #2549, #3404, #3409.
     - Print only the hits and counts, not every subject (the full listing was 321 KB).
   - Related: #1494, #3443.
 - **Route:** skill outlook-mail (search section: recursive Inbox scan by default); not built.
+
+## HUB stand-up run: a cause named before the baseline was recovered, a fallback that broke the owner's format, two sources for one number (Dec 20, 2026)
+
+3459. **A changed saved object is not explained by its current text: recover the approved baseline before naming the cause, and say so at once when an approval rested on a wrong premise.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up. The shared query "Blocked Tasks" returned 41 items against the card's 26. I read its current WIQL (no State filter) and its last-modified stamp (17-Dec, by the owner) and wrote "the query lost its State filter on 17-Dec"; the owner answered "Yes, fix it" to restoring it.
+    - Only while preparing the fix did I try candidate texts against the approved hash (the registry keeps a hash, not the text). The approved text never had a State filter: the owner's 17-Dec edit only added the Iteration Path column. The 41 came from 15 Closed tasks that were closed with Blocked still "Yes" after the last passing check.
+    - I added the filter anyway (the outcome the owner wanted: the query equal to the card's logic), read it back (26 items, the same ids) and wrote the correction in the report, HISTORY and the reply the same morning. The approval had rested on my wrong sentence.
+  - **How to apply:**
+    - When the baseline is kept only as a hash, recover the text first (candidate texts against the hash; the column list of the last browser render shows the original select list) and describe the change as a diff, not as a guess.
+    - Keep "what changed in the object" apart from "what the data now holds": a filter that never existed and a filter that was removed look the same in the current text.
+    - If the owner approved on a premise you later find wrong, say so with the action, state what differs, and let the record carry both the first wording and the correction.
+  - Related: #3316, #1440, #1780.
+  - **Route:** tool query_link_check.py (store the approved WIQL text beside its hash and print the diff when the check fails); not built.
