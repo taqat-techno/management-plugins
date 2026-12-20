@@ -18815,3 +18815,12 @@ Related: #2549, #3404, #3409.
     - Prefer a switch that keeps the task registered (an `OFF` file or `Disable-ScheduledTask`), and say how to resume.
   - Related: #3449–#3452 (same session), #3171, #2960.
   - **Route:** skill scheduled-check (new "Stopping a check or routine" section)
+
+3456. **Recurrence of #2604, #2768, #2957 and #3008: a time typed into a note "to fix later" is still an estimated time; read the clock before the first write, including in memory files.**
+  - **Evidence:** 20 Dec 2026, Electronic Services session close. The memory note block was written as "20-Dec close 10:05 Doha" before the clock had been read (the clock had read 09:59 shortly before).
+    - It was caught in the same turn, before the close was reported, and replaced with the clock read by the close script (10:00). Nothing was sent or published with the wrong time.
+    - Hook H3 flags an estimated time in notes files but not in memory files, so nothing flagged it; it was caught by re-reading my own edit.
+  - **How to apply:**
+    - Read the clock (`zoneinfo` Asia/Qatar) in the same command that writes the note, and write the value it prints; never type a time into an Edit.
+    - Do not write a placeholder time even when a later step will replace it.
+  - **Route:** hook H3 (extend the estimated-time flag to memory files under `.claude\projects\*\memory\`)
