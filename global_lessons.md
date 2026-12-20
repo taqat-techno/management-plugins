@@ -19284,3 +19284,12 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - If a page is stale for an unrelated reason, say so as a separate finding with its own trigger and approval.
   - Related: #3041, #2917, #3094.
   - **Route:** skill ado-write (section 4, wiki pages: add the "events since the base version" list to the stale-statement check)
+
+3508. **When a meeting recap and the records disagree on a meeting's cadence or time, read the calendar series before changing anything: the series title and the instance dates win, the invite body can be stale, and a Copilot recap's clock time is in the reader's own time zone.**
+  - **Evidence:** 20 Dec 2026, Weekly Meeting with Semir. The Copilot recap called the PM review "bi-weekly, 1:00–1:30 PM". Memory `meeting_cadence_biweekly.md`, `~\.claude\reference\cadence.md` and the global CLAUDE.md said weekly, Sundays 2:00 PM Doha. The owner confirmed bi-weekly. The M365 connector (`outlook_calendar_search`) showed the series "Project Management — Bi-Weekly Review" with instances 25 Oct, 8 Nov, 22 Nov, 6 Dec, 20 Dec 2026, then 3, 17 and 31 Jan 2027, while the invite body still read "recurring weekly". The recap's 1:00 PM was Cairo time, i.e. 2:00 PM Doha, so the time was never in conflict.
+  - **How to apply:**
+    - Search the calendar over a window that covers several cycles; take the cadence from the gaps between instance dates, not from the invite text.
+    - If no earlier instance is returned, record the start date as inferred, not stated.
+    - Convert a recap's times to Doha before calling them a conflict.
+    - Ask the owner before changing the records, then update every place the cadence is written (global CLAUDE.md, the reference file, memory, the folder notes) in one pass, keeping the old text as dated history.
+  - **Route:** reference cadence.md
