@@ -18970,3 +18970,6 @@ Related: #2549, #3404, #3409.
     - The decision maker's scope (Salah named three projects) limits what changes; hits outside it go to the owner as a list.
   - Related: #2549, #3413.
   - **Route:** reference roster-and-leavers.md (a "role-change sweep" list); not built
+
+3471. **An Azure DevOps comment that asks a named person to act but has no mention link notifies nobody: read the mentions list, then relay with a real mention.**
+A decision comment on an Azure DevOps item that asks a named person to act, but has no mention link, notifies nobody. On 20 Dec 2026 (KhairGate HUB, #11571) Hatem's comment 21601954 approved the contractor role map as Security Officer and wrote "Aya, please record this in the decision record and let the AI review run again", yet its mentions list was empty, so Aya was never told while two pull requests waited on it. Rule: before treating an ask in a comment as delivered, read the comment's mentions list (the API returns it), not the text; when the list is empty, relay the ask in the IT PM's own recorded comment with a real mention of the person, and say why ("his comment mentions nobody, so this is for you"). It is the work-item twin of the Teams rule that a mention typed as plain text notifies nobody. Source: KhairGate (HUB) HISTORY 2026-12-20, #11571 comment 21602214.
