@@ -19313,3 +19313,16 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - After the sessions finish, give the owner one table per person: project, ask, channel, message id, deadline.
     - Offer the owner a single combined message to that person, approved word for word, instead of more separate follow-ups.
   - **Route:** none (routing message for the next multi-project review)
+
+3511. **Recurrence of #3480, in the same session that wrote it: housekeeping on the Global Lessons repo (commits, branch pushes, other sessions' lessons) is not a project fact. A project's notes and HISTORY record only the lesson numbers this session created, never the lessons branch state or pushes of other sessions' commits.**
+  - **Evidence:** 20 Dec 2026, KhairStore Main Session, the same day #3480 ("this session's records cover Khair Store only") was written and routed.
+    - On the owner's "push the global lessons branch" (four times) and "commit the global lessons change" (twice), I recorded each result in Khair Store's HISTORY.md: commit ids, ahead/behind counts, and lists of other sessions' lessons (#3500–#3510).
+    - The `Khair Store.md` status line also carried "Lessons branch `baseline/governance-preservation` pushed and level with GitHub at <commit>".
+    - None of it is a KhairStore fact; the repo state belongs to the Global Lessons git history. Seen at the owner's next "save global lesson learn" after the 314815a..a351533 push.
+    - The branch line was removed from `Khair Store.md`. HISTORY.md got a correction line (append-only).
+  - **Rule:**
+    - In a project's records, a lesson appears only as "Lesson #N saved (topic)" for lessons this session created.
+    - Repo actions (commit, push, ahead/behind, other sessions' commits) are reported to the owner in the reply only. The git log is their record.
+    - Before writing any line into a project's notes or HISTORY, ask: is this a fact about this project? If not, the reply is the place for it (#3480).
+  - Related: #3158, #3220, #3480, #3499, #3504.
+- **Route:** skill session-close step 1 (repo actions go in the reply only, not in project records); built 20-Dec-2026
