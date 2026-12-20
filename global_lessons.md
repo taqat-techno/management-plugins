@@ -18785,3 +18785,13 @@ Related: #2549, #3404, #3409.
     - Say in the draft only the place the live read confirmed.
   - Related: #2956, #2906, #2905.
   - **Route:** skill teams-message (section 2, Draft)
+
+3453. **When a scheduled check or digest is made less frequent, check the two windows that depend on its schedule: its own look-back must grow to cover the new interval (and the API paging must reach that far), and any companion task that starts where it ended must now start earlier. A schedule change alone silently leaves days unread.**
+  - **Evidence:** 20 Dec 2026, Global Lessons, operating model steps 8 and 9.
+    - The midday Teams digest was cut from Sun–Thu to Sun/Tue/Thu. The morning digest read only "since 13:00 Doha the previous workday", so Monday and Wednesday 08:30–13:00 Doha would have gone unread. Fixed in the morning digest: start at 08:30 Doha after a Monday or Wednesday.
+    - The pipeline-cancellation coverage audit went weekly → monthly. Its script `golive_hooks.py` hard-coded a 7-day look-back and read only the first page of flow runs (about 50). Fixed: `LOOKBACK_DAYS = 31` and a `flow_runs()` helper that follows `nextLink`; the test run read 138 runs in 31 days, 0 gaps.
+  - **How to apply:**
+    - Before changing a cron, grep the task prompt and any script it runs for fixed windows ("7 days", "since 13:00", `timedelta(days=`) and for single-page API reads.
+    - List every task that reads "since the previous run of X" and re-check its start time.
+    - Test-run once after the change and confirm the count reaches past one page.
+  - **Route:** skill scheduled-check
