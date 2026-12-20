@@ -19178,3 +19178,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Write into a new folder instead of deleting an old one with a wildcard.
   - Related: #3488, #3489.
   - **Route:** skill ado-write (wiki read pass: unique file names, count check)
+
+3496. **A Sprint Execution wiki page has no input for a free-text dated note: a note added by hand (W4, Relief Center Sprint 5 "Transfer note") is dropped by the next `sprint_pages.py --publish`. Record it where the next refresh will see it, and do not route it through the narrative file.**
+  - **Evidence:** 20 Dec 2026, Relief Center Main Session. The owner approved a neutral note on folder 2184 and Build Order 2186 about the transfer to Qatar Charity reported at the PMO review. The generator's only text input is `narrative/<project>/<sprint>.md`; its `# Source:` line is printed as the "approved baseline" in the Build Order's authority chain, so using it for a meeting recap would have mislabelled the recap. The note was inserted by hand with an ETag and content guard (live = the files just published), read back identical and render-checked.
+  - **How to apply:**
+    - Before promising that a wiki note "survives the generator", check that the generator has an input for it; the plan said it would and it did not.
+    - When a note is hand-inserted on a generated page, record it in the project state file (`wiki_manual_notes`), the project memory and HISTORY, keep the edited copy under `out/<project>/_w4-<date>/`, and re-insert it after any later `--publish` until the owner removes it.
+    - A durable fix is a generator feature (a per-sprint notes file rendered under the banner); that is a change to a shared tool and needs the owner's go-ahead.
+  - **Route:** skill sprint-execution-pages (manual notes on generated pages)
