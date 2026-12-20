@@ -19202,3 +19202,19 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Re-read every item named in a draft right before Send, the field the draft asserts included, not only "changed today".
     - When a posted claim proves wrong, tell the owner with a correction draft; never edit or delete the post without the owner's yes.
   - **Route:** skill ado-write (parent reads use $expand=relations)
+
+3499. **Global Lessons repo: before committing a hand edit to global_lessons.md, check whether it is already committed. append_lesson.py commits every pending edit as "checkpoint pending edits before append" whenever any session appends. Before the first push of a branch, run the secret gate and state what the push publishes: the whole branch history, plus its distance from main.**
+  - **Evidence:** 20 Dec 2026, KhairStore Main Session.
+    - I set lesson #3480's Route line to "built" by hand and reported it as "not committed". When the owner said "commit the global lessons change", `git diff` was empty. Another session's append of #3482 had already committed the line in checkpoint commit 80c7269. `git log -S'<line>'` proved it, so no commit was made.
+    - "push the global lessons branch": `baseline/governance-preservation` had no upstream and was not on the remote (taqat-techno/management-plugins). It was 862 commits ahead of main and 17 behind.
+    - The secret gate on the folder came back CLEAN (exit 0; 1 compressed file not text-scanned). Then `git push -u` created the branch. No PR was opened; the owner said "Not now". Uncommitted files from other sessions stayed local.
+  - **Rule:**
+    - After a hand edit to global_lessons.md, report it as "pending; will be committed by the next append's checkpoint, or by an explicit commit".
+    - Before an explicit commit, run `git status --short -- global_lessons.md` and `git log -S'<edited text>' -- global_lessons.md`. If the edit is already in a commit, name that commit and make no new one. Commit only your own file, never other sessions' uncommitted files.
+    - The first push of a branch publishes all of its commits, not just today's edit. Before it:
+      - run `Invoke-OneDriveSecretGate.ps1` on the folder (exit 0 required);
+      - check `git ls-remote --heads origin <branch>` and the ahead/behind counts against main;
+      - report all three.
+    - Push the named branch only. Never push to main, and never open a PR unless asked (global PR workflow).
+  - Related: #2093, #3480.
+- **Route:** reference global CLAUDE.md "Shared repos: PR workflow" (first push of a branch = whole history); skill session-close step 1 (a hand edit to the lessons file is pending until a checkpoint or commit); not built
