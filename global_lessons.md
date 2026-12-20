@@ -18767,3 +18767,12 @@ Related: #2549, #3404, #3409.
     - After a restart expect Teams and Azure DevOps to need a new sign-in (#2534).
   - Related: #2534, #2439, #3160.
   - **Route:** skill teams-message (section 4)
+
+3451. **In the Teams composer, a full stop typed after a Ctrl+K link joins the link, and a batch of `shift+Left` keys selects fewer characters than pressed. When the keyboard path misbehaves, fix the draft once with `ckeditorInstance.getData()`, a string replace and `setData()`, then read the HTML back. (Recurrence of #3318, #2940.)**
+  - **Evidence:** 20 Dec 2026, a quoted reply in the HUB chat. The text "#69711" was meant to be a link with the full stop outside it. Typing "." after the Insert click put the stop inside the link. One batch of six `shift+Left` presses selected "9711", and the Insert dialog took the wrong text. A later Insert click missed and the dialog stayed open. The composer's `getData()` then showed "#69711." with no `<a>` at all, and no blank line before the sign-off. One `getData().replace(...)` plus `setData(...)` produced `<a href="…/69711">#69711</a>.`, a blank paragraph, the quote card and the mention markup intact.
+  - **How to apply:**
+    - Pick the mention from the picker, type the text, then do the link and the blank line in one `getData()` / `setData()` call. Keep the `<card … QuotedReplyCard>` and `<readonly …Mention>` parts of the string as read.
+    - Read `getData()` back before Send: link `href` and text, mention count, quote card, blank paragraph, bold sign-off. Remove the Azure Boards preview card by its X.
+    - After any dialog click, take a screenshot to see that the dialog closed.
+  - Related: #3318, #2940, #2463, #2330.
+  - **Route:** skill teams-message (section 4, step 3)
