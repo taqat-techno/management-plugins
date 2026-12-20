@@ -19169,3 +19169,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - A fact the owner of record already wrote to the client is recordable; label it with that source, not as recap-only.
   - Related: #3474.
   - **Route:** reference project-sync-ssot.md (meeting outcome sync: grep each recap-only fact's nouns; not built)
+
+3495. **Recurrence of #3488 and #3489: a wiki pass keyed its output files by the page id, which `recursionLevel=full` returns as None, so every page overwrote one file; and `PYTHONIOENCODING=utf-8` before `py -I` again did nothing.**
+  - **Evidence:** 20 Dec 2026 (Cattle Fattening wiki pass). The script saved each page as `<id>.md`; all 100 pages went to `None.md`, and the first grep printed identical counts for every page, which exposed it. The first grep also died on a cp1252 encode error although `PYTHONIOENCODING=utf-8` was set. Fixed by numbering the files (`%03d.md`) into a fresh folder and by `py -X utf8 -I`; a cleanup `rm wikipass/*` was refused by the safety check, so the new folder was used instead. The pass was redone completely (same total, 1,379,785 characters); the wiki was not written.
+  - **How to apply:**
+    - Never key output files by a field that may be None; use a counter or the path, and assert the file count equals the page count and that two pages differ before grepping.
+    - `py -X utf8 -I` for any script that prints non-ASCII; never rely on PYTHONIOENCODING with `-I`.
+    - Write into a new folder instead of deleting an old one with a wildcard.
+  - Related: #3488, #3489.
+  - **Route:** skill ado-write (wiki read pass: unique file names, count check)
