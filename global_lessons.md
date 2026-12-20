@@ -19104,3 +19104,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Write the saved index with `encoding='utf-8'` (the default `open()` on this machine is cp1252 and failed reading it back).
   - Related: #3041, #2625.
   - **Route:** skill ado-write (section 4, wiki pages: add the 100-page cap and the REST tree call)
+
+3489. **Recurrence of #2567, #1520 and #1593: `export PYTHONIOENCODING=utf-8` before `py -I` does nothing, and a JSON file written with the default `open()` (cp1252) cannot be read back as UTF-8. Both failed again on wiki text with arrows and emoji.**
+  - **Evidence:** 20 Dec 2026, reading 152 Electronic Services wiki pages. `export PYTHONIOENCODING=utf-8` in Git Bash and then `py -I -` still raised `UnicodeEncodeError` on a page with a double arrow (the second time on a status emoji); the index file written with `json.dump(..., open(path,'w'))` raised `UnicodeDecodeError` when read as UTF-8 (byte 0xb7 from a middle dot in a page name). Each cost one extra tool call; `sys.stdout.reconfigure(encoding='utf-8')` inside the script fixed the print at once.
+  - **How to apply:**
+    - First line of every `py -I` script that prints or saves wiki, Teams or work-item text: `sys.stdout.reconfigure(encoding='utf-8')`; pass `encoding='utf-8'` to every `open()` and `json.dump(..., ensure_ascii=False)` target.
+    - Do not set `PYTHONIOENCODING` for a `-I` run: isolated mode drops it.
+  - Related: #2567, #1520, #1593.
+  - **Route:** hook (warn on `PYTHONIOENCODING` or a bare `open(..., 'w')` in a `py -I` Bash command); not built
