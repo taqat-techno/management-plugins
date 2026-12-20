@@ -19076,3 +19076,13 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Run the secret gate from the PowerShell tool, not by wrapping it in `powershell -Command` from Bash.
   - Related: #3322, #2957.
   - **Route:** hook (warn on `TZ=` with `date` in a Bash command); not built
+
+3486. **A review line "waiting on X" is not a blocker until the board shows what is waiting. Check the backlog first: an empty board means the blocker has no list, no owner and no date, and the first action is to ask for that list.**
+  - **Evidence:** 20 Dec 2026, Edamah. The PM review recap said the outstanding system activities depend on Ibrahim Al Jawabra. The Edamah board held only an Epic, a Feature and a PBI, all New and all titled "Edamah - General", plus three closed time-log tasks. Mail and Teams showed nothing Edamah-specific after 14 Oct (67 days). Action 10 "Resolve Edamah dependencies" had no owner. The risk row ("pending Ibrahim-related activities") was unsupported by any record.
+  - **How to apply:**
+    - For any "dependency on a person" line from a meeting, run the board query, then mail and Teams, before repeating it as fact.
+    - Mark the line "reported, not verified" in the work-item comment, and ask the team lead for the exact items, who holds each, and since when, with a deadline in Doha and Cairo time.
+    - Never assign the unowned action; raise it to the owner with candidates.
+    - Time-log tasks (`[EM]`) are management time, not delivery; do not count them as progress.
+  - Related: #2884, #3071.
+  - **Route:** skill project-check
