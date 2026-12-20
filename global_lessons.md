@@ -18928,3 +18928,13 @@ Related: #2549, #3404, #3409.
     - A batch posted by a tool arrives in seconds, so an answer to one question usually comes with others; re-run the list right before writing and stop if it grew.
   - Related: #3320.
   - **Route:** skill hub-governance-triage (recording a ruling: list the author's whole batch first); not built
+
+3467. **Recurrence of #3306 and #2902: a closing question that offers a sync batch must carry the exact texts; I asked "Approve the comment batch?" on four drafts the owner had never seen, and was saved only by re-reading my own lesson of 40 minutes earlier.**
+  - **Evidence:** 20 Dec 2026, HUB. The four comment drafts were in a subagent's report, which the owner does not see. My closing question named the four items with a one-line summary each, and he answered "Yes, post them". Before posting I re-read #3306, showed the exact wording and asked again; he answered "Yes, post these". The wiki lines and the register edits then went the same way: shown first, then "Yes, push approved".
+    - The shown text differed from the audit's draft in one place (a quote of Mostafa's own "as the team asked" added to the #79562 comment), and one fact in the batch changed in the meantime: Salah answered Aya's questions 90 seconds after my first comments, which made the next draft ("no answer yet") wrong.
+  - **How to apply:**
+    - A question that offers a comment, a wiki line, a register change or a post carries the exact text in the same message, or the path of a saved draft plus the text; the buttons are about that text.
+    - A subagent's draft is copied into my own reply after its facts are checked live (hours, roles, ids, newest comment), and saved as a draft file.
+    - Re-read the targets right before showing the text and again right before writing.
+  - Related: #3306, #2902, #3209, #3172.
+  - **Route:** skill session-close (step 5: the closing question for a sync batch carries the exact texts); built 20 Dec
