@@ -18806,3 +18806,12 @@ Related: #2549, #3404, #3409.
     - Prefer the move over a new session when tasks, notes rules or hand-offs name the session id.
     - Not yet verified: whether the folder's `CLAUDE.md` loads mid-session after the move or only at the next session start or compaction.
   - **Route:** reference project-final-update.md (main-session checks)
+
+3455. **When the owner stops an automation, list everything it created or feeds before saying "stopped", and do the clean-up in one pass: its tasks and sibling tasks, the drafts or posts it left, the pages and notes that describe it as running, and the memory line.**
+  - **Evidence:** 20 Dec 2026, the HUB "Run next" laptop routine. "Stop it" was done by creating its `OFF` file and writing HISTORY. The owner then had to ask four times, one thing at a time: "did we need to update wiki?" (wiki 2321 still listed the decision as open), the notes files (CLAUDE.md said "keeps running only until Hatem decides"), "stop the daily result draft task" (a second Windows task would have run again at 16:00), and "did we need to update draft email?" (an unsent "It works" draft sat in Outlook, and the team thread still said the routine keeps running). Each answer was found only when the owner asked.
+  - **How to apply:**
+    - Before answering "stopped", run one sweep and show it as a short list: (1) the task itself and any sibling task (`Get-ScheduledTask` by name part, `list_scheduled_tasks`); (2) what it left behind, such as Outlook drafts, chat posts, state files; (3) wiki and notes lines that call it running (wiki search for its name, `grep` in CLAUDE.md, the project notes and memory); (4) who was told it runs and who now needs to hear it stopped (threads, CC lists).
+    - Do the reversible parts at once and propose the rest in one question: wiki edit ("push approved"), closing email (draft only), skill or notes lines.
+    - Prefer a switch that keeps the task registered (an `OFF` file or `Disable-ScheduledTask`), and say how to resume.
+  - Related: #3449–#3452 (same session), #3171, #2960.
+  - **Route:** skill scheduled-check (new "Stopping a check or routine" section)
