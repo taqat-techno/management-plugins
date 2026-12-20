@@ -19095,3 +19095,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - State that the search covers mail and Teams only; a phone call or meeting is not ruled out.
   - Related: #2678.
   - **Route:** skill project-check
+
+3488. **The `wiki_list_pages` tool returns at most 100 pages, gives no continuation token and rejects `top` above 100: a wiki inventory built from it is silently partial. Take the tree from the REST call with `recursionLevel=full` and compare the count with a second source before saying "all pages".**
+  - **Evidence:** 20 Dec 2026, Electronic Services wiki, inventory for the PM-review plan. The first call (`top=100`) returned exactly 100 pages and stopped at Sprint 3: Sprint 4 to 6, Release Notes, Roles (2067), the Deferral Ledger and the readiness page (2049) were missing. `top=500` failed with "must be between 1 and 100". `GET .../wiki/wikis/<id>/pages?path=/&recursionLevel=full` listed 152 paths; it returns no page ids, so each page was fetched with `includeContent=true` (the id is in that response) and searched locally.
+  - **How to apply:**
+    - For any "list every page" or "grep the whole wiki" task, use the REST tree, then one GET per page (sequential, small delays), and report the page count.
+    - Treat a list that ends exactly at 100 as truncated.
+    - Write the saved index with `encoding='utf-8'` (the default `open()` on this machine is cp1252 and failed reading it back).
+  - Related: #3041, #2625.
+  - **Route:** skill ado-write (section 4, wiki pages: add the 100-page cap and the REST tree call)
