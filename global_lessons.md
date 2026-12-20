@@ -18878,3 +18878,12 @@ Related: #2549, #3404, #3409.
     - The card tool should also read these files with `utf-8-sig`, as its sibling tools already do for the registry.
   - Related: #740, #3369, #1886.
   - **Route:** skill hub-daily-standup (step 3: how to write highlights_<date>.json); `utf-8-sig` in standup_card.py not built.
+
+3462. **Right before `--post`, re-read the chat for new person messages, not only for a card; when a late point pushes the card over 28,000 bytes, shorten the highlights first: a linked id costs about 90 to 100 bytes.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up. The chat was read at 09:03-09:50 and `standup_data.py` then ran 28 minutes. The re-read at 10:21 found three new messages from people (Yussef 09:50: pull request 2467 waits only for Hatem; Aya 09:58: three decisions asked; Salah 09:59: "is that me?"). With them the dry run was 29,762 bytes and the tool stopped (limit 28,000).
+    - Fixed in my own highlights file only: the item ids and PR links out of Aya's point (seven ids, about 630 bytes), a shorter Today line, two older points marked solved with evidence. 27,916 bytes. No one else's text was cut.
+  - **How to apply:**
+    - The check before `--post` reads messages created after the highlights file's read time, adds each open one, and re-runs the dry run.
+    - To fit: shorten the highlight text and drop item ids and PR links first (each linked id is about 90 to 100 bytes in the card), and mark an older point solved only when real evidence exists.
+  - Related: #3320, #3329, #3355, #2466.
+  - **Route:** skill hub-daily-standup (step 5, before `--post`)
