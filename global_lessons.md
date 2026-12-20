@@ -18833,3 +18833,17 @@ Related: #2549, #3404, #3409.
     - Times in the line that come from other tools (a message id time, a task's last run) keep their own source; only the "Update HH:MM" label comes from the clock.
   - Related: #2604, #2768, #3008, #3067.
   - **Route:** skill session-close (step 4, HISTORY)
+
+## Apiary and Honey: an Inbox-only mail scan that missed the rule-filed subfolders (Dec 20, 2026)
+
+3458. **An Outlook COM scan of the Inbox alone returned "0 items since 08:30" while the mailbox had received over a thousand messages: the owner's rules file almost all mail into Inbox subfolders (Azure Devops, Private, project folders). Scan the Inbox recursively (every subfolder) plus Sent Items, and treat an empty Inbox over hours as a scope error, not as "no mail" (Apiary and Honey, 20 Dec 2026).**
+  - **Evidence:** Apiary and Honey, 20 Dec 2026, "check teams and email for any reply", 10:48 Cairo.
+    - `GetDefaultFolder(6).Items.Restrict("[ReceivedTime] >= '12/20/2026 08:30'")` gave 0, and Sent Items gave 1, so the date filter worked. The newest top-level Inbox item was from 17 Dec.
+    - A recursive scan of the Inbox subfolders over the same window found 1,655 messages (mostly Azure DevOps notifications, plus Private). None were Apiary; the "staging" subject hits were KhairGate (HUB) bugs.
+    - Had I reported the first scan, "no Apiary mail" would have been right only by luck.
+  - **How to apply:**
+    - For any "any reply by email?" check through COM, walk `Inbox.Folders` recursively and include Sent Items; print the per-folder counts.
+    - When a window of an hour or more shows 0 Inbox items on a workday, check the subfolders before reporting.
+    - Print only the hits and counts, not every subject (the full listing was 321 KB).
+  - Related: #1494, #3443.
+- **Route:** skill outlook-mail (search section: recursive Inbox scan by default); not built.
