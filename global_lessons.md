@@ -19005,3 +19005,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - A recap's "X% done" or "100% complete" is a statement to quote beside the board figures, never a replacement for them.
   - Related: #3470.
   - **Route:** reference project-sync-ssot.md (meeting recaps as a source); not built
+
+3478. **A status page with dated snapshot sections is updated at the top only; a change that touches the snapshots is noted once in the change block.**
+  - **Evidence:** 20 Dec 2026, Archiving wiki 2065 v50. The approved plan said to replace the forward-looking Ahmed Lakosha rows and the go-live risk row in Sections 5, 6 and 8. Reading v49 showed that Sections 1 to 9 are dated snapshots (16-Nov, 22-Oct) that no version since has rewritten ("Sections 1 to 9 are unchanged"). Rewriting them would have mixed dates inside a snapshot. v50 changed only the title, the top table, At a glance and Needs action now, and added one line to the change block: where Sections 1 to 9 name Lakosha, Hatem or Mohamed Al Sum now takes his place (Salah, 15-Dec). The owner was told about the deviation before "push approved".
+  - **How to apply:**
+    - Before editing a long status page, find which parts are live (top, At a glance, actions) and which are dated snapshots, from the page's own change notes.
+    - Change only the live parts; record what changed for the snapshots in one change-block line.
+    - When the page's convention makes a planned step wrong, say so to the owner before the approval word, not after.
+  - **Route:** skill ado-write (wiki publishing guard: live parts vs dated snapshots); not built
