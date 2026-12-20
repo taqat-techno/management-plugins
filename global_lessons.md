@@ -19022,3 +19022,16 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Never enter sign-in details; the read-back is the evidence that the content is right, the render check only that it displays.
   - Related: #3160, #3340.
   - **Route:** skill ado-write (render check fallback); not built
+
+3480. **Recurrence of #3158 / #3220 (and a limit on #3413): when work in one project's session finds a change another project needs, hand it to that project's own session. Do not make the change here, and do not record it in this project's notes or HISTORY. Doing the cross-project write here and then logging it in both projects is the wrong reading of #3413.**
+  - **Evidence:** 16–20 Dec 2026, KhairStore Main Session.
+    - After the KhairStore same-week guard (#3404), the owner said "Yes, check them". This session reviewed all 12 recurring tasks, added a same-day guard to `hub-daily-standup`, and on request wrote the HUB notes and HUB HISTORY (#3413).
+    - It also put five HUB lines (the stand-up guard, the HUB triage, the HUB notes) into `Khair Store.md`. The session-close HISTORY section carried a HUB open item and "Other projects touched: KhairGate (HUB)".
+    - The owner: "this session not related to hub, it talked about the khair store only". The five lines were replaced by one KhairStore-only line. HISTORY is append-only, so it got a correction line instead of deletions.
+  - **Rule:**
+    - A project session's records (notes, HISTORY, memory, closing report) hold only that project's facts. A cross-project finding gets no line in them, not even under "Other projects touched".
+    - When a review across all scheduled tasks or projects turns up a change for another project, offer it to that project's main session (start_session "own_initiative", or SendMessage to its pinned session) with the evidence. That session makes the change and records it.
+    - #3413 still applies when the owner explicitly tells this session to change another project: write that project's records there. This project's records then carry nothing about it.
+    - If this happened by mistake: remove the lines from the notes file, and add a correction line to HISTORY.md instead of deleting anything.
+  - Related: #2819, #3158, #3220, #3404, #3409, #3413.
+- **Route:** skill session-close (step 5 "Other projects touched": hand to that project's session, nothing in this project's records); skill scheduled-check §3a (a cross-task guard review proposes per-project changes to their own sessions); not built
