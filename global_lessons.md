@@ -19263,3 +19263,8 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Before pushing, report the commits ahead of the upstream (not only of main) and that they include other sessions' lessons. The gate and the branch check from #3499 still apply.
   - Related: #3499.
 - **Route:** skill session-close step 1 (#3499 bullet: stat-only "M" check, ahead-of-upstream count); built 20-Dec-2026
+
+3505. **Build every record's text before writing any file, and fill times and ids with placeholders, never with % formatting: a literal % in the text crashes the script half-way and leaves the records out of step.**
+On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section and an ops file for the notes status line. The HISTORY text contained "%LOCALAPPDATA%" and a path with percent signs, so `text % (a, b)` raised ValueError after the ops file was already written. The ops file was then applied, and the status line named a HISTORY section that did not exist yet. It was caught by reading the HISTORY write stamp (still 15:08) and fixed by re-running the HISTORY part alone with `.replace("@@TC@@", …)`.
+- **How to apply:** put "@@TC@@"-style placeholders in the text and call `.replace`; compose all texts first, then write; after any traceback in a script that writes more than one file, read back every file it was meant to write (write stamp and last heading) before the next step.
+- **Route:** skill session-close (step 4: build the text with placeholders; after a failure re-check every file); built 20-Dec-2026
