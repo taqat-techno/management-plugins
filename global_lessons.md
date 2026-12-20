@@ -18739,3 +18739,13 @@ Related: #2549, #3404, #3409.
     - Never report a session as informed because a file or a notification was written.
     - When a long session must be told, keep the message short and point to the files.
   - **Route:** skill project-check (adopt the gate in engine v1.3 after the 21 Dec NAFLA proof); not built
+
+3448. **Check what a Claude product actually does on the owner's seat before planning to move work to it, and read limit notices word for word before recommending a fix. Claude Duet runs in the cloud on Opus 5.5 for Team Standard seats and cannot read local files, so it cannot replace local scheduled checks; "org's monthly spend limit" is the organization's extra-usage cap, which only an org Owner can raise.**
+  - **Evidence:** 17 Dec 2026, Global Lessons.
+    - Duet help pages: it can message Claude Code sessions (asks first unless always allowed), works on its own cloud computer, cannot see files on the computer, names no Teams or Outlook connector, runs on Opus 5.5 on Team Standard seats, and its routines continue past a limit only with usage credits (off for this seat).
+    - The project checks need local state files, HISTORY.md, notes files, the devops plugin and the guards: no task could move to Duet without losing function and costing more.
+    - Notices: 61 "You've hit your org's monthly spend limit" on 13 days and 9 weekly-limit notices. Their wording changed on 4 Nov from "visit claude.ai/admin-settings/usage to raise it" to "ask your admin for a higher limit", which shows the seat lost admin rights. `get_usage` showed the Team plan with usage credits off.
+  - **How to apply:**
+    - Read the product's help pages and the app's own usage reading first; mark what the pages do not answer as unconfirmed.
+    - For a spend-cap stop, prepare a request for the org Owner (usage credits for the seat, a cap, temporary with a review date), and reduce usage in parallel.
+  - **Route:** skill scheduled-check (before moving a check to another product, confirm local file access, connectors, model and limits)
