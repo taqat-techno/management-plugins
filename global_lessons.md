@@ -19194,3 +19194,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Put that list call in the script itself, so the first read-back is the right one.
   - Related: #3058, #3187.
   - **Route:** skill ado-write (comment read-back uses the list endpoint)
+
+3498. **A work item's `System.Parent` read as None from a plain `GET workitems/{id}` without `$expand=relations`, so a Teams post (Relief Center v33) asked a lead to set a parent that already existed. Read parents with `$expand=relations` (or a WIQL that selects `System.Parent`) before claiming "no parent".**
+  - **Evidence:** 20 Dec 2026, Relief Center #82175. Mariem set Parent = #13425 at 14:04Z. My read at about 14:25Z (`ado.get(...workitems/82175?api-version=7.1)`) printed Parent None, and v33 (posted 14:45Z, msg 1797777942826) asked Lakosha to set "the three parents" including #82175. The sync auditor flagged the conflict; `$expand=relations` showed `Hierarchy-Reverse` → 13425 and then `System.Parent` = 13425.
+  - **How to apply:**
+    - Any "no parent" claim in a post, comment or change request needs a read with `$expand=relations`, made in the same turn as the draft.
+    - Re-read every item named in a draft right before Send, the field the draft asserts included, not only "changed today".
+    - When a posted claim proves wrong, tell the owner with a correction draft; never edit or delete the post without the owner's yes.
+  - **Route:** skill ado-write (parent reads use $expand=relations)
