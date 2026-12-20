@@ -18950,3 +18950,13 @@ Related: #2549, #3404, #3409.
     - A guard on page content asserts the whole header line, not a character window.
   - Related: #3008, #3194, #3434, #3457, #2604.
   - **Route:** skill ado-write (section 4, wiki pages: a time inside a page is stamped at the write and compared with the read-back); not built
+
+3469. **An append to a history file is not finished until its last header and last lines are read back: two lines of an earlier section were left after the newest section, and only the close found them.**
+  - **Evidence:** 20 Dec 2026, DevOps HISTORY.md (about 870 lines, one dated section per step). At close, two bullets ("Sync check: ..." and "Still pending, each needs the owner: D2 to D4 ...") stood after the 14:30 section, with no blank line before them. Their wording belonged to the 13:47 "E1 APPLIED" section, which had no such tail: they say the wiki page does not yet record the policy change and that D2 to D4 were still open. An earlier edit in the same session had left them at the end of the file; the cause was not established (the edit was made before the context was summarised).
+    - Read at the end of the file, they looked like the current pending list under a section about another topic, and they were out of date (D2, D3, D4 and C1 had been done by 14:18).
+  - **How to apply:**
+    - After every append to an append-only file, read the last three lines and check that the last header is the one just written. If lines from another section follow it, stop and move them back before appending more.
+    - Anchor an Edit-based append on the file's final line (check the line count), or append with a script at the end of the file.
+    - A "still pending" list belongs to the section whose time it describes; never leave one under a newer section.
+  - Related: #3457.
+  - **Route:** skill session-close (step 4: after the append, read the last header and the last 3 lines; move stray lines before closing); not built
