@@ -19086,3 +19086,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Time-log tasks (`[EM]`) are management time, not delivery; do not count them as progress.
   - Related: #2884, #3071.
   - **Route:** skill project-check
+
+3487. **Searching mail or Teams for a project name returns other projects when a person's signature carries the name. Filter by subject and thread before saying "nothing since".**
+  - **Evidence:** 20 Dec 2026, Edamah. A search for "Edamah" after 16 Oct returned 25+ hits, almost all from the Cattle (Indonesia) and Apiary (Kyrgyzstan) threads, because Ibrahim Al-Jawabrah signs "Edamah Program Manager". Only a subject search for "Edamah Automation" showed the real last Edamah mail (14 Oct). Without it, Ibrahim's December activity could have been read as Edamah progress.
+  - **How to apply:**
+    - Search the subject string ("Edamah Automation") as well as the bare name, and read the subject of each hit.
+    - When the project name is also a job title, report the last message on the project's own thread, with its date and id.
+    - State that the search covers mail and Teams only; a phone call or meeting is not ruled out.
+  - Related: #2678.
+  - **Route:** skill project-check
