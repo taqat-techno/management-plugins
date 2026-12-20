@@ -19120,3 +19120,19 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Keep the exact-title check inside the load script and again inside the Send script; it is the guard that actually stopped a wrong-chat post.
   - Related: #3415, #3160.
   - **Route:** skill teams-message (section 4, step 2: split click and check into two calls)
+
+## Check a held draft against meetings held since it was drafted (NAFLA v13 → v14)
+
+3491. **A held follow-up draft that asks someone for decisions must be checked against any meeting they held since it was drafted. If the meeting settled some of the questions, replace the draft with a post-meeting note that records the decision and asks only what is still open.**
+  - **Evidence:** NAFLA, 20 Dec 2026.
+    - The 15:07 Doha scheduled check drafted v13. It asked Semir Worku, a third time, for four answers by Tue 22 Dec.
+    - The PMO review with Semir at 14:00 Doha had already answered two of them. The check could not see the meeting.
+    - The main session first offered "Post v13 as written". The Copilot recap, relayed by another session, showed that (a) and (b) were settled and (c) and (d) were not.
+    - v13 was marked superseded and never posted. v14 recorded the decision, set new owner actions (Mariem's email, Basha's disposition of #44681) and kept only (c) and (d).
+    - The meeting's "close from the technical side" still needed board changes that only the Business Owner may make (#3012). The note therefore asked Basha to decide; it did not say "closed".
+  - **How to apply:**
+    - Before showing a held draft for approval, ask whether its addressee held or attended a meeting since the draft was written. Look for a recap in the meeting folder, the calendar or another session's hand-off.
+    - When the scheduled check cannot see a meeting held that day, say so in the approval question ("or did X answer at the meeting?"). Do not offer "post as written" as the only choice.
+    - A meeting decision to close a project becomes change requests to whoever owns the states, plus a note. Never report it as closed before the board says so.
+  - **Route:** skill teams-message (§1 read step: check meetings since the draft) and skill project-check (held drafts carry the "meeting since?" flag)
+  - Related: #3474, #3482, #3210, #3012.
