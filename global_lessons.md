@@ -19153,3 +19153,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - For wiki writes: base = the local file whose ETag matches live; push from the file; read back and compare; then render-check in the browser.
   - **Route:** skill ado-write (wiki publishing: UTF-8 read path and file-based push with ETag guard)
   - Related: #1666, #1783, #2651.
+
+3493. **Recurrence of #3456, #2604, #2768, #2957 and #3008: I typed "17:3x" and "17:5x" into HISTORY.md and MEMORY.md as stand-ins for a time still to be read, hours after #3456 said never to. The clock had been read in the same scripts; the typed stand-ins were mine, not the tool's.**
+  - **Evidence:** 20 Dec 2026, close of the Electronic Services session. Two HISTORY.md entries said "17:3x Doha" (the owner's "Yes, comment" time and the wiki base read) and the MEMORY.md line said "17:5x". Found by grepping the closed files for `\d\d:\dx` before reporting; replaced by the printed clock (17:49), the comment's own timestamp (17:33:06) and the guard's printed time (17:35). Older "17:3x" tokens in the same file belong to other sessions and were left alone.
+  - **How to apply:**
+    - Before the closing report, run `grep -nE "[0-9]{2}:[0-9]x|~[0-9]{2}:[0-9]{2}" <each file written>` on the tail of every note written this turn.
+    - When a time is not known, write what is known ("before the comment at 17:33") instead of a stand-in.
+  - Related: #3456, #2604, #2768, #2957, #3008.
+  - **Route:** hook H3 (flag `\d\d:\dx` in notes, HISTORY and memory files; still not built, so this recurred)
