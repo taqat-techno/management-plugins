@@ -19161,3 +19161,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - When a time is not known, write what is known ("before the comment at 17:33") instead of a stand-in.
   - Related: #3456, #2604, #2768, #2957, #3008.
   - **Route:** hook H3 (flag `\d\d:\dx` in notes, HISTORY and memory files; still not built, so this recurred)
+
+3494. **Recurrence of #3474: after a meeting recap, label each recap-only fact "new" only after grepping the live status page and the mail for that fact's own nouns, not only for the meeting's headline words.**
+  - **Evidence:** 20 Dec 2026 (Cattle Fattening), plan after the PM review. I wrote that the recap's "the system could be used at the first farm the organization owns" was "NEW, unverified: nothing in any source", having grepped the status page for hold and go-live words only. It was already on page 2085: Basha's own email to the client of 13 Dec 09:52 UTC said it, and the client confirmed it at 12:09 UTC. I found it while drafting Teams v37 (the draft asked Basha to "confirm" what he had already written), grepped `published_v36.md` for "first farm", and corrected the plan, the draft and the batch before anything was posted.
+  - **How to apply:**
+    - For every recap-only fact, run a grep of the live page and the mail for its distinctive nouns ("first farm", "investor", "operator") before writing "new" or "unverified" anywhere.
+    - A fact the owner of record already wrote to the client is recordable; label it with that source, not as recap-only.
+  - Related: #3474.
+  - **Route:** reference project-sync-ssot.md (meeting outcome sync: grep each recap-only fact's nouns; not built)
