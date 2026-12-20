@@ -18824,3 +18824,12 @@ Related: #2549, #3404, #3409.
     - Read the clock (`zoneinfo` Asia/Qatar) in the same command that writes the note, and write the value it prints; never type a time into an Edit.
     - Do not write a placeholder time even when a later step will replace it.
   - **Route:** hook H3 (extend the estimated-time flag to memory files under `.claude\projects\*\memory\`)
+
+3457. **Never type a time into a HISTORY line from memory. Put the clock in the same command that appends it (`$(date +%H:%M)`), or label the line with the file's write stamp. (Recurrence of #2604, #3008, #3067.)**
+  - **Evidence:** 20 Dec 2026, the HUB `HISTORY.md`. Five appended lines were first labelled with a time 1 to 5 minutes later than the file's write stamp (09:51 for 09:49, 10:11 for 10:10, 10:19 for 10:14, 10:45 for 10:44, 10:48 for 10:47). Each was found only by running `ls -l --time-style=full-iso` after the write and then corrected with a second edit.
+  - **How to apply:**
+    - In a heredoc that appends a dated line, write the label as `$(date +%H:%M)` (the heredoc must not be quoted), or write "write stamp" and read it afterwards.
+    - After every append, read `ls -l --time-style=full-iso <file>` once and compare it with the label.
+    - Times in the line that come from other tools (a message id time, a task's last run) keep their own source; only the "Update HH:MM" label comes from the clock.
+  - Related: #2604, #2768, #3008, #3067.
+  - **Route:** skill session-close (step 4, HISTORY)
