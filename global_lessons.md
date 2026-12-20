@@ -18896,3 +18896,11 @@ Related: #2549, #3404, #3409.
     - Print a warning when two sources on one card disagree, so the run report shows it.
     - Expect the gap to be minutes on a normal day and almost an hour when the data step is slow.
   - **Route:** tool standup_data.py (store the per-person New split in the data file so Focus can use the snapshot for both states); not built.
+
+3464. **Recurrence of #3320 and #3427: the project memory already held the answer, and I explained a changed object without reading the memory file that its index line points to.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up. The memory file `project-standup-card-v6.md` has a 16-Dec note: the "Blocked Tasks" query "has no Done/Closed/Removed filter, so the logic check passes only while no Done task stays Blocked". The MEMORY.md index line did not carry that sentence, I did not open the file, and I told the owner the query had "lost" its filter (see #3459). The note described exactly the failure that happened.
+  - **How to apply:**
+    - When a question is about a named object (a query, a tool, a task), open the memory file and the notes line that name it before giving a cause; an index line is a pointer, not the content.
+    - When the memory already records a known weakness, say so first ("known since 16-Dec") and then check whether it is the cause.
+  - Related: #3320, #3427, #3459.
+  - **Route:** claude-md (project CLAUDE.md, stand-up rule: read the memory file for the object before explaining a failed check); not built
