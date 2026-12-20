@@ -18994,3 +18994,14 @@ On 20 Dec 2026 (Textile Factory, wiki page 2178) v7 was built by text edits on p
 3476. **After "Signed in, continue", check the browser tab's address before acting: the sign-in may not have finished, so ask again instead of retrying.**
 On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but navigating to the wiki page landed on login.microsoftonline.com again: the account field held only "1". The tab's origin (tabs_context) and a screenshot showed it before any action. The render check and the Teams post were held, the owner was asked to finish the sign-in, and the second "Signed in, continue" reached Azure DevOps. Rule: after a sign-in reply, navigate to the target and confirm the tab's origin is the target site before any check or post. If it is still a sign-in host, say what the page shows and ask again; never type credentials. Source: Textile Factory session 20 Dec 2026.
   - **Route:** skill built-in-browser / teams-message §1 (confirm the tab origin after a sign-in reply); not built
+
+## Archiving System: syncing the 20-Dec PM review into wiki 2065 v50 (Dec 20, 2026)
+
+3477. **A meeting recap can put the wrong name on a status: match the figure to the project's own records before you record who it belongs to.**
+  - **Evidence:** 20 Dec 2026, Archiving System. The Copilot recap of the PM bi-weekly review said "Ahmed had completed approximately 65% of his review" (UAT). The UAT tester is Emad (Imad Al Sabbagh); Ahmed Lakosha had moved to Digital Transformation on 15-Dec. Emad's own count, Phase 1 23 of 23 closed and Phase 2 0 of 13, gives 23 of 36 = 64%, which matches the 65%. "Ahmed" was a transcription of "Emad". The recap itself says its statuses were "reported during the meeting, not independently verified".
+  - **How to apply:**
+    - Before a recap's status goes onto a status page, check each named person against the roster and the project's records, and each figure against the source that owns it.
+    - When the figure matches a known source, record it under the source's name (here Emad's count) and leave the recap's name out; tell the owner about the mismatch.
+    - A recap's "X% done" or "100% complete" is a statement to quote beside the board figures, never a replacement for them.
+  - Related: #3470.
+  - **Route:** reference project-sync-ssot.md (meeting recaps as a source); not built
