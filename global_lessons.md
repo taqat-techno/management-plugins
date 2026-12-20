@@ -19186,3 +19186,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - When a note is hand-inserted on a generated page, record it in the project state file (`wiki_manual_notes`), the project memory and HISTORY, keep the edited copy under `out/<project>/_w4-<date>/`, and re-insert it after any later `--publish` until the owner removes it.
     - A durable fix is a generator feature (a per-sprint notes file rendered under the banner); that is a change to a shared tool and needs the owner's go-ahead.
   - **Route:** skill sprint-execution-pages (manual notes on generated pages)
+
+3497. **Recurrence of #3058 and #3187: after posting three Azure DevOps comments, the read-back again used the single-comment GET, got `mentions: []` for all three, and briefly looked like a failure.**
+  - **Evidence:** 20 Dec 2026, Relief Center comments 21602623, 21602624, 21602625 (#45915, #71818, #82164). The single GET with and without `$expand=all` returned empty mentions, and so did an older comment already verified (21556358). `wit_list_work_item_comments` showed every mention with the right identity IDs. Nothing was re-posted.
+  - **How to apply:**
+    - In any post-and-verify script, read mentions only from the comments list (`wit_list_work_item_comments`, or `workItems/{id}/comments?$top=N`), never from `comments/{commentId}`.
+    - Put that list call in the script itself, so the first read-back is the right one.
+  - Related: #3058, #3187.
+  - **Route:** skill ado-write (comment read-back uses the list endpoint)
