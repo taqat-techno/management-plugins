@@ -18683,3 +18683,16 @@ Related: #2549, #3404, #3409.
     - When revisedBy is the owner's account, say "under your account" and ask whether he made it; never attribute it to "the PM" or a session without transcript evidence (#2286).
   - Related: #2286, #3337.
 - **Route:** skill project-check (hand-off verification step: state claims carry rev and revisedBy); not built.
+
+## Apiary and Honey: a hand-off's state claim, a mail search outrun by a new email (Dec 20, 2026)
+
+3443. **A mail search that finds "nothing new" is true only up to its own timestamp: Ibrahim's email landed at 09:20 Doha, four minutes after my 09:16 search, and a scheduled run caught it. Re-run the Outlook category read (COM, `Categories` contains the project name) immediately before any write or "nothing new" report, and state the search time (Apiary and Honey, 15 Dec 2026).**
+  - **Evidence:** Apiary and Honey, 15 Dec 2026.
+    - My first check was one keyword search through the connector; the owner asked "did you check the email?" and then named the category. The connector cannot filter by category, so the full read used Outlook COM: `Items.Restrict("[ReceivedTime] >= ...")`, then `Categories` contains "Apiary and Honey - مناحل العسل" (machine clock is Cairo time).
+    - Ibrahim Al-Jawabrah 09:20 Doha and Basha's reply-all 09:40 Doha changed the approved comment S16 v1; I held it and posted v2 (comment 21571481) only after a new approval.
+    - The M365 connector was removed mid-session, so the chat was not re-read before S16; that gap was written into the batch file and HISTORY rather than hidden.
+  - **How to apply:**
+    - Every "no new mail" line carries "as of <time>"; repeat the category read right before posting anything approved.
+    - If a needed reader (Graph chat, Outlook) is unavailable at post time, record the unread channel next to the write.
+  - Related: #3337.
+- **Route:** skill project-check (final refresh gate already says re-read Outlook; add "state the search time"); not built.
