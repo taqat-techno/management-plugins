@@ -18729,3 +18729,13 @@ Related: #2549, #3404, #3409.
     - Size the window from the largest fixed start plus working room; lower it after notes files are slimmed.
     - A settings change applies to new or restarted sessions; verify on the first new session, and watch scheduled runs that grow past the new trigger.
   - **Route:** reference claude-optimization (Claude_Operating_Model_Assessment_2026-12-17.md, section 2)
+
+3447. **A hand-off with `send_message` is the only mechanism that actually informs a live Claude Code session, and every one starts a turn that resends that whole session. Write the run's records to files every time, and send the hand-off only for a meaningful change, as a short block with file paths.**
+  - **Evidence:** 17-20 Dec 2026, Global Lessons.
+    - Seven project checks and the morning digest sent a full hand-off every run ("including nothing changed"), each starting a turn in long project sessions of up to 900k tokens.
+    - The four mechanisms were separated: a file write (durable, the session does not see it until it reads the file); a notification (informs the owner only); notes file or memory (loaded at session start or compaction); `send_message` (result `delivered` / `queued` with a message id).
+    - Owner "Yes, step 5" (20 Dec): gate in `reference\project-final-update.md` section 6 (6 gate items, weekly 3-line heartbeat, at most 10 lines plus paths, `handoff: skipped` recorded otherwise) and one pointer line in each task prompt.
+  - **How to apply:**
+    - Never report a session as informed because a file or a notification was written.
+    - When a long session must be told, keep the message short and point to the files.
+  - **Route:** skill project-check (adopt the gate in engine v1.3 after the 21 Dec NAFLA proof); not built
