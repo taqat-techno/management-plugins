@@ -18758,3 +18758,12 @@ Related: #2549, #3404, #3409.
     - Never type credentials or click a sign-in prompt.
   - Related: #2997, #2534, #2196.
   - **Route:** skill teams-message (section 4, before opening the chat in the browser)
+
+3450. **When every Browser-pane action answers "Policy check temporarily unavailable" or a navigate times out after 300 s, stop after two tries and ask the owner to restart the app. Do not keep retrying, and do not open new tabs.**
+  - **Evidence:** 20 Dec 2026, posting one HUB chat note. The pane showed Teams on the first load, then every `screenshot`, `find`, `read_page` and `javascript_tool` call returned "Policy check temporarily unavailable; retry". About eleven tries over two owner "retry" requests, one new tab and a re-shown pane all failed, and two `navigate` calls timed out after 300 s each (10 minutes lost). After the app was restarted the pane worked again, but it was signed out.
+  - **How to apply:**
+    - Two identical failures on different tools mean the pane itself is stuck. Say so, give the approved text saved in a file, and offer the owner two choices: restart the app (then retry), or paste the text himself and have the chat read back.
+    - Do not switch to another way to send: the connector cannot send, and a stale Playwright profile is not a delivery route.
+    - After a restart expect Teams and Azure DevOps to need a new sign-in (#2534).
+  - Related: #2534, #2439, #3160.
+  - **Route:** skill teams-message (section 4)
