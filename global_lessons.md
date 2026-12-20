@@ -18938,3 +18938,15 @@ Related: #2549, #3404, #3409.
     - Re-read the targets right before showing the text and again right before writing.
   - Related: #3306, #2902, #3209, #3172.
   - **Route:** skill session-close (step 5: the closing question for a sync batch carries the exact texts); built 20 Dec
+
+## DevOps: Lakosha role handover and close (Dec 20, 2026)
+
+3468. **Recurrence of #3008, #3194, #3434 and #3457: the "As of" time in the header of a wiki page was stamped when the build script ran (12:27 Doha), and the page went live 70 minutes later (13:37 Doha). Stamp a time inside a published page at the write, never at the build.**
+  - **Evidence:** 20 Dec 2026, Electronic Services wiki page 2067 v24 (Lakosha role handover). The build script wrote "As of 20-Dec-2026, 12:27 Doha (v24)" into the page header from the build clock. The owner approved the text ("push approved") and the page was published at 13:37 Doha. I saw the mismatch after the publish, the owner approved a second publish ("Yes, correct it"), and wiki push 26196 (13:41 Doha) changed only that header line to 13:37.
+    - My first publish attempt was stopped by my own guard before any network call: it looked for "(v24)" in the first 400 characters, and the header sits lower. The guard failed closed, but it checked a character window, not the header line.
+  - **How to apply:**
+    - A time shown inside a page ("As of", "Last updated", "Read at") is filled in by the publish step from the clock at the moment of the PUT, or the build script takes the publish stamp as an argument (the 2067 build script now does: optional 4th argument).
+    - In the draft shown for approval, mark that time as "set at publish". Right after the publish, compare the header time with the write time of the read-back.
+    - A guard on page content asserts the whole header line, not a character window.
+  - Related: #3008, #3194, #3434, #3457, #2604.
+  - **Route:** skill ado-write (section 4, wiki pages: a time inside a page is stamped at the write and compared with the read-back); not built
