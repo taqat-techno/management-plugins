@@ -19013,3 +19013,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Change only the live parts; record what changed for the snapshots in one change-block line.
     - When the page's convention makes a planned step wrong, say so to the owner before the approval word, not after.
   - **Route:** skill ado-write (wiki publishing guard: live parts vs dated snapshots); not built
+
+3479. **When the Azure DevOps sign-in in the built-in browser loops after the owner has signed in, stop after one retry and offer the owner's own check or clearing that one site's data.**
+  - **Evidence:** 20 Dec 2026, Archiving wiki 2065 v50 render check. After "push approved" the page was read back identical, but the browser pane went to the sign-in. After the owner signed in, the pane stayed on a blank login.microsoftonline.com page; after "Check again" Azure DevOps returned HTTP 500 "Unable to complete authentication for user due to looping logins". The session was not open in a window, so show_pane could not bring the pane forward. One retry, then the owner chose to check the page in their own browser.
+  - **How to apply:**
+    - Record the publish (state file, HISTORY) before the render check, so a sign-in problem never leaves the write unrecorded.
+    - On a looping-login error, do not keep retrying. Record "render check NOT RUN" with the error, and offer two choices: the owner checks the page with a short list of what to look for, or the pane's site data for the sign-in host is cleared and the owner signs in again.
+    - Never enter sign-in details; the read-back is the evidence that the content is right, the render check only that it displays.
+  - Related: #3160, #3340.
+  - **Route:** skill ado-write (render check fallback); not built
