@@ -19275,3 +19275,12 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
 **Problem:** Basha answered "email sent already, u r looped". The written acceptance was Ibrahim Al-Jawabrah's email of 3 Nov ("ready to proceed"), and our own page 2171 had quoted it since November. My search looked only for mail after 14 Dec and for the farm manager as the sender, so I asked a stakeholder for evidence the project already held. That cost one round trip and some credibility.
 **Rule:** Before asking anyone for a written trace, search our own published record (the status page, the timeline, work-item comments) and the whole client thread from its start, by meaning ("ready to proceed", "accepted") and not only by the claimed sender or a recent date window. Ask only if all of those come up empty, and say what was searched.
 **Check:** the ask names the sources and dates already searched. A hit in our own record replaces the ask.
+
+3507. **When you prepare a wiki update from one trigger, run the stale-statement check against every event since the page's base version, not only the trigger: a page can be made false by an event nobody asked about.**
+  - **Evidence:** 20 Dec 2026, Electronic Services. The plan for the 20-Dec PM review searched all 152 wiki pages for statements the review made false (#3041) and found none. Preparing the held draft of wiki 2049 v49 then showed that the live v48 header still said "Production is still release 20261124.1": the deployment of 20261208.1 on 14-Dec evening, after v48's 09:00 base, had made it false for six days. The plan had never listed the deployment as a source of change; the Release Notes page 2416 (v3, 15-Dec) already carried it.
+  - **How to apply:**
+    - Before judging "no page needs an update", list the events since each page's base version (deployments, sign-offs, decisions, sprint dates) from the Release Notes pages, HISTORY and the chats, and grep the page's open text for the phrases each event falsifies ("still", "not yet", "is on release").
+    - A "still" or "not yet" statement in a page header is the first thing to check; it expires with the next event.
+    - If a page is stale for an unrelated reason, say so as a separate finding with its own trigger and approval.
+  - Related: #3041, #2917, #3094.
+  - **Route:** skill ado-write (section 4, wiki pages: add the "events since the base version" list to the stale-statement check)
