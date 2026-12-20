@@ -18904,3 +18904,18 @@ Related: #2549, #3404, #3409.
     - When the memory already records a known weakness, say so first ("known since 16-Dec") and then check whether it is the cause.
   - Related: #3320, #3427, #3459.
   - **Route:** claude-md (project CLAUDE.md, stand-up rule: read the memory file for the object before explaining a failed check); not built
+
+## Apiary and Honey: a relayed Teams post finished from the main session (Dec 20, 2026)
+
+3465. **Recurrence of #2696: the scheduled-check session got the owner's "yes" to Teams v22 but could not post (both its browsers stopped at the Microsoft sign-in page) and relayed it to the main session. The main session asked again (a relayed yes is not approval here), got "Post v22 now" with one wording fix, and posted from the in-app Browser pane, which was already signed in as the owner. Route Teams posts to the main session, and fix a known wording flaw before posting rather than "as approved" (Apiary and Honey, 20 Dec 2026).**
+  - **Evidence:** Apiary and Honey, 20 Dec 2026.
+    - The relay (scheduled run 15, ~08:55 UTC) flagged a contradiction left in the approved text: "nothing new on the board since Tue 15 Dec" next to "#70816 Closed (16 Dec)". The owner approved the fix ("board since Wed 16 Dec") along with the post.
+    - Before sending: chat re-read (search since 08:45 UTC plus the open chat view; newest 1797258510824, 14 Dec), Outlook recursive since 10:40 Cairo, ADO items unchanged; checker CLEAN.
+    - Posted with `ckeditorInstance.setData` (mention spans kept, no link preview card), message 1797757542428 at 09:05:42 UTC; Graph read-back showed 3 mentions and 2 links.
+    - The fixed text was saved as a new file v23; v22 stayed as issued.
+  - **How to apply:**
+    - A scheduled run that cannot sign in should hand the post to the main session at once, with the draft path and the checker result, and never type at a sign-in page.
+    - In the main session, ask for the owner's yes again, name any flaw the relay flagged, and offer the fix in the same question.
+    - After the send, read the message back by id through Graph (text, mentions, links) and record it in the state file, the batch file and HISTORY.
+  - Related: #2695, #2696.
+- **Route:** skill teams-message (posting section: a scheduled run hands posting to the main session); not built.
