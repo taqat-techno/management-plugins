@@ -18860,3 +18860,13 @@ Related: #2549, #3404, #3409.
     - If the owner approved on a premise you later find wrong, say so with the action, state what differs, and let the record carry both the first wording and the correction.
   - Related: #3316, #1440, #1780.
   - **Route:** tool query_link_check.py (store the approved WIQL text beside its hash and print the diff when the check fails); not built.
+
+3460. **A fallback branch must follow the owner's display rule too, and a self-test branch that passes as "skipped" tests nothing.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up card. On 17-Dec the owner ruled that blocked tasks show as the team chart line (name and number). The builder still had a fallback for a link that failed its morning check: it listed "Task · Blocked (In Progress, Sprint 8): 3" under each person. On 20-Dec the Blocked Tasks link failed, so a dozen such lines went out and the owner called them useless.
+    - The self-test check for that rule had an `else` branch that printed "no validated query links for this date ... skipped" and passed with True, so the failed-link branch was never run. Three card checks were already failing on that day's data.
+  - **How to apply:**
+    - When the owner states how a section looks, search the builder for every path that writes it (failed link, size fit, empty data) and apply the rule in all of them.
+    - Test the failure path on purpose: a temporary copy of the link registry with the link marked failed, then assert the section.
+    - A check that does not exercise its branch prints SKIP, never PASS.
+  - Related: #3005.
+  - **Route:** tool selftest.py (force the failed-link branch with a temporary registry; a branch not exercised prints SKIP); not built (the v6b check now runs on every card, the failure branch is still not forced).
