@@ -18719,3 +18719,13 @@ Related: #2549, #3404, #3409.
     - Dry-run first and print each file's anchor and line ending.
     - After applying, diff each file against its backup and confirm the expected line count.
   - **Route:** none (general scripting practice; covered by the backup-before-edit rule)
+
+3446. **Before building automation for context compaction, read the session's own context report: Claude Code already compacts automatically, and the cost problem is where it starts. `get_usage` gives the window size and the compaction percentage; the documented `autoCompactWindow` setting (minimum 100,000) moves the trigger without any hook.**
+  - **Evidence:** 17-20 Dec 2026, Global Lessons.
+    - The owner asked for "/compact automatically". `get_usage` showed auto-compaction already on at 92% of a 400k window; the long HUB sessions had run at 870k-977k tokens per reply on 1M windows before compacting.
+    - The Claude Code settings reference documents `autoCompactEnabled`, `autoCompactWindow` / `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`.
+    - Applied 20 Dec: `"autoCompactWindow": 300000` in `~\.claude\settings.json` (compaction near 276k). Not 200k: a HUB session starts at about 130k (the 130 KB HUB CLAUDE.md), so a smaller window would compact too often.
+  - **How to apply:**
+    - Size the window from the largest fixed start plus working room; lower it after notes files are slimmed.
+    - A settings change applies to new or restarted sessions; verify on the first new session, and watch scheduled runs that grow past the new trigger.
+  - **Route:** reference claude-optimization (Claude_Operating_Model_Assessment_2026-12-17.md, section 2)
