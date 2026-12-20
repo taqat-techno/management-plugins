@@ -19293,3 +19293,12 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Convert a recap's times to Doha before calling them a conflict.
     - Ask the owner before changing the records, then update every place the cadence is written (global CLAUDE.md, the reference file, memory, the folder notes) in one pass, keeping the old text as dated history.
   - **Route:** reference cadence.md
+
+3509. **To learn where many project sessions stand, read each project's HISTORY.md section for the day, not the session transcripts: `list_events` on a long session returns only tool-call stubs.**
+  - **Evidence:** 20 Dec 2026, Weekly Meeting with Semir, checking 11 project sessions after routing the review recap. `list_events` with limit 6 to 40 on NAFLA, Cattle, Relief Center and Electronic Services (4,000+ messages each) returned only lines such as "(called Bash)", because the limit counts tool results too. One `find -newermt` plus a grep of each project's HISTORY.md for `^## .*2026-12-20` gave the plan, every write with its id, and the open items for all 11 in two commands. Electronic Services keeps its HISTORY.md in the parent folder `Archiving & Electronic Services System\`, not in its own folder.
+  - **How to apply:**
+    - Grep each project's HISTORY.md headings for the date, then print the section.
+    - Use `list_events` (limit 6) only for an idle session's final report.
+    - A session with no section yet is still planning: page back with `before_uuid` and a large limit to find the owner's last message.
+    - If a project's HISTORY.md is not in its folder, search the parent folder before concluding nothing was recorded.
+  - **Route:** none (cross-session status check; no skill covers it yet)
