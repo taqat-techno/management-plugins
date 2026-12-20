@@ -18870,3 +18870,11 @@ Related: #2549, #3404, #3409.
     - A check that does not exercise its branch prints SKIP, never PASS.
   - Related: #3005.
   - **Route:** tool selftest.py (force the failed-link branch with a temporary registry; a branch not exercised prints SKIP); not built (the v6b check now runs on every card, the failure branch is still not forced).
+
+3461. **Recurrence of #740 and #3369: a JSON file written by Windows PowerShell 5.1 `Set-Content -Encoding UTF8` carries a byte-order mark, and Python's `json.load(open(f, encoding='utf-8'))` rejects it.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up. The highlights file `highlights_2026-12-20.json` was written with `ConvertTo-Json | Set-Content -Encoding UTF8`; the first card dry run stopped with "Unexpected UTF-8 BOM". Nothing was posted. The file was rewritten without the mark, and the KhairHub cursor file, written the same way, was fixed too.
+  - **How to apply:**
+    - Write the daily JSON files with Python, or with `[System.IO.File]::WriteAllText($p, $txt, (New-Object System.Text.UTF8Encoding($false)))`, and check the first bytes (`123` for "{", not `239,187,191`).
+    - The card tool should also read these files with `utf-8-sig`, as its sibling tools already do for the registry.
+  - Related: #740, #3369, #1886.
+  - **Route:** skill hub-daily-standup (step 3: how to write highlights_<date>.json); `utf-8-sig` in standup_card.py not built.
