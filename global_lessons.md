@@ -19067,3 +19067,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
 **Problem:** The Teams deep link opened, but the page stayed blank: innerText was empty and there was no composer and no [data-mid]. show_pane said "this session isn't open in any window". A hidden pane in a closed session window never renders Teams, so the composer never appears, and the same applies to a wiki render check. The first attempt failed without sending anything. It worked once the owner opened the session window.
 **Rule:** Before posting through the Browser pane, check document.body.innerText length, that .ck-editor__editable exists, and that the last [data-mid] is the chat's newest message. If show_pane reports that no window is open, stop and ask the owner to open the session window, or to post the text themselves. Never wait in a loop and never sign in. After Send, the first data-mid is a temporary client id: read it again until a real id appears, then read the message back through Graph by that id.
 **Check:** the composer check returns editor=true, lastMid equals the newest message from Graph, and len>0.
+
+3485. **Recurrence of #3322: in Git Bash on Windows, `TZ=Asia/Qatar date` prints UTC; a Doha time stamped that way was 3 hours early. Take `date -u` and add 3 hours.**
+  - **Evidence:** 20 Dec 2026, Archiving wiki 2065 v51 draft. `TZ=Asia/Qatar date +%H:%M` printed 14:42 and was written into the page as "14:42 Doha"; `date -u` gave 14:43 straight after, so the zone name was ignored (Git Bash has no zoneinfo for it) and the real time was 17:42 Doha. Caught before the dry run was shown to the owner and fixed in the draft. Same turn: calling the secret gate through `powershell -Command` from Bash failed on the execution policy (scripts disabled); the PowerShell tool runs it.
+  - **How to apply:**
+    - Take times from `date -u` and convert by arithmetic (Doha = UTC+3, Cairo = UTC+2), or from the PowerShell tool's `[TimeZoneInfo]` conversion; never from `TZ=<zone> date` in Git Bash.
+    - Before showing a draft, compare each time stamp in it with the last `date -u` output.
+    - Run the secret gate from the PowerShell tool, not by wrapping it in `powershell -Command` from Bash.
+  - Related: #3322, #2957.
+  - **Route:** hook (warn on `TZ=` with `date` in a Bash command); not built
