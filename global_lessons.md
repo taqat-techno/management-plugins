@@ -18776,3 +18776,12 @@ Related: #2549, #3404, #3409.
     - After any dialog click, take a screenshot to see that the dialog closed.
   - Related: #3318, #2940, #2463, #2330.
   - **Route:** skill teams-message (section 4, step 3)
+
+3452. **Before drafting a message that quotes what someone wrote, open the quoted message itself and take its place (chat message or work-item comment) from there, not from a hand-off's wording. (Recurrence of #2956, #2906.)**
+  - **Evidence:** 20 Dec 2026. A Teams digest hand-off said Hatem Abdelaziz Mohamed "named you in his pipeline update ([#38926]…): 'no longer needed'". My first draft to him said "You wrote on #38926 on 17-Dec". The live read of #38926 and #69711 found no such comment by him; a date-window chat search found it in the HUB chat (message 1797512693125, 17-Dec 15:04 Cairo; the work item was only named in his title). The draft was corrected and approved again before posting.
+  - **How to apply:**
+    - For each "he wrote X" line in a hand-off, search the source (chat window, then work item) and copy the place, time and message id from the hit.
+    - The re-read right before posting is the net that catches it; keep it even when the owner has already approved the text.
+    - Say in the draft only the place the live read confirmed.
+  - Related: #2956, #2906, #2905.
+  - **Route:** skill teams-message (section 2, Draft)
