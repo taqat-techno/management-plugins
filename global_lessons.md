@@ -19243,3 +19243,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - When a post asks for an answer, say in the report how long ago the post was and that the read was taken after it.
   - Related: #3071, #2884, #3295.
   - **Route:** skill session-close (step 5: re-read the chat after the last write and before the report)
+
+3503. **A status-page generator whose update guard compares the live page with the previous version number fails when that version was built but never pushed; compare with the newest published file instead.**
+  - **Evidence:** 20 Dec 2026 (Cattle Fattening status page). v37 (a date refresh) was built by a scheduled check and not pushed; v38 was then built on top. `update` for v38 would have refused, because `published_v37.md` did not exist. I changed the guard in `Status\status_page_v1.py` to fall back to the newest earlier `published_v*.md` and kept the live-equals-base check, so a hand edit is still caught. v38 and v39 were pushed with it, `verify` byte-identical both times, and each `before_vN.md` equalled the previous published body.
+  - **How to apply:**
+    - In any generator with a "live must equal the previous version" guard, resolve the base as the newest earlier published file, never as version minus one.
+    - Keep the rollback body check (`before_vN.md` equals the base) after every push.
+  - Related: #3475.
+  - **Route:** skill ado-write (wiki publishing guards: base = newest published file, not N-1)
