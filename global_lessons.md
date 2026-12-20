@@ -19226,3 +19226,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Get the Send button through `find` (ref) rather than a CSS selector in the click call.
   - Related: the 15 Dec deep-link launcher lesson in the teams-message route.
   - **Route:** skill teams-message (browser post route: header/editor assert, re-navigate)
+
+3501. **When a decision owner's reply contains an abbreviation you do not know, list the plausible readings in the question to the owner instead of only asking "what does it stand for": the reading decides whether the reply is a commitment or a hope.**
+  - **Evidence:** 20 Dec 2026, Electronic Services. Salah answered "DT promised to build it by March ISA". I recorded "ISA" as unexplained on #52496 (comment 21602628) and on wiki 2067 v26, and asked him what it stands for. In Arabic-speaking teams "ISA" is a common short form of "in sha Allah" (God willing), which would make March a hope; I did not put that reading in front of the owner. The owner then explained it as DT's promise to build it by March 2027, as initially stated; it went on #52496 (comment 21602632) and wiki 2067 v27 as the owner's reading, not Salah's confirmation, with Salah asked to confirm.
+  - **How to apply:**
+    - In the comment or message that asks, name the two or three likely readings and say what each would mean for the date or the decision.
+    - Record the answer as the owner's reading until the author confirms, and keep "discussed, not approved".
+    - A year or month in a reply with no year is asked for, not supplied (the year 2027 came from the owner).
+  - Related: #3041, #3152.
+  - **Route:** none
