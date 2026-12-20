@@ -19302,3 +19302,11 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - A session with no section yet is still planning: page back with `before_uuid` and a large limit to find the owner's last message.
     - If a project's HISTORY.md is not in its folder, search the parent folder before concluding nothing was recorded.
   - **Route:** none (cross-session status check; no skill covers it yet)
+
+3510. **When one meeting recap is routed to many project sessions, each session asks the same decision owner on its own; the routing session must name that risk up front and give the owner one table of every ask per person.**
+  - **Evidence:** 20 Dec 2026, Weekly Meeting with Semir. The PM review recap went to 11 project sessions. By the evening, 9 of them had sent or tagged Mohamed Salah Basha in a separate ask (Teams posts, one-to-one notes and work-item comments), with deadlines from Mon 21 to Thu 31 Dec. No session could see the others' asks; the total showed up only in the status check that read every project's HISTORY.md.
+  - **How to apply:**
+    - In the routing message, name the people several projects will need answers from, and tell each session to check whether that person is already being asked today.
+    - After the sessions finish, give the owner one table per person: project, ask, channel, message id, deadline.
+    - Offer the owner a single combined message to that person, approved word for word, instead of more separate follow-ups.
+  - **Route:** none (routing message for the next multi-project review)
