@@ -19251,3 +19251,15 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Keep the rollback body check (`before_vN.md` equals the base) after every push.
   - Related: #3475.
   - **Route:** skill ado-write (wiki publishing guards: base = newest published file, not N-1)
+
+3504. **Addendum to #3499: `git status` showing "M" on global_lessons.md with an empty `git diff` is a stale file stat, not an uncommitted edit. Check the content against HEAD and run `git update-index --refresh` before reporting it as uncommitted or making a commit. A push of the lessons branch carries every session's lessons, so report the count of commits it publishes.**
+  - **Evidence:** 20 Dec 2026, KhairStore Main Session.
+    - After the #3499 Route line was set to "built", the owner said "commit the global lessons change". `git status --short` showed ` M global_lessons.md`, but `git diff` and `git diff --stat` were empty (core.autocrlf=true).
+    - `git show HEAD:global_lessons.md` already held the line: checkpoint commit a488b48, from another session's append of #3500 and #3501 at 17:07. `git update-index --refresh` cleared the "M", and no empty commit was made.
+    - Next, "push the global lessons branch": the branch was 21 commits ahead of its upstream, most of them other sessions' lessons (#3500, #3501 and others). The secret gate came back CLEAN (exit 0), and the push went 7240d8f..cc26243. No PR.
+  - **Rule:**
+    - Treat "M" with an empty diff as no change. Confirm with `git show HEAD:<file> | Select-String -SimpleMatch '<edited text>'` and `git log -1 -S'<text>'`. Run `git update-index --refresh`, then report "already in <commit>".
+    - Never make a commit to clear a stat-only "M". Never commit other sessions' files to "clean up" the status.
+    - Before pushing, report the commits ahead of the upstream (not only of main) and that they include other sessions' lessons. The gate and the branch check from #3499 still apply.
+  - Related: #3499.
+- **Route:** skill session-close step 1 (#3499 bullet: stat-only "M" check, ahead-of-upstream count); built 20-Dec-2026
