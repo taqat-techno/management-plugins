@@ -19112,3 +19112,11 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Do not set `PYTHONIOENCODING` for a `-I` run: isolated mode drops it.
   - Related: #2567, #1520, #1593.
   - **Route:** hook (warn on `PYTHONIOENCODING` or a bare `open(..., 'w')` in a `py -I` Bash command); not built
+
+3490. **Do the chat-open click and the chat-title check in two separate browser calls: a title read inside the click's own call returned the previous chat, so a guard placed there guards nothing.**
+  - **Evidence:** 20 Dec 2026, posting to the Electronic Services internal chat. One JS call clicked the sidebar item and, after 5 seconds, returned `chat-title` = "NAFLA Website (Internal Channel)" with an empty editor; the next call, a few seconds later, showed "Electronic Services Project (Internal Team)". Nothing was typed in the wrong chat because the load-and-send script re-checked the exact title (and the editor, draft length and counts) before `setData` and before Send.
+  - **How to apply:**
+    - Call 1: click the `[role="treeitem"]` whose text equals the chat name. Call 2: read `[data-tid="chat-title"]`, the newest message and an empty editor. Only then load the approved HTML.
+    - Keep the exact-title check inside the load script and again inside the Send script; it is the guard that actually stopped a wrong-chat post.
+  - Related: #3415, #3160.
+  - **Route:** skill teams-message (section 4, step 2: split click and check into two calls)
