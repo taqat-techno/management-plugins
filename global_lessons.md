@@ -19053,3 +19053,10 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - Compare a recap's "all done" against what is still expected (notes promised, questions pending), not only against what was received.
   - **Route:** skill project-check (meeting-outcome sync step) and reference project-sync-ssot.md (A-section: sources that are reported, not verified)
   - Related: #3474, #3412.
+
+## Verify every term in a meeting recap against the project record before writing (HubSpot vs HUB-Spoke)
+
+3483. **Context:** Apiary and Honey, 20 Dec 2026. A Copilot recap of the bi-weekly PMO review named a "HubSpot" integration as the project's next dependency. Another session relayed it, asking for an action plan.
+**Problem:** "HubSpot" appeared nowhere in the project record: 0 Azure DevOps items, 0 of the 40 wiki pages, no chat message. The record has called the planned link "HUB-Spoke" since 3 Nov. The recap's speech-to-text had most likely turned an internal term into a product name. Writing it as given would have put a dependency that does not exist on the work items, the wiki and Teams. The same recap also reported a "client acceptance" that has no written trace anywhere.
+**Rule:** Before a meeting recap enters any record, look up every named system, product, dependency and decision it contains in the project record (work items, the whole wiki tree, chat, mail). Treat a name with no match as a possible transcription error and ask the owner before writing. Record oral-only claims as "reported in the meeting, not yet in writing", and ask the person who made them for the written trace.
+**Check:** a list of the recap's terms with their match counts. Every zero-match term is either cleared with the owner or rewritten.
