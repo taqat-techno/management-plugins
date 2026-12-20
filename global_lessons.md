@@ -19136,3 +19136,20 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - A meeting decision to close a project becomes change requests to whoever owns the states, plus a note. Never report it as closed before the board says so.
   - **Route:** skill teams-message (§1 read step: check meetings since the draft) and skill project-check (held drafts carry the "meeting since?" flag)
   - Related: #3474, #3482, #3210, #3012.
+
+## Lossy az console reads of wiki content; push wiki pages from the file with an ETag guard
+
+3492. **Recurrence of #1666: PowerShell capture of `az devops invoke` output dropped every emoji from a wiki page. Read wiki content as UTF-8 through Python REST, or start from the saved local base. Publish from the file with an ETag guard, never by pasting the content into a tool call.**
+  - **Evidence:** NAFLA, 20 Dec 2026, refresh of page 2235.
+    - `$j = az devops invoke ... includeContent=true` printed "Unable to encode the output with cp1252 encoding. Unsupported characters are discarded". The saved pages had blanks where 🟢🔴🔵⚪ were.
+    - This was caught because the status cells looked empty. The draft was then built from the local `Wiki_Project_Status_v12.md`, whose ETag fd04238b matched the live page.
+    - It was published by a Python script that took a token from `az account get-access-token`, held in memory only.
+      - The script GETs the page and its ETag, and stops unless the ETag starts with the expected base.
+      - It PUTs the file's UTF-8 bytes with If-Match, then GETs again and compares the content.
+    - Result: PUT 200, content identical, emoji present, new ETag cfddd9a6.
+    - Also seen: the MCP `wiki_list_pages` caps `top` at 100 with no continuation, and `recursionLevel=full` returns paths with id None. Get the ids by fetching each path.
+  - **How to apply:**
+    - Treat any az console read that prints the cp1252 warning as lossy. Never use it as a base, and never draw a finding from it.
+    - For wiki writes: base = the local file whose ETag matches live; push from the file; read back and compare; then render-check in the browser.
+  - **Route:** skill ado-write (wiki publishing: UTF-8 read path and file-based push with ETag guard)
+  - Related: #1666, #1783, #2651.
