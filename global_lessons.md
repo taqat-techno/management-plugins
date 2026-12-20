@@ -19044,3 +19044,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - When a published page states it wrongly, correct it in the next version and say so in its change block.
   - Related: #2678, #3255, #3088.
   - **Route:** skill teams-message (section 1: "nothing new" needs the list read); not built
+
+3482. **In a Copilot recap of a multi-project meeting, a term in one project's section can come from another project's discussion. Before you record or ask about an unexplained term, search the same recap for it. If it belongs to another project's section, mark it "unexplained, possibly a transcript mix-up", leave it out of every record, and ask the speaker one plain question (Maein, 20 Dec 2026).**
+  - **Evidence:** In the PM bi-weekly review recap, section 7 ("Final Project Awaiting Sign-Off", unnamed; the owner confirmed it is Maein) said Salah "referred to issues involving Hassan and matters related to HubSpot". No Maein chat, mail, work item or wiki page mentions HubSpot. The same recap names HubSpot as the Apiary and Honey dependency (section 2.4 and decision row 4). The recap also said "all requested changes are implemented", while the live record shows more client notes and a roles question still to come. C9 and W21 recorded only what the live record confirmed. Hassan and HubSpot went into no record and became a single question to Salah (v32, one to one).
+  - **How to apply:**
+    - For every term in a recap section that the project's own records don't contain, grep the whole recap first, then the project's chats, mail, board and wiki.
+    - A term found only in another project's section is "unexplained": it never goes into a comment, wiki note or Teams statement. Put it to the speaker as a question.
+    - Compare a recap's "all done" against what is still expected (notes promised, questions pending), not only against what was received.
+  - **Route:** skill project-check (meeting-outcome sync step) and reference project-sync-ssot.md (A-section: sources that are reported, not verified)
+  - Related: #3474, #3412.
