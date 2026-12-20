@@ -18919,3 +18919,12 @@ Related: #2549, #3404, #3409.
     - After the send, read the message back by id through Graph (text, mentions, links) and record it in the state file, the batch file and HISTORY.
   - Related: #2695, #2696.
 - **Route:** skill teams-message (posting section: a scheduled run hands posting to the main session); not built.
+
+3466. **A record of the owner's decision-maker's answers is scoped by author and time window, not by the thread that prompted it: list everything he wrote in the window and say how many before drafting.**
+  - **Evidence:** 20 Dec 2026, HUB. Aya Ashraf asked in the chat for three decisions; Mohamed Salah Basha answered on her items at 11:09 Cairo (five comments). I drafted the wiki line and the "record" step around those five. Only when I drafted the H2 record did a query of the items he had changed that day (`ChangedBy` plus the date, then his comments) show **17 comments on 17 items, posted in 26 seconds**; 12 of them had nothing to do with Aya's request.
+    - The wiki line published an hour before named only the five; it already said the H2 record was the next step, and the same edit pointed it to the full record.
+  - **How to apply:**
+    - When asked to record a decision-maker's answers, first list all he wrote in the window (WIQL on `ChangedBy` and `ChangedDate`, then his comments; a Teams search by sender and day) and say the count in the draft ("17 comments, 5 tied to Aya's request").
+    - A batch posted by a tool arrives in seconds, so an answer to one question usually comes with others; re-run the list right before writing and stop if it grew.
+  - Related: #3320.
+  - **Route:** skill hub-governance-triage (recording a ruling: list the author's whole batch first); not built
