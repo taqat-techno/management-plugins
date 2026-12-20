@@ -18708,3 +18708,14 @@ Related: #2549, #3404, #3409.
     - Say in one line that the plan was found complete and where the evidence is; never replay a step "to be safe".
   - Related: #3338, #3390.
   - **Route:** skill teams-message (before editing a posted message from an older plan, read `lastEditedDateTime` and the HISTORY record first)
+
+3445. **When a script rewrites a file in place, build the complete new bytes first, write them to a temporary file and swap it in with `os.replace`; never write `open(path, "wb").write(build())`. The open runs first and empties the file, so any error while building the new text leaves the file empty.**
+  - **Evidence:** 20 Dec 2026, Global Lessons.
+    - A script inserting the hand-off gate line into 8 scheduled-task prompts used `open(p, "wb").write(nl.join(lines).encode())`. `nl` was bytes and `lines` was text, so the join raised TypeError after the file had been opened for writing.
+    - `archiving-board-check-sun-wed\SKILL.md` was left at 0 bytes. The backup taken a minute earlier restored it byte for byte; no run was due (next 23 Dec).
+    - The fixed script built the bytes first, wrote `<file>.tmp` and called `os.replace`; a second pass confirmed each file changed by exactly one line.
+  - **How to apply:**
+    - Back up every file before a scripted edit, outside OneDrive.
+    - Dry-run first and print each file's anchor and line ending.
+    - After applying, diff each file against its backup and confirm the expected line count.
+  - **Route:** none (general scripting practice; covered by the backup-before-edit rule)
