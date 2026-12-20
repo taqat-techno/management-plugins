@@ -19035,3 +19035,12 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - If this happened by mistake: remove the lines from the notes file, and add a correction line to HISTORY.md instead of deleting anything.
   - Related: #2819, #3158, #3220, #3404, #3409, #3413.
 - **Route:** skill session-close (step 5 "Other projects touched": hand to that project's session, nothing in this project's records); skill scheduled-check §3a (a cross-task guard review proposes per-project changes to their own sessions); not built
+
+3481. **Recurrence of #2678 and #3255: a "nothing new" chat line was written from a search plus a read of one known message, and missed four messages; re-read the message list itself before stating it.**
+  - **Evidence:** 20 Dec 2026, Archiving wiki 2065 v50 (~17:28 Doha) says the team chat had nothing after Salah's file message of 19-Dec 19:43 Doha. The re-read before the draft was a date-window search (which returned only other chats) plus a read of message 1797698600772 by id. The session-close sync check, reading the message list, found four messages 10:59-11:07 Doha (Salah, Yussef, Aya; newest 1797754029282): short messages about Aya starting work during Yussef's leave, no case or decision.
+  - **How to apply:**
+    - "Nothing new since X" needs the chat's message list (first page) read in the same turn, not a read of X by id; the search only adds to it.
+    - A search page full of other chats says nothing about the project chat: page it, or read the list.
+    - When a published page states it wrongly, correct it in the next version and say so in its change block.
+  - Related: #2678, #3255, #3088.
+  - **Route:** skill teams-message (section 1: "nothing new" needs the list read); not built
