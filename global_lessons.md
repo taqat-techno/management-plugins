@@ -18795,3 +18795,14 @@ Related: #2549, #3404, #3409.
     - List every task that reads "since the previous run of X" and re-check its start time.
     - Test-run once after the change and confirm the count reaches past one page.
   - **Route:** skill scheduled-check
+
+3454. **A long-running Claude Code session started in the wrong folder can move itself with `change_directory`, keeping its id and history; ask it in one short message, let the owner approve the folder, and read the new `cwd` back with `get_session`. Opening a new session instead loses the history and forces every task and notes rule that names the session id to be repointed.**
+  - **Evidence:** 20 Dec 2026, Global Lessons, operating model step 10.
+    - The pinned "Electronic Services Project" session (`local_e3d3f828`) had worked in `Projects\Cattle\User Guide` since 21 Oct 2026, so the ES notes file (`Archiving & Electronic Services System\CLAUDE.md`) never loaded for it.
+    - One `send_message` asked it to call `change_directory`; the owner approved the folder; `get_session` then showed the ES folder with the same id. Only one sentence in `es-check` needed changing.
+    - The move takes effect when that session's turn ends; until then `get_session` still shows the old folder.
+  - **How to apply:**
+    - Check a main session's `cwd` with `get_session` when its project's notes file seems not to load.
+    - Prefer the move over a new session when tasks, notes rules or hand-offs name the session id.
+    - Not yet verified: whether the folder's `CLAUDE.md` loads mid-session after the move or only at the next session start or compaction.
+  - **Route:** reference project-final-update.md (main-session checks)
