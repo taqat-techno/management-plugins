@@ -18887,3 +18887,12 @@ Related: #2549, #3404, #3409.
     - To fit: shorten the highlight text and drop item ids and PR links first (each linked id is about 90 to 100 bytes in the card), and mark an older point solved only when real evidence exists.
   - Related: #3320, #3329, #3355, #2466.
   - **Route:** skill hub-daily-standup (step 5, before `--post`)
+
+3463. **One quantity shown in two sections of a card must come from the same snapshot: a live read in one section and a data-file read in the other differ by however long the data step ran.**
+  - **Evidence:** 20 Dec 2026, HUB stand-up card. Focus said "Returned by QC: 41" (read live at 10:41) while Progress said "Return 39" (data file, 09:48). The data step had taken 28 minutes and two more stories went to Return. The owner asked to make Focus match Progress.
+    - The data file keeps only the New total, not the per-person New split, so Return now comes from the data file's own list, New stays live, and the tool prints a WARNING when its live total differs from Progress.
+  - **How to apply:**
+    - Before adding a live read next to snapshot figures, check whether the same number is already on the card; if it is, use one source, or store the per-person split in the snapshot when it is collected.
+    - Print a warning when two sources on one card disagree, so the run report shows it.
+    - Expect the gap to be minutes on a normal day and almost an hour when the data step is slow.
+  - **Route:** tool standup_data.py (store the per-person New split in the data file so Focus can use the snapshot for both states); not built.
