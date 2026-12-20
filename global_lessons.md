@@ -19233,5 +19233,5 @@ On 20 Dec 2026 (Textile Factory) the owner answered "Signed in, continue", but n
     - In the comment or message that asks, name the two or three likely readings and say what each would mean for the date or the decision.
     - Record the answer as the owner's reading until the author confirms, and keep "discussed, not approved".
     - A year or month in a reply with no year is asked for, not supplied (the year 2027 came from the owner).
-  - Related: #3041, #3152.
+  - Related: none checked (an earlier reference to #3152 was wrong: that lesson is about Outlook DASL searches).
   - **Route:** none
