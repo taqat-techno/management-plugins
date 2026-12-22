@@ -19407,3 +19407,10 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
 **Rule:** Before Send, also check that the page has no "sign in again" banner. After Send, a data-mid that stays temporary is not a post: confirm it through Graph. When the pane's session has expired, ask the owner to sign in inside the browser pane (not the Teams app), never sign in yourself, and resend only after Graph shows no copy since the send time.
 **Check:** Graph returns the message id with its mentions and links, and there is one copy.
   - **Route:** skill teams-message (posting through the browser composer)
+
+3521. **In the Teams web client, the chat sidebar is off-canvas in a narrow Browser pane, and TrustedHTML blocks `innerHTML` and `DOMParser`; widen the viewport first and count the composer's links and mentions with plain string matches on `getData()`.**
+  - **Evidence:** 22 Dec 2026, Archiving internal chat post, message 1797934508587. The pane was 407 px wide. A ref click on the "Archiving System Project (Internal Team)" tree item failed with "entirely outside the viewport". After `resize_window` 1400x900 the title read the right chat. The first read-back script failed on `innerHTML` ("requires 'TrustedHTML' assignment"), and a `DOMParser` retry failed the same way. Regex counts on `ck.getData()` worked: 30 links, 11 mention groups, signature present. The post was confirmed "Sent", and the Graph read showed 4 at-mentions.
+  - **How to apply:**
+    - Before opening a chat in the Browser pane, set the viewport to about 1400x900, then confirm `[data-tid="chat-title"]`. Reset it to "desktop" after the post.
+    - In Teams page scripts, never assign `innerHTML` or call `DOMParser`. Count links, `<readonly` and `<mention ` with string matches on `getData()`, and return the full HTML for the H1 hook.
+  - **Route:** teams-message skill, section 4 (post); not built
