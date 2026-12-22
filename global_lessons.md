@@ -19443,3 +19443,9 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Check a scheduled run's hand-off against the live records (page by id, the chat message by `read_resource`) before acting on it, such as removing a one-time instruction. A peer's report is a lead, not proof.
   - Related: #3112 (MCP fails on `%2D` file names), #3480.
 - **Route:** skill ado-write (wiki read-back: REST by page id when the MCP tool says "not found"); built 22-Dec-2026
+
+3525. **Recurrence of #2355 and #1528: an "Urgent" Teams post means the message delivery type, set under + (Actions and apps) > Set delivery options. Do not answer it with "URGENT" in the title (KhairGate HUB, 22 Dec 2026).**
+  - **Evidence:** the owner asked for an urgent post. The draft carried the word in the title, and the owner had to say "not title but type urgent". The teams-message skill section 4 (#3330) still says the built-in browser composer has no delivery options, although #2355 (and this session: Graph importance `urgent`, message 1797939908973) shows it does.
+  - **How to apply:** on "urgent" or "important", first open + > Set delivery options and confirm the banner; use a title prefix only if that menu is truly absent. Correct the #3330 line in the skill.
+  - Related: #2355, #3330.
+  - **Route:** skill teams-message (section 4 Urgent bullet: delivery options are under +; replaces the "no delivery options" wording)
