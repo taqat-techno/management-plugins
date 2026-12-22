@@ -19343,3 +19343,13 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - When a question goes to a chat the scheduled check does not read, either add that chat to the check's reads for the reply, or state in the close-out that the main session must read it, with the date.
   - **Route:** skill session-close step 5 (re-read the chats posted in before recording "waiting")
   - Related: #3412, #3070.
+
+## Date a decision by the clock, not by the conversation's last events
+
+3514. **Date an owner decision by the clock when it is given, not by the date of the last events in the conversation. After a context summary, the newest dated events can be days old (Maein, 22 Dec 2026).**
+  - **Evidence:** The owner said "Close it" (HubSpot point) on 22 Dec. The conversation had resumed from a summary whose newest events were 20 Dec, and I wrote "closed by the owner 20 Dec" into the state file, HISTORY.md and the maein-check task. The 22 Dec 11:20 scheduled-check status line in Maein.md showed the real date. I caught it at session close and corrected all four records.
+  - **How to apply:**
+    - Before writing any dated record of a decision, read the clock once (`py -I -c "import datetime,zoneinfo;print(datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Qatar')))"`).
+    - Keep two dates apart: when the event happened (a message's own timestamp) and when it was read or decided.
+  - **Route:** skill scheduled-check section 2 (time arithmetic: read the clock before dating a record)
+  - Related: #2604, #3008.
