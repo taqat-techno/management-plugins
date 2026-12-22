@@ -19399,3 +19399,11 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Build the rollback folder name from today's date at run time (`date.today()`), not from a literal.
     - After a publish, check the pre-edit copy's real path with `ls` before writing it into HISTORY.
   - **Route:** the ado-write skill's wiki publish pattern; not built
+
+## A Teams post through the browser pane can sit queued behind an expired sign-in; confirm through Graph before any resend
+
+3520. **Context:** Apiary and Honey, 22 Dec 2026. Teams v25, approved word for word, was posted through the browser pane. The page loaded, the composer passed its check, and I clicked Send at 08:57 UTC.
+**Problem:** The message appeared in the chat with a temporary data-mid (19 digits) and a "sending" circle, but Graph never had it. A red banner, "We need you to sign in again", showed the pane's Teams session had expired, so the message sat queued for 15 minutes. The owner first signed in to his own Teams app, which does not reach the pane, then signed in inside the pane (passkey). The queued copy went out by itself at 09:12:33 UTC; a resend would have posted it twice.
+**Rule:** Before Send, also check that the page has no "sign in again" banner. After Send, a data-mid that stays temporary is not a post: confirm it through Graph. When the pane's session has expired, ask the owner to sign in inside the browser pane (not the Teams app), never sign in yourself, and resend only after Graph shows no copy since the send time.
+**Check:** Graph returns the message id with its mentions and links, and there is one copy.
+  - **Route:** skill teams-message (posting through the browser composer)
