@@ -19384,3 +19384,11 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - A clock time earlier than the previous record's time on the "same" day is a sign the day has changed. Stop and read the date.
   - Related: #2369, #2957, #3008, #3067.
 - **Route:** skill session-close step 4 (read the full date, not only the time, before stamping); built 22-Dec-2026
+
+3518. **Recurrence of #3295 and #3320: a digest hand-off covers its own window, not this session's; reading the chat from the session's own cursor found three developer answers the digest left out.**
+  - **Evidence:** 22 Dec 2026, Archiving. The Teams morning digest covered 21-Dec 08:30 to 22-Dec 11:05 Doha. This session's read point was 20-Dec 11:07 Doha (message 1797754029282). Reading from that point found Aya Ashraf's answers of 20-Dec 23:17 Doha (the TC-10-2 text rule now built as Emad ruled, on DEV 20261220.1) and 21-Dec 02:03 Doha (the TC-04-2 screen answer), and Emad's two reports of 20-Dec. None of them was in the digest. Both changed items on wiki 2065 v52.
+  - **How to apply:**
+    - On a digest hand-off, read the chat from the session's own read point (`chat_cursor_internal` in the state file), not from the start of the digest's window.
+    - Name the gap between the two in the report ("the digest starts at X; this session last read at Y").
+  - Related: #3295, #3320, #3481.
+  - **Route:** teams-message skill section 1 step 4 (add "from the session's own cursor"); not built
