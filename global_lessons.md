@@ -19431,3 +19431,15 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - When a hand-off reports a write beyond the approved scope, read it back, record it as written by the other session, and tell the owner; never delete it without the owner's word.
   - Related: #3339, #2902, #3467.
   - **Route:** reference project-sync-ssot.md (approval scope: only the targets named in the question; optional targets need their own yes; text only, not built)
+
+3524. **The Azure DevOps wiki MCP tool can fail on a page-id URL (`…/_wiki/wikis/<wiki>/<id>/<Title>`) with "Page with id N not found" even though the page exists. This is a tool failure, not a missing page: read it by REST `GET <wiki>/pages/<id>?includeContent=true&api-version=7.1` before reporting it as gone or doubting a run's hand-off.**
+  - **Evidence:** 22 Dec 2026, KhairStore Main Session, checking the weekly run's hand-off (page 2119 republished at 14:11).
+    - `wiki_get_page_content` with url `…/KhairGate-Wallet.wiki/2119/KhairStore-Readiness-Report` returned "Error fetching wiki page content: Page with id 2119 not found".
+    - The same minute, `kr.call("GET", kr.WIKI + "/pages/2119?includeContent=true&api-version=7.1")` (khairstore_readiness.py) returned path `/KhairStore/KhairStore Readiness Report` and the new lines: the 20 Dec review, action 21, the 2026-12-22 trend row.
+    - The Teams card was confirmed independently too: `read_resource` on message 1797938460961 showed the correction word for word, with mentions.
+    - Only then was the one-time task bullet removed (backup SKILL.md.bak-2026-12-22).
+  - **How to apply:**
+    - To read a wiki page by id, use REST `pages/<id>`. If the MCP tool says "not found", try REST before saying anything about the page.
+    - Check a scheduled run's hand-off against the live records (page by id, the chat message by `read_resource`) before acting on it, such as removing a one-time instruction. A peer's report is a lead, not proof.
+  - Related: #3112 (MCP fails on `%2D` file names), #3480.
+- **Route:** skill ado-write (wiki read-back: REST by page id when the MCP tool says "not found"); built 22-Dec-2026
