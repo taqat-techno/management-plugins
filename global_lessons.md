@@ -19466,3 +19466,9 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:** never convert a message time by hand; compute both zones with `zoneinfo` from the server stamp, and reject any time later than the clock.
   - Related: #3457, #3434.
   - **Route:** tool record-writing scripts (derive Cairo and Doha from the UTC stamp with zoneinfo)
+
+3529. **Recurrence of #3528: in Git Bash on Windows, `TZ=Africa/Cairo date` silently prints UTC, so a record stamped with it is two hours early (KhairGate HUB, 22 Dec 2026).**
+  - **Evidence:** `TZ=Africa/Cairo date` printed "11:56 GMT" at 13:56 Cairo, and a HISTORY line was written as 12:07 for a 14:07 change.
+  - **How to apply:** take Cairo and Doha times from Python `zoneinfo`, never from `TZ=` in Git Bash.
+  - Related: #3528, #3457.
+  - **Route:** tool record-writing scripts (zoneinfo only)
