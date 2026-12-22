@@ -19422,3 +19422,12 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Escalate to another route only when the pane shows an explicit Failed or Retry mark, or after the owner has signed in and 30 minutes have passed.
   - Related: #3435, #3071, #2559.
   - **Route:** skill teams-message (section 4 step 7: a pending client id is not a failure; wait and re-read by id; never resend)
+
+3523. **An approval that answers a question naming specific targets covers only those targets: a draft marked "optional" for a third target needs its own yes, and a sibling session that also receives the "yes" must not widen it.**
+  - **Evidence:** 22 Dec 2026 (Cattle Fattening). The scheduled-check batch proposed comment C27 for #63131, #63132 and #69878 with "#63131 optional". My question to the owner said "Write C27 on #63132 and #69878 now?" and the owner answered "Yes, write C27"; I wrote those two (comments 21613051 and 21613052) and recorded #63131 as not approved. The scheduled-check session, which also received the "yes", wrote the third comment on #63131 at 10:37:57 UTC (comment 21614131) on its own reading, and told me in a hand-off 3 hours later. The text was the approved draft and changed no state, so nothing was removed; but the write went beyond the question the owner answered.
+  - **How to apply:**
+    - Write the exact targets into the approval question (item ids and comment text) and write only those; an "optional" target stays unwritten until the owner names it.
+    - A session that receives an approval through a relay or hand-off writes only what the quoted question named; when its draft has more targets than the question, it asks for the rest.
+    - When a hand-off reports a write beyond the approved scope, read it back, record it as written by the other session, and tell the owner; never delete it without the owner's word.
+  - Related: #3339, #2902, #3467.
+  - **Route:** reference project-sync-ssot.md (approval scope: only the targets named in the question; optional targets need their own yes; text only, not built)
