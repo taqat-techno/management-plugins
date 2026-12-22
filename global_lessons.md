@@ -19333,3 +19333,13 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Every post that sets a due time ends with the scheduled-task list in the same turn, right after the read-back (#3179). If no regular run falls within the first workday after the due time, offer a one-time check 15 minutes after it, on Sonnet 5.5, read and draft only.
     - The session-close sync check counts the deadlines posted this session against the scheduled tasks. A due time with no run is a pending record.
     - Route: teams-message skill (post-send step) and session-close step 5.
+
+## Re-read the chats you posted in before recording 'waiting'
+
+3513. **After posting a question in a chat that the scheduled check does not read (a one-to-one chat), re-read that chat before the session closes. The answer can arrive within a minute, and otherwise it sits unread until someone asks (Maein, 22 Dec 2026).**
+  - **Evidence:** v32 went to Salah one to one on 20 Dec at 17:38 Doha. He answered 52 seconds later (17:39 Doha, message 1797777570545). The 20 Dec session close still recorded "waiting for his answer", and the 21 and 22 Dec scheduled checks read only the two Maein group chats, so the reply stayed unread for two days, until the owner asked "check Salah reply to v32".
+  - **How to apply:**
+    - At session close (step 5, the sync check), re-read every chat the session posted in that day, newest first, and record any reply before writing "waiting".
+    - When a question goes to a chat the scheduled check does not read, either add that chat to the check's reads for the reply, or state in the close-out that the main session must read it, with the date.
+  - **Route:** skill session-close step 5 (re-read the chats posted in before recording "waiting")
+  - Related: #3412, #3070.
