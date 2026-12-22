@@ -19326,3 +19326,10 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Before writing any line into a project's notes or HISTORY, ask: is this a fact about this project? If not, the reply is the place for it (#3480).
   - Related: #3158, #3220, #3480, #3499, #3504.
 - **Route:** skill session-close step 1 (repo actions go in the reply only, not in project records); built 20-Dec-2026
+
+## Scheduling & Follow-ups
+
+3512. **Recurrence of #2875 and #3136: a posted deadline got no deadline check in the same turn. NAFLA Teams v14 (20 Dec 2026, 17:41 Doha) gave Mariem a due time of Thu 24 Dec 13:00 Doha. The scheduled-task list was not checked after the read-back, and the regular nafla-check runs Tue 22 Dec and Sun 27 Dec, either side of the deadline. The gap was found two days later, by the engine v1.2 proof run's hand-off ("NEEDS A DEADLINE CHECK"). The check was then created on the owner's yes (22 Dec).**
+    - Every post that sets a due time ends with the scheduled-task list in the same turn, right after the read-back (#3179). If no regular run falls within the first workday after the due time, offer a one-time check 15 minutes after it, on Sonnet 5.5, read and draft only.
+    - The session-close sync check counts the deadlines posted this session against the scheduled tasks. A due time with no run is a pending record.
+    - Route: teams-message skill (post-send step) and session-close step 5.
