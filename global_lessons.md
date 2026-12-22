@@ -19449,3 +19449,9 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:** on "urgent" or "important", first open + > Set delivery options and confirm the banner; use a title prefix only if that menu is truly absent. Correct the #3330 line in the skill.
   - Related: #2355, #3330.
   - **Route:** skill teams-message (section 4 Urgent bullet: delivery options are under +; replaces the "no delivery options" wording)
+
+3526. **Recurrence of #3398: in a generated EN/AR report, isolate every date in the Arabic view from the first build, and encode parentheses as %28 %29 in every Markdown link URL (KhairGate HUB, 22 Dec 2026).**
+  - **Evidence:** a meeting summary with an Arabic switch showed dates as "Dec-2026-22" until wrapped in `<bdi dir="ltr">` with nowrap. Its Markdown links to the `KhairGate (HUB)` project were cut at the bracket, so both new files had to be regenerated.
+  - **How to apply:** the generator wraps dates in `<bdi dir="ltr">` and builds URLs with %28 %29; run both checks on the rendered page before showing it.
+  - Related: #3398, #1528.
+  - **Route:** agent pm-bilingual-qa (dates outside an isolate in the Arabic view; raw parentheses in Markdown link URLs)
