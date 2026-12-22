@@ -19361,7 +19361,7 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:**
     - After the third skip of the same kind of draft, put one question to the owner: keep the rule, or record "no change" in the state file and HISTORY only, with no draft.
     - Until the owner answers, the rule stands as written. Don't stop drafting, and don't edit the task.
-  - **Route:** none (owner decision pending on the Maein check's step 4b no-change draft)
+  - **Route:** none. Owner decided 22-Dec-2026: keep the no-change drafts (step 4b unchanged). Don't raise this again for Maein unless the owner does.
   - Related: #3352.
 
 3516. **Recurrence of #3485 and #3322: a time stated in chat was guessed instead of computed; "about 15:00 Doha" was really 11:15 Doha.**
