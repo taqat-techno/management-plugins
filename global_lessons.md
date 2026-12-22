@@ -19353,3 +19353,13 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Keep two dates apart: when the event happened (a message's own timestamp) and when it was read or decided.
   - **Route:** skill scheduled-check section 2 (time arithmetic: read the clock before dating a record); built 22-Dec-2026
   - Related: #2604, #3008.
+
+## Offer to change a rule whose drafts the owner keeps skipping
+
+3515. **When the owner skips the same kind of draft several times in a row, say so and offer to change the rule that produces it. Never change it silently: the rule is the owner's (Maein, 22 Dec 2026).**
+  - **Evidence:** The Maein check must save a short "no change; owner may skip" Teams draft every run (owner request, 13 Dec 2026, step 4b of the task). The owner skipped v28 (16 Dec), v29 (17 Dec) and v33 (22 Dec), all no-change notes that asked nothing. v30 was approved but never sent and then replaced. Each draft costs a run step, a file, a state entry and an owner decision, and none has been posted.
+  - **How to apply:**
+    - After the third skip of the same kind of draft, put one question to the owner: keep the rule, or record "no change" in the state file and HISTORY only, with no draft.
+    - Until the owner answers, the rule stands as written. Don't stop drafting, and don't edit the task.
+  - **Route:** none (owner decision pending on the Maein check's step 4b no-change draft)
+  - Related: #3352.
