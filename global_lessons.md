@@ -19455,3 +19455,8 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:** the generator wraps dates in `<bdi dir="ltr">` and builds URLs with %28 %29; run both checks on the rendered page before showing it.
   - Related: #3398, #1528.
   - **Route:** agent pm-bilingual-qa (dates outside an isolate in the Arabic view; raw parentheses in Markdown link URLs)
+
+3527. **A report that feeds a team meeting needs a team edition from the start: no individual rankings in anything the team can receive (KhairGate HUB, 22 Dec 2026).**
+  - **Evidence:** the investigation report for the meeting carried per-person rankings. The owner asked whether it could be shared with the team, then asked for a version without them and a short sheet of what to say.
+  - **How to apply:** when a brief asks for a meeting-ready report with ownership analysis, produce two files in the first pass: the private one for the owner, and the team one with issues, actions and owners but no rankings of people. Say which one may be shared.
+  - **Route:** reference (meeting-report deliverables)
