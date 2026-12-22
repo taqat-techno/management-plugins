@@ -19392,3 +19392,10 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Name the gap between the two in the report ("the digest starts at X; this session last read at Y").
   - Related: #3295, #3320, #3481.
   - **Route:** teams-message skill section 1 step 4 (add "from the session's own cursor"); not built
+
+3519. **A publish script copied from the previous version kept that day's rollback folder, so the pre-edit copy for v52 (22-Dec) went into `_rollback-2026-12-20`.**
+  - **Evidence:** 22 Dec 2026, Archiving wiki 2065 v52. `put52.py` was made from `put51.py` by sed, which changed the file names, the ETag guard and the abort text but not the hard-coded `_rollback-2026-12-20` folder. The pre-edit copy `PRE-EDIT_2065_before_v52.md` is complete and usable, but HISTORY first named a `_rollback-2026-12-22` folder that does not exist; it was corrected after a check with `ls`.
+  - **How to apply:**
+    - Build the rollback folder name from today's date at run time (`date.today()`), not from a literal.
+    - After a publish, check the pre-edit copy's real path with `ls` before writing it into HISTORY.
+  - **Route:** the ado-write skill's wiki publish pattern; not built
