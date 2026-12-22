@@ -19460,3 +19460,9 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **Evidence:** the investigation report for the meeting carried per-person rankings. The owner asked whether it could be shared with the team, then asked for a version without them and a short sheet of what to say.
   - **How to apply:** when a brief asks for a meeting-ready report with ownership analysis, produce two files in the first pass: the private one for the owner, and the team one with issues, actions and owners but no rankings of people. Say which one may be shared.
   - **Route:** reference (meeting-report deliverables)
+
+3528. **Recurrence of #3457 and #3434: a send time written from a converted UTC stamp was one hour ahead (13:53 Cairo recorded as 14:53) and was also told to the owner (KhairGate HUB, 22 Dec 2026).**
+  - **Evidence:** Graph showed 11:53:50Z. Cairo is UTC+2 in December, Doha UTC+3; the Doha figure was written in the Cairo place in HISTORY, project memory, the notes status line and the closing message. The error showed only when the clock later read 13:56.
+  - **How to apply:** never convert a message time by hand; compute both zones with `zoneinfo` from the server stamp, and reject any time later than the clock.
+  - Related: #3457, #3434.
+  - **Route:** tool record-writing scripts (derive Cairo and Doha from the UTC stamp with zoneinfo)
