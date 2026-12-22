@@ -19414,3 +19414,11 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Before opening a chat in the Browser pane, set the viewport to about 1400x900, then confirm `[data-tid="chat-title"]`. Reset it to "desktop" after the post.
     - In Teams page scripts, never assign `innerHTML` or call `DOMParser`. Count links, `<readonly` and `<mention ` with string matches on `getData()`, and return the full HTML for the H1 hook.
   - **Route:** teams-message skill, section 4 (post); not built
+
+3522. **A Teams message sent from the browser pane that still shows a client-side id and a "sign in again" banner is "pending", not "failed": it can deliver on its own 25 minutes later, so re-read the chat by id before escalating or resending.**
+  - **Evidence:** 22 Dec 2026 (Cattle Fattening). Teams v39 was sent from the pane at 08:17:07 UTC. Four minutes later the connector's read still showed v38 as newest, the pane gave the message a client id (1857708510258644080) and the red banner returned. I told the owner it was "not delivered" and "stuck", asked for three sign-ins and a Claude in Chrome attempt (never connected). The message went out by itself at 08:43:24 UTC (server id 1797929004604, text identical, 7 mention groups, 4 links); I saw it only when I read the pane's own message id after the owner's "post it". A resend would have created a duplicate.
+  - **How to apply:**
+    - After Send, if the server read lacks the message, write "pending" (not "not delivered"), never resend, and re-read both the connector and the pane's `data-mid` after about 5 and 15 minutes.
+    - Escalate to another route only when the pane shows an explicit Failed or Retry mark, or after the owner has signed in and 30 minutes have passed.
+  - Related: #3435, #3071, #2559.
+  - **Route:** skill teams-message (section 4 step 7: a pending client id is not a failure; wait and re-read by id; never resend)
