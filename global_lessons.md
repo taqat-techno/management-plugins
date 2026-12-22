@@ -19472,3 +19472,8 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:** take Cairo and Doha times from Python `zoneinfo`, never from `TZ=` in Git Bash.
   - Related: #3528, #3457.
   - **Route:** tool record-writing scripts (zoneinfo only)
+
+3530. **Decode a numeric status from an Azure DevOps tool before writing it: in the PR tools `status` 1 = Active, 2 = Abandoned, 3 = Completed and `mergeStatus` 3 = succeeded (not conflicts). When a claim about a pull request goes into a comment, read it again with the REST API, which returns text values.**
+On 22 Dec 2026 (KhairGate HUB) two work-item comments (21612490 on #63056, 21612491 on #63055) said PR 2522 was Completed and PR 2467 had merge conflicts. The tool returned the numbers 2 and 3; I read 2 as Completed and 3 as conflicts. PR 2522 was Abandoned and PR 2467's merge succeeded. It was found while reading PR 2540, a REST re-read at 13:24 Cairo showed the text values, and two correction comments (21614579, 21614580) were posted on the owner's word; the digest session had also been told the wrong facts and was corrected.
+- **How to apply:** for a PR, a build or a test run, take state from the REST API's text value (`active`, `abandoned`, `completed`, `succeeded`) or from the tool's schema; never map a number from memory. Write the source and the read time in the comment.
+- **Route:** skill hub-governance-triage (guardrails); built 22-Dec-2026
