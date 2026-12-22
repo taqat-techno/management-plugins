@@ -19332,7 +19332,7 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
 3512. **Recurrence of #2875 and #3136: a posted deadline got no deadline check in the same turn. NAFLA Teams v14 (20 Dec 2026, 17:41 Doha) gave Mariem a due time of Thu 24 Dec 13:00 Doha. The scheduled-task list was not checked after the read-back, and the regular nafla-check runs Tue 22 Dec and Sun 27 Dec, either side of the deadline. The gap was found two days later, by the engine v1.2 proof run's hand-off ("NEEDS A DEADLINE CHECK"). The check was then created on the owner's yes (22 Dec).**
     - Every post that sets a due time ends with the scheduled-task list in the same turn, right after the read-back (#3179). If no regular run falls within the first workday after the due time, offer a one-time check 15 minutes after it, on Sonnet 5.5, read and draft only.
     - The session-close sync check counts the deadlines posted this session against the scheduled tasks. A due time with no run is a pending record.
-    - Route: teams-message skill (post-send step) and session-close step 5.
+    - **Route:** skill teams-message (post-send step); skill session-close (step 5)
 
 ## Re-read the chats you posted in before recording 'waiting'
 
@@ -19341,7 +19341,7 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:**
     - At session close (step 5, the sync check), re-read every chat the session posted in that day, newest first, and record any reply before writing "waiting".
     - When a question goes to a chat the scheduled check does not read, either add that chat to the check's reads for the reply, or state in the close-out that the main session must read it, with the date.
-  - **Route:** skill session-close step 5 (re-read the chats posted in before recording "waiting")
+  - **Route:** skill session-close step 5 (re-read the chats posted in before recording "waiting"); built 22-Dec-2026
   - Related: #3412, #3070.
 
 ## Date a decision by the clock, not by the conversation's last events
@@ -19351,5 +19351,5 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
   - **How to apply:**
     - Before writing any dated record of a decision, read the clock once (`py -I -c "import datetime,zoneinfo;print(datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Qatar')))"`).
     - Keep two dates apart: when the event happened (a message's own timestamp) and when it was read or decided.
-  - **Route:** skill scheduled-check section 2 (time arithmetic: read the clock before dating a record)
+  - **Route:** skill scheduled-check section 2 (time arithmetic: read the clock before dating a record); built 22-Dec-2026
   - Related: #2604, #3008.
