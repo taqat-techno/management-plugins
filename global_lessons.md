@@ -19363,3 +19363,11 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - Until the owner answers, the rule stands as written. Don't stop drafting, and don't edit the task.
   - **Route:** none (owner decision pending on the Maein check's step 4b no-change draft)
   - Related: #3352.
+
+3516. **Recurrence of #3485 and #3322: a time stated in chat was guessed instead of computed; "about 15:00 Doha" was really 11:15 Doha.**
+  - **Evidence:** 22 Dec 2026, Archiving main session. In the reply to the Teams morning digest I wrote that the chat read was "about 15:00 Doha" without running any clock command. The next `date -u` gave 08:15 UTC, which is 11:15 Doha. The draft of wiki 2065 v52 used the right time, and the owner got the correction in the next message.
+  - **How to apply:**
+    - Every time stated to the owner (chat replies included, not only drafts) comes from a `date -u` run in the same turn plus 3 hours for Doha, or from a tool's own time stamp. Never estimate it.
+    - If no clock was read in that turn, write "time not checked" rather than a number.
+  - Related: #3485, #3322.
+  - **Route:** CLAUDE.md rule candidate (time stamps); not built
