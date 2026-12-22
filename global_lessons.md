@@ -19371,3 +19371,16 @@ On 20 Dec 2026 (KhairGate HUB, DR-096) one script was to write a HISTORY section
     - If no clock was read in that turn, write "time not checked" rather than a number.
   - Related: #3485, #3322.
   - **Route:** CLAUDE.md rule candidate (time stamps); not built
+
+3517. **Recurrence of #3067 / #3008 / #2957, for the DATE: a session that resumes after a context summary or a gap can be on a later day than its records say. I stamped a session close "20 Dec" in the notes file and HISTORY.md while it was Tue 22 Dec. Read the date, not only the time, before each write, and check it against the day the records assume.**
+  - **Evidence:** KhairStore Main Session, resumed after a summary.
+    - The last records were dated 20 Dec. At "close the session" I read the clock as `%H:%M` only (11:55 Doha) and wrote "Final close 11:55 Doha, 20 Dec" and "Session closed (11:55 Doha, 20 Dec)".
+    - The system context already said 2026-12-22. The time (11:55, earlier than the previous 18:33 close) did not fit 20 Dec.
+    - A full read (`%a %d %b %Y %H:%M` → Tue 22 Dec 2026 11:55) showed the error. Both lines were fixed within a minute, and the HISTORY line says it was fixed.
+    - The "Next" step had also gone wrong: "the Tue 22 Dec run" was in fact today at 14:10 Doha.
+  - **Rule:**
+    - Before the first write of a turn, read weekday + date + time with its zone (`zoneinfo` `%a %d %b %Y %H:%M`), never the time alone.
+    - If the date differs from the day the latest records assume, re-base every relative word ("today", "Tue", "next run") before writing, and re-check anything due between the two dates (scheduled runs, deadlines).
+    - A clock time earlier than the previous record's time on the "same" day is a sign the day has changed. Stop and read the date.
+  - Related: #2369, #2957, #3008, #3067.
+- **Route:** skill session-close step 4 (read the full date, not only the time, before stamping); built 22-Dec-2026
