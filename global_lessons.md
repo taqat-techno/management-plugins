@@ -19574,3 +19574,8 @@ On 22 Dec 2026 (KhairGate HUB) a render check of a wiki page was opened in a sec
   - **Evidence:** 23 Dec 2026, Archiving, 8 comments 21619550-21619560. All eight exact read-backs returned False. The only difference was in the Teams message URLs: the stored text had `19:beaf84...` where the posted text had `19%3Abeaf84...`. The tag-stripped text matched on all eight, the link counts matched (4, 2, 5, 2, 5, 2, 3, 2), and each kept its `data-vss-mention`.
   - **How to apply:** in comment-post scripts, compare the text with tags removed and entities unescaped, count `<a ` in both, and check each expected `data-vss-mention`. Report a mismatch only if one of these fails.
   - **Route:** ado-write skill (read-back after a comment post); not built
+
+3549. **When the Teams web client will not show a chat in its sidebar, open it with the chat deep link `https://teams.cloud.microsoft/l/chat/<chatId>/conversations`, then choose "Use the web app instead" on the launcher page.**
+  - **Evidence:** 23 Dec 2026, Archiving internal chat post. After widening the pane, the `[role="treeitem"]` click left the HUB chat open, and the next query found no tree item (the list had re-rendered). The deep link opened a "Join conversation" launcher. Clicking "Use the web app instead" by script loaded the web client on the right chat ("Archiving System Project (Internal Team)") with an empty editor after about 30 seconds. The note posted as message 1798013867169.
+  - **How to apply:** use the deep link as the fallback after one failed sidebar click; wait for `[data-tid="ckeditor"]` with a `ckeditorInstance`, and confirm `[data-tid="chat-title"]` carries "(Internal Team)" before `setData`.
+  - **Route:** teams-message skill, section 4 (post); not built
