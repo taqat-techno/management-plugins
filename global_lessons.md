@@ -19972,3 +19972,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - A Description edit sends no alert: say in the comment to QC that it is there.
   - Related: #3592.
   - **Route:** skill ado-write (state moves: assignee and Description before Ready For QC) and skill hub-governance-triage step 5 (the same line for a governance bucket sent to QC)
+
+3598. **A Teams read-back script must check the chat title first: the pane can be switched under you, and a read-back of the wrong chat looks like "nothing there". Confirm delivery with a connector read of the right chat. Recurrence of #3139 and #3490, after the send this time.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). The guarded send script to Semir checked `chat-title` and passed. Minutes later my read-back script, run after the comment on #19460, reported a last message with no text, no link and no mention: the tab title had changed to "Leadership Group - Taqat for Technology" and the page note said someone had clicked in the page. Nothing was posted there, but the check had read a different chat. A direct read of Semir's chat resource then showed the message (id 1798133851609, 7:37:31 PM Cairo) with his mention and the #19460 link.
+  - **How to apply:**
+    - Start every read-back script with the same `chat-title` assertion as the send script, and return the title with the result; a title that differs means "not checked", not "failed".
+    - Then confirm with `read_resource` on the chat (newest message first) and, if the pane is in use, do not navigate it back: the connector read does not disturb the user.
+    - A direct read can return older threads of that chat; use only the newest message and do not carry anything else from it.
+  - Related: #3139, #3490, #3557, #2559.
+  - **Recurs:** #3490
+  - **Route:** skill teams-message (section 4 step 7: the read-back starts with the title check; the connector read is the fallback)
