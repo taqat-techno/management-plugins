@@ -19816,3 +19816,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - **How to apply:** by id: `PATCH pages/{id}?api-version=7.1`, body `{"content": ...}`, header `If-Match: <ETag from the GET>`; by path: `lib/ado.put_page` (PUT on `pages?path=`). Before the write, assert live == generator output and exactly one anchor match; after it, GET and compare. Record the note in the state file's `wiki_manual_notes` with the re-insert date.
   - Related: #3496.
   - **Route:** skill ado-write (section 4, wiki pages: page-by-id writes use PATCH)
+
+## Relief Center: Assigned To required on task create (Dec 24, 2026)
+
+3580. **Relief Center tasks cannot be created without an assignee (TF401320 on Assigned To). Run validate-only before every create; when the owner of the work is not known, assign the Business Owner to name and reassign, and say so in the item and the team post (Relief Center, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026, the owner asked for the needed tasks under the General PBI #13425. Validate-only passed for #85503 and #85504 (Amr) and failed for the F-13 key task with no assignee: "TF401320: Rule Error for field Assigned To ... Required". It was created as #85505 assigned to Mohamed Salah Basha (Business Owner) with "owner to be named by the Business Owner" in the description, and Teams v36 told him to reassign it. Nothing partial was created, because the batch stopped at the first validation error.
+  - **How to apply:** build all creates as one list, validate them all, create only when all pass, then GET-verify parent, iteration, assignee and that Effort is empty. Never invent an estimate to satisfy a rule. An unknown owner goes to the Business Owner, never to the PM and never to a guess.
+  - Related: #2502, #2694, #2933.
+  - **Route:** skill ado-write (section 2, creates: required Assigned To and the unknown-owner rule)
