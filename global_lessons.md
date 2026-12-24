@@ -19992,3 +19992,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #3563, #3587, #3592.
   - **Recurs:** #3587
   - **Route:** skill hub-governance-triage (step 4: each option names its decision owners from the record, and a tool change states its effect from the code or an offline run)
+
+3600. **When a governed register change has no tool, build a one-off from the toolkit's own libraries with the same guards, save the script durably, and name the missing tool as the route. The H2 register has no tool that changes a decision's status; `h2_note.py` only appends text.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). The owner said "Record it" for Salah's ratification of DR-010 to DR-013 and DR-016. `h2_note.py --field status` would have appended text to the status. A script that used `lib.register.set_field` and `append_field` with the tool's own guards did it: register hash check (`064f4037`), `h2_check.js --only` the ten expected fields (only those changed, inline scripts compile), backup outside OneDrive, read-back identical, then `h2_render.js --check` (ok on all five rows). The titles still say "candidate decision — awaiting EKA ratification"; only status and the dated note changed. The script is saved at `D:\Backups\h2-ratify-2026-12-24\h2_ratify.py`.
+  - **How to apply:**
+    - Do not edit the register by hand or with a plain text replace: reuse `lib.register`, `lib.textedit` and `h2_check.js --only`, dry run first, then apply with `--expect-sha` and a backup tag.
+    - Show the dry run's ten changed fields, then apply; run the render check; add the note naming what was not recorded (here the Sponsor's part).
+    - Save the script outside the scratchpad and write its path in HISTORY; add the proper tool (`h2_status.py`) to the toolkit when the owner agrees.
+  - Related: #3592.
+  - **Route:** toolkit `h2_status.py` (a status change with a required note, the same guards as `h2_note.py`), named, not built
