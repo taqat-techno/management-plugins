@@ -19808,3 +19808,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - Without the builder, a small removal is safe as an exact-match cut (one match per file and per language), saved as a new `_vN`, followed by a render check in both languages.
     - At the start of a resumed session, list the scratchpad before relying on anything in it, and tell the owner what was lost.
   - **Route:** reference operating-disciplines (session resume; temporary files)
+
+## Relief Center: wiki page by id needs PATCH (Dec 24, 2026)
+
+3579. **To change one Azure DevOps wiki page by its numeric id, use PATCH on `pages/{id}` with `If-Match`; PUT on that URI returns 405. Re-inserting a hand-written note after a generator publish is a guarded PATCH: assert the live page equals the generator's output and the anchor line occurs once, then read back byte-identical (Relief Center, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026, Sprint 5 wiki refresh (W5). After `sprint_pages.py --publish`, the 20 Dec Transfer note had to go back on pages 2184 and 2186. `PUT .../wikis/Relief-Center.wiki/pages/2184?api-version=7.1` answered HTTP 405 "does not support http method 'PUT'"; nothing was written. The same body sent as PATCH with the page's ETag in If-Match succeeded on both pages; the read-back was identical and the post-publish `--refresh` showed no drift. Page 2184 returned to its 20 Dec ETag (1601b14c), because its content was byte-identical to that version.
+  - **How to apply:** by id: `PATCH pages/{id}?api-version=7.1`, body `{"content": ...}`, header `If-Match: <ETag from the GET>`; by path: `lib/ado.put_page` (PUT on `pages?path=`). Before the write, assert live == generator output and exactly one anchor match; after it, GET and compare. Record the note in the state file's `wiki_manual_notes` with the re-insert date.
+  - Related: #3496.
+  - **Route:** skill ado-write (section 4, wiki pages: page-by-id writes use PATCH)
