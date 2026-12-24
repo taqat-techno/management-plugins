@@ -19687,3 +19687,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - **How to apply:** before any draft says an item lacks a parent, or asks someone to set one, read that item with `$expand=relations` (`rel == 'System.LinkTypes.Hierarchy-Reverse'`) or a WIQL that selects `System.Parent`, in the same turn, and quote the result. The reviewing session re-does this read; it does not rely on the drafting session's claim or on comments.
   - Related: #3498.
   - **Route:** skill teams-message (pre-send reads: parent claims need a relations read); project-check engine (parent checks)
+
+## Relief Center: one draft approved in two sessions (Dec 24, 2026)
+
+3565. **When one draft waits for approval in two sessions, the owner may say yes in both; the pre-send re-read of the chat is what stops a double post, so never skip it, and check the state file's `held_drafts` / `posts` before loading the editor (Relief Center, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. The one-off check's v35 was shown for a yes in the Main Session and also in the scheduled-check session. The owner answered "Post v35 now" there, and that session posted it at 13:16:48 Doha (msg 1798107408891). The owner then answered "Yes, post v35" in the Main Session. After the Teams sign-in, the Main Session's re-read at 13:46 Doha found a new message id, read it, and found v35 already posted from the owner's account; HISTORY and the state file already recorded it. Nothing was sent twice.
+  - **How to apply:** right before loading the editor, (1) grep the project's state file and HISTORY for the draft's version (`posts`, `held_drafts`) and (2) re-read the chat and open any message newer than the last known one. If the same text is already posted, stop, report the message id and who posted it, and add one HISTORY line; do not post again. When showing a peer's draft for a yes, say in the message whether another session is holding it too.
+  - Related: #3500, #3563.
+  - **Route:** skill teams-message (before Send: posted-already check against the state file and the newest messages)
