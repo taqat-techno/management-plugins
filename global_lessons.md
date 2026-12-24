@@ -19851,3 +19851,13 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - Do not call `Substring` on the ID without checking its length.
   - Related: #2033, #3282.
   - **Route:** skill outlook-mail
+
+3584. **Recurrence of #3507: when an answer closes an open question, search the generator source and the whole page for the question's own wording ("is asked", "asked for <date>"), not only the banner, the timeline and the Arabic summary: two action rows kept asking an answered question through four wiki versions.**
+  - **Evidence:** 24 Dec 2026, Cattle Fattening, status page v42. Basha answered "close them all" on 20 Dec 14:43 UTC. Versions v38 to v41 updated the banner, the timeline, the Arabic summary and the sources, but two hard-coded action rows in `status_page_v1.py` still read "which items that covers is asked" and "asked for Sun 20 Dec, 15:00 Doha" (the Delivery row and action row 7). They were found only when the generator was read to build v42; the 20 Dec wiki pass over 100 pages had read page 2085 as current. The fix was a two-row edit and a grep of the rendered page for both phrases.
+  - **How to apply:**
+    - After any answer that closes a question, grep the generator source and the rendered page for the question's key words and for "is asked", "asked for", "awaited", "to confirm", and fix every row, not only the new-fact sections.
+    - Put that grep in the push checklist for a generated page, next to the held-content grep, and show its result (zero hits) with the diff.
+    - A fix that goes beyond the requested refresh is named to the owner with the diff, as a separate finding.
+  - Proposed, not built: a warning in the generator's `render` step for rows that contain "is asked" or "asked for" with a date in the past.
+  - Related: #3507, #3041, #3494.
+  - **Route:** tool status_page_v1.py
