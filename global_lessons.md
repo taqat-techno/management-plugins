@@ -19630,3 +19630,11 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** once the owner says "signed in", do not wait for the sidebar to list the chat. Open the deep link, click the launcher button, wait through the redirect, then check three things before any text goes in: the chat title equals the target, the editor is empty and there is no sign-in banner, and the newest message on screen matches the direct read. Only then load the approved HTML.
   - Related: Recurrence of #2143, #2323, #3435.
   - **Route:** skill teams-message (section 4: the deep-link route when the chat is not in the sidebar)
+
+## Electronic Services: Teams posting route, build-time provenance and a guarded send script (Dec 24, 2026)
+
+3558. **A hand-off's "on DEV in build X at <time>" must take its time from the build record's finish time, never from the pull request's merge time: the check wrote 13:09 Doha for a CD build that finished at 16:46 (Electronic Services, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. The es-check run 23 header said "CD 20261222.3 succeeded 22-Dec 13:09 Doha". Read from Azure DevOps (REST, read-only): pull requests !2542, !2560 and !2563 closed at 10:09:30Z, 10:09:40Z and 10:09:50Z (13:09 Doha); "Electronic Services CD" 20261222.3 (commit d5b76f47) started 10:29Z and finished 13:46Z (16:46 Doha). Build numbers also repeat across pipelines: "Bug Resolution Gate" 20261222.3 finished at 13:48Z on the same commit. The posted Teams note named the build without a time, so nothing wrong reached the team; the three item comments used the build records.
+  - **How to apply:** before a note or comment says a change is "on DEV", read the builds (definition name, source commit, finish time) and quote the CD run built from that commit or a later one. Write the merge time and the build time as two separate facts, and name the pipeline whenever a build number could belong to more than one.
+  - Related: #3295, #3320.
+  - **Route:** skill project-check (verify a hand-off's build and merge facts against the build records before quoting them)
