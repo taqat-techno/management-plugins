@@ -19963,3 +19963,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #2898, #2668, #2730, #2738.
   - **Recurs:** #2898
   - **Route:** skill teams-message (section 4 step 3: take ids from `PEOPLE`, and add the HUB team's Teams ids to the chat map) and toolkit `check_message.py` (flag a mention id that is not in `PEOPLE`)
+
+3597. **On the HUB board, set the assignee and the Description before moving a PBI to Ready For QC: "Assigned To" is refused after the move (TF401320). For a governance bucket QC has to close, write what QC must confirm into the Description first.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), PBI #9665 (a Sprint 0 governance bucket with no assignee and no Description). I moved it to Ready For QC (revision 17, 7:05 PM Cairo) and then tried to assign it to the owner: two attempts, an email and a "Name <email>" value, both failed with `TF401320: Rule Error for field Assigned To. Error code: ReadOnly, HasValues, LimitedToValues, AllowsOldValue, InvalidNotOldValue`. Other Ready For QC PBIs are assigned to developers, so it is not a QC-only list. The owner then did it in the web UI at 7:06–7:07 PM (to New, assigned himself, to Ready For QC, back to New; revisions 19–21) and asked for a Description "before" the move; I wrote it in New (revision 22) and moved the item again (revision 23). The assignee stayed through every state change.
+  - **How to apply:**
+    - Before the move: assign the item and write the Description (what the item holds, what QC confirms, what is not part of it) while it is in New or In Progress; then move it and comment to QC with a mention.
+    - If the assignment is refused after the move, do not retry other value formats. Read the revision list first (the owner may already have fixed it), then offer the route through New (two extra state changes) and ask.
+    - A Description edit sends no alert: say in the comment to QC that it is there.
+  - Related: #3592.
+  - **Route:** skill ado-write (state moves: assignee and Description before Ready For QC) and skill hub-governance-triage step 5 (the same line for a governance bucket sent to QC)
