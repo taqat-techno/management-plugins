@@ -19662,3 +19662,12 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** grep the lessons for "Stay signed in" before the first browser step. If only that prompt is left (no password, code or account choice), apply the recorded standing answer and say so in the report; anything that needs a credential stays with the owner. If a tab looks stuck after "signed in", do not reload it: open Teams in a new tab, then check the profile status, the chat title, the empty editor and the newest message before loading text.
   - Related: #3131, #2414, #3133, #3449, #3557.
   - **Route:** skill teams-message (Signing in: the standing answer, and the second-tab route)
+
+## Maein: mail check by Outlook category before a post (Dec 24, 2026)
+
+3562. **Recurrence of #2969 and #3443: the pre-send mail check used one topic keyword, not the project's Outlook category. A rule written only in the lessons and the scheduled check's prompt does not reach a post made from the main session: it belongs in the posting skill (Maein, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. Before v37 and C10 were written, the mailbox was searched for "Cluster7" only. The owner then asked "Did you check Outlook email for the project, category "Maein"". The category read through Outlook COM (13:39 Doha) found 3 mails since 20 Dec, all already known, so v37 and C10 stood; a Maein mail on any other subject would have been missed. The `maein-check` prompt has the category step (1b). `teams-message/SKILL.md` had none when searched at 13:41 Doha: its only mail line is about opening a mail that a hand-off names.
+    - The connector search also failed three times because `limit` was 50; its maximum is 25.
+  - **How to apply:** right before a post or an approved work-item comment, run the category read first (Outlook COM, `Items.Restrict("[Categories] = '<project>'")` over the mail folders, since the last mail cursor), then the keyword search for uncategorised mail (connector, `limit` 25 at most). In the report, name what was searched and the time: "category Maein plus keywords, 13:39 Doha", never just "mail checked".
+  - Related: #2969, #3009, #3443, #3560.
+  - **Route:** skill teams-message (section 4, pre-send reads: add the category read; PROMOTE, third text-only occurrence)
