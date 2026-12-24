@@ -19914,3 +19914,14 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - **How to apply:** no `<p>` inside `<li>` in Teams drafts; before Send, compare the list too (`<ol`/`<ul` present, item count), not only links and mentions.
   - Related: #3013.
   - **Route:** skill teams-message (section 4, step 3)
+
+3592. **Recurrence of #3467 (and #3306, #2902): between my scan and my dry run, a parallel session pushed the same sentence to four wiki pages. Re-read every target right before the write; the dry run's "old" text is the check, and a peer's HISTORY tail names what it already did.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). After the owner said "ok and update the reflected pages", I scanned wiki 2305, 470, 497 and 2353 and built ops that replaced the "has not yet confirmed" sentence. The `wiki_edit.py` dry run on 2305 then showed the old text already ending with Salah's 2:05 PM and 3:20 PM answers: the stand-up workspace session had pushed the same answers between my scan and my dry run. Applying my ops would have written each answer twice on four pages. A live re-read of all four (`"Whatever it is" in content`) and the newest HISTORY section confirmed it, and I dropped those edits. The same afternoon `h3_note.py --apply` stopped with "backup exists" because an earlier note on the same row used the same backup name; a one-off wrapper with another backup suffix applied it with the tool's own checks.
+  - **How to apply:**
+    - After an approval, and right before each write, re-read the target live (etag or a phrase check) and read the newest HISTORY.md section and `ListAgents`: another session may have acted on the same "ok" or "push approved".
+    - Read the dry run's "old" lines against your scan. If they differ, stop, find the other writer, and keep only the part that is still missing.
+    - Name the approval's scope in the first line of each hand-off, so a second session does not repeat it.
+    - A second note on one register row in a day collides with the tool's backup name: pass a new `--backup-tag`; `h3_note.py` has none (toolkit fix to make).
+  - Related: #3467, #3306, #2902, #3563.
+  - **Recurs:** #3467
+  - **Route:** skill session-close (step 5, a re-read before a sync write) and toolkit `h3_note.py` (a `--backup-tag` option)
