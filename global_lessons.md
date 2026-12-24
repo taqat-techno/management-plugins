@@ -19797,3 +19797,14 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - After the owner sends, read the Sent Items copy: recipients, attachment hash and the text before the signature. Report every difference from the last draft as the owner's edit, and record the sent text as the truth, even where it reverses an earlier decision.
   - Related: #3140, #2243.
   - **Route:** skill outlook-mail (sections 2 and 3)
+
+## 24 Dec 2026 — HR Mariam: Outlook drafts, sent-copy check and the scratchpad
+
+3578. **The session scratchpad can be emptied between two days of the same session: never promise a rollback copy or keep the only copy of a builder there without saying it is temporary.**
+  - **Evidence:** 16 Dec 2026, Team\Mariam follow-up assessment. The scratchpad that held the report builders, the patch scripts and the rollback copies of two Outlook draft bodies was empty the next day. The owner had been told the earlier draft text was kept "in a temporary folder only". On 17 Dec one list item had to be cut from the bilingual brief by exact-match edits to the Markdown, the Arabic Markdown and both language blocks of the HTML, because the builder was gone.
+  - **How to apply:**
+    - When a rollback copy matters, say in the same message that it lives in a temporary folder that a restart can clear, or keep it in a durable local folder outside OneDrive if the owner's rules for that content allow it.
+    - Keep a builder that a deliverable depends on with the deliverable's sources (after the secret gate), not only in the scratchpad.
+    - Without the builder, a small removal is safe as an exact-match cut (one match per file and per language), saved as a new `_vN`, followed by a render check in both languages.
+    - At the start of a resumed session, list the scratchpad before relying on anything in it, and tell the owner what was lost.
+  - **Route:** reference operating-disciplines (session resume; temporary files)
