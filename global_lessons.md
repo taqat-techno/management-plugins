@@ -19716,3 +19716,12 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - A tester or client is told "on the test environment" only after that finish time.
   - Related: #2739, #2957.
   - **Route:** skill project-check (board read: builds listing includes `finishTime`; "on DEV since" = finish time)
+
+3568. **A draft's "Wiki:" line is a pointer, not an offer: name the page id, the version and the draft file with its trigger, or write "no draft prepared". A bare "push approved" against a pointer publishes nothing; answer by listing what is ready and ask which page and version.**
+  - **Evidence:** 24 Dec 2026, Electronic Services, es-check run 23. The v30 header's Wiki line only described pages that needed an update. The owner answered "push approved". Nothing matched: `Release_20261208.1_v4_HELD.md` (page 2416 v4) still had 4 fill markers and waits for the smoke test result and the client's check, pages 76 and 1878 had no draft, and 2049 was already v49. The run published nothing and asked; the owner chose "Draft page 76", the exact text was shown (summary rows, a dated note, section N.13 with three rules), and "push approved 76 v3" was answered on that text. Guard (live == the 8-Dec file, ETag c2862b91) passed, PUT with If-Match returned 200, the read-back was byte-identical, and the render check passed after the owner signed in the pane.
+  - **How to apply:**
+    - In a draft header and in a hand-off, write the Wiki line as `page <id> v<N>: <file>, trigger <event>` or `no draft prepared for <page>`.
+    - When the owner says "push approved" and no listed draft is ready, do not build and publish in the same turn: list what is ready, build the draft, show its exact text, and publish only after "push approved <page> v<N>".
+    - The held-draft note names its trigger; a trigger that has not happened (a smoke test result) means the draft is not ready.
+  - Related: #3533, #3467.
+  - **Route:** skill project-check (Wiki line wording in the draft header and hand-off)
