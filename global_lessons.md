@@ -19925,3 +19925,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #3467, #3306, #2902, #3563.
   - **Recurs:** #3467
   - **Route:** skill session-close (step 5, a re-read before a sync write) and toolkit `h3_note.py` (a `--backup-tag` option)
+
+3593. **Recurrence of #1438: an Azure DevOps access check that counts only explicit Allow entries for a person's listed groups reports "no access" falsely; the implicit Valid Users groups and inherited grants carry real Read.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), stand-up workspace session. I read the Overview dashboard permissions (Dashboards namespace 8adf73b7-389a-4276-b638-fe1653f7efc7) for 8 people through their `memberOf` lists and the Allow bits at the root, project, team and dashboard tokens, found "no entry found" for all 8, told the owner the dashboard link "probably does not open for the team", wrote it to HISTORY.md and offered a Read grant for Contributors. Building the change preview showed four entries at the dashboard token with allow 0 and deny 0. Reading `extendedInfo.effectiveAllow` then showed `[TaqaTechno]\Project Collection Valid Users` with Read allowed at the root and an effective Read on the dashboard, no deny anywhere. Valid Users membership is implicit and does not appear in `memberOf`. The 8 could open the dashboard; no change was needed and none was made. Corrected the same day in HISTORY.md, in the owner's reply and in the page text.
+  - **How to apply:**
+    - Never report "no access" from the absence of an explicit entry. Read the ACL with `includeExtendedInfo=true` and use the per-entry `effectiveAllow` and `effectiveDeny`; count the collection and project Valid Users groups as members of everyone.
+    - A negative permission result needs the effective mask (see #1396 and #1438), not the entry list. Zero-bit entries at a token mean the grant is inherited: read where it comes from before proposing any change.
+    - The toolkit's `query_link_check.py` `access()` and the session script `access_report.py` use the same explicit-entries method. Every result so far was a positive read, so no false "read" came out of them; a false "no read entry" is possible. They are not changed.
+  - Related: #1396, #1401, #1438.
+  - **Recurs:** #1438
+  - **Route:** none (text only; the toolkit's access check is not changed)
