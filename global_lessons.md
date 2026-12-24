@@ -19765,3 +19765,14 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - **How to apply:** when a note says "tomorrow", "next run" or "next card", read the weekday and date from the clock and the task's cron days, and write both ("Sun 27-Dec 9:00 Cairo"); for a Sunday-to-Thursday task, from Thursday say Sunday.
   - Related: #3517.
   - **Route:** skill session-close (times: write the next run as weekday plus date, not "tomorrow")
+
+## 24 Dec 2026 — Maein: the owner's edit of a posted Teams message is the next draft's format
+
+3575. **When the owner edits a posted Teams message, that edit is the format for the next one: compare it with the approved text and apply every change before drafting again. Recurrence of #3540 (short first).**
+  - **Evidence:** 24 Dec 2026, Maein internal chat. After v37 was posted (message 1798107716142), an edit at 13:27 Doha removed the blank lines between the paragraphs. The main session saw it and reported it to the owner, but drafted v38 at 13:58 Doha with the same blank lines. After v38 was posted (message 1798109958796, 13:59 Doha), an edit at 14:01 Doha removed the blank lines again, removed the status colour legend, and cut the deadline "Sun 27 Dec 13:00 Doha (12:00 Cairo)" to "Sun 27 Dec (12:00 Cairo)". The owner then asked that upcoming Teams messages follow his edits and be summarised. All asks, names, links and mentions stayed.
+  - **How to apply:**
+    - Before drafting, read the newest posted message of that chat on the server (`read_resource` on the message). If `lastEditedDateTime` is set, compare the body with the approved draft file and list what changed.
+    - Treat the changes as the format for the next draft, not as an incident to report. If one of them differs from a standing rule (here the legend and the two time zones), save it with its scope the same day.
+    - Write the summary version first: one line per ask with its owner and due time. Long text for copying belongs in a work item or a file, not in the chat.
+  - Related: #3540, #2725, #3133.
+  - **Route:** skill teams-message (section 2, Maein format line)
