@@ -19935,3 +19935,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #1396, #1401, #1438.
   - **Recurs:** #1438
   - **Route:** tool query_link_check.py (built 24-Dec-2026: effective mask of the leaf token and implicit Valid Users groups; selftest check 31)
+
+3594. **Tell the owner a scheduled task by its title as the app lists it, never only by its taskId.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), stand-up workspace session. I created three one-time tasks (`hub-standup-preview-2026-12-27`, `hub-team-copy-rebuild-2026-12-27-a` and `-b`) and told the owner to open each by that ID in the app's Scheduled section to set its permission mode. He answered "i didn't find them". `list_scheduled_tasks` showed all three enabled with the right run times; the app lists titles ("HUB stand-up dry-run preview (Sun 27-Dec-2026, 7:30 AM Cairo)" and so on), and the list holds about 50 entries, many paused. Giving the titles solved it.
+  - **How to apply:**
+    - In every request that sends the owner into the Scheduled section (set a permission mode, approve a run, resume or delete), quote the title exactly as the creation result or `list_scheduled_tasks` returns it, with the run date and time. The taskId is a file name; mention it only as an aside.
+    - Give a task a title that names what and when, in the owner's words, when you create it (as these three had).
+    - When he cannot find one, list the tasks once to confirm it exists and is enabled before telling him where to look.
+  - Related: #3539, #3171.
+  - **Route:** skill scheduled-check (section 3: "Tell the owner a task's title, not its taskId")
