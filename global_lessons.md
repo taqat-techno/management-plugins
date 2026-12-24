@@ -19842,3 +19842,12 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - A "new" page with an unusually low id is a moved page (#3280).
   - Related: #3280, #2565.
   - **Route:** tool wiki_new_pages.py
+
+3583. **Recurrence of #2033: a saved reply-all can still read an empty ConversationID after it is re-fetched; prove the thread by the ConversationIndex prefix, not only by the ID.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir, v12 draft. `ReplyAll()` on the sent 10 Dec email, then `Save()`. The topic matched, but `ConversationID` read empty after `GetItemFromID` in a new PowerShell process. The draft's `ConversationIndex` started with the source's index and with those of the four earlier messages of the thread.
+  - **How to apply:**
+    - Assert `$draft.ConversationIndex.StartsWith($source.ConversationIndex)` and an equal `ConversationTopic`.
+    - Read an empty `ConversationID` as "not known", never as "a new thread", and do not create a second draft.
+    - Do not call `Substring` on the ID without checking its length.
+  - Related: #2033, #3282.
+  - **Route:** skill outlook-mail
