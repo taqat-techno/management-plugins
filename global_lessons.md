@@ -19646,3 +19646,11 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** write the pre-send checks and the Send click as an immediately-invoked arrow function that returns `{stopped: reason}` or `{sent_click: true}`; never use bare object literals as statements. A syntax error before the click is harmless, but still confirm "Sent" and the connector's message id before saying whether anything was posted.
   - Related: #3160.
   - **Route:** skill teams-message (section 4, step 6: the guarded script is one returning function)
+
+## Maein: pre-send read of the mailbox and the Teams sign-in prompt (Dec 24, 2026)
+
+3560. **An approval covers the facts as they were when the text was shown. When the pre-send read finds an answer in another channel, hold every text in the batch (the Teams note AND the work-item comment), redraft, and ask again: a chat-only read would have missed it (Maein, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. The owner approved "Post v36 + C10". Both texts said nobody had answered Hacene Meziani's Cluster7 emails. The pre-send read at 13:10 Doha found the internal chat and the board unchanged, but the mailbox held Amr's reply of 13:05 Doha: he is the responsible person, and dev and stage are already at Release 26.0.0. Nothing was sent. v37 and a new C10 were drafted, shown in full and approved ("Post v37 + new C10"), then written as comment 21629475 (13:14 Doha) and message 1798107716142 (13:21 Doha), both read back.
+  - **How to apply:** before executing an approved batch, read the chat, the mail thread the texts are about, and the named items. Test each sentence of each text against what is new. If one is no longer true, hold the whole batch, say what changed, show the new texts, and take a new approval; never edit an approved text silently. Record the held texts as "approved, not sent, overtaken" in the state file and HISTORY.
+  - Related: confirms #2969; see also #2732, #3467.
+  - **Route:** skill teams-message (section 4: the pre-send read covers the mail thread and every text in the batch)
