@@ -19908,3 +19908,9 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #3206, #1906.
   - **Recurs:** #3206
   - **Route:** none (text only: a recurrence; the fix is the habit in step 2 of the owner's provenance rule)
+
+3591. **Teams web composer `setData`: a numbered list written as `<ol><li><p>…</p></li></ol>` loses the list; write `<li>…</li>` with no inner `<p>`, then check the read-back for `<ol` (Archiving, 24 Dec 2026).**
+  - **Evidence:** the approved message had three items as `<li><p><a>…</a><br>…</p></li>`. `getData()` after `setData` returned three plain paragraphs, no `<ol>`; links (3) and mentions (2) were still right, so those counts alone did not show it. Rewritten as `<li><a>…</a><br>…</li>`, the list survived in the read-back and in the posted message (1798118268198).
+  - **How to apply:** no `<p>` inside `<li>` in Teams drafts; before Send, compare the list too (`<ol`/`<ul` present, item count), not only links and mentions.
+  - Related: #3013.
+  - **Route:** skill teams-message (section 4, step 3)
