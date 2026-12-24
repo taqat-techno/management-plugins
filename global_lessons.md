@@ -19654,3 +19654,11 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** before executing an approved batch, read the chat, the mail thread the texts are about, and the named items. Test each sentence of each text against what is new. If one is no longer true, hold the whole batch, say what changed, show the new texts, and take a new approval; never edit an approved text silently. Record the held texts as "approved, not sent, overtaken" in the state file and HISTORY.
   - Related: confirms #2969; see also #2732, #3467.
   - **Route:** skill teams-message (section 4: the pre-send read covers the mail thread and every text in the batch)
+
+## Maein: pre-send read of the mailbox and the Teams sign-in prompt (Dec 24, 2026)
+
+3561. **Recurrence of #3131: look up the standing answer to "Stay signed in?" before stopping at that page. And when the owner says "signed in" but the tab still shows the prompt, leave that tab alone and load Teams in a second tab (Maein, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. With v37 approved and its asks due at 16:00 Doha, the built-in browser stopped at "Stay signed in?" at about 13:14 Doha, with the owner's account already shown. The lessons were not searched first, and the owner was told the page was his to answer, although the corpus already records his standing answer as Yes. That cost one more round trip. After his "Signed in, post", the tab still showed the same prompt at 13:20 Doha. Opening `https://teams.cloud.microsoft/v2/` in a second tab loaded Teams signed in, and the first tab was then on Teams too. Why the first tab had not moved was not established. v37 was posted from the second tab at 13:21 Doha.
+  - **How to apply:** grep the lessons for "Stay signed in" before the first browser step. If only that prompt is left (no password, code or account choice), apply the recorded standing answer and say so in the report; anything that needs a credential stays with the owner. If a tab looks stuck after "signed in", do not reload it: open Teams in a new tab, then check the profile status, the chat title, the empty editor and the newest message before loading text.
+  - Related: #3131, #2414, #3133, #3449, #3557.
+  - **Route:** skill teams-message (Signing in: the standing answer, and the second-tab route)
