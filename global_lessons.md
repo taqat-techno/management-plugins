@@ -19776,3 +19776,14 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - Write the summary version first: one line per ask with its owner and due time. Long text for copying belongs in a work item or a file, not in the chat.
   - Related: #3540, #2725, #3133.
   - **Route:** skill teams-message (section 2, Maein format line)
+
+## 24 Dec 2026 — HR Mariam: Outlook drafts, sent-copy check and the scratchpad
+
+3576. **An unsent Outlook draft that stays selected in the Drafts folder is open inline, and stays open after the owner says they clicked away: check `ActiveInlineResponse` by To and Subject, and change an attachment on that open item itself instead of asking a third time.**
+  - **Evidence:** 17 Dec 2026, HR follow-up draft to HR (Team\Mariam). The guard stopped the attachment swap three times with "draft open inline"; the owner answered "Done, swap it" twice while the Explorer still showed folder Drafts with that draft selected. Deleting and adding the attachment on `ActiveExplorer().ActiveInlineResponse`, then `Save()`, worked; the body compared identical before and after.
+  - **How to apply:**
+    - When the guard reports an inline draft, print the Explorer's folder and the selected item, and tell the owner exactly what is selected and what to click (another folder, for example Inbox).
+    - If it is still open after one ask, work on the inline item: attachments and `Save()` are allowed there; `Send()` and `Move()` are not. Do not touch the body, and compare `Body` before and after.
+    - Confirm first that the inline item is the intended draft (To, Subject, one matching draft in Drafts, `Sent = False`).
+  - Related: #3140.
+  - **Route:** skill outlook-mail (section 2, inline drafts)
