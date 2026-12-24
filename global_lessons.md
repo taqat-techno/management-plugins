@@ -19679,3 +19679,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
 - **How to apply:** for every owner decision or reply a peer hand-off, digest or notification names, read the item's newest comments the same turn, report the comment id and time, and draft the missing routing reply for a yes; when the item cannot be read, say "not read" instead of repeating the peer's wording; do not leave an item under "owner decisions" in a summary unless it was opened.
 - Related: scheduled-check section 3a (receiving session: check a hand-off's claim before relaying it); the rule that every comment mentioning the IT PM gets a routing reply.
 - **Route:** skill hub-governance-triage (step 2, read live: every item a hand-off or digest names is opened in the same turn, with the newest comment id and time reported)
+
+## Relief Center: parent claims need a relations read (Dec 24, 2026)
+
+3564. **Recurrence of #3498: a Teams post (Relief Center v34, 22 Dec 2026) again asked for a parent that already existed. A review that read only an item's comments, and a WIQL on ChangedDate, both missed the link; read parents from the relations every time (Relief Center, 22-24 Dec 2026).**
+  - **Evidence:** v34 (msg 1797931944325, 22 Dec 12:32 Doha) asked Amr to link #45917 to #35981. #45917 had parent #35981 since 21 Dec (revision 5). The 22 Dec scheduled check misread it and the Main Session's review before the post read only the item's comments, not its relations. v35 (24 Dec) had to withdraw the ask. On 24 Dec the one-off check also found that a ChangedDate WIQL did not surface the new parents Lakosha set on #70068 and #70130; only a read with `$expand=relations` showed them.
+  - **How to apply:** before any draft says an item lacks a parent, or asks someone to set one, read that item with `$expand=relations` (`rel == 'System.LinkTypes.Hierarchy-Reverse'`) or a WIQL that selects `System.Parent`, in the same turn, and quote the result. The reviewing session re-does this read; it does not rely on the drafting session's claim or on comments.
+  - Related: #3498.
+  - **Route:** skill teams-message (pre-send reads: parent claims need a relations read); project-check engine (parent checks)
