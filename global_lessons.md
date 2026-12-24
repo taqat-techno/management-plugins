@@ -19890,3 +19890,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - Record it in the capability matrix as NOT POSSIBLE with the evidence, and keep the engine as the reader. Adding a server is a change to the owner's app settings and its own sign-in: a decision, never a test step.
     - A connector route (`Microsoft 365`) and a `host:` route are different things; test them on separate pages so a pass or fail is not blamed on the wrong one.
   - **Route:** none (one-off; recorded in the workspace page, row "Read Azure DevOps", and in HISTORY.md of the project)
+
+3589. **A throwaway test page should save its own pass/fail (codes and counts only) to the artifact database so the session can read it back, and an empty database means "not run yet or no database in that view", never a FAIL. Say "no result", ask for the on-screen steps, and do not guess.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), stand-up workspace artifact, P1a/P1b/P1c pages. The session cannot click in an artifact pane (read-only), and the built-in browser is not signed in to claude.ai. After "Ran all three" the first `db_list` of each page was empty. It was reported as "no result" (twice, plus a screenshot of what the pane did show) instead of a guess. After the real run the databases held a FAIL (server not connected), a PASS (Microsoft 365) and a PASS (database, with the page's nonce `owvm64l3` read back from the session through `db_get`).
+  - **How to apply:**
+    - Each test page writes one result document with step ids, statuses, error codes and counts. It never writes names, message text or tokens, so the result is safe to keep.
+    - A page-to-session leg is proved with a nonce the page writes and the session reads back; a session-to-page leg with a document the session writes first and the page reads.
+    - An empty result is "not run, or the view had no database". Report that, name what you can see, and ask for the step list. Treat a FAIL row only when a result document says so.
+    - Delete the throwaway pages after the results are recorded in the real page, and ask first: deletion is permanent and the app asks for each confirmation.
+  - **Route:** none (one-off)
