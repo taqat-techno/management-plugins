@@ -19638,3 +19638,11 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** before a note or comment says a change is "on DEV", read the builds (definition name, source commit, finish time) and quote the CD run built from that commit or a later one. Write the merge time and the build time as two separate facts, and name the pipeline whenever a build number could belong to more than one.
   - Related: #3295, #3320.
   - **Route:** skill project-check (verify a hand-off's build and merge facts against the build records before quoting them)
+
+## Electronic Services: Teams posting route, build-time provenance and a guarded send script (Dec 24, 2026)
+
+3559. **A guarded browser send script must be one function that returns its result: object literals in the `if/else` branches of a top-level expression fail with a SyntaxError before anything runs (Electronic Services, 24 Dec 2026).**
+  - **Evidence:** 24 Dec 2026. The first guarded send script was written as `if (...) ({stopped: ...}); else if (...) ({...}); else { ...click(); ({sent_click: true}); }`. The page tool refused it with "SyntaxError: Unexpected token ')'" before any step ran, so nothing was sent. Rewritten as an arrow function called at once, `(()=>{ ... return {stopped: '...'}; ... btn.click(); return {sent_click: true, at: ...}; })()`, it ran, passed the title, length, link and mention checks, clicked Send once, and returned the click time. Delivery was then confirmed by message id.
+  - **How to apply:** write the pre-send checks and the Send click as an immediately-invoked arrow function that returns `{stopped: reason}` or `{sent_click: true}`; never use bare object literals as statements. A syntax error before the click is harmless, but still confirm "Sent" and the connector's message id before saying whether anything was posted.
+  - Related: #3160.
+  - **Route:** skill teams-message (section 4, step 6: the guarded script is one returning function)
