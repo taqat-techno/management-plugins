@@ -19934,4 +19934,4 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - The toolkit's `query_link_check.py` `access()` and the session script `access_report.py` use the same explicit-entries method. Every result so far was a positive read, so no false "read" came out of them; a false "no read entry" is possible. They are not changed.
   - Related: #1396, #1401, #1438.
   - **Recurs:** #1438
-  - **Route:** none (text only; the toolkit's access check is not changed)
+  - **Route:** tool query_link_check.py (built 24-Dec-2026: effective mask of the leaf token and implicit Valid Users groups; selftest check 31)
