@@ -19899,3 +19899,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - An empty result is "not run, or the view had no database". Report that, name what you can see, and ask for the step list. Treat a FAIL row only when a result document says so.
     - Delete the throwaway pages after the results are recorded in the real page, and ask first: deletion is permanent and the app asks for each confirmation.
   - **Route:** none (one-off)
+
+3590. **Recurrence of #3206 (and #1906): a hand-over said the capability matrix had "26 rows" and the data held 25. A number in a closing message comes from a count run that turn, not from the earlier summary or from memory.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), stand-up workspace artifact. The first hand-over after publishing quoted "26 rows" from the context summary. A later `node` check of `window.CONTENT.caps.length` gave 25, and the correction went into the next message. The decisions table was then counted the same way (12 rows after D12), not recalled.
+  - **How to apply:**
+    - Before a figure goes into a hand-over, print it from the file or tool that holds it (`caps.length`, `wc -l`, a query count) in the same turn, and quote that.
+    - A figure carried through a context summary is a lead, not a source. Re-count it.
+  - Related: #3206, #1906.
+  - **Recurs:** #3206
+  - **Route:** none (text only: a recurrence; the fix is the habit in step 2 of the owner's provenance rule)
