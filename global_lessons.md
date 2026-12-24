@@ -19707,3 +19707,12 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - A generic "yes comments" after a description-only offer is not approval of exact text. If another session holds an exact-text draft, defer to it.
   - Related: #3565, #3533, #3467, #3513.
   - **Route:** skill project-check (end of a run: handed-off drafts are decided in the Main Session; the run's closing question does not repeat them)
+
+3567. **Recurrence of #2739: "on DEV since" is the deployment run's `finishTime` for a `sourceVersion` that contains the merge, not the merge or `queueTime`. Print `finishTime` and `result` in every build listing used for that claim.**
+  - **Evidence:** 24 Dec 2026, Electronic Services, es-check run 23. The run's board read listed the newest builds with `queueTime` only and wrote "CD 20261222.3 succeeded 13:09 Doha" into the state file and the draft header. 13:09:50 was the queue time of a run for merge commit d5b76f47; it finished at 16:46 Doha. The run for !2542 (20261222.1, c6907972) finished 15:57, and the run for !2560 (20261222.2, 7cdb6d8e) was cancelled at 15:02. So the three fixes reached DEV at 15:57 to 16:46, after Salah's 13:17 message telling the client they were fixed on the test environment. The Main Session's exact-text comment draft caught it at about 13:20; the posted v30 named no build time, so the post was unaffected, and the records were corrected the same day.
+  - **How to apply:**
+    - Any build listing used for a deployment claim prints `buildNumber`, `sourceVersion`, `queueTime`, `finishTime` and `result`.
+    - Name the run and quote its finish time; check with the commit list that its `sourceVersion` contains the merge (a later run carries earlier merges, a cancelled one carries nothing).
+    - A tester or client is told "on the test environment" only after that finish time.
+  - Related: #2739, #2957.
+  - **Route:** skill project-check (board read: builds listing includes `finishTime`; "on DEV since" = finish time)
