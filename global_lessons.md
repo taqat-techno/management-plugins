@@ -19982,3 +19982,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
   - Related: #3139, #3490, #3557, #2559.
   - **Recurs:** #3490
   - **Route:** skill teams-message (section 4 step 7: the read-back starts with the title check; the connector read is the fallback)
+
+3599. **Before an action is offered to the owner, read the record that says who must decide, and state a tool change's effect only after reading the code that produces it. Twice in one hour an offered action was wrong in scope or effect; both were caught by reading, before or just after the write. Recurrence of #3587 and #3563.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). (1) I asked the owner whether to "ask Semir to co-ratify the DEC-6 freeze and the Conditional H2 Lock". The register banner and the EKA Facilitation Package v1.4 name Salah, Semir and Hatem together; I found it only when I read them to word the ask, and the draft went to all three (Teams message plus a comment mentioning the three). (2) I told the owner that adding Semir to `PEOPLE` in `standup_data.py` would let the card mention him. The card (`standup_card.first()` and `Card.at()`) mentions only a row's first owner; the others appear in bold as "with". On TB-33 Salah was first, so the change alone did nothing. I read the code after the edit, said so the next turn, and the owner chose to put Semir first. No wrong message went out, but the first offer named the wrong party and the second promised an effect it did not have.
+  - **How to apply:**
+    - Before a question that proposes "ask X" or "record Y", open the governing record (register row, package, decision brief) and write the decision owners from it; put "who decides" in the question itself.
+    - Before saying a code or configuration change "would" produce an effect, read the function that produces it, or run it offline with a fixture (the card functions run without posting). Say "I have not run it" otherwise.
+    - When an offer turns out wrong, say so in the next message, with the source.
+  - Related: #3563, #3587, #3592.
+  - **Recurs:** #3587
+  - **Route:** skill hub-governance-triage (step 4: each option names its decision owners from the record, and a tool change states its effect from the code or an offline run)
