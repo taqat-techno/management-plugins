@@ -19607,3 +19607,11 @@ On 24 Dec 2026 the owner asked for six HUB meetings to be moved. The six `outloo
 - **How to apply:** for any calendar create or update, use Outlook COM first (find the item by subject and old start, change `Start` and `End`, `Send()`), never the connector's write tools. Change times only on an event that carries a Teams meeting. Read the six events back from the server (`outlook_calendar_search`), and read them again immediately before writing any wiki, HISTORY or Teams text that quotes meeting dates.
 - Related: #3189, #3132.
 - **Route:** skill outlook-mail (calendar writes: COM first; times only on Teams events; re-read before recording)
+
+## Scheduling & Follow-ups
+
+3555. **Re-read the clock with PowerShell before any step that depends on "now": a time carried across plan mode and approvals was three hours old, and Git Bash `date` prints a wrong zone label (KhairGate HUB, 24 Dec 2026).**
+At 07:47 Cairo the clock was read once and used for the opening plan: "Review 8 is at 10:00, two hours away". The owner's instruction, plan mode and the approval round trips followed, and when the next tool ran the clock read 11:09 Cairo: the 10:00 meeting had already passed and Salah had already written "no review". In between, Git Bash `date` printed "11:09:28 EST" while the machine clock (Cairo, UTC+2) read 11:09:35, so its zone label is wrong and a reader could convert it again by mistake. The plan said "calendar first, Review 8 is stale", which was still right, but the stated lead time was not.
+- **How to apply:** run `Get-Date -Format o` in PowerShell at the start of each turn and again before any step that quotes a deadline, a lead time or "today's meeting"; never use Git Bash `date` for a time written to a record; when plan mode or an approval question sits between the read and the action, read again.
+- Related: #3067, #3008, #2604.
+- **Route:** skill scheduled-check (section 2, time arithmetic: re-read after plan mode and approvals; PowerShell clock, not Git Bash `date`)
