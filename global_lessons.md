@@ -19787,3 +19787,13 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - Confirm first that the inline item is the intended draft (To, Subject, one matching draft in Drafts, `Sent = False`).
   - Related: #3140.
   - **Route:** skill outlook-mail (section 2, inline drafts)
+
+## 24 Dec 2026 — HR Mariam: Outlook drafts, sent-copy check and the scratchpad
+
+3577. **Opening a draft in Outlook re-saves it and rewrites its HTML, so neither `LastModificationTime` nor an HTML comparison shows whether the owner edited it: compare the visible text, and after "I sent it" compare the sent text with the last read-back.**
+  - **Evidence:** 16 to 24 Dec 2026, two HR follow-up drafts (Team\Mariam). After the owner opened them, the HR draft's HTML grew from 100,676 to 104,572 characters and its time moved twice within ten seconds, while the tag-stripped text was identical (4,149 characters). On 24 Dec the owner sent both; the sent email to the employee lacked the closing paragraph that the owner had decided to keep on 16 Dec. The check of the sent text found it, and the record now states what was sent.
+  - **How to apply:**
+    - Guard an in-place edit on the text before the signature (tags stripped, whitespace collapsed), not on HTML equality; keep its length from each read-back as a quick check.
+    - After the owner sends, read the Sent Items copy: recipients, attachment hash and the text before the signature. Report every difference from the last draft as the owner's edit, and record the sent text as the truth, even where it reverses an earlier decision.
+  - Related: #3140, #2243.
+  - **Route:** skill outlook-mail (sections 2 and 3)
