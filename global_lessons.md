@@ -19861,3 +19861,12 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - Proposed, not built: a warning in the generator's `render` step for rows that contain "is asked" or "asked for" with a date in the past.
   - Related: #3507, #3041, #3494.
   - **Route:** tool status_page_v1.py
+
+3585. **`read_resource` on a chat's `/messages` URI ignores `$top` and always returns the 50 newest messages (about 25 KB): do the direct read once per decision point, and for the check right before Send read the newest message id in the Teams pane, not the list again.**
+  - **Evidence:** 24 Dec 2026, Cattle Fattening. Four list reads of `teams:///chats/<id>/messages` in one stretch (the hand-off check, the start of the post, after the owner signed in, and one with `?$top=3`). Every call returned the same 50 messages, so each cost the full list for one fact: the newest message was still own Teams v39 (1797929004604) each time.
+  - **How to apply:**
+    - Read the list once when starting a decision (it proves "nothing newer"); the dated `chat_message_search` is cheaper for "anything since" but lags about 35 minutes (#2678), so it never proves absence.
+    - Immediately before Send, put the newest-message check in the guarded pane script (the last `[data-tid="chat-pane-message"]` text must still be the expected message) and let it return `stopped: <reason>` instead of sending (#3160).
+    - After Send, read the one new message by id (`teams:///chats/<id>/messages/<mid>`), which is small.
+  - Related: #2884, #2678, #3160.
+  - **Route:** skill teams-message
