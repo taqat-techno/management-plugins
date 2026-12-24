@@ -19832,3 +19832,13 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - **How to apply:** when a subagent or peer names a record and your read does not show it, do three things before saying it is false: read it by id (a 404 does not distinguish deleted from never created), read the item's updates or revisions for the count or field that would have changed, and ask whether a sibling session using the owner's identity could have created and removed it. Then write "existed and was deleted at <time>" or "never existed", and never use "this session did not post it" as evidence that it was not posted.
   - Related: #3265, #3295, #3320.
   - **Route:** agent project-sync-auditor (when a finding cannot be found by a direct read, check the revision history before dismissing it)
+
+3582. **Recurrence of #3280: keep the "wiki pages added since the last email" search as a saved script; one Azure DevOps git diff call returns one page of changes, so a wiki with many new attachments reads as having no new pages.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir, v12 status email. All 21 wikis were diffed with `diffs/commits` against their commit at the v10 send (10 Dec 13:27:12Z). KhairGate (HUB) first showed no changes because its first 500 changes were attachments; paging with `$skip` found 21 new pages there (decisions DR-090 to DR-098, seven user guides and others). #3280 already held a method for this question and was not read first. The saved script was then run and matched the email's 26 new pages, with no errors.
+  - **How to apply:**
+    - Run `Weekly Meeting with Semir\tools\wiki_new_pages.py --since <send time of the last email, UTC>`.
+    - In any other `diffs/commits` call, page with `$top` and `$skip` until a call returns fewer than `$top` changes.
+    - Treat exit code 1 or any ERROR line as an incomplete list, never as "no new pages".
+    - A "new" page with an unusually low id is a moved page (#3280).
+  - Related: #3280, #2565.
+  - **Route:** tool wiki_new_pages.py
