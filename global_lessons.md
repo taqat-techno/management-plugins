@@ -19671,3 +19671,11 @@ The Business Owner extended Sprint 8 by one week; the owner told the IT PM to mo
   - **How to apply:** right before a post or an approved work-item comment, run the category read first (Outlook COM, `Items.Restrict("[Categories] = '<project>'")` over the mail folders, since the last mail cursor), then the keyword search for uncategorised mail (connector, `limit` 25 at most). In the report, name what was searched and the time: "category Maein plus keywords, 13:39 Doha", never just "mail checked".
   - Related: #2969, #3009, #3443, #3560.
   - **Route:** skill teams-message (section 4, pre-send reads: add the category read; PROMOTE, third text-only occurrence)
+
+## Scheduling & Follow-ups
+
+3563. **When a hand-off or digest lists an item as owed a reply, open that item in the same turn and say what was read; relaying the list is not a check (KhairGate HUB, 23-24 Dec 2026).**
+Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) mentioned the IT PM and Mostafa. The 15:00 triage hand-off of 23-Dec named it as "no routing reply yet" with a draft, and the 24-Dec morning digest listed it again. The KhairHub session relayed both lines in its answers but did not read the item, so no reply existed for about 39 hours. The owner then pasted the Azure DevOps mail and asked "did you check?". A live read took one call: 15 comments, Salah's the newest, nothing from the IT PM. The reply (comment 21629615) and the line on wiki 2055 followed the same afternoon.
+- **How to apply:** for every owner decision or reply a peer hand-off, digest or notification names, read the item's newest comments the same turn, report the comment id and time, and draft the missing routing reply for a yes; when the item cannot be read, say "not read" instead of repeating the peer's wording; do not leave an item under "owner decisions" in a summary unless it was opened.
+- Related: scheduled-check section 3a (receiving session: check a hand-off's claim before relaying it); the rule that every comment mentioning the IT PM gets a routing reply.
+- **Route:** skill hub-governance-triage (step 2, read live: every item a hand-off or digest names is opened in the same turn, with the newest comment id and time reported)
