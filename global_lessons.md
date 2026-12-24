@@ -19953,3 +19953,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - A render check also needs the Browser pane to be shown (`show_pane`), or the script tool times out with "pane is hidden".
   - Related: #182.
   - **Route:** none (one-off; the check pattern is in this lesson)
+
+3596. **Recurrence of #2898 in the other direction: a Teams @mention needs the Teams id, never the Azure DevOps id. A wrong id still shows the name and still sends, and the checker cannot see it. Take the id from `PEOPLE` in `standup_data.py` (or the person's one-to-one chat id) and compare it before Send.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). The Teams message to Mostafa Ahmed (1798132344018, 7:12 PM Cairo) was posted with the mention `8:orgid:2a9b995c-4223-6b04-91a7-871a0949f83f`, which is his Azure DevOps identity id from the comments posted minutes earlier. His Teams id is `2a69cad7-7c49-4336-aa6d-37fa24a4e3e5` (the first half of his one-to-one chat id, and the entry in `PEOPLE`). A third string, the id inside his Azure DevOps descriptor, decodes to `…-7b04-…` where the Azure DevOps id has `…-6b04-…`. The composer showed "Mostafa Ahmed", `check_message.py` counted "1 mention" and the server accepted the message, so nothing flagged it. It was found by comparing the two ids before the next two messages. Hatem and Salah went out with ids read from the Teams page itself (the `usersInfo` name-to-`userId` map), which matched `PEOPLE` exactly. The Mostafa message was fixed by editing it ("Edited Today at 7:20 PM" after a reload).
+  - **How to apply:**
+    - Teams mention: use the Teams id, from `PEOPLE` in `standup_data.py`, or the other half of the one-to-one chat id (`19:<theirId>_<yourId>@unq.gbl.spaces`), or the page's `usersInfo` map. Azure DevOps comment mention: use the Azure DevOps id from `core_get_identity_ids` (#2898). Never copy an id from one channel to the other.
+    - `check_message.py` counts mentions but cannot tell whose id it is. Before Send, list the `mri` values in the composer and compare each with `PEOPLE`; name them in the report.
+    - Fix a sent message by editing it: with the composer empty, press Up; set the markup; remove the Azure Boards card; click Done; reload and look for "Edited". An edit sends no new alert.
+  - Related: #2898, #2668, #2730, #2738.
+  - **Recurs:** #2898
+  - **Route:** skill teams-message (section 4 step 3: take ids from `PEOPLE`, and add the HUB team's Teams ids to the chat map) and toolkit `check_message.py` (flag a mention id that is not in `PEOPLE`)
