@@ -19733,3 +19733,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - Proposed, not done: the script strips a `C:/Program Files/Git` prefix from the page path (or stops with that hint) and its usage line carries the note.
   - Related: #952, #3288.
   - **Route:** tool push_wiki_page.py (ado-write skill: path argument check and usage line)
+
+## KhairGate HUB stand-up card: size, replies and posting (Dec 24, 2026)
+
+3570. **Recurrence of #3417: closing answered register rows was offered as the fix for the card's size on a carried estimate (about 6.4 KB); measured, it saved 1,240 of the 14,000 bytes needed (KhairGate HUB stand-up, 24 Dec 2026).**
+  - **Evidence:** On 23-Dec the stand-up report estimated "about 6.4 KB" for closing the answered register rows and listed it as option 1 against a card 17,126 bytes over the 28,000 limit. On 24-Dec the same option was offered again (card 13,105 over) and the owner chose it. Done properly (2 of the 9 flagged rows were real answers), it was simulated on the day's data with the tool's own `build()` and saved 1,240 bytes; the card stayed 12,822 over. The fit step the owner then asked for (asks and replied rows collapsed to counts) was measured the same way, step by step: asks over 7 days 36,262; over 3 days 35,872; plus replied rows 31,783; every ask 31,139; no ids on the count lines 28,654; fixed-bug ids capped at 20 27,438.
+  - **How to apply:** before an option is offered as a way under a size limit, build the card in a throwaway call (`standup_card.build` with the option's arguments, or a copy of the data with the rows removed) and quote the bytes it saves and the bytes still over; never carry a previous day's estimate into a new offer; if the option cannot reach the limit alone, say so in the offer.
+  - Related: #3417, #2843.
+  - **Route:** tool standup_card.py (the dry run printing the size after each fit step so a saving can be quoted from a measurement; proposed 24-Dec, not built)
