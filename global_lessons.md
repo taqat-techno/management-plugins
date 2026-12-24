@@ -19725,3 +19725,11 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
     - The held-draft note names its trigger; a trigger that has not happened (a smoke test result) means the draft is not ready.
   - Related: #3533, #3467.
   - **Route:** skill project-check (Wiki line wording in the draft header and hand-off)
+
+3569. **Recurrence of #952 and #3288: Git Bash rewrote a leading-slash wiki page path (`/Product Specification/...`) to `C:/Program Files/Git/...` and `push_wiki_page.py` failed with 404 before it reached the guard. The usage line of the script must carry the fix, since two text lessons did not.**
+  - **Evidence:** 24 Dec 2026, Electronic Services, publishing page 76. `py -I push_wiki_page.py "Electronic Services" "Electronic-Services.wiki" "/Product Specification/Rules Audit and Governance/Business Rules Catalogue" <file> <etag> --dry-run` from Git Bash raised `HTTP Error 404: Not Found` at the first GET. A REST read with the same path typed as a string returned 200, so the path argument was the cause; `MSYS_NO_PATHCONV=1` in front of the command made the dry run and the push work. The script's usage text in the ado-write skill shows the path with a leading `/` and no warning. #3288 already said "a script template (or a check in the H2 hook) should carry" the fix.
+  - **How to apply:**
+    - Run `push_wiki_page.py` from PowerShell, or prefix the Git Bash command with `MSYS_NO_PATHCONV=1`.
+    - Proposed, not done: the script strips a `C:/Program Files/Git` prefix from the page path (or stops with that hint) and its usage line carries the note.
+  - Related: #952, #3288.
+  - **Route:** tool push_wiki_page.py (ado-write skill: path argument check and usage line)
