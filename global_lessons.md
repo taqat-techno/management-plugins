@@ -19944,3 +19944,12 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - When he cannot find one, list the tasks once to confirm it exists and is enabled before telling him where to look.
   - Related: #3539, #3171.
   - **Route:** skill scheduled-check (section 3: "Tell the owner a task's title, not its taskId")
+
+3595. **A render check of a page you just rebuilt must load it with a new query string: navigating only to another #hash keeps the old document and its old script.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB), stand-up workspace session, public team-copy artifact. After rebuilding `app.js` I served the folder on 127.0.0.1 and navigated the built-in browser from `index.html#progress` to `index.html#card`. The page stayed the same document, so my script check ran against the previous code and reported no side column and no jump links (`split present` false, 0 jump buttons). The output made the mismatch obvious; a check that only looked for errors would have passed. Repeating the check on `index.html?v=2#card` loaded the new code.
+  - **How to apply:**
+    - After every rebuild, navigate to the page with a fresh `?v=<n>` (or reload) before any check, and put a marker of the new code in the check itself (an element or text only the new version has) so a stale run fails loudly.
+    - A hash-only navigation never reloads; a published artifact is the same: look for the new marker in the pane.
+    - A render check also needs the Browser pane to be shown (`show_pane`), or the script tool times out with "pane is hidden".
+  - Related: #182.
+  - **Route:** none (one-off; the check pattern is in this lesson)
