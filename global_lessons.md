@@ -19759,3 +19759,9 @@ Salah's product-owner decision on #45856 (comment 21615995, 22-Dec 21:42 Cairo) 
   - **How to apply:** when a one-off tool is needed again the next day, move its logic into the main tool as an optional step with a self-test check; if a copy is unavoidable, put the date in its name, list every hard-coded value at its top, and make its guards fail on yesterday's values.
   - Related: #3519, #2688.
   - **Route:** tool standup_card.py (fit steps built 24-Dec; self-test check "card fit steps", 47 PASS 0 FAIL offline)
+
+3574. **Relative day words need the weekday from the clock: "tomorrow's card" was written on a Thursday, when the next stand-up card is on Sunday (KhairGate HUB stand-up, 24 Dec 2026).**
+  - **Evidence:** On Thu 24-Dec 2026 the stand-up report, the HISTORY sections and several replies said "tomorrow's 9:00 card". The task runs Sunday to Thursday, so Fri 25 and Sat 26 have none and the next card is Sun 27-Dec 9:00 Cairo. A peer session's reply the same day used the same wording. It was found while writing the task update's "first run" line from the schedule, and four texts were corrected.
+  - **How to apply:** when a note says "tomorrow", "next run" or "next card", read the weekday and date from the clock and the task's cron days, and write both ("Sun 27-Dec 9:00 Cairo"); for a Sunday-to-Thursday task, from Thursday say Sunday.
+  - Related: #3517.
+  - **Route:** skill session-close (times: write the next run as weekday plus date, not "tomorrow")
