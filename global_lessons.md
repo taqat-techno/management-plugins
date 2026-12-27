@@ -20285,3 +20285,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Check Drafts and Sent Items for the same subjects since the newest message before saying a reply is owed, and list the flags without clearing them.
   - Related: #3541.
   - **Route:** skill outlook-mail (section 4: handed-over `.msg` files are opened by exact name and read top message first)
+
+3637. **Editing a posted Teams message in the web pane: scroll the message so its top is about 300 px below the viewport top (a tall message's hover toolbar hides under the sticky pinned bar), edit in the message's own CKEditor (index 0; the compose box is index 1), save with the "Done" button, and prove the edit by the connector's `lastEditedDateTime`.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening. Teams v42 (id 1798374657561) was edited twice: first to add two questions for Basha (owner's "Edit v42 to add it"), then to remove the Doha and Cairo time from the deadline. On the first try the pencil icon was not visible because the message was taller than the screen and its toolbar sat under the pinned-message bar; hovering at the top of the message did nothing until I scrolled it down.
+  - **How to apply:**
+    - Hover the message, click the pencil in the toolbar; two `.ck-editor__editable` boxes then exist: `[0]` holds the message, `[1]` the empty compose box. `getData()` of box 0 is the editor's own form: a targeted `replace` and `setData` keeps all mentions and links (counts before = after).
+    - Guard the save like a Send: chat title, no sign-in banner, newest message still the one being edited, compose box empty, then click the button with `aria-label="Done"` (same `data-tid` as Send).
+    - Confirm with `read_resource` on the message id: `lastEditedDateTime`, mention and link counts, and that the removed words are gone (the server adds `target="_blank"` to links; that is harmless).
+    - An edit shows as "Edited" and sends no new alert for the text: tell the owner before editing, and offer a short reply if the new content needs an answer (#3133).
+  - Related: #3133, #3160, #3585.
+  - **Route:** skill teams-message
