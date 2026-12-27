@@ -20079,3 +20079,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Once a version is pushed, treat its `Project_Status_and_Readiness_vN.md` as issued. Fix a defect in the generator and build the next version; if a render overwrote the issued file, restore it from the backup and check it with `cmp` against `published_vN.md`.
   - Related: #2607 (a relayed approval is refused), #3584.
   - **Route:** skill ado-write
+
+3611. **Recurrence of #3456, #3194, #3008 and #2604: a status line stamped "as of 07:20 UTC" while the clock read 07:06 UTC. A stamp later than the clock is an estimate; take the time from the clock in the same command that writes it.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening, `Cattle.md` status line written at 07:06:17Z (file write stamp) by a session working at the time. It said "as of 07:20 UTC", and the entry below it said "as of 07:10 UTC" although v43 had been pushed at 07:02 and the other steps recorded at 06:50 to 06:58. The clock read 07:06:47Z when I checked. The session close had to correct it.
+  - **How to apply:**
+    - Never type an "as of HH:MM" into a notes or memory file. Compute it with `zoneinfo` in the same command that edits the file, or write the tool stamp of the last action.
+    - After editing a status line, compare each time in it with the file's write stamp; none may be later.
+    - Hook H3 should flag an "as of HH:MM UTC" that is later than the clock when the file is written (proposed, not built).
+  - Related: #3456, #3194, #3008, #2957, #2604, scheduled-check skill section 2.
+  - **Route:** hook H3
