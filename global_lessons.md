@@ -20061,3 +20061,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
   - Related: #3319, #3160.
   - **Recurs:** #3319
   - **Route:** skill teams-message (section 4: when the pane reports a pop-up, offer closing and reopening the pane or a paste by the owner; one retry per owner reply)
+
+3609. **When the owner pastes rows of Azure DevOps notification mail ("check those"), it is a folder check with the owner's mark-as-read duty: after the items are read live and acted on, mark exactly those mails read through Outlook COM with `Items.Restrict` on received time, never by looping a whole folder.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). The owner pasted four unread KhairGate-HUB mails (tasks 19460 twice, 19210, 17674) and later asked "why you didn't mark them as read". I had read the four work items and the chats, answered on the items, and never opened Outlook, so the standing rule of 25 Nov 2026 (mark the folder mail read after acting) was missed for about two hours. My first listing script looped `Inbox\Azure Devops` (51,495 items), ran for minutes and had to be stopped. A `Restrict("[ReceivedTime] >= '12/24/2026 12:00 AM'")` over the Inbox, `Azure Devops` and `Azure - @Me` found 6 mails for those task ids; 4 were unread (all in `Azure - @Me`), 2 were already read. Setting `UnRead = $true`, saving, then `$false`, saving, then `SendAndReceive` left all 6 read.
+  - **How to apply:**
+    - Treat a pasted mail list like a folder check: after the live read and the reply on each item, mark those mails read in the same turn, only the category KhairGate-HUB and only the task ids actually read, and say which were already read.
+    - Use `Restrict` on `ReceivedTime` (or the subject), never a `foreach` over a large folder; check `UnRead` after the send/receive and say the server side was not checked.
+    - Unread mails can sit in a different folder than expected: search the Inbox and both Azure folders.
+  - Related: #3562.
+  - **Route:** skill hub-governance-triage (step 1, after the asks and mentions checks: mark the read mails by Restrict, name the count and folders)
