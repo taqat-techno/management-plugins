@@ -20088,3 +20088,9 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Hook H3 should flag an "as of HH:MM UTC" that is later than the clock when the file is written (proposed, not built).
   - Related: #3456, #3194, #3008, #2957, #2604, scheduled-check skill section 2.
   - **Route:** hook H3
+
+3612. **A status word on a generated page must say whose verdict it is; after publishing, read the headline counts against the source owner's own count.**
+
+- **Evidence:** 27 Dec 2026, Archiving wiki 2233 (stakeholder feedback tracker). The stage lines read "23 comments · 0 closed · 23 open" and "13 comments · 0 closed · 13 open", although the reviewer had closed 24 of the 36 cases. "Closed" in the tool meant the reviewer's retest AND QA/QC, and QA/QC was on hold during UAT, so the line could only read 0. Earlier publish checks (read-back, rendering) passed, because they compare the page with the build, not with the reader's meaning.
+- **Fix:** the line now reads "N closed by Emad · N open · N also verified by QA/QC" (fbr/render.py).
+- **How to apply:** name the verdict's owner in every count label ("closed by X", "verified by Y"). Where a count can only be zero because a step is on hold, say so or show the other count beside it. After a publish, read the headline lines as the audience would and compare them with what the source owner states.
