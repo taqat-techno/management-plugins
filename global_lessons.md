@@ -20237,3 +20237,9 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
 - **How to apply:** teams-message section 3 (check before showing) and section 4 step 1 (re-read before Send): run the clock in Asia/Qatar in the same call that loads the editor, list every clock time in the text, and stop if any is later than now. For a draft from another session, treat its times as claims to verify, not as read times. If the time cannot be confirmed, write "read up to <time of my own re-read>".
 - Related: #3008, #3081, #3253, #2957, #3295 (a hand-off is a starting point).
 - **Route:** skill teams-message
+
+3631. **Ask the owner to approve the exact post-form text, not a summary of the file; and diff the .md against the .html before showing it, because a check session can correct one and leave the other stale.**
+- **Evidence:** ES, 27-Dec-2026. I showed the owner v32 as a section-by-section summary and asked "Post v32 ... word for word?"; the answer was "Yes, post v32". When I read the HTML to post it, its #70771 line differed from the .md copy (the check session had corrected the HTML only; its own HISTORY section says so). The HTML was the right text and the difference was small, but the owner had not seen the posted wording, and a second difference (the header times, see the recurrence of #3008 recorded the same day) was also in text the owner had not read in full.
+- **How to apply:** teams-message section 2-3: before the approval question, print the post-form text in full (or point to the file to read) and run a plain diff of the .md and .html bodies; name every difference in the question. "Word for word" means the owner has read the words. A summary is only the first view; the approval question follows the full text.
+- Related: #2562 (diff an owner-edited post), #3295, #3320.
+- **Route:** skill teams-message
