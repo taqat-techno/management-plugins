@@ -20219,3 +20219,9 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - If the item is still absent, tell the owner it is queued. Do not open the item.
   - **Related:** #2243, #2811, #2674.
   - **Route:** skill eslam-monthly-report
+
+## Relief Center (27 Dec 2026)
+
+3628. **Do not schedule a one-off deadline check on a day the regular check already runs.**
+Relief Center, 27 Dec 2026: the one-off check `relief-center-v35-deadline-2026-12-27` (12:15 Doha) and the regular `relief-center-check` (about 12:07 Doha, Sun + Wed) were both due on Sunday. The app was busy, so both started at 12:30. The two runs read the same chat and board, wrote two HISTORY sections and sent two hand-offs, and their drafts overlapped (v38 from one run, a wording note on v38 from the other). Rule: before creating a one-off deadline check, list the scheduled tasks. If the project's regular check runs that day after the deadline, rely on it and create no one-off check. If a one-off check is still needed, start it at least an hour away from the regular run.
+- **Route:** skill scheduled-check
