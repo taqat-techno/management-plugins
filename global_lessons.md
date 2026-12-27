@@ -20225,3 +20225,9 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 3628. **Do not schedule a one-off deadline check on a day the regular check already runs.**
 Relief Center, 27 Dec 2026: the one-off check `relief-center-v35-deadline-2026-12-27` (12:15 Doha) and the regular `relief-center-check` (about 12:07 Doha, Sun + Wed) were both due on Sunday. The app was busy, so both started at 12:30. The two runs read the same chat and board, wrote two HISTORY sections and sent two hand-offs, and their drafts overlapped (v38 from one run, a wording note on v38 from the other). Rule: before creating a one-off deadline check, list the scheduled tasks. If the project's regular check runs that day after the deadline, rely on it and create no one-off check. If a one-off check is still needed, start it at least an hour away from the regular run.
 - **Route:** skill scheduled-check
+
+## Relief Center (27 Dec 2026)
+
+3629. **An owner style rule saved only in session memory does not reach the scheduled checks.**
+Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments carry dates only, with no Doha clock times, and are short. The rule was saved in the Main Session's memory, but the regular check drafted its comments C1 and C2 on 27 Dec with clock times and long wording, so the Main Session had to rewrite them before posting. Rule: when the owner sets a drafting rule for a project, also add it to the project's scheduled-check task file or the project-check config, and to the project notes file. Until then, re-check every draft that comes in from a check against the rule before showing it.
+- **Route:** reference relief-center-check SKILL.md (comment style)
