@@ -20211,3 +20211,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Do not promise later payment for excluded hours whose payability nobody has decided (self-study #85528, 20.0 h): state the hours and the reason only.
   - **Related:** #3006, #2584, #2031.
   - **Route:** skill eslam-monthly-report
+
+3627. **Recurrence of #2243 and #2811: a "wait until it is sent" script must poll Sent Items and at most read the Outbox count. Do not loop over Outbox items, even to explain a delay.**
+  - **Evidence:** 27 Dec 2026, Eslam Hafez's December reply. The first "sent" from the owner came while the reply was still in Drafts, so it was rightly not recorded (#2674). After the second, the Outbox count was 2. The wait script polled Sent Items correctly, then looped over the Outbox reading Subject, DeferredDeliveryTime and Submitted. The reply had already gone (11:53:58) and the Outbox was empty, so nothing was cancelled, but only by timing. Hook H2 (W4) warned after the call.
+  - **How to apply:**
+    - Poll Sent Items by subject and date for up to 2-3 minutes. Read `Items.Count` on the Outbox and nothing else.
+    - If the item is still absent, tell the owner it is queued. Do not open the item.
+  - **Related:** #2243, #2811, #2674.
+  - **Route:** skill eslam-monthly-report
