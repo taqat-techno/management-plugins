@@ -20176,3 +20176,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Do not use the stand-up workflow to post anything but the stand-up card; a pointer message goes out as the owner, through the browser editor.
   - **Related:** #3593 to #3595.
   - **Route:** none (working habit)
+
+3623. **A rule written from a one-off case is overtaken when the owner makes the case recurring: say which half of the rule still holds, let him choose, and record the split.**
+  - **Evidence:** Sun 27 Dec 2026, KhairGate (HUB) stand-up. In the morning I wrote that the stand-up Power Automate workflow carries nothing but the stand-up card and that a pointer message goes out as the owner through the browser editor. That fitted one message. Later the owner asked for a message every working day ("every day will post team message and build stand-up"). A daily post as the owner needs Teams signed in on a browser pane at 9:30 AM in an unattended run; the earlier session had to stop for his sign-in. I put both routes and the exact text to him; he chose the workflow card. The daily pointer now goes through the workflow (`standup_pointer.py`, one short card, guards: Sunday to Thursday, the page of the day marked published, one per day), and a one-off message still goes as him.
+  - **How to apply:**
+    - When a recurring request meets a rule written for a one-off, name the rule to the owner in one line ("lesson #3622 said otherwise") and offer both routes with the cost of each.
+    - Record the new split (daily and unattended: the workflow; one-off: the browser as the owner) in the notes file and HISTORY the same day, and keep the guards on the new path (a marker per day, no post unless the page was published).
+    - Test the new path to the owner's own chat first, never to the team.
+  - **Related:** #3619, #3622.
+  - **Route:** none (working habit)
