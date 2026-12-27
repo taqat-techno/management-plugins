@@ -20313,3 +20313,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Do not re-open files just written into a synced folder in the same session; confirm them by the source item's properties, existence and size, and say the content check was not done.
   - Related: #3636, #3541.
   - **Route:** skill outlook-mail (section 4: after a handed-over save, compare the files by sender and time to detect an overwrite; confirm new `.msg` files without re-opening them)
+
+3640. **Recurrence of #952: a wiki page path that starts with `/` was rewritten by Git Bash into `C:/Program Files/Git/...`, so `push_wiki_page.py` ended in a 404 at its first read, before anything was written; run it with `MSYS_NO_PATHCONV=1` or from PowerShell.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening, wiki page 1807 (Repositories and Branch Policies). A dry run of `push_wiki_page.py "Cattle Fattening" "Cattle-Fattening.wiki" "/DevOps Workflow/Repositories and Branch Policies" <file> <etag> --dry-run` from the Bash tool stopped with `HTTP Error 404: Not Found` at the first GET. The same page read with a path built inside Python answered 200 with the expected ETag, which showed that the argument was the fault, not the token, the wiki or the page. With `MSYS_NO_PATHCONV=1` the dry run passed the ETag guard, and the real push (PUT 200, read-back identical) used the same setting. The ado-write skill's command line carries no warning about it.
+  - **How to apply:**
+    - From the Bash tool (Git Bash) put `MSYS_NO_PATHCONV=1` in front of the command, or run it with the PowerShell tool. Any argument that starts with `/` (a wiki page path) is converted otherwise.
+    - A 404 from a push or read script that worked before: print the URL the script builds before suspecting the token, the wiki or the page.
+    - `--dry-run` is the safe way to find it: it writes nothing.
+  - Related: #952.
+  - **Route:** skill ado-write (section 4: the push command line: set `MSYS_NO_PATHCONV=1` or use PowerShell)
