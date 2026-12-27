@@ -20201,3 +20201,13 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Carry its list or range of periods forward to today: state the whole uncovered span.
     - Drop time-bound greetings from the old email.
   - **Route:** none (working habit)
+
+3626. **A monthly hours report sent before month end leaves a blind tail. At the next report, re-pull the previous month in full first: hours logged after that report was sent appear in neither the old report nor the new month's total.**
+  - **Evidence:** 27 Dec 2026, Eslam Hafez's December report. November was reported on 25 Nov. He logged 14.0 h on #69880 on 30 Nov (00:36 Doha) and marked it Done on 1 Dec. The December pull counted only the 12.0 h logged in December, with a STRADDLE flag (12.0 of 26.0 h). The full November re-pull showed the 14.0 h, so the payable total was 73.0 + 14.0 = 87.0 h, not 73.0 h.
+  - **How to apply:**
+    - Run the pull for the new month and for the whole previous month. Compare the previous month with what was sent.
+    - A task finished in the new month brings its late hours as a "carried over" line. State the task's total so the two parts can be checked (12.0 + 14.0 = 26.0).
+    - #3006 covers hours the approver deferred and that are written down as an open item. This case is hours nobody has seen yet.
+    - Do not promise later payment for excluded hours whose payability nobody has decided (self-study #85528, 20.0 h): state the hours and the reason only.
+  - **Related:** #3006, #2584, #2031.
+  - **Route:** skill eslam-monthly-report
