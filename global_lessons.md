@@ -20017,3 +20017,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - A co-ratifier who has not answered keeps the item open; say so in the record.
   - Related: #3599, #3587, #3563.
   - **Route:** skill hub-governance-triage (step 5, H2 record: compare the answer's words with the cited register rows before drafting; quote, flag, confirm)
+
+3603. **A governance ask to a Sponsor or executive who does not work in the project's records is sent with its background in plain words and links, not as a short note full of codes: "I have no idea what this means" is the signal that the first message failed.**
+  - **Evidence:** 24 Dec 2026, KhairGate (HUB). My one-to-one to Semir Worku (Sponsor) asked him to co-ratify "the DEC-6 scope freeze and the Conditional H2 Lock" on #19460, in four lines of codes. On 26 Dec at 9:44 AM Cairo he answered "I have no idea what this means" and asked for a 10-minute call. On 27 Dec the owner asked for more detail with hyperlinks; the rewritten message (why you, what is done, what is left, what happened instead, the other owner's answer, what it changes, his options, one bold ask) went at 8:22 AM Cairo, 5 links, checker clean apart from the legend the 22-Dec rule drops.
+  - **How to apply:**
+    - For a reader outside the day-to-day records, spell out each code once in a plain clause (DEC-6 = scope freeze; the lock = Sprint 1 may start only when every red item is green or orange with an owner) and link the item, the wiki page and the decision.
+    - Give the reader's role and why he is asked, what is already decided, what is left, his options, and the one thing needed; say what it does not change (scope, dates, delivery).
+    - Name a person who is not in the chat by role.
+    - Do not wait for the reply to find out: if the first draft is mostly item numbers and register codes for a Sponsor, write the longer version first.
+  - Related: #2720, #3540, #3562.
+  - **Route:** skill teams-message (section 2, Draft: an ask to a Sponsor or executive carries the plain-words background, the options and the links)
