@@ -20276,3 +20276,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Never type a time in a header before the work has ended.
   - Related: #3008, #3457.
   - **Route:** skill session-close (step 4: the same rule for headers of new draft files, not only HISTORY sections)
+
+3636. **When the owner hands over `.msg` paths and says "read this email correctly", open each exact path through Outlook (`Session.OpenSharedItem`), print the top message's From, Sent, flag state and categories before the quoted chain, and match files by exact name, not by a `-like` pattern.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). The owner pasted four `.msg` paths. My first script matched files by name patterns and returned six, because older copies of the handover thread (25 and 26 Nov) matched too; the file sizes and Sent times showed which four were the new ones: Hatem's replies of 1:23, 1:24, 1:25 and 1:27 PM Cairo, all with an open flag. Reading only the top message of each and the Sent Items for the same subjects showed no reply existed yet.
+  - **How to apply:**
+    - Use the exact leaf names given; if a pattern is unavoidable, print every match's `Sent` and `Size` and say which are older copies.
+    - State the top message's sender and time first; the rest of the body is the quoted chain.
+    - Check Drafts and Sent Items for the same subjects since the newest message before saying a reply is owed, and list the flags without clearing them.
+  - Related: #3541.
+  - **Route:** skill outlook-mail (section 4: handed-over `.msg` files are opened by exact name and read top message first)
