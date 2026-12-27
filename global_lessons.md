@@ -20118,3 +20118,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Confirm a save with the Folder.GetTable row (LastModificationTime column), and use that value as the next "unchanged since" base.
   - Related: #3577, #3140.
   - **Route:** skill outlook-mail (section 1, step 3)
+
+3616. **Recurrence of #3061: the Microsoft 365 connector's brief search result carries only receivedDateTime, which is not the send time, so read the full result for sentDateTime before recording when an email was sent.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir, the v13 status email. The brief result showed receivedDateTime 12:59:00 UTC and Outlook's SentOn showed 14:59:34 Cairo; 14:59 was recorded, with 12:59 UTC called the Sent Items time. The full result, read on 27 Dec, shows sentDateTime 13:00:46 UTC (15:00:46 Cairo); the message was still in the Outbox at 15:00:42. Corrected in the notes, history and memory.
+  - **How to apply:**
+    - For "record it", search Sent Items without brief and take sentDateTime.
+    - Write Outlook's SentOn only as "client time".
+  - **Recurs:** #3061.
+  - **Route:** skill outlook-mail (section 3)
