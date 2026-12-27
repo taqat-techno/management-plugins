@@ -20000,4 +20000,4 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - Show the dry run's ten changed fields, then apply; run the render check; add the note naming what was not recorded (here the Sponsor's part).
     - Save the script outside the scratchpad and write its path in HISTORY; add the proper tool (`h2_status.py`) to the toolkit when the owner agrees.
   - Related: #3592.
-  - **Route:** toolkit `h2_status.py` (a status change with a required note, the same guards as `h2_note.py`), named, not built
+  - **Route:** tool `h2_status.py` (a status change with a required note, the same guards as `h2_note.py`), named, not built
