@@ -20001,3 +20001,9 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - Save the script outside the scratchpad and write its path in HISTORY; add the proper tool (`h2_status.py`) to the toolkit when the owner agrees.
   - Related: #3592.
   - **Route:** tool `h2_status.py` (a status change with a required note, the same guards as `h2_note.py`), named, not built
+
+3601. **A one-time check set for "tomorrow" that lands on a Friday or Saturday fires late: the weekend has the app closed, and the report reaches the session two days after the question moved on. Recurrence of #3171.**
+- **Evidence:** ES, 24-Dec-2026 (Thursday). The owner asked to check Aya's update on #70771 "tomorrow in a scheduled task". I created `es-aya-70771-update-check-2026-12-25` for Fri 25-Dec 12:00 Doha and flagged that Friday is the weekend and the app must be open, but chose the time myself and did not offer Sunday. The task ran on Sun 27-Dec 09:15 Doha (about 45 hours late), and its hand-off reached the main session on 27-Dec. It found no update, as expected for a weekend; the answer was no more useful for arriving on Friday, and the delay was the only cost.
+- **How to apply:** when "tomorrow" or "next day" falls on Fri or Sat (MENA weekend), ask once, or propose the next working day (Sun) as the default and say why: the team is off and the app may be closed. If the owner wants the weekend date, say in the reply that a late fire is likely, and write "If this runs late, say so" into the task prompt (already required by #3171). A hand-off that arrives late is read against the newest HISTORY sections, then its facts are confirmed with a direct read before they are reported.
+- Related: #3171, #2960.
+- **Route:** skill scheduled-check
