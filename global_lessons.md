@@ -20304,3 +20304,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Never describe an unexplained change under a person's account as that person's act.
   - Related: #3584, #3610.
   - **Route:** tool status_page_v1.py
+
+3639. **Recurrence of #2056, #2585, #2779 and #2807: a `.msg` saved under Outlook's default name replaced an earlier record on the same thread in all three project folders; and after saving new `.msg` files into OneDrive folders, opening them at once with `OpenSharedItem` can hang, so verify from the source item and file sizes, not by re-opening.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). The owner saved Imran Farook's 2:51 PM reply on the handover thread at 2:53 PM in the HUB, Electronic Services and HR folders under the default name, and it replaced Hatem's 1:23 PM reply there; the only surviving copy sat in another project's folder (Archiving System). I restored Hatem's reply and the owner's sent reply as new, distinctly named files (`<yyyy-mm-dd hhmm> <Sender> - <Subject>.msg`, `_SENT`) in the three folders from the Inbox and Sent Items, checking the sources first (sender and sent time) and refusing to overwrite. Two scripts that then opened the six new files with `OpenSharedItem` hung with no output and had to be stopped; the files existed with equal sizes.
+  - **How to apply:**
+    - When the owner says he saved a mail in several folders, list each folder's files by name with `LastWriteTime`, open one copy, and compare its sender and sent time with the file that was there before; a same-name file with a newer time and a different sender means an overwrite.
+    - Restore from the Inbox or Sent Items with `SaveAs(path, 9)` to a new name, never over a record; name the three paths in HISTORY.
+    - Do not re-open files just written into a synced folder in the same session; confirm them by the source item's properties, existence and size, and say the content check was not done.
+  - Related: #3636, #3541.
+  - **Route:** skill outlook-mail (section 4: after a handed-over save, compare the files by sender and time to detect an overwrite; confirm new `.msg` files without re-opening them)
