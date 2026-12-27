@@ -20249,3 +20249,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
 - **How to apply:** project-check skill (steps that write run records, drafts and hand-offs): read the clock with `zoneinfo` in the same call that writes each record, never type a planned end time, and write "read up to <clock at the last read>". The main session records a hand-off's own time only after comparing it with the clock; a time later than now is written as "stated by the run as <time>, clock <time>".
 - Related: #3630, #3081, #3253, #3008, #2957.
 - **Route:** skill project-check
+
+3633. **When a chat is read for one item and a message in it shows a password or key in clear text, report it to the owner as "contains a credential, value not copied", keep the value out of every reply, file, tracker row and record, and let the owner choose the channel for the ask.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). Reading Hatem's Teams messages, his 1:15 PM Cairo post to Aya in the HUB chat (message 1798370123365) carried the DEV Odoo admin username and password in clear text; every member of the chat can read it. The owner chose to ask him through the next day's stand-up row, not a one-to-one message, so the credential stayed readable about 19 hours. The row (TB-35) was written without the value, and I read it back from the tracker file and searched it for the value (none).
+  - **How to apply:**
+    - Scan each message read for a password, token or key; name the message and the system, never the value, in chat, drafts, HISTORY, memory and tracker rows (the owner's OneDrive policy).
+    - Offer the fastest channel first (a one-to-one asking to edit the message and rotate) and say the exposure window if the owner picks a slower one; precedent: the 7-Dec test password, where the Business Owner ruled it test data.
+    - After writing any row or record about it, search the written file for the value.
+  - Related: the 7-Dec 2026 QA test-password case (asks register).
+  - **Route:** skill teams-message (section 1: while reading a chat, scan for credentials and report them without the value)
