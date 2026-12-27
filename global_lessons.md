@@ -20185,3 +20185,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Test the new path to the owner's own chat first, never to the team.
   - **Related:** #3619, #3622.
   - **Route:** none (working habit)
+
+3624. **Before calling an animated overlay wrong, measure it after the scroll has settled; and test a feature on a claude.ai artifact where script can run, then ask the owner for the one click the tool cannot make.**
+  - **Evidence:** Sun 27 Dec 2026, the guided tour on the team page. My first 13-step walk read the tooltip and spotlight 1.1 s after each click: the spotlight lagged one step and one target showed height 0. With 2.2 s waits every step sat inside the viewport on the right target. The browser pane's smooth scroll needed more than 1.1 s; the code was right (it also follows scroll events). Separately, the browser tool refuses clicks and script on claude.ai ("You cannot click, type, run your own JavaScript in the page"), so the live page could only be checked by sha256 of the four files and a signed-out screenshot of the button and hint; the live tour click was not made.
+  - **How to apply:**
+    - For an animated or scrolled overlay, wait for the target's rectangle to stay the same for a few frames (or 2 s) before measuring; re-run once with a longer wait before changing code.
+    - Test the same bytes on 127.0.0.1 where script runs (13 steps, keyboard, focus return, a phone-size run, dark mode, console empty), prove the live files equal them by sha256, take one signed-out screenshot, and say in the report that the live click is not done, asking the owner for one click.
+  - **Related:** #3620.
+  - **Route:** none (working habit)
