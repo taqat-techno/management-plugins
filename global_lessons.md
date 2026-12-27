@@ -20070,3 +20070,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Unread mails can sit in a different folder than expected: search the Inbox and both Azure folders.
   - Related: #3562.
   - **Route:** skill hub-governance-triage (step 1, after the asks and mentions checks: mark the read mails by Restrict, name the count and folders)
+
+3610. **An approval phrase ("push approved", "Yes, write ...") can be typed in two sessions of the same project at once. Before any wiki `update`, read `update_result.json` and the `published_vN.md` stamp; never re-render the issued `vN` file after a push.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening. The owner approved the push of status page v43 in the check session and in the main session. The check session pushed at 07:02:15Z. The main session's `update` ran 16 seconds later and the guard refused it ("the live page is not published_v42.md"), so nothing was written twice. The same minute I fixed a one-space typo in the generator and re-rendered `Project_Status_and_Readiness_v43.md`, so the issued file differed from `published_v43.md` by that space until I restored it from a backup. The same approval had earlier reached both sessions for C29, C30 and C31, each written once, because the run session wrote them first and the main session only verified.
+  - **How to apply:**
+    - On an approval, first read the live state (`update_result.json` last entry, `published_vN.md` and `before_vN.md` stamps, the work item's comment count). If another session already did the write, verify it (`verify`, read-back) and report; do not repeat it.
+    - Do not trust the guard as the only protection: it refuses an update, but a comment or a Teams post has no guard.
+    - Once a version is pushed, treat its `Project_Status_and_Readiness_vN.md` as issued. Fix a defect in the generator and build the next version; if a render overwrote the issued file, restore it from the backup and check it with `cmp` against `published_vN.md`.
+  - Related: #2607 (a relayed approval is refused), #3584.
+  - **Route:** skill ado-write
