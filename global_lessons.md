@@ -20007,3 +20007,13 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
 - **How to apply:** when "tomorrow" or "next day" falls on Fri or Sat (MENA weekend), ask once, or propose the next working day (Sun) as the default and say why: the team is off and the app may be closed. If the owner wants the weekend date, say in the reply that a late fire is likely, and write "If this runs late, say so" into the task prompt (already required by #3171). A hand-off that arrives late is read against the newest HISTORY sections, then its facts are confirmed with a direct read before they are reported.
 - Related: #3171, #2960.
 - **Route:** skill scheduled-check
+
+3602. **Before recording a ratification, compare its exact words with the record it cites: a yes to a different wording is not a yes to the question asked, and a wording that contradicts the register is quoted and flagged, never copied.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). I asked Salah, Semir and Hatem to co-ratify the DEC-6 freeze and the Conditional H2 Lock "as defined" on 29 Jul. Salah answered on #19460 (comment 21636176): "I co-ratify both, recorded as they actually ran", the lock "closed by DR-017", DEC-6 as "scope changes only through an EM product ruling", the July freeze not ratified "as defined", and "Release 1 as Sprints 1 to 28". Read against the register: DR-017 says it does not close, satisfy or waive any of the 13 gates, and DR-089 has Release 1 as Sprints 1 to 12. Recording his sentence as fact would have put two contradictions into H2.
+  - **How to apply:**
+    - Read the cited DR rows and the decision they point at before drafting the record, and list every place the answer's wording differs from the question or from the register.
+    - Record the owner's words in quotation marks as his ratification, add a one-line note for the reader where the register says otherwise, and change no status and no text of the cited DR.
+    - Put each difference to the decision owner as one confirmation question in the item comment; do not carry a figure or a range you could not verify (here "Sprints 1 to 28").
+    - A co-ratifier who has not answered keeps the item open; say so in the record.
+  - Related: #3599, #3587, #3563.
+  - **Route:** skill hub-governance-triage (step 5, H2 record: compare the answer's words with the cited register rows before drafting; quote, flag, confirm)
