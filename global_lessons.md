@@ -20043,3 +20043,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 - **How to apply:** in session-close step 3 and step 5, before a status line states a board state (New, Resolved, Committed) or "pending list unchanged", read those items from Azure DevOps in the same step (one batch call for the ids named in the line) and stamp the read time in the line. A weekend or holiday gap between the last read and the close makes the re-read mandatory, not optional. If the read is not possible, write "board as of <date time of last read>" in the line instead of a bare state.
 - Related: #3295, #3320 (a hand-off is a starting point), #3581.
 - **Route:** skill session-close
+
+## Apiary and Honey (27 Dec 2026)
+
+3607. **Before advising the owner to skip a check that a scheduled run proposed, test it against the project's own deadline-check rule and say in the advice how that rule applies.**
+- **Evidence:** Apiary and Honey, 27 Dec 2026. Scheduled run 17 proposed a one-time check for Mon 28 Dec (Sprint 5 dates due, Mariem Helmy) because the next regular run is Tue 29 Dec. I told the owner "no extra check needed", since Tuesday still falls before Sprint 4 ends on Thu 31 Dec. The notes file holds a standing owner rule of 1 Dec (#3136): when a post or comment sets a deadline before the next regular run, create the one-time check in the same session without being asked. My advice did not mention that rule. It may not apply literally (the date comes from the 18 Nov sprint rule, not from a new post), but that was the owner's call to make with the rule in view.
+- **How to apply:** when a hand-off proposes a check, (1) read the project's deadline-check rule; (2) if a post or comment set the deadline, create the check, do not ask; (3) if the date comes from a recurring rule or a plan, say so, state the cost of waiting for the next regular run, and let the owner choose. Advice that departs from a standing rule names the rule.
+- Related: #3136, #3256.
+- **Route:** skill scheduled-check
