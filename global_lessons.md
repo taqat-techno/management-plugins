@@ -20193,3 +20193,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Test the same bytes on 127.0.0.1 where script runs (13 steps, keyboard, focus return, a phone-size run, dark mode, console empty), prove the live files equal them by sha256, take one signed-out screenshot, and say in the report that the live click is not done, asking the owner for one click.
   - **Related:** #3620.
   - **Route:** none (working habit)
+
+3625. **A recurring HR request may already have a standing answer: read the last sent replies before pulling data, and when the answer is "no report", name every month it covers, not only the month asked.**
+  - **Evidence:** Sun 27 Dec 2026. HR asked for a Flutter developer's December task report. The saved replies showed the last answer (25 May 2026): monthly reporting had stopped after probation, "no reports were prepared for April and May 2026". The first draft said "no report has been prepared for December 2026"; the owner asked to add the months. The sent text says "April to December 2026".
+  - **How to apply:**
+    - On "reply like the last one", find the newest sent reply on that subject and reuse its answer; do not start a DevOps hours pull that the answer makes unnecessary.
+    - Carry its list or range of periods forward to today: state the whole uncovered span.
+    - Drop time-bound greetings from the old email.
+  - **Route:** none (working habit)
