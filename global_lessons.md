@@ -20140,3 +20140,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 - **Evidence:** 27 Dec 2026, Archiving. To find two reports the owner had downloaded, I ran `find` for new .docx files over the whole OneDrive folder. It exceeded the 300 s limit, moved to the background and had to be stopped. The owner had already named the folder, and a search of that folder plus Downloads answered at once.
 - **How to apply:** start with the folder the owner named, then Downloads. Widen one level at a time, with `-maxdepth`, and never walk the whole OneDrive root (long paths, cloud placeholders, thousands of repo files).
 - **Route:** none (working habit)
+
+3619. **An instruction to replace X with Y has two halves: stop X and deliver Y the same turn, with a short note to the people who used X.**
+  - **Evidence:** Sun 27 Dec 2026, KhairGate (HUB) stand-up. The owner wrote: delete today's card, never post the old-template card again, "use the artifact instead". I did the stop half (the task file now never posts, the card was shrunk) but did not build the day's stand-up in the artifact and did not draft the short Teams pointer to it. He had to ask why I had not. The page was published later the same morning and the pointer posted after his approval of the exact words. My memory note of the 24-Dec design (option C: the task stays the engine and keeps posting; "never edit hub-daily-standup") differed from his live word; his word won, and I only saw the difference when he spoke.
+  - **How to apply:**
+    - When the owner says "use B instead of A", write both halves first: what stops, what the team sees today instead, and who tells the team. Do the delivery in the same turn, or say which half is not done and why.
+    - If a memory or a plan records a design that differs from the owner's live word, say so in one line and follow the live word; correct the memory.
+    - A pointer message promises only what the replacement can do today (the page had no daily refresh yet, so the message said "today's").
+  - **Related:** #3593 to #3595.
+  - **Route:** none (working habit)
