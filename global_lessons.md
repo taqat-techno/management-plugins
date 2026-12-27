@@ -20051,3 +20051,13 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 - **How to apply:** when a hand-off proposes a check, (1) read the project's deadline-check rule; (2) if a post or comment set the deadline, create the check, do not ask; (3) if the date comes from a recurring rule or a plan, say so, state the cost of waiting for the next regular run, and let the owner choose. Advice that departs from a standing rule names the rule.
 - Related: #3136, #3256.
 - **Route:** skill scheduled-check
+
+3608. **Recurrence of #3319: when the owner says "popup closed" and `tabs_context` still lists the pop-up, say at once that a script action (a Teams send) cannot run, name the one thing that cleared it last time (closing the whole Browser pane and reopening it), and stop retrying: I retried about ten times over many turns.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). A dev.azure.com window (`popup-1`) opened in the Browser pane before the send to Salah. `navigate`, `tabs_create`, `javascript_tool` and `tabs_close` on it were all refused, in every tab, through the owner's "Popup closed", "it's opened", "go send" and "paste it yourself". Only when the pane had closed (the next script call said "No preview is open") did a fresh `navigate` work: the Teams deep link, "Use the web app instead", the chat title check, `setData`, the preview card removal and the guarded send all ran, and the connector read confirmed message 1798354024550.
+  - **How to apply:**
+    - The first time a pop-up is reported, read `tabs_context`, name its origin, and offer two routes in one message: close or reopen the whole Browser pane, or the owner pastes the approved text. Do not use `preview_start` to get around the block for a write; #3319's `preview_start` route is for reading a page only.
+    - After the owner's answer, read `tabs_context` once; if `popup-1` is still listed, do not call `navigate` again until the owner reports a change in the pane (it closed, reopened or signed in).
+    - Keep the approved draft and its checker result ready, so the send is one guarded script once the pane works.
+  - Related: #3319, #3160.
+  - **Recurs:** #3319
+  - **Route:** skill teams-message (section 4: when the pane reports a pop-up, offer closing and reopening the pane or a paste by the owner; one retry per owner reply)
