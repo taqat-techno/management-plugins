@@ -20094,8 +20094,10 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 - **Evidence:** 27 Dec 2026, Archiving wiki 2233 (stakeholder feedback tracker). The stage lines read "23 comments · 0 closed · 23 open" and "13 comments · 0 closed · 13 open", although the reviewer had closed 24 of the 36 cases. "Closed" in the tool meant the reviewer's retest AND QA/QC, and QA/QC was on hold during UAT, so the line could only read 0. Earlier publish checks (read-back, rendering) passed, because they compare the page with the build, not with the reader's meaning.
 - **Fix:** the line now reads "N closed by Emad · N open · N also verified by QA/QC" (fbr/render.py).
 - **How to apply:** name the verdict's owner in every count label ("closed by X", "verified by Y"). Where a count can only be zero because a step is on hold, say so or show the other count beside it. After a publish, read the headline lines as the audience would and compare them with what the source owner states.
+    - **Route:** tool DevOps/Stakeholder Feedback Report - Archiving/fbr/render.py
 
 3613. **Before asking the owner to download a set of files, check whether the newest one already contains the others.**
 
 - **Evidence:** 27 Dec 2026, Archiving. I asked for four tester Word reports (about 77 MB each) before rebuilding the tracker. The reports are cumulative: each full report carries all 36 cases and their retest rounds. The owner downloaded two; the newest (26-Dec part 2) already held the retests of the two that were missing, so only their submission rows are absent.
 - **How to apply:** open the newest file already on disk (or the tool's "cumulative / supplement" kind) first. Ask only for the newest cumulative file, plus any supplement, and say what would be missing without the others.
+    - **Route:** none (working habit)
