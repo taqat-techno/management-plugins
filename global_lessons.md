@@ -20322,3 +20322,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - `--dry-run` is the safe way to find it: it writes nothing.
   - Related: #952.
   - **Route:** skill ado-write (section 4: the push command line: set `MSYS_NO_PATHCONV=1` or use PowerShell)
+
+3641. **The Edit tool drops a trailing space at the end of `old_string` and `new_string`: a generator string literal that ended in a space lost it, and the page went live reading `items meant;#82163`. Put the joining space at the start of the next literal, and read the render diff word by word.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening, status page generator. I replaced the text of one timeline literal that ended `...items meant; '` (a space before the closing quote) while the next literal began `'#82163 is his own ...'`. The tool's context lines showed the literal ending `meant;'`: the space was gone. `ast.parse` and the render guard passed, and v43 was pushed with `meant;#82163` in the 20 Dec row. I found it after the push, when the issued render file and `published_v43.md` differed by one byte; the main session pushed v44 four minutes after v43 to restore the space (#3610 describes the same event from that session). A second defect of the same family appeared the same day: after Sprint 6 got dates, two generator sentences still printed "and  have no dates" and ";  not dated", because they had no branch for an empty list. The first render was wrong; the second was right after I made both clauses conditional.
+  - **How to apply:**
+    - In a generator, write a continuation literal with its separating space at the start (`' #82163 is ...'`), never at the end of the previous literal, so an edit that trims whitespace cannot remove it.
+    - After editing text in a generator, compare the render with the last published file at word level, not only by hunk, and search the render for joins such as `;#`, a period followed by a capital letter and double spaces.
+    - A sentence that lists items needs a branch for the empty list. When a data change can empty it (the last undated sprint gets dates), render once after that change and read the sentence.
+  - Related: #3610, #3638, #3552.
+  - **Route:** skill ado-write (section 4, "Pages built by a generator script": the join check and the empty-list branch)
