@@ -20025,5 +20025,5 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - Give the reader's role and why he is asked, what is already decided, what is left, his options, and the one thing needed; say what it does not change (scope, dates, delivery).
     - Name a person who is not in the chat by role.
     - Do not wait for the reply to find out: if the first draft is mostly item numbers and register codes for a Sponsor, write the longer version first.
-  - Related: #2720, #3540, #3562.
+  - Related: #2720, #3540.
   - **Route:** skill teams-message (section 2, Draft: an ask to a Sponsor or executive carries the plain-words background, the options and the links)
