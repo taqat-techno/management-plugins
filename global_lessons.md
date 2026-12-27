@@ -20149,3 +20149,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - A pointer message promises only what the replacement can do today (the page had no daily refresh yet, so the message said "today's").
   - **Related:** #3593 to #3595.
   - **Route:** none (working habit)
+
+3620. **A data gate does not check a page's fixed strings: after a rebuild of a public page, read its code text against today's decisions.**
+  - **Evidence:** Sun 27 Dec 2026, the team copy of the stand-up page. `build_team_from_state.py` runs its gates on the `out` data (lines 137 to 142: e-mail, secret word, webhook text, mention id; the key-set check follows); `app.js`, `styles.css` and `index.html` are only copied (line 153). The publish rule made me read `app.js` in full, and four statements in it were false after that morning's decision that no card is posted: the banner said "the next card is posted on the next working day ... at about 9:30 AM Cairo", the badge said POSTED, the Meetings line said "the card, every working day", and a hardcoded "Weekly check of Sun 20-Dec." sat next to data read that day. Six text edits fixed them before publishing; the original is in `D:\Backups\standup-artifact-2026-12-27\app.js.before-text-fix`.
+  - **How to apply:**
+    - Before publishing a rebuilt public page, read every file of it, and search the code for cadence words ("every working day", "next", "tomorrow"), hardcoded dates and state words such as POSTED or SAMPLE.
+    - Compare them with the current decisions, fix them or ask the owner, then render each tab locally on 127.0.0.1 and read its text.
+    - A gate that passes says the data is clean, not that the page is true.
+  - **Related:** #3593 to #3595.
+  - **Route:** none (working habit)
