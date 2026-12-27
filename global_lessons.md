@@ -20126,3 +20126,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Write Outlook's SentOn only as "client time".
   - **Recurs:** #3061.
   - **Route:** skill outlook-mail (section 3)
+
+3617. **The start time for "new since the last update" is the time the last list was read, not the time the email was sent: anything added between the two appears in neither update.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir. The wiki page list behind the v13 status email was read at 13:47 Cairo and the email was sent at 15:00. The folder's standing rule and the script's usage note said to start the next list at the send time. `tools\wiki_new_pages.py` diffs from the last commit at or before `--since` (line 61), so a page added in those 73 minutes would not be listed. Found 27 Dec; the rule and the note now name the read time.
+  - **How to apply:**
+    - Record the time each list is read, with the draft it fed.
+    - Start the next list there. A repeated row is easy to drop; a missing one is not seen.
+  - **Related:** #3582, #3255.
+  - **Route:** skill outlook-mail (section 1 step 6)
