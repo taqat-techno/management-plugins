@@ -20295,3 +20295,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - An edit shows as "Edited" and sends no new alert for the text: tell the owner before editing, and offer a short reply if the new content needs an answer (#3133).
   - Related: #3133, #3160, #3585.
   - **Route:** skill teams-message
+
+3638. **Before changing the status-page generator for a new version, bump `VERSION`, re-snapshot, render with no text edits and read the diff against the last published version: the automatic lines (open-items list, counts, sources) show board changes nobody told you about.**
+  - **Evidence:** 27 Dec 2026, Cattle Fattening, status page v45. The unedited render against `published_v44.md` changed four lines by itself: the Sprint 5 row, #50165 Done, the project read time and PBI #34108 (Prototype 1), which had gone from New to Ready For QC at 08:55 UTC with Aya Ashraf as assignee, both revisions under the owner's account. The main session had not known about #34108; it was found only because the automatic diff was read before the hand edits. v45 recorded it as read, and the owner was asked who made the change.
+  - **How to apply:**
+    - Order: backup the generator and `status_sources_v1.json`, `snapshot`, bump `VERSION`, `render`, diff; only then edit the text. Bumping `VERSION` before the first render also protects the issued `vN` file from being overwritten (#3610).
+    - Explain every automatic line before pushing: read its revisions and say who changed it, or write "who made it is not stated" in the timeline row.
+    - Never describe an unexplained change under a person's account as that person's act.
+  - Related: #3584, #3610.
+  - **Route:** tool status_page_v1.py
