@@ -20101,3 +20101,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
 - **Evidence:** 27 Dec 2026, Archiving. I asked for four tester Word reports (about 77 MB each) before rebuilding the tracker. The reports are cumulative: each full report carries all 36 cases and their retest rounds. The owner downloaded two; the newest (26-Dec part 2) already held the retests of the two that were missing, so only their submission rows are absent.
 - **How to apply:** open the newest file already on disk (or the tool's "cumulative / supplement" kind) first. Ask only for the newest cumulative file, plus any supplement, and say what would be missing without the others.
     - **Route:** none (working habit)
+
+3614. **Recurrence of #3544: a line that says an answer is still pending is checked in the chat where the question was asked, at the moment the draft is saved and again before it is sent.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir, the v12 status email, KhairGate (HUB) row: "the new end date is still to be confirmed". The owner had asked for the date in the HUB Teams chat at 12:06 Cairo; the answer arrived at 14:05 (to be decided by Sprint 11). The text was prepared at 13:55, saved as an Outlook draft at 14:11 and reported ready with no Teams read in between. It was caught only when the owner asked to check the row against the board; fixed in the draft at 14:38 (v13) and sent at 14:59.
+  - **How to apply:**
+    - For every line that says pending, open, to be confirmed or awaiting, name the chat or thread where the answer would arrive, and read it again right before saving the draft and before saying it is ready.
+    - A board or wiki check does not cover it: the answer can sit in a chat and nowhere else.
+    - Write "as at HH:MM" beside the line if the answer may still arrive.
+  - **Recurs:** #3544.
+  - **Route:** skill outlook-mail (section 1, step 2)
