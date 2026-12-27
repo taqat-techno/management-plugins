@@ -20258,3 +20258,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - After writing any row or record about it, search the written file for the value.
   - Related: the 7-Dec 2026 QA test-password case (asks register).
   - **Route:** skill teams-message (section 1: while reading a chat, scan for credentials and report them without the value)
+
+3634. **The Business Owner's rulings on items that do not mention the IT PM are invisible to `mentions_check.py`: at each session start and triage also list new `[Decision]` tasks and Salah's comments on items since the cursor, or the ruling reaches H2 hours late.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). Salah ruled on #85535 (a `[Decision]` task Hatem created on 26-Dec) at 1:15 AM Cairo, comment 21636195, mentioning only Hatem and Mostafa. My morning check that day read the four notification mails that mention the IT PM and the Teams chats, and missed it; I found it at about 2:00 PM from Hatem's Teams post about #80140, and recorded it as DR-099 the same afternoon on the owner's word.
+  - **How to apply:**
+    - Add a WIQL read to the start of each session and triage: tasks whose title starts `[Decision]` changed since the cursor, and comments by Mohamed Salah Basha on any HUB item since the cursor (state, comment text, who is mentioned).
+    - Classify each ruling by the three-source check (said before, implemented, recorded in H2) and bring unrecorded ones to the owner with a proposed DR number.
+    - Do not rely on `mentions_check.py` for decisions: it lists only comments that mention the IT PM.
+  - Related: #3609.
+  - **Route:** skill hub-governance-triage (step 1: a read of new `[Decision]` tasks and Salah's comments since the cursor, next to `mentions_check.py`)
