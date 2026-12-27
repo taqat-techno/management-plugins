@@ -20267,3 +20267,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Do not rely on `mentions_check.py` for decisions: it lists only comments that mention the IT PM.
   - Related: #3609.
   - **Route:** skill hub-governance-triage (step 1: a read of new `[Decision]` tasks and Salah's comments since the cursor, next to `mentions_check.py`)
+
+3635. **Recurrence of #3008 and #3457: a time typed into a record from memory instead of read from the clock. A new file's "prepared at" line must come from the file's own write stamp or a clock read in the same command.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). I wrote "Prepared 27-Dec-2026, 2:05 PM Cairo" in the header of the sync-batch draft; the file's write stamp was 13:48:57, so the line was wrong by 17 minutes. I found it when the HISTORY section I wrote later read the stamp from the clock, and corrected the header the same turn.
+  - **How to apply:**
+    - Build every "prepared at / recorded at" time with `Get-Date` converted to Cairo inside the same command that writes the line, or write the line after the file exists and read its `LastWriteTime`.
+    - A draft file that is edited later keeps its first stamp and adds a dated "Applied" section with its own clock read.
+    - Never type a time in a header before the work has ended.
+  - Related: #3008, #3457.
+  - **Route:** skill session-close (step 4: the same rule for headers of new draft files, not only HISTORY sections)
