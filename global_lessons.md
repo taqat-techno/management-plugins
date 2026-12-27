@@ -20158,3 +20158,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - A gate that passes says the data is clean, not that the page is true.
   - **Related:** #3593 to #3595.
   - **Route:** none (working habit)
+
+3621. **When a keyword gate stops a public page, show the matching text and what a reader learns from it, get the owner's word, then allow only that exact context with a match-count assert; never loosen the pattern.**
+  - **Evidence:** Sun 27 Dec 2026. The team-copy builder stopped with "the public data contains a secret word" and wrote nothing. Its own pattern, run read-only over the same sources, matched four times: the word "secret" in Hatem's vault chat point ("makes a new secret, and revoke leaves the value stored", "secret reads"), in the card block and in the chat points; no credential value. I put the text and the exposure to the owner (the page is public to anyone with the link); he first chose to keep the page as it was, then, asked what he wanted instead, said to include the point. I ran the unchanged builder through a wrapper that allows only those two phrases and requires exactly 4 matches. The first run allowed 2 of 4 because my text slice was one character too short for " reads (about"; the count assert stopped it with nothing written, and the re-run passed 4 of 4.
+  - **How to apply:**
+    - On a gate stop, find the exact text with the gate's own pattern before saying why.
+    - The exception is the owner's call; ask once with the exposure stated, and do not read a "no" to one option as "do nothing".
+    - Exception = exact context + exact count, builder file unchanged, wrapper kept (`D:\Backups\standup-artifact-2026-12-27\scripts\build_team_oneoff.py`).
+  - **Related:** #3593.
+  - **Route:** none (working habit)
