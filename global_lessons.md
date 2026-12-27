@@ -20134,3 +20134,9 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Start the next list there. A repeated row is easy to drop; a missing one is not seen.
   - **Related:** #3582, #3255.
   - **Route:** skill outlook-mail (section 1 step 6)
+
+3618. **Do not search the whole synced workspace for new files; search the named folders.**
+
+- **Evidence:** 27 Dec 2026, Archiving. To find two reports the owner had downloaded, I ran `find` for new .docx files over the whole OneDrive folder. It exceeded the 300 s limit, moved to the background and had to be stopped. The owner had already named the folder, and a search of that folder plus Downloads answered at once.
+- **How to apply:** start with the folder the owner named, then Downloads. Widen one level at a time, with `-maxdepth`, and never walk the whole OneDrive root (long paths, cloud placeholders, thousands of repo files).
+- **Route:** none (working habit)
