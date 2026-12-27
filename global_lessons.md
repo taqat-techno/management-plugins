@@ -20027,3 +20027,8 @@ The owner's follow-up to Salah asked which company the NDA "is signed with"; Sal
     - Do not wait for the reply to find out: if the first draft is mostly item numbers and register codes for a Sponsor, write the longer version first.
   - Related: #2720, #3540.
   - **Route:** skill teams-message (section 2, Draft: an ask to a Sponsor or executive carries the plain-words background, the options and the links)
+
+## Relief Center (27 Dec 2026)
+
+3604. **Read the project chat again before the weekend after a Thursday post.**
+Relief Center, 27 Dec 2026: the Business Owner (Basha) asked two direct questions in the project chat at 14:56 and 15:03 Doha on Thu 24 Dec, half an hour after the Main Session closed (14:30). Nothing read the chat again before the weekend, so the questions sat unanswered for three days and surfaced only through the Sunday morning Teams digest. Rule: when a session closes on a Thursday (the last MENA working day) shortly after a Teams post that asks people for something, read the chat once more late that afternoon (or schedule a one-off read for about 16:00 Doha). Answer any question addressed to Mahmoud before the weekend, or tell the owner it is waiting. A peer digest that flags "Yours: answer X" is a lead to verify in the chat, not proof; read the quoted messages and the board before drafting.
