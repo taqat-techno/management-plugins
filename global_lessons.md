@@ -20110,3 +20110,11 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Write "as at HH:MM" beside the line if the answer may still arrive.
   - **Recurs:** #3544.
   - **Route:** skill outlook-mail (section 1, step 2)
+
+3615. **An Outlook draft open in its own window can report its old LastModificationTime after Save(), so confirm the time from the folder table, not from the mail item.**
+  - **Evidence:** 24 Dec 2026, Weekly Meeting with Semir. The unsent status draft was open in an inspector window. After a COM edit and Save(), the window item and a fresh GetItemFromID both still returned 14:11:17, while Folder.GetTable returned 14:38:57. The body read back correctly. The cause was not checked, and whether text typed by the owner behaves the same way was not tested.
+  - **How to apply:**
+    - Before editing a draft that is open in a window, require the window item's Saved = True and its body equal to the stored body.
+    - Confirm a save with the Folder.GetTable row (LastModificationTime column), and use that value as the next "unchanged since" base.
+  - Related: #3577, #3140.
+  - **Route:** skill outlook-mail (section 1, step 3)
