@@ -20167,3 +20167,12 @@ Relief Center, 27 Dec 2026: after the checker passed Teams v37, I replaced plain
     - Exception = exact context + exact count, builder file unchanged, wrapper kept (`D:\Backups\standup-artifact-2026-12-27\scripts\build_team_oneoff.py`).
   - **Related:** #3593.
   - **Route:** none (working habit)
+
+3622. **A card posted by the Workflows bot cannot be deleted by the owner; before shrinking it, list the tasks and builders that look for it and say which of them it stops.**
+  - **Evidence:** Sun 27 Dec 2026. The owner asked to delete the 9:35 AM stand-up card (message 1798356900088). The Microsoft 365 connector has no delete tool; the 1-Dec record (`done_comment_shrink.py` header: Teams and Graph refuse deletion of a bot's messages, HTTP 403) was relied on, and the Delete menu itself was not tested today (the built-in browser was signed out of Teams). The only change is the workflow's update path: on "Shrink now" the card became one line (HTTP 202, read back from the chat), and the as-posted payload was saved for rollback (`card_2026-12-27_as_posted.json`). The one-time team-copy rebuild tasks read their step 2 as "find the card whose first line starts with 'HUB stand-up — Sprint'", so shrinking it first would have ended both runs there; the owner was told before he chose, and the build was done by hand, then `artifact_team` was synced so those tasks end at "already rebuilt".
+  - **How to apply:**
+    - For "delete the card": say it cannot be deleted, offer shrink-in-place, and grep `scheduled-tasks` and the toolkit for the card's title or first line before the owner chooses; name every reader and its gate.
+    - Save the as-posted payload before the edit, and read the edited message back from the chat.
+    - Do not use the stand-up workflow to post anything but the stand-up card; a pointer message goes out as the owner, through the browser editor.
+  - **Related:** #3593 to #3595.
+  - **Route:** none (working habit)
