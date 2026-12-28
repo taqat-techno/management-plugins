@@ -20407,3 +20407,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Close the tab opened for the test when the route is dropped.
   - Related: #3160, #3608, #2439.
   - **Route:** skill teams-message (section 4: check that Teams web is signed in before offering an immediate post, and name the fallback routes)
+
+3650. **When another session's hand-off names an action and an actor ("the owner deleted the branch"), take the actor and time from the tool log or the record, not the hand-off, and write the register note with the true actor and the owner's approval separately.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The handover session's message said "the owner deleted it as project administrator at 13:53" for the Terraform branch; the deletion was run by this session with `az repos ref delete` on the owner's "Apply both" (updateStatus succeeded, read back empty). The DR-089 note and the wiki lines were written as "the IT PM deleted the branch on 27-Dec at 1:53 PM Cairo on Hatem's yes", checked against this session's own HISTORY. The same message also gave the thank-you to Imran as 15:17 where Sent Items shows 3:16 PM Cairo.
+  - **How to apply:**
+    - For each action in a hand-off, find the actor and time in the source (tool output, Sent Items, the item's history) and use those in H2 notes and wiki lines.
+    - Say "the IT PM, on the owner's word" for what a session did, and keep the owner's approval as its own fact.
+    - Mark facts the hand-off could not check (a failing connector, an unseen page) as "not verified" in the record.
+  - Related: #2093, #3006.
+  - **Route:** skill hub-governance-triage (step 5, H2 records: the actor and time come from the tool log, not from a relayed message)
