@@ -20342,3 +20342,15 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Record each closure with who confirmed it, when, and how (live read or statement). An item that cannot be read from here stays open on the system owner's word.
   - Related: #2773, #2788, #1438.
   - **Route:** none (leaver access closure; recorded in the Abdelrahman Samir notes file, no leaver skill exists)
+
+3643. **A leaver's "move everything to the successor" is a snapshot: work keeps being assigned to the leaver afterwards. Run the open-items sweep again after the last day, compare it with the leaver's own list by ID, and tell the people who assign work who the successor is.**
+  - **Evidence:** 6 Dec 2026, HR / Abdelrahman Samir handover.
+    - On 2 Dec, around 15:17 Cairo, the leaver tagged the open items "Handover from Abdelrahman" and moved them to Mohamed Al Sum. The leaver's own list, `handover-to-al-sum.html`, gives 277 tagged items: 257 moved and 20 Ready For QC PBIs left under the leaver's name.
+    - The live read on 6 Dec found 20 more HUB Sprint 7 bugs under the leaver's name, all New, created by QC (Mostafa) on 2–4 Dec, after that move. With Basha's approval they were moved to Al Sum with the same tag, and the list sent to Basha held 297 items.
+    - That list was accurate for its date; the only gap was time.
+  - **How to apply:**
+    - Run the open-items query again on the first working day after the last day, and once more before the account is closed.
+    - Diff it against the leaver's own list by ID and explain every difference (created later, closed by QC, moved).
+    - On the day of the move, tell QC and the lead who the new assignee is.
+  - Related: #3110, #3122, #2773.
+  - **Route:** none (leaver handover sweep; recorded in the Abdelrahman Samir notes file, no leaver skill exists)
