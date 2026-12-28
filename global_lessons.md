@@ -20416,3 +20416,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Mark facts the hand-off could not check (a failing connector, an unseen page) as "not verified" in the record.
   - Related: none found; the 27-Dec relay of the branch deletion and the thank-you time are the evidence.
   - **Route:** skill hub-governance-triage (step 5, H2 records: the actor and time come from the tool log, not from a relayed message)
+
+3651. **A tracker row that goes on the public stand-up page is checked against the page builder's word list when it is added: the gate matches words, not values, so one row that says "password" stops the whole daily build.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB), the first scheduled build of the page. `build_team_from_state.py --daily` stopped at 10:57 AM Cairo with "the public data contains a secret word". Its gate (line 140) matches `secret`, `password`, `passwd`, `api key`, `bearer`, `access token`, `private key` and `sig=` anywhere in the public data. The only hit in the card was the short ask of row TB-35 (Hatem: take the DEV Odoo admin login out of his chat message), added on 27-Dec with the note that no value is stored in it; the row held no secret, only the word. No page and no pointer went out until the owner chose "Reword TB-35": `standup_data.py --set-short TB-35` with "admin login" and "sign-in" instead, then a 15-minute `standup_data.py` re-run, because `standup_card.py` (line 761) reads the tracker from the data file's snapshot, not from `tracked.json`. The page was published at 11:41 AM and the pointer posted at 11:42 AM, about 45 minutes after the stop.
+  - **How to apply:**
+    - Before `--add-blocker` or `--set-short` for a row that will show on the team page, test the short ask and its detail text against that word list; say "login" or "sign-in" for a credential and name no value.
+    - After any change to a tracker row, re-run `standup_data.py` before the card dry run (the card shows the data file's copy).
+    - Never edit the gate, use `--test` or a wrapper to get past it: the run stops, reports the word, and the owner chooses the wording (the rule in the task text).
+  - Related: #3633, #3647, #3462.
+  - **Route:** skill hub-daily-standup (step 2c, point d: check a new row's text against the page builder's word list before adding it)
