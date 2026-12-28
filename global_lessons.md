@@ -20425,3 +20425,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Never edit the gate, use `--test` or a wrapper to get past it: the run stops, reports the word, and the owner chooses the wording (the rule in the task text).
   - Related: #3633, #3647, #3462.
   - **Route:** skill hub-daily-standup (step 2c, point d: check a new row's text against the page builder's word list before adding it)
+
+3652. **Recurrence of #3367 and #3462: in the page flow there is no `--post`, so the task's "skip the re-read before --post" drops the last chat check; re-read the HUB chat right before building the page, and again whenever the build waited.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The task text says: where a step needs the card to be in the chat (the re-read right before `--post`), skip that part. The daily flow never posts the card, so that sentence leaves no re-read anywhere. The chat was read at about 10:30 AM Cairo; the build then waited from 10:57 AM to 11:40 AM (a gate stop, the owner's choice, a data re-run). A second read at 11:40 AM found four new HUB messages and two open points: Mostafa at 11:22 AM (the last DEV builds failed because the build server disk was 98.57% full; merged fixes for at least 22 Sprint 8 stories were waiting) and Al Sum at 11:35 AM (a second mention of Mostafa about 21 Returned stories that cannot be tested). Neither existed at 10:30. I did the second read on my own initiative after the data re-run; the task text did not require it. Not checked: whether `build_team_from_state.py` compares the highlights file's read time with the clock (I read its gates for the card file, the byte limit, the title, e-mail addresses, secret words, webhook text and mention ids).
+  - **How to apply:**
+    - Move the re-read of the HUB chat to just before step 5b (the page build): read messages created after the highlights file's read time, add each open one, and re-run the card dry run.
+    - Do it again after any wait of more than about 20 minutes between the chat read and the build.
+    - To fit the size limit, shorten your own highlight wording first (this run: 28,013 to 27,784 bytes by shorter highlights only).
+  - Related: #3367, #3462, #3161.
+  - **Route:** skill hub-daily-standup (step 5, before 5b: re-read the HUB chat for new person messages; replaces the "skip" sentence)
