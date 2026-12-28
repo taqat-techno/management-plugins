@@ -20538,3 +20538,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Re-check any "as at" statement in the draft against the live state before sending.
   - Related: #3517, #3516.
   - **Route:** skill teams-message (section 4, step 1: re-read relative words and "as at" lines of a held draft before the send)
+
+3664. **Before promising to keep a built-in Azure DevOps field's value, read the system rules of that work item type: a bypass save keeps the value only until the next normal save.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The owner wanted `Microsoft.VSTS.CMMI.Blocked = Yes` to stay on finished Tasks. Two system rules on Task empty it, one at State = Done (`703507c2`) and one at State = Removed (`b1bbc390`); system rules cannot be edited or disabled. A `bypassRules=true` save kept Yes on 8 Done tasks, but in the sandbox any later normal save, a comment included, emptied it. Making the field read-only does not stop the clearing. In the history of 63 HUB tasks that were ever blocked there are 69 clearings: 58 by the move to Done and 11 by hand.
+  - **How to apply:**
+    - Read `/_apis/work/processes/{id}/workItemTypes/{ref}/rules` and look at the rules with `customizationType = system` before saying a value can be kept.
+    - When a system rule empties the field, propose a new custom field for the lasting record. Offer the bypass save only as a temporary state, and say that the next normal save empties it.
+    - Do not call a result "not possible" until the bypass route has been tested, and do not call it "kept" until a normal save after it has been tested.
+    - Count past blocks from revision history, not from the current value.
+  - Related: #2240, #2190.
+  - **Route:** reference memory reference_ado_rule_engine_limits.md
