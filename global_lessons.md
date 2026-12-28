@@ -20414,5 +20414,5 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - For each action in a hand-off, find the actor and time in the source (tool output, Sent Items, the item's history) and use those in H2 notes and wiki lines.
     - Say "the IT PM, on the owner's word" for what a session did, and keep the owner's approval as its own fact.
     - Mark facts the hand-off could not check (a failing connector, an unseen page) as "not verified" in the record.
-  - Related: #2093, #3006.
+  - Related: none found; the 27-Dec relay of the branch deletion and the thank-you time are the evidence.
   - **Route:** skill hub-governance-triage (step 5, H2 records: the actor and time come from the tool log, not from a relayed message)
