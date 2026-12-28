@@ -20443,3 +20443,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A reply, an answer on the item or a closed register row means the point is solved and is not added; say so in the report.
   - Related: #3633, #3647.
   - **Route:** skill hub-daily-standup (step 2c, point c: the owner's sent asks of the window, and short-ask coverage of the full text)
+
+3654. **The KhairHub cursor counted messages, and the count fell after a compaction (3576 to 3483): store the newest message's id and the last owner line's first words as the anchor, and use the count only as a hint.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB), step 2c. The cursor of 27-Dec held `count` 3576. The first `list_events` call on 28-Dec printed "3483 messages" (the session had been compacted and renumbered), so no difference of counts could be used. Later pages printed other totals (3425, 3419, 3027); I did not find out why (a session still running, or a total that counts only up to the page). The task text says to page back to the point the cursor's note already covers; that took five pages of 200 messages (about 900) to reach the 27-Dec 8:47 AM events named in the note, because the note names events, not an id.
+  - **How to apply:**
+    - After each read, write into `khairhub_cursor.json` the `before_uuid` cursor the tool printed for the newest message read and the first 80 characters of the last owner `[user]` line, next to the count and the note.
+    - On the next run page back from the end until that id or that text appears; use the count only to choose the first page size.
+    - Not checked: whether an id survives a compaction. If the id is not found, use the text anchor and say so in the report.
+  - Related: #3462, #3461.
+  - **Route:** skill hub-daily-standup (step 2c, point b and f: the cursor holds the newest message id and the last owner line, not only a count)
