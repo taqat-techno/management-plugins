@@ -20354,3 +20354,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - On the day of the move, tell QC and the lead who the new assignee is.
   - Related: #3110, #3122, #2773.
   - **Route:** none (leaver handover sweep; recorded in the Abdelrahman Samir notes file, no leaver skill exists)
+
+3644. **A pipeline approval check is changed with the rights on the resource it protects, not the project: my Project Administrator rights updated a check on a service connection but got HTTP 403 on two environments where someone else was the only Administrator. Read the caller's role on each check's resource before putting the check in a batch.**
+  - **Evidence:** 6 Dec 2026, HR / Abdelrahman Samir, KhairGate (HUB) point 5 batch.
+    - Check 39 (service connection AWS-STAGING-APPLY) was updated (200) and read back.
+    - Checks 27 (environment STAGING) and 36 (environment EMERGENCY-RELEASE) returned 403, "You do not have permissions to update checks on this resource". Hatem was the only Administrator of both environments. Not retried; Hatem changed both on 12 Dec.
+    - On 27 Dec Hatem reported one more leftover: a hidden Administrator entry for the leaver on environment DEV. The environment's role-assignment read at 14:57 Cairo listed four people and not the leaver, so the API could neither confirm nor close it.
+  - **How to apply:**
+    - Before a batch, read `securityroles/scopes/distributedtask.environmentreferencerole/roleassignments/resources/{projectId}_{envId}` for every environment check. Put in the batch only the checks you can change; the rest go to that resource's Administrator as a named ask.
+    - An environment entry that the role-assignment read does not show is not proof that it is gone. Keep it open until the environment Administrator confirms.
+  - Related: #2773, #1438, #3593.
+  - **Route:** skill ado-write (before a batch: read the caller's role on each check's resource)
