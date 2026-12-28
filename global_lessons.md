@@ -20520,3 +20520,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Prefer the fix in the reader: `asks_check.py` should read a year-less day-month date as its next occurrence (named, not built).
   - Related: none found (searched 28 Dec for year-less date lessons).
   - **Route:** tool asks_check.py (read a year-less day-month date as the next occurrence, after today); named, not built.
+
+3662. **Recurrence of #3649: before putting a posting route in an approval question, check that the route exists; I offered "through Claude in Chrome" and `list_connected_browsers` returned an empty list.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). My question to the owner was "Send Hatem the login one-to-one now through Claude in Chrome?" He answered "Send it". The check came after the yes: no Chrome browser was connected. The built-in Browser pane, which #3649 had found signed out on 27-Dec, was signed in to Teams that afternoon (78 chats, no banner), so the message went through it at 3:51 PM Cairo (message 1798465867250). The yes covered the message, not the route; the route could have been missing.
+  - **How to apply:**
+    - Before a question names a route, test it in the same turn: `list_connected_browsers` for Claude in Chrome, the pane's chat title and the sign-in banner for the built-in browser.
+    - Name only routes that passed, and say which one will be used.
+    - If the one named fails, use another tested route that needs no new approval and say so in the report, or ask again.
+  - Related: #3649, #3160, #3608.
+  - **Route:** skill teams-message (section 4: test the route, including Claude in Chrome, before naming it in an approval question)
