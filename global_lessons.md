@@ -20482,3 +20482,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Send the text alone only on an explicit "text only".
   - Related: #3450, #3133, #3435.
   - **Route:** skill teams-message (section 4, step 5: a post with an image; settle it at approval; clipboard plus `SendUserFile`; check the message by id for an edit)
+
+3658. **A photo of the stand-up page cannot be taken from the live claude.ai artifact: the Browser pane gives a grey or tiny image and Playwright clips the side panel; serve the published files on 127.0.0.1 (check their hashes), photograph the elements, and join them.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB), the photo for the "Sent to QC" announcement. (1) `resize_window` to 1600x800 while the Browser pane was hidden returned an all-grey screenshot; after `show_pane` the emulated viewport was scaled into the pane (663 x 332 px). (2) Playwright on `https://claude.ai/artifact/CXHAc8oeag2WZLCqF111Wf` at 1500, 1800, 1900 and 1200 px wide: the green banner and the At a glance column were cut at the right edge, and element screenshots of the panel came out about half width (the panel's bars stopped near 460 of 860 px). The owner's own screenshot at 1887 px showed the same page whole, so whether a real wide browser can clip is not established. (3) Playwright writes only inside two roots, the Sprint 6 folder and its `.playwright-mcp`, so 29 snapshot, screenshot and console-log files of this session landed in a OneDrive-synced folder and were deleted by timestamp (the case of #1099). (4) What worked: `python -m http.server` on 127.0.0.1 over the four published files (each sha256 equal to `list_files`, so the copy is the published page), Playwright element screenshots of the At a glance panel and of the pop-up at a 1200 px viewport, `browser_evaluate` to lift the pop-up's 640 px body height so all 16 day rows show, and Pillow to join the two into one 1388 x 928 PNG saved under `D:\Backups\teams-post-2026-12-28\`.
+  - **How to apply:**
+    - Photograph elements, not the viewport, so no other person's blockers or names from the card are in the frame; a photo for the team holds counts only.
+    - Compare the local files' sha256 with `list_files` before calling the picture "the live page", and say it was taken from an identical copy.
+    - After the run, list `.playwright-mcp` and delete only this session's files by timestamp; stop the local server by its task id.
+    - A photo for Teams then follows the lesson on images in Teams (the owner attaches it).
+  - Related: #1099.
+  - **Route:** skill teams-message (section 2: a photo of the stand-up page, how to take it)
