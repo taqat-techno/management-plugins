@@ -20375,3 +20375,7 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - When a draft line describes a step that may change before the send, say so when showing the draft: "send after X, or I update this line first".
   - Related: #2942, #2243.
   - **Route:** skill outlook-mail (section 1, rule 4: flag draft lines that depend on a step still being done)
+
+3646. **Recurrence of #3075: do not say which message or report a reply answers from its time or its quoted message; read its opening lines first.**
+  - **What happened (28 Dec 2026, Archiving):** after a hand-off check I told the owner that Aya had answered Emad's 26-Dec test round in a Sunday 15:04 Doha message. I had only the sender, the time and the message it quoted (a 26-Dec message). A later direct chat read showed the opening lines: it answers the 25-Dec report (TC-10-2 round 6, TC-12-2 round 6). I corrected it to the owner and in HISTORY.
+  - **How to apply:** before writing "X answered report Y", find the report date or round number in the reply's own text. If only sender, time or quote are known, say "X posted at <time>" and name no report.
