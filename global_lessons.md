@@ -20388,3 +20388,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Do not count a scheduled run as delivery until the page's own publish marker (`page_published_<date>.json`) exists.
   - Related: #3171, #3404.
   - **Route:** skill scheduled-check (section 3: after a task's nominal time read `waiting` and `list_task_runs`, and tell the owner a late start when an ask depends on it)
+
+3648. **Recurrence of #3635, #3008 and #3457: a time given to the owner in a chat reply is also read from the clock in the same turn; "about 3:42 PM" was typed from memory and was 10 minutes wrong.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). In a reply I wrote that both chat reads were taken "about 3:42 PM Cairo"; the clock read 3:32 PM at the next command. I corrected it in the next message and in HISTORY. #3635 had covered headers of records only.
+  - **How to apply:**
+    - Before writing any "as at HH:MM" or "about HH:MM" in a reply, read the clock in the same command that does the check, and copy that time.
+    - If no clock was read, say "when I read it" and give no time.
+    - Never use "about" before a time that a tool can give exactly.
+  - Related: #3635, #3008, #3457.
+  - **Route:** skill scheduled-check (section 2: the clock rule covers times written in chat replies, not only in files)
