@@ -20492,3 +20492,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A photo for Teams then follows the lesson on images in Teams (the owner attaches it).
   - Related: #1099.
   - **Route:** skill teams-message (section 2: a photo of the stand-up page, how to take it)
+
+3659. **Recurrence of #3635, #3648, #3008 and #3457: a time written into a new draft or record file is read from the clock in the same command that writes it; "about 2:45 PM" was typed into a draft header and the clock said 2:19 PM, 26 minutes earlier.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). I saved a Teams draft file in the Sprint 8 folder with the header "Drafted … about 2:45 PM Cairo (3:45 PM Doha)" and two more "about 2:30 PM" read times. The next command read the clock: 2:19 PM Cairo. I corrected all three before the owner saw the file. The earlier fixes covered headers of records (#3635) and chat replies (#3648); a draft file written mid-turn slipped between them.
+  - **How to apply:**
+    - Any file that carries a time (draft, record, plan, header) gets that time from a clock read in the same command, or from a tool's own stamp. Never "about" before a time a tool can give.
+    - When no clock was read, write "read in this turn" and give no time.
+    - After writing the file, compare its times with the clock once.
+  - Related: #3635, #3648, #3008, #3457, #2604.
+  - **Route:** hook pm-guidelines H3 (extend the estimated-time warning from notes files to any new .md written under a project folder); named, not built.
