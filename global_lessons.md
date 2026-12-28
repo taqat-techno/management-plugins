@@ -20452,3 +20452,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Not checked: whether an id survives a compaction. If the id is not found, use the text anchor and say so in the report.
   - Related: #3462, #3461.
   - **Route:** skill hub-daily-standup (step 2c, point b and f: the cursor holds the newest message id and the last owner line, not only a count)
+
+3655. **When the owner changes a definition that a card or report uses (here "blocked task"), grep every place that writes it before editing, and change them in one pass: the same filter lived in four code files, the scheduled task's text and a standing rule, and the self-test did not pin it.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The owner edited the saved query behind the chart "Blocked Tasks by Assigned To" (State not in Removed instead of Done, Closed, Removed) at 12:14 PM Cairo and chose to make the card follow. The old filter was written in `standup_data.py` (the read), `standup_card.py` (`refresh_blocked`), `query_link_check.py` (the card logic that the validator compares with the saved query), `query_link_setup.py` (an unused alternative query), `hub-daily-standup\SKILL.md` (one sentence) and the CLAUDE.md rule. Changing only the query would have made tomorrow's link check fail on logic and count (17 against 32); a grep found all six, the offline self-test stayed at 49 PASS, 0 FAIL, and the card logic and the saved query returned the same 32 ids.
+  - **How to apply:**
+    - On a changed definition, `Grep` the old text across the toolkit, the task's SKILL.md and the notes file before the first edit; list the places for the owner.
+    - After the edits, run the selftest and compare the card's own logic with the saved query (same ids), not only counts.
+    - Prefer one constant for a shared definition; where it is copied, name the copies in the rule so the next change finds them.
+    - Tell the owner what today's already published page still says.
+  - Related: #3633.
+  - **Route:** skill hub-governance-triage (step 5: when the owner changes a definition, grep every copy in code, task text and rules, and verify the card logic equals the saved query)
