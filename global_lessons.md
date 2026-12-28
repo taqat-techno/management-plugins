@@ -20529,3 +20529,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - If the one named fails, use another tested route that needs no new approval and say so in the report, or ask again.
   - Related: #3649, #3160, #3608.
   - **Route:** skill teams-message (section 4: test the route, including Claude in Chrome, before naming it in an approval question)
+
+3663. **A draft held until the next day is re-read for relative words ("today", "yesterday", "this morning", "tomorrow") before it is shown for approval or sent; "your message in the HUB chat at 1:15 PM today" was a day old.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The one-to-one to Hatem was drafted on 27-Dec for a message he had written that day, and the owner approved it that day. It was sent on 28-Dec at 3:51 PM Cairo. I changed "today" to "on Sunday" before sending and told the owner, so the approved text and the sent text differ in that one phrase. Posted unchanged, it would have told Hatem the message was from "today".
+  - **How to apply:**
+    - When a saved draft is sent on a later day than it was written, search it for relative words and replace each with a weekday or date.
+    - Show the change to the owner in the report (the approval is word for word), and keep it to what the date requires.
+    - Re-check any "as at" statement in the draft against the live state before sending.
+  - Related: #3517, #3516.
+  - **Route:** skill teams-message (section 4, step 1: re-read relative words and "as at" lines of a held draft before the send)
