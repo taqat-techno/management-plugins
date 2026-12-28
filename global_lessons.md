@@ -20511,3 +20511,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Leave a term you could not expand (here "EM") as the owner wrote it and say so.
   - Related: #3603, #2720, #3540.
   - **Route:** skill hub-governance-triage (step 5, Comments: a ratification ask defines each item and names the source of each definition)
+
+3661. **A date in a register or record that a tool reads carries its year when the month is January and the writing date is in December; "4-Jan" in a due cell was read as 2026 and counted overdue, twice in two days.**
+  - **Evidence:** 27 Dec 2026 and 28 Dec 2026, KhairGate (HUB). On 27-Dec I fixed "Sun 3-Jan" to "Sun 3-Jan-2027" in a register row after the triage tool counted it overdue. On 28-Dec the row I added for #19460 had "4-Jan (31-Dec for the 24-Dec ask)" in its due cell; the 3:25 PM triage run reported it among the rows with a 2026 due date (55 overdue rows in all). I fixed it to "Mon 4-Jan-2027 (Thu 31-Dec-2026 …)" with notes_update.py; another session's rows for #45862 and #45863 had the same year-less "Mon 4-Jan".
+  - **How to apply:**
+    - In any table cell, comment or file a script parses, write the full date with the year as soon as the date is in the next year ("Mon 4-Jan-2027").
+    - After adding a register row, read the row back for a month earlier than the current one with no year.
+    - Prefer the fix in the reader: `asks_check.py` should read a year-less day-month date as its next occurrence (named, not built).
+  - Related: none found (searched 28 Dec for year-less date lessons).
+  - **Route:** tool asks_check.py (read a year-less day-month date as the next occurrence, after today); named, not built.
