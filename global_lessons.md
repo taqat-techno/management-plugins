@@ -20501,3 +20501,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - After writing the file, compare its times with the clock once.
   - Related: #3635, #3648, #3008, #3457, #2604.
   - **Route:** hook pm-guidelines H3 (extend the estimated-time warning from notes files to any new .md written under a project folder); named, not built.
+
+3660. **Recurrence of #3603: the work-item comment that records an ask to a Sponsor and a decision owner defines each item it asks them to ratify (as defined, what ran, recorded now) and names the source of each definition; naming the two items and linking the background is not enough.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The #19460 comment I drafted for Semir (Sponsor, who had said "I have no idea what this means") and Hatem listed why, what is done and what is left, but called the two items only "the DEC-6 scope freeze and the Conditional H2 Lock". The owner asked twice: first to put what we need from each of them in the comment as in the one-to-one, then to define the two items. The definitions had to be dug out of the register (DR-017), the 29-Jul reconciliation and the EKA brief. Only the lock has Salah's own words ("authorises Sprint 1 only once every RED is green or ORANGE-with-owner"); the freeze's wording ("no implementation before the Conditional H2 Lock") comes from the record, so the comment says so. Posted as comment 21642345 at 2:29 PM Cairo.
+  - **How to apply:**
+    - For each item: "as defined" (with the source), "what ran", "recorded now (whose words)". One section per asked person says exactly what answer is needed.
+    - Say which wording is the owner's verbatim and which comes from the register or a record; never put a reconstructed definition in a decision-owner's mouth.
+    - Re-use the plain-words message already sent in another channel (#3603) in the comment too: the comment is the record people open later.
+    - Leave a term you could not expand (here "EM") as the owner wrote it and say so.
+  - Related: #3603, #2720, #3540.
+  - **Route:** skill hub-governance-triage (step 5, Comments: a ratification ask defines each item and names the source of each definition)
