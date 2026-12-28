@@ -20460,7 +20460,7 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - After the edits, run the selftest and compare the card's own logic with the saved query (same ids), not only counts.
     - Prefer one constant for a shared definition; where it is copied, name the copies in the rule so the next change finds them.
     - Tell the owner what today's already published page still says.
-  - Related: #3633.
+  - Related: none found on definition changes; #1583 for writing the ops files by script.
   - **Route:** skill hub-governance-triage (step 5: when the owner changes a definition, grep every copy in code, task text and rules, and verify the card logic equals the saved query)
 
 3656. **Recurrence of #1583: an ops JSON for `notes_update.py` or `wiki_edit.py` written from PowerShell with `Set-Content -Encoding UTF8` and `ConvertTo-Json` fails (UTF-8 BOM, and a single operation becomes an object, not a list); write it with Python `json.dump` or `[System.IO.File]::WriteAllText` with `UTF8Encoding($false)`.**
