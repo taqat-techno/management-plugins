@@ -20379,3 +20379,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
 3646. **Recurrence of #3075: do not say which message or report a reply answers from its time or its quoted message; read its opening lines first.**
   - **What happened (28 Dec 2026, Archiving):** after a hand-off check I told the owner that Aya had answered Emad's 26-Dec test round in a Sunday 15:04 Doha message. I had only the sender, the time and the message it quoted (a 26-Dec message). A later direct chat read showed the opening lines: it answers the 25-Dec report (TC-10-2 round 6, TC-12-2 round 6). I corrected it to the owner and in HISTORY.
   - **How to apply:** before writing "X answered report Y", find the report date or round number in the reply's own text. If only sender, time or quote are known, say "X posted at <time>" and name no report.
+
+3647. **When the owner defers an urgent ask to the next scheduled stand-up build, check the scheduled task before saying when it will show: read `list_scheduled_tasks` (`waiting`, `nextRunAt`) and `list_task_runs`, and name the worst case, because a first run can start more than an hour late.**
+  - **Evidence:** 28 Dec 2026, KhairGate (HUB). The owner chose to put the DEV Odoo admin-login ask (TB-35) on the Monday stand-up page instead of a one-to-one; I told him the page would build "about 9:11 AM Cairo". At 10:25 AM the first run of the new daily flow was only starting: `hub-daily-standup` showed `waiting: global_limit` and its run began 08:25Z (10:25 AM Cairo), 74 minutes late, and was still running at 10:31; no `data_2026-12-28` file existed before that. The login message stayed unedited, about 21 hours by then.
+  - **How to apply:**
+    - When an ask is placed on a scheduled page or card, say the nominal time and that a run can start late (`waiting: global_limit`); for a security exposure offer the immediate channel as well.
+    - Check the task list and the run's status after its nominal time, before telling the owner the item is "on the page".
+    - Do not count a scheduled run as delivery until the page's own publish marker (`page_published_<date>.json`) exists.
+  - Related: #3171, #3404.
+  - **Route:** skill scheduled-check (section 3: after a task's nominal time read `waiting` and `list_task_runs`, and tell the owner a late start when an ask depends on it)
