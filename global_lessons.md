@@ -20397,3 +20397,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Never use "about" before a time that a tool can give exactly.
   - Related: #3635, #3008, #3457.
   - **Route:** skill scheduled-check (section 2: the clock rule covers times written in chat replies, not only in files)
+
+3649. **Before offering the owner "post it now" for an urgent Teams message, open the chat once in the Browser pane and read `[data-tid="chat-title"]`; if Teams is signed out, say so in the same message and offer the fallback (Claude in Chrome, the owner's sign-in or his own paste) at once.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). The owner chose "Post it now" for the one-to-one to Hatem about the DEV login, and the Browser pane then stopped at the Microsoft sign-in page (login.microsoftonline.com), signed out of Teams; I could not sign in, and the session was not open in a window to show the pane. The message waited until the owner chose the stand-up page, with the login still readable in the chat.
+  - **How to apply:**
+    - For an urgent post, test the pane first (navigate, "Use the web app instead", read the chat title) before putting "Post it now" among the options.
+    - If it is signed out, put the three routes in one message: Claude in Chrome (the owner's word), a sign-in in the pane, or a paste of the saved text; keep the draft saved without secret values.
+    - Close the tab opened for the test when the route is dropped.
+  - Related: #3160, #3608, #2439.
+  - **Route:** skill teams-message (section 4: check that Teams web is signed in before offering an immediate post, and name the fallback routes)
