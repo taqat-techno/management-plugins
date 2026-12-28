@@ -20365,3 +20365,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - An environment entry that the role-assignment read does not show is not proof that it is gone. Keep it open until the environment Administrator confirms.
   - Related: #2773, #1438, #3593.
   - **Route:** skill ado-write (before a batch: read the caller's role on each check's resource)
+
+3645. **Recurrence of #2942: the owner's "Yes, update it" for a draft line came after the email had already been sent. Check Sent Items before every draft edit, and when a draft states as pending a step that may finish before the owner sends, flag that line when the draft is shown.**
+  - **Evidence:** 6 Dec 2026, HR / Abdelrahman Samir, account-closure email.
+    - The draft said the six project-group removals were "Still to do on my side", because the auto-mode check had blocked them. The owner then said "I'll do them" and "i'm done" (read back 13:14 Cairo).
+    - The owner's "Yes, update it" for that line came after the email had gone at 13:11:03 Cairo. Sent Items showed the send, so nothing was edited. The email went out with the stale line, and the record says so.
+  - **How to apply:**
+    - Before editing any draft, follow the #2942 order: Drafts by subject, the Outbox count, then Sent Items by SentOn.
+    - When a draft line describes a step that may change before the send, say so when showing the draft: "send after X, or I update this line first".
+  - Related: #2942, #2243.
+  - **Route:** skill outlook-mail (section 1, rule 4: flag draft lines that depend on a step still being done)
