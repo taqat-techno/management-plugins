@@ -20331,3 +20331,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A sentence that lists items needs a branch for the empty list. When a data change can empty it (the last undated sprint gets dates), render once after that change and read the sentence.
   - Related: #3610, #3638, #3552.
   - **Route:** skill ado-write (section 4, "Pages built by a generator script": the join check and the empty-list branch)
+
+3642. **An identity-provider lock is not an Azure DevOps removal: when someone says a leaver is "removed from everything", read the leaver's Azure DevOps licence and group memberships live before recording that access as closed.**
+  - **Evidence:** 6 Dec 2026, HR / Abdelrahman Samir (last day Thu 3 Dec).
+    - In a one-to-one chat at 12:49–12:50 Cairo, Basha (Salah) wrote that the leaver's active sessions were revoked, the account was locked after HR's request, and (in Arabic) that they had removed the leaver from everything.
+    - A live read at 12:55 Cairo showed the Basic licence still active (last used 3 Dec, 12:34 Cairo) and 7 group memberships: Build Administrators, Release Administrators and Contributors in Electronic Services; Contributors in KhairGate (HUB), KhairGate BMS and Wallet and Pearl Pixels; and one organization group.
+    - The lock stopped sign-in, but every Azure DevOps entry stayed. The six project groups were removed by the owner that day (read back 13:14 Cairo). The licence and organization place were closed on 8 Dec, GitHub and AWS on 27 Dec, each confirmed separately.
+  - **How to apply:**
+    - Read "removed from everything" as covering the systems the speaker controls. Take the system list from the leaver sweep (#2773) and close each one with its own live read or its owner's written confirmation.
+    - Record each closure with who confirmed it, when, and how (live read or statement). An item that cannot be read from here stays open on the system owner's word.
+  - Related: #2773, #2788, #1438.
+  - **Route:** none (leaver access closure; recorded in the Abdelrahman Samir notes file, no leaver skill exists)
