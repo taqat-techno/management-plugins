@@ -20548,3 +20548,15 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Count past blocks from revision history, not from the current value.
   - Related: #2240, #2190.
   - **Route:** reference memory reference_ado_rule_engine_limits.md
+
+3665. **A field-protection rule must exist on every work item type the item can be changed to, and the test must include "change the type and clear the field" in one save.**
+  - **Evidence:** 28 Dec 2026, SP-Pilot-Sandbox. The design for a one-person field (read-only for everyone outside a one-member group, plus required when the field changes) passed on Task, but the first run of 43 checks had 4 failures. Two came from my own setup (the Closed state was in the wrong state category). Two were a real gap: a non-owner could change the Task to a Bug, which had no rules, and lose the protected value. After the same two rules were added to Bug, the second run passed 43 of 43.
+  - **How to apply:**
+    - List the types an item can be changed to, and put the field and both rules on each one.
+    - Test as a non-owner: clear, change, change type, change type and clear in one save, create a new item with the value.
+    - Build the owner group on the authenticated identity id, because two accounts can carry the same display name.
+    - Wait about 20 seconds after a rule or membership change before testing.
+    - State the gaps that stay open: holders of "Bypass rules" and process editors. Never call the field "locked" without naming them.
+    - When a check fails, separate a setup error from a design gap before changing the design, and record both.
+  - Related: #2240, #976, #1679.
+  - **Route:** reference memory reference_ado_rule_engine_limits.md
