@@ -20462,3 +20462,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Tell the owner what today's already published page still says.
   - Related: #3633.
   - **Route:** skill hub-governance-triage (step 5: when the owner changes a definition, grep every copy in code, task text and rules, and verify the card logic equals the saved query)
+
+3656. **Recurrence of #1583: an ops JSON for `notes_update.py` or `wiki_edit.py` written from PowerShell with `Set-Content -Encoding UTF8` and `ConvertTo-Json` fails (UTF-8 BOM, and a single operation becomes an object, not a list); write it with Python `json.dump` or `[System.IO.File]::WriteAllText` with `UTF8Encoding($false)`.**
+  - **Evidence:** 27 Dec 2026, KhairGate (HUB). Two attempts to fix the year in an Open Asks row failed: the first changed nothing because the replacement text did not match, the second raised `JSONDecodeError: Unexpected UTF-8 BOM` and, with one operation, `ConvertTo-Json` would also have written an object. A small Python script that built the ops with `json.dump(..., ensure_ascii=False)` applied it at once. The register read back identical and the secret gate was clean.
+  - **How to apply:**
+    - Build every ops file with a Python script (`json.dump([...])`), as the README and the skill say; keep PowerShell for running the tool.
+    - If a PowerShell write is unavoidable, use `[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding($false)))` and wrap one operation in `@( )` before `ConvertTo-Json`.
+    - Before applying, run the tool without `--apply` and read its diff; a diff with no change means the anchor text did not match.
+  - Related: #1583.
+  - **Route:** skill hub-governance-triage (the toolkit table: ops files are written by Python, never by PowerShell Set-Content or ConvertTo-Json)
