@@ -20723,3 +20723,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - If the approval was given on a wrong claim, say so at the top of the next reply, make only the approved edits, and ask again for the new file.
     - Related: #3682 (the fault being fixed), #3089 (seven prompts sharing one line).
     - **Route:** skill scheduled-check (section 3a, reviews across many tasks)
+
+## Open the register cell before calling it wrong (KhairGate HUB, 29 Dec 2026)
+
+3685. **Recurrence of #3677 and #3661: writing the year in a register due date does not stop the overdue reading, because `asks_check.py` ignores a written year; and I told the owner the row had no year without opening the row.**
+  - **Evidence:** 29 Dec 2026, after the page rebuild of 2:35 PM Cairo. The data file gave Salah's new #38926 ask (register line 24) a due date of `2026-01-05`, so the card called it an overdue ask under Hatem and the page builder skipped Salah's ask list (card line 9, data 10). I wrote "a due date without a year" into the run report, HISTORY, the CLAUDE.md status line, the memory note and my question to the owner ("Correct the year on Salah's #38926 register row?"). I had read only the data file. The register cell says `5-Jan-2027`: the year is there. In `asks_check.py`, `dates()` (lines 28-29) matches the day and the month only and builds the date with `a.year`, the run's current year, so "5-Jan-2027" and every "Mon 4-Jan-2027" read as January 2026. The owner approved "Correct it" on my claim; nothing was changed in the register.
+  - **How to apply:**
+    - Before saying a cell is wrong, open the cell. A date in the data file that looks wrong has two possible sources, the register text or the reader; read the register line first.
+    - Writing the year, as #3661 and #3677 advise, is harmless but does not fix the reading. The fix is in the reader: take an explicit `-YYYY` when it is written and treat a day-month that falls before its asked date as the next occurrence. It changes which asks count as overdue on every card, so it needs the owner's word and an offline self-test run.
+    - If an approval was given on a wrong claim, say so at the top of the next reply, change only what was approved, and ask again for the real fix.
+  - **Related:** #3677, #3661, #3684 (an approval given on a claim that was not checked against the file), #3572.
+  - **Route:** tool asks_check.py (register date reader; fix proposed, not built; open for the owner)
