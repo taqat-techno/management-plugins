@@ -20619,3 +20619,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - **How to apply:** an item that waits for "push approved" is written with the page ids and the exact line to add (or a saved draft path), checked against the wiki on the day it is first noted, not on the day it is approved.
     - **Related:** #3467, #3306, #2902.
     - **Route:** skill `session-close` step 5 (the batch question carries page ids and texts).
+
+## Apiary and Honey (29 Dec 2026)
+
+3675. **When a status page says a date is missing and the same day's Teams note asks for it, post the note first and give the reply a short window before publishing the page.**
+  - **Evidence:** 29 Dec 2026, Apiary and Honey. Page 2171 v37 went live at 11:41 Doha saying Sprint 4 ends on 31 Dec and Sprint 5 has no dates. The Teams note asking Mariem Helmy for the Sprint 5 dates was posted at 11:51. Mariem answered at 11:54: "Sprint 4 will be extended until 14 January", and Azure DevOps showed the new date at 11:55. The page that the 16:00 meeting invite links to was out of date 13 minutes after it was published.
+  - **How to apply:**
+    - Before asking for "push approved", list the open asks that would change a fact on the page. If one is about to be posted, put the note first in the order you propose, then publish after the reply or at a stated cut-off that still falls before the meeting (#3670).
+    - When asking for the next sprint's dates, ask about the current sprint's end too ("does Sprint 4 end on 31 Dec, and when does Sprint 5 start?"). An extension is a valid answer, and it closes the ask without any Sprint 5 dates.
+    - If the page is already live, tell the owner which line is wrong and which version will correct it.
+  - **Related:** #3670 (publish before a meeting that links to the page), #2358 (read the chat before closing a sprint: the lead may be extending it).
+  - **Route:** skill ado-write
