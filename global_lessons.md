@@ -20641,3 +20641,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A decision to keep a limit ("Keep the limit", 28 Dec) is asked again with its visible effect when that effect first shows on the page.
   - **Related:** #3572 and #3653 (what a collapsed ask must carry), #3651 (the page builder's gates).
   - **Route:** tool build_team_from_state.py (built 29 Dec 2026; the plain-words line in the run report is still task text, step 5)
+
+3677. **Recurrence of #3661: an ask whose due date is written without its year is still counted as overdue, so asks due on 3 and 4 Jan 2027 sit in the "overdue asks" count.**
+  - **Evidence:** 29 Dec 2026, `data_2026-12-29.json`. Four asks of Hatem (asked 27 and 28 Dec) carry the due dates `2026-01-03` and `2026-01-04`, a year before they were asked, and a status of "OVERDUE: email". They are in the card line "12 overdue asks". The new ask pop-up read the same cells as the next such day (2027) and showed them "not yet due"; seven of Hatem's twelve were due today or not yet due. I wrote that reading in `build_team_from_state.py` (`_due`); I did not read the code in `standup_data.py` that sets the OVERDUE status, so that part is not checked.
+  - **How to apply:**
+    - Write every due date in the register and in a tracker row with its year ("Mon 4-Jan-2027"), as #3661 says.
+    - The reader of the register treats a day-month date that falls before its asked date as the next occurrence; the card says overdue, due today and not yet due apart.
+    - A count line titled "overdue" is checked against the due dates once (the pop-up now shows them) before the owner or the team relies on it.
+  - **Related:** #3661 (the lesson and its route, named and not built), #3572.
+  - **Route:** tool standup_data.py (the register reader; the fix named in #3661 is not built)
