@@ -20564,3 +20564,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
 3666. **Recurrence of #3191 (#838/#922): the secret gate run from Git Bash did not run at all, yet the command line printed "exit 0".** On 29 Dec 2026 `powershell.exe -Command "& ...Invoke-OneDriveSecretGate.ps1 ..." | tail; echo "exit ${PIPESTATUS[0]}"` was refused by the execution policy ("running scripts is disabled"). The `exit $LASTEXITCODE` inside never ran for the script and the printed code was 0, which reads as CLEAN. The PowerShell tool then ran the same gate and returned a real `VERDICT: CLEAN`.
     - **How to apply:** run the gate only in the PowerShell tool. Count it as passed only when its own `VERDICT: CLEAN` line is in the output, never on an exit code printed by a wrapper.
     - **Route:** hook H3 or the session-close skill (step 5 check), not a reminder.
+
+3667. **Editing a JSON state file by text replace: anchor on a whole unique line, then parse the result before you move on.** On 29 Dec 2026 I added a key to the Cattle check state file with `String.Replace('"last_check_utc"', ...)`. The name occurs in several places, including inside string values, so the file stopped parsing (line 720, column 303). I only knew because I ran `json.load` straight after the write; a bad state file would have broken the next scheduled check. I restored the backup taken before the edit and redid it with the full unique line as the anchor (count = 1 checked first).
+  - **Evidence:** `cattle_check_state.json`, 29 Dec 2026; backup `D:\Backups\cattle-2026-12-29\cattle_check_state.pre_task30.json`; the repaired file parsed with `status_page_live_version` 47 and the new key.
+  - **How to apply:**
+    - Back up the file, then count the anchor with `[regex]::Matches(...)`; replace only when the count is 1 and the anchor is a whole line.
+    - After every write, parse the file (`py -X utf8 -I -c "import json,sys;json.load(open(sys.argv[1],encoding='utf-8'))"`) and read back the key you added. A failed parse means restore the backup, not a patch on top.
+    - Prefer a JSON load, change and dump when the file's layout does not matter; use text replace only to keep a large file's layout and diffs small.
+  - Related: #3610, #3611.
+  - **Route:** skill project-check (state file edits)
