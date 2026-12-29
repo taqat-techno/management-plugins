@@ -20614,3 +20614,8 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - **How to apply:** reuse `pub9825.py` and `pub9825b.py` (kept in `D:\Backups\hub-docs-to-wiki-2026-12-29\`): fetch at the main head commit, scan, rewrite, dry run, apply, then `wiki_edit.py` on the index page with the full commit id, then the render check.
     - **Related:** #2557 (link by id), #3293 (inline attachments), #3117.
     - **Route:** a toolkit tool `wiki_copy_repo_doc.py`, named, not built; until then the two scripts above.
+
+3674. **Recurrence of #3467 (#3306, #2902): a pending "push approved" item named pages that do not exist as named, and the question never listed them.** From 24-Dec the open item read "wiki 497's banner and the five H2 pages of 24-Dec". On 29-Dec the owner answered "push approved" to exactly that wording. There are no five per-decision H2 pages: the H2 wiki batch pages start at DR-018, and DR-010 to DR-013 and DR-016 live only in the register. The stale "Awaiting Ratification" status text sits on four other pages (497, 479, 470, 502). I had to search the wiki to find them and apply a dated line on each, which is what the approval was meant to cover but was never shown to him.
+    - **How to apply:** an item that waits for "push approved" is written with the page ids and the exact line to add (or a saved draft path), checked against the wiki on the day it is first noted, not on the day it is approved.
+    - **Related:** #3467, #3306, #2902.
+    - **Route:** skill `session-close` step 5 (the batch question carries page ids and texts).
