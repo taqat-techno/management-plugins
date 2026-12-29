@@ -20734,3 +20734,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - If an approval was given on a wrong claim, say so at the top of the next reply, change only what was approved, and ask again for the real fix.
   - **Related:** #3677, #3661, #3684 (an approval given on a claim that was not checked against the file), #3572.
   - **Route:** tool asks_check.py (register date reader; fix proposed, not built; open for the owner)
+
+## A script can own a wiki page: change the script, not the page (KhairGate HUB, 29 Dec 2026)
+
+3686. **A section added by hand to a wiki page that a scheduled script rewrites disappears at the script's next run: add it to the script as a new version, and switch the scheduled task's text to that version in the same change.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB). The owner asked for the completion of each Feature on "the best current page". Wiki 1861 (R1 PBI Tracking (live)) is the right home, but it is rewritten whole every working day at about 9:05 AM by `R1_PBI_Tracking_v12.py`, its only writer. An edit with `wiki_edit.py` would have been wiped by the next run. I built `R1_PBI_Tracking_v13.py` (section J), published it, and changed the three mentions of v12 in the `hub-daily-standup` task text to v13 before the next run (backup `SKILL.md.bak-2026-12-29-v13`). When the owner then asked for a page of its own and a folded 1861, I did the same again with v14 (`SKILL.md.bak-2026-12-29-v14`).
+  - **How to apply:**
+    - Before editing any wiki page, ask what writes it: grep the toolkit and `~\.claude\scheduled-tasks\*\SKILL.md` for the page id and title. A "live", "tracking" or "dashboard" page is almost always script-owned.
+    - If a script owns it, copy it to the next `_vN` file (never overwrite an issued version), add the change, run it dry, then `--apply`. Keep the old version as the task's fallback and say in the task text what a fallback run does to the page.
+    - In the same change, replace the version name at every mention in the task text, with a backup, then grep the file to see that the old name is gone except as the fallback. Name the first scheduled run that uses it in HISTORY.
+  - **Related:** #3684 (find the files a live task really reads before fixing it), #3089.
+  - **Route:** skill scheduled-check (section 3a, a task that publishes: change the script version and the task text together)
