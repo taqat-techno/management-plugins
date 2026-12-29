@@ -20793,3 +20793,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A "(person) is out of office and may not respond" banner above the composer is information, not a block. Tell the owner.
   - **Related:** #3134 (an empty first paragraph before a leading mention), #2730, #2738.
   - **Route:** skill teams-message (section 4, steps 3 and 5: how to check mentions before Send)
+
+## Write the record after the guarded edit is read back (KhairGate HUB, 29 Dec 2026)
+
+3691. **Recurrence of #2901 and #2902: a record that says "the notes file is updated" is written only after the guarded edit has printed "read back identical", in a separate step that does not run when the edit stops.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB), after the column was renamed "Later releases". One shell command ran `notes_update.py` on `CLAUDE.md` and then, on the next line, appended the HISTORY entry. The edit stopped ("CLAUDE.md is 7e47228e, not 3bede41a: another session changed it"), but the next line still ran, so for a few minutes HISTORY said "Notes file updated (backup ...)" while the file was unchanged. I saw the STOP line in the output, re-read the file, applied the same edit on the current version (nothing was lost: the anchors still existed once), and the claim became true before I answered.
+  - **How to apply:**
+    - Run the guarded edit alone, read its last line (`APPLIED | read back identical: True`), and only then write HISTORY, the memory note or the reply. If you must chain them, use `&&` so a stop prevents the record.
+    - When the hash guard stops, re-read the file, check that the anchors still match exactly once, and apply on the new hash. Do not use `--no-backup` or a blind overwrite to get past it: another session changed the file on purpose.
+    - Before the final answer, grep the records for the claim ("Notes file updated") and compare it with the file.
+  - **Related:** #2901, #2902, #3434.
+  - **Route:** skill session-close (steps 3 and 4: write the record after the read-back, not in the same command)
