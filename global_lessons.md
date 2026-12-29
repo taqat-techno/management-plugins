@@ -20650,3 +20650,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A count line titled "overdue" is checked against the due dates once (the pop-up now shows them) before the owner or the team relies on it.
   - **Related:** #3661 (the lesson and its route, named and not built), #3572.
   - **Route:** tool standup_data.py (the register reader; the fix named in #3661 is not built)
+
+3678. **A new free-text source on a public page gets its keep-off rule before its first build: print every text, read them, then reword, hold or stop per class, and hold rather than stop.**
+  - **Evidence:** 29 Dec 2026, adding the ask pop-up to the HUB team page. The 43 register ask texts held a gate word ("change the admin password after Aya's first login"), an ask that names the Indonesian entity and the organisation's contracting operations, link fragments ("#82208/_workitems/edit/82208)") and a request for "the one-week evaluation". The builder's gate (`build_team_from_state.py`: `fail('the public data contains …')`, then `sys.exit(1)`) stops the whole page build on one gate word, as it did on 28 Dec for TB-35 (#3651). I listed all 43 texts and read them before the first build. The builder now writes "login" for "password", keeps off the page the text of an ask that touches an HR or organisation matter or that still carries a gate word, an address or webhook text (its items stay linked), and cleans the link fragments. My first hold list also withheld the one-week-evaluation ask by mistake ("evaluation" meant a test run, not a person); the test build showed it and I narrowed the word to "performance review or evaluation".
+  - **How to apply:**
+    - Before a new source of text reaches a public page, print all its texts for the day, read them, and write the rule per class. One ask must not take down the day's page build.
+    - Test the hold list on the day's data and read what it held; a hold word that matches ordinary work text is a false hold.
+    - The owner decides which topics stay off the public page; the list in `ASK_HOLD` is a conservative start (Indonesian, contracting operations, resign, salary, probation, disciplinary, termination, performance review).
+  - **Related:** #3651 (the word gate stopping the build on a free-text row), #3593 and #3595 (rules for a public page).
+  - **Route:** tool build_team_from_state.py (ASK_HOLD and `_pub`, built 29 Dec 2026)
