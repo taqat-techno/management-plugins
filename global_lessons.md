@@ -20767,3 +20767,18 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A stale generator text is a finding in its own right: say that a rebuild of the page would drop the hand-added line.
   - **Related:** #3685, #3684, #3677.
   - **Route:** skill session-close (step 4: read the live page before writing a claim about it in HISTORY)
+
+3689. **Two open sessions of one project can each schedule a check for the same deadline within a minute, so a look before creating is not enough. List the project's task folders right before creating the check and again right after, and at the close; keep one check.**
+  - **Evidence:** 29 Dec 2026, KhairStore, action 21 (publication owner, release approver, date).
+    - The Main Session created `khairstore-action21-check-2026-12-31` at 15:14:21 Doha. The weekly run's session created `khairstore-action21-deadline-check-2026-12-31` at 15:15:16 Doha, 55 seconds later. Both were due Thu 31 Dec 12:15 Doha, each on the owner's yes in its own session.
+    - Basha's reply (1798546450423) had arrived at 15:14:10 Doha, 11 seconds before the first task was created, so both checks were waiting for an answer that was already in the chat.
+    - The other session moved its check to 5 Jan. The Main Session found the duplicate only at its close, about 40 minutes later, and disabled its own. Unnoticed, it would have reported on 31 Dec against an outdated question.
+    - The Main Session then told the owner that the other check had "already" been set up. The folder creation times showed the reverse order.
+  - **How to apply:**
+    - Before and after `create_scheduled_task` for a dated check, list `~\.claude\scheduled-tasks` for the project's name prefix (names and creation times). It is cheap and does not need the full task list. On a second task for the same question, tell the owner and keep one.
+    - Read the chat the check waits on right before creating it. If the answer is there, do not create the check.
+    - Disable the extra task (`enabled: false`), do not delete it, and disable only the one this session created.
+    - Say which session acted first only from timestamps.
+    - When the answer sends the question to other people, update every record that names the old person (weekly task prompt, notes, memory, work item) the same day (#3116).
+  - **Related:** #3683 (the same question asked twice by two sessions), #3539 (no full task list for one-time tasks), #3116.
+  - **Route:** skill scheduled-check (section 3: list the project's task folders before and after creating a dated check)
