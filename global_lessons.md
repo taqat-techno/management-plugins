@@ -20756,3 +20756,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A fold changes only the page's look: a script that parses the page text still sees the same lines.
   - **Related:** #74 (collapse resolved sections by default), the Quick Guide fold-out pilot.
   - **Route:** skill ado-write (wiki publishing: folding long pages)
+
+## Read the live page before writing what it says (KhairGate HUB, 29 Dec 2026)
+
+3688. **Recurrence of #3685 and #3684: what a live wiki page says is read from the page, not from the script that generates it, and a check that returns zero where the page shows hundreds is a wrong check.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB). In the HISTORY entry for the new links on Home (183) I wrote that Home's "Where we are now" line "still says Release 1 ends Sat 20-Feb-2027", because the text in `home_redesign.py` says so. Before closing I read page 183: it already carries an "Update 24-Dec-2026" sentence (end Sat 27-Feb-2027, not confirmed by the Business Owner), added by hand. Only the script's text is stale. I corrected HISTORY before anything was sent. Earlier the same day a check of the new Feature page printed "0 links" in its by-sprint table because my pattern stopped at the first `)` in `KhairGate%20(HUB)`; the table had 87 links. A DOM count in the browser (174 Feature links) showed that the check, not the page, was wrong.
+  - **How to apply:**
+    - Before writing a claim about what a page says, read the page (`ado.wiki_page(id)` and grep). A generator's source tells what a rebuild would write, which can differ from the page.
+    - When a pattern returns 0 where you expect many, test it on one known line first. Work-item and wiki URLs in this project contain `(HUB)`, so a link pattern must allow a parenthesis.
+    - A stale generator text is a finding in its own right: say that a rebuild of the page would drop the hand-added line.
+  - **Related:** #3685, #3684, #3677.
+  - **Route:** skill session-close (step 4: read the live page before writing a claim about it in HISTORY)
