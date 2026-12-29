@@ -20560,3 +20560,7 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - When a check fails, separate a setup error from a design gap before changing the design, and record both.
   - Related: #2240, #976, #1679.
   - **Route:** reference memory reference_ado_rule_engine_limits.md
+
+3666. **Recurrence of #3191 (#838/#922): the secret gate run from Git Bash did not run at all, yet the command line printed "exit 0".** On 29 Dec 2026 `powershell.exe -Command "& ...Invoke-OneDriveSecretGate.ps1 ..." | tail; echo "exit ${PIPESTATUS[0]}"` was refused by the execution policy ("running scripts is disabled"). The `exit $LASTEXITCODE` inside never ran for the script and the printed code was 0, which reads as CLEAN. The PowerShell tool then ran the same gate and returned a real `VERDICT: CLEAN`.
+    - **How to apply:** run the gate only in the PowerShell tool. Count it as passed only when its own `VERDICT: CLEAN` line is in the output, never on an exit code printed by a wrapper.
+    - **Route:** hook H3 or the session-close skill (step 5 check), not a reminder.
