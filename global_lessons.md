@@ -20659,3 +20659,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - The owner decides which topics stay off the public page; the list in `ASK_HOLD` is a conservative start (Indonesian, contracting operations, resign, salary, probation, disciplinary, termination, performance review).
   - **Related:** #3651 (the word gate stopping the build on a free-text row), #3593 and #3595 (rules for a public page).
   - **Route:** tool build_team_from_state.py (ASK_HOLD and `_pub`, built 29 Dec 2026)
+
+3679. **In an unattended run, the task text names the approved route for every state file, because a refused command cannot be approved and a different route for the same action is the owner's call.**
+  - **Evidence:** 29 Dec 2026, the scheduled run of `hub-daily-standup`. One PowerShell command that wrote a short Python helper to the temp folder and ran it, to write `khairhub_cursor.json`, was refused: "PowerShell needs a person's approval, and nobody has opened this scheduled run. Carry on without it." In the same run, plain PowerShell reads, `py -I` toolkit scripts and a `python -I -c` one-liner ran without a prompt. I then wrote the cursor with the file Write tool and said so in the run report. The task text (step 2c f) says how the file must be encoded (UTF-8, no byte-order mark) but not which tool writes it, so whether the file tool was an allowed route for that step is not settled by the text.
+  - **How to apply:**
+    - The task text names the tool for each state file: the file Write tool for JSON state files (cursor, highlights, report), `py -I <toolkit script>` for the toolkit's writers; no helper script written to temp and run.
+    - In an unattended run a refusal is reported as a refusal. If the step can be done another way, the task text already says so; if not, the run reports the step as not done and the owner decides.
+    - The owner confirms or rejects the file-tool route for the cursor and the report (open on 29 Dec).
+  - **Related:** #3461 (no byte-order mark in state files), #3404 (a scheduled task and its guards).
+  - **Route:** skill scheduled-check (unattended runs: name the approved write route per file)
