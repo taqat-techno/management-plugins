@@ -20714,3 +20714,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - A session that writes on the project's behalf names itself correctly in the section heading (weekly run session or Main Session).
   - **Related:** #3680 (another session had already done the action), #3681 (open asks in the card), #3524.
   - **Route:** skill session-close (step 4: read today's sections by other sessions first)
+
+## Check which files a live task reads before fixing it (NAFLA, 29 Dec 2026)
+
+3684. **Before saying that a scheduled run broke a skill's rule, or that a skill edit will fix it, open the live task's prompt and see which files it really reads.** On 29 Dec 2026 (NAFLA), after the check sent its hand-off before its records, the main session told the owner that the run had ignored project-check section 9, that seven projects share that skill, and that editing it would affect all their checks. The owner approved the edit on that basis. A grep of `scheduled-tasks/*/SKILL.md` then showed that only the retired shadow run and the engine proof tasks load the project-check skill. The nine recurring live checks refer to `reference/project-final-update.md` instead. The approved edit could not fix the fault, and the owner had to be asked a second time for the file that could.
+    - First grep the live task's SKILL.md for the paths it reads, and grep all scheduled tasks for the component you plan to change. State the count from that result, not from the component's own description ("one engine for every project check").
+    - Put the fix in the file the live run reads. If a planned engine should carry it too, add it there as a second step and say it has no effect yet.
+    - If the approval was given on a wrong claim, say so at the top of the next reply, make only the approved edits, and ask again for the new file.
+    - Related: #3682 (the fault being fixed), #3089 (seven prompts sharing one line).
+    - **Route:** skill scheduled-check (section 3a, reviews across many tasks)
