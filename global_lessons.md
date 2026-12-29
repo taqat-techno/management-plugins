@@ -20702,3 +20702,15 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Before editing the notes file, HISTORY.md or the state file, wait until the run's section is on disk (a background wait on the section heading, with a time limit), then re-read and edit.
     - Related: #3480, #3524 (check a hand-off against live records), #3669 (reconcile a run that is still going).
     - **Route:** skill project-check (section 9 step 7, section 10); skill scheduled-check (section 3a, receiving session)
+
+3683. **When a scheduled run's session and the project's main session are both open, the same open ask can be chased twice within the hour. Before drafting a reminder, read the work item's newest comments and today's HISTORY.md sections at that moment, not the state from the start of the run.**
+  - **Evidence:** 29 Dec 2026, KhairStore, action 21 (publication owner, approver, date: Mohamed Salah Basha).
+    - The Main Session posted reminder comment 21646362 on Epic #45885 at 14:38 Doha, on the owner's "Post the comment".
+    - The weekly run's session sent Basha a one-to-one message at 15:10 Doha (1798546218622), on the owner's own request there. Its text and its HISTORY.md section cite the 20 Dec comment and the 22 Dec card, not the 14:38 comment.
+    - The Main Session learned of the message, and of its Thu 31 Dec 12:00 deadline, only when it read HISTORY.md at the close.
+  - **How to apply:**
+    - Before showing a reminder draft, list the item's newest comments again and read today's sections of the project's HISTORY.md. If someone was already asked today, tell the owner in one line; the owner decides whether to ask again.
+    - At a close, read today's HISTORY.md sections written by other sessions before writing the status line: a new ask or deadline there changes "Next".
+    - A session that writes on the project's behalf names itself correctly in the section heading (weekly run session or Main Session).
+  - **Related:** #3680 (another session had already done the action), #3681 (open asks in the card), #3524.
+  - **Route:** skill session-close (step 4: read today's sections by other sessions first)
