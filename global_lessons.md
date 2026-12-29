@@ -20589,3 +20589,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - When the hand-off arrives, treat its "proposed, not created" as a claim with a time. Compare the scope and the slot with the check that exists, tell the owner one is enough (or which deadline still needs a second), and correct the status line, the state file and the batch in the same turn.
   - **Related:** #3256 (never create a duplicate), #3607 (deadline-check rule), #3063 (`list_task_runs` can leave out a running run).
   - **Route:** skill scheduled-check
+
+## Apiary and Honey (29 Dec 2026)
+
+3670. **If a meeting invite links to a status page, publish the pending version before the meeting, not after it.**
+  - **Evidence:** 29 Dec 2026, Apiary and Honey. The invite for the 16:00 Doha review with the DT team listed wiki page 2171 as a reference link. The live version was two days old and did not mention the meeting; v37 was rendered and waiting for approval. The first thought was to wait and publish once, with the outcome. The link in the invite settled it: the owner approved, and v37 went live at 11:41 Doha, more than four hours before the meeting.
+  - **How to apply:**
+    - When an invite arrives, read its body for links to pages you maintain, and compare the "as of" date of each with the meeting time.
+    - Recommend publishing before the meeting, and say that the outcome will need another version.
+    - Point out anything in the draft that attendees may not want published, such as who has accepted the invite, before asking for approval.
+  - **Route:** skill ado-write
