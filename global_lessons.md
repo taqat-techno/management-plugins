@@ -20733,7 +20733,7 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Writing the year, as #3661 and #3677 advise, is harmless but does not fix the reading. The fix is in the reader: take an explicit `-YYYY` when it is written and treat a day-month that falls before its asked date as the next occurrence. It changes which asks count as overdue on every card, so it needs the owner's word and an offline self-test run.
     - If an approval was given on a wrong claim, say so at the top of the next reply, change only what was approved, and ask again for the real fix.
   - **Related:** #3677, #3661, #3684 (an approval given on a claim that was not checked against the file), #3572.
-  - **Route:** tool asks_check.py (register date reader; fix proposed, not built; open for the owner)
+  - **Route:** tool asks_check.py (register date reader; built 29 Dec 2026 as lib/registerdates.py, selftest check 33; a year-less ask date at the year change is still open)
 
 ## A script can own a wiki page: change the script, not the page (KhairGate HUB, 29 Dec 2026)
 
