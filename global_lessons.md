@@ -20668,3 +20668,15 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - The owner confirms or rejects the file-tool route for the cursor and the report (open on 29 Dec).
   - **Related:** #3461 (no byte-order mark in state files), #3404 (a scheduled task and its guards).
   - **Route:** skill scheduled-check (unattended runs: name the approved write route per file)
+
+3680. **An action and the record of that action go in two steps: read the action's result first, then write the record from it. A post-check such as "the folder no longer exists" proves the end state, not that this session caused it.**
+  - **Evidence:** 29 Dec 2026, KhairStore Main Session. The owner said "Yes, delete it" for `.playwright-mcp`.
+    - One PowerShell command deleted the folder and then, if `Test-Path` was false, wrote "folder deleted 29 Dec (owner: Yes, delete it)" into HISTORY.md.
+    - The folder was already absent: `Remove-Item` failed with "path does not exist", `Test-Path` was false, and the false record was written. It was corrected in the next call.
+    - The same folder had also vanished before the delete on 22 Dec, so the case was known.
+  - **How to apply:**
+    - Before the action, check that the target exists, and say which case it is: deleted by this session, or already absent.
+    - Write the record only after reading the output. If both must be in one script, set the text from the action's own success, never from the end state.
+    - "Already absent, remover not known" is a complete and correct record.
+  - **Related:** #2093 (never record a lesson number before the append returns it), #3524 (check a hand-off against live records).
+  - **Route:** skill session-close (step 4: record after the result)
