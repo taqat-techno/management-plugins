@@ -20680,3 +20680,16 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - "Already absent, remover not known" is a complete and correct record.
   - **Related:** #2093 (never record a lesson number before the append returns it), #3524 (check a hand-off against live records).
   - **Route:** skill session-close (step 4: record after the result)
+
+3681. **A generated weekly card repeats only what its generator computes. An open ask that lives outside those gates (an owner to name, a date to agree) drops out of the next card without anyone deciding it, so compare the card's actions with the pending list before posting.**
+  - **Evidence:** 29 Dec 2026, KhairStore weekly card (message 1798543129489), checked by the Main Session.
+    - The run's own hand-off listed as open: action 21 (publication owner, approver, date: Basha) and a QC date for the 11 BMS PBIs (Zarroug, Shehab).
+    - The card's "Actions needed" had only the generator's items: 8 QC estimates (Mostafa) and one analysis PBI (Shehab). It mentioned "go-live date not agreed" as a status, with no ask to Basha, and did not ask for the QC date at all.
+    - On 22 Dec action 21 was in the card only because a one-time bullet added it; when the bullet was removed, the ask went with it.
+    - The owner then approved a separate reminder on Epic #45885 (comment 21646362).
+  - **How to apply:**
+    - Before a recurring card is posted, put its actions beside the pending list. Each open item is either an ask to a named person in the card, or is reported to the owner as "not asked this week".
+    - When a one-time instruction is removed, check whether the ask it carried is still open, and give it a standing place.
+    - When reading a hand-off, "the card was sent" does not mean every open item was asked. Read the card's body.
+  - **Related:** #3653 (every open ask is a card point), #3524 (check a run against live records).
+  - **Route:** task khairstore-readiness-weekly (compare the card with the pending list; proposed to the owner on 29 Dec, not built)
