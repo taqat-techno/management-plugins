@@ -20745,3 +20745,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - In the same change, replace the version name at every mention in the task text, with a backup, then grep the file to see that the old name is gone except as the fallback. Name the first scheduled run that uses it in HISTORY.
   - **Related:** #3684 (find the files a live task really reads before fixing it), #3089.
   - **Route:** skill scheduled-check (section 3a, a task that publishes: change the script version and the task text together)
+
+## Folding wiki topics with details keeps the index and the charts (KhairGate HUB, 29 Dec 2026)
+
+3687. **A `<details>` block under its heading folds a wiki topic without breaking the index or the charts: keep the `##` heading outside the block, put a blank line after `<summary>` and before `</details>`, and `[[_TOC_]]` still lists every topic. Mermaid charts inside a folded block still draw.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB), page 1861: 10 topics, 5 Mermaid blocks, 188 KB. `collapse_and_index()` in `R1_PBI_Tracking_v14.py` wraps each topic and puts `[[_TOC_]]` after the intro. I expected blank charts in a hidden container and had a fallback ready (leave the charts outside the fold). The render check in the built-in browser showed 10 closed blocks, an index of A to J, and, after opening topic A, three SVG charts 602 px wide (one each in B and C), with the pie chart readable and no console errors. The fallback was not needed.
+  - **How to apply:**
+    - Fold by heading, footer outside: `## Heading`, blank, `<details>`, `<summary>Open or close this topic</summary>`, blank, the body, blank, `</details>`. Do not put the heading inside the block, or the index loses it.
+    - Check by opening one block in the rendered page and measuring its SVG width and the number of rect and path elements. A closed page cannot show a chart that failed.
+    - A fold changes only the page's look: a script that parses the page text still sees the same lines.
+  - **Related:** #74 (collapse resolved sections by default), the Quick Guide fold-out pilot.
+  - **Route:** skill ado-write (wiki publishing: folding long pages)
