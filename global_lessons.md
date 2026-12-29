@@ -20599,3 +20599,8 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Recommend publishing before the meeting, and say that the outcome will need another version.
     - Point out anything in the draft that attendees may not want published, such as who has accepted the invite, before asking for approval.
   - **Route:** skill ado-write
+
+3671. **Recurrence of #3659 (#3635, #3648): a day count written into a record was worked out in my head and was wrong by one.** On 29 Dec 2026 I added "76 days since 15-Oct" to the LIVE cost row on wiki 2055, taking the 68 days that the row's own 22-Dec line gave and adding 8 for the week. The week is 7 days: the clock says 75 (`(date(2026,12,29) - date(2026,10,15)).days`). I found it by running that one line after the page was live, and fixed it with a second edit (tag live29decfix).
+    - **How to apply:** any "N days since", "N days left" or "N working days" that goes into a wiki page, comment or register is produced by `datetime` in the same command that builds the text, never typed from an earlier figure.
+    - **Related:** #3659, #3635, #3648, #3008 (typed times).
+    - **Route:** skill `ado-write` (wiki publishing guards), a one-line check before `wiki_edit.py --apply`; a hook H3 extension to flag "N days" lines is named, not built.
