@@ -20804,3 +20804,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - Before the final answer, grep the records for the claim ("Notes file updated") and compare it with the file.
   - **Related:** #2901, #2902, #3434.
   - **Route:** skill session-close (steps 3 and 4: write the record after the read-back, not in the same command)
+
+## Filter chat searches by sender (KhairGate HUB, 29 Dec 2026)
+
+3692. **A date-window `chat_message_search` without a sender filter lists every chat the owner is in, private one-to-ones included: always pass `sender`, and look for new messages in a given chat with the sender names you expect.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB). Twice I checked "anything new since 2:16 PM" with only `afterDateTime`. The tool has no chat filter, so it returned about 20 messages of the owner's private one-to-one with Salah (staff matters, in Arabic) before the project messages I wanted, and the first page did not even reach them. Nothing from those messages was used, recorded or relayed, but they were read into the session for no reason. The same check with `sender` set to each person I expected (Hatem, Mostafa, Al Sum, Fathy) returned either the right messages or nothing in one call.
+  - **How to apply:**
+    - For a sync check or a pre-post chat check, run one search per person you expect to reply (`sender`), with `afterDateTime` set to the last message you read. Use `read_resource` on the chat only when you need the whole thread.
+    - Never page through an unfiltered window. If a result is a private chat not about the project, stop reading, do not quote it, and say in the report that it was seen and not used.
+    - An empty result means "nothing indexed yet", not "no reply": the index lags 35 minutes or more, so say the time of the check.
+  - **Related:** #2884, #2993, #3088 (the two reads), #3118.
+  - **Route:** skill teams-message (section 1: filter by sender, never an unfiltered window)
