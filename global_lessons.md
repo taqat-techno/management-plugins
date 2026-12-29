@@ -20604,3 +20604,8 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - **How to apply:** any "N days since", "N days left" or "N working days" that goes into a wiki page, comment or register is produced by `datetime` in the same command that builds the text, never typed from an earlier figure.
     - **Related:** #3659, #3635, #3648, #3008 (typed times).
     - **Route:** skill `ado-write` (wiki publishing guards), a one-line check before `wiki_edit.py --apply`; a hook H3 extension to flag "N days" lines is named, not built.
+
+3672. **Recurrence of #3412 in the other direction: a hand-off built from the chat alone said "no reply seen", and the board held the replies.** On 29 Dec 2026 the morning Teams digest session (sources: HUB chat search only, board not read) told the main session that none of the answers to the 28-Dec asks had been seen. On the board Hatem had answered at 3:16 to 3:27 AM Cairo: six comments, one of them the ratification on #19460. The digest named its limit correctly; the risk is a receiving session relaying "none seen" as "none".
+    - **How to apply:** before telling the owner an ask is unanswered, or building on it, read the newest comments of the asked items (`mentions_check.py`, `live_check.py` or the comments of each item). A hand-off that says "board not read" is a missing board check, as one that says "Teams not read" is a missing chat check.
+    - **Related:** #3412, #3071.
+    - **Route:** skill `hub-governance-triage` step 2 (a "none seen" in a hand-off is checked on the board), and the digest task text names which source it did not read.
