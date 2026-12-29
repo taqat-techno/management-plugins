@@ -20630,3 +20630,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - If the page is already live, tell the owner which line is wrong and which version will correct it.
   - **Related:** #3670 (publish before a meeting that links to the page), #2358 (read the chat before closing a sprint: the lead may be extending it).
   - **Route:** skill ado-write
+
+## KhairGate HUB stand-up page (29 Dec 2026)
+
+3676. **A size-fit step that turns detail into a count on a public page must leave a click-through to the detail, and the run report must say in plain words what the reader lost.**
+  - **Evidence:** 28 and 29 Dec 2026, the HUB stand-up team page. The card's size-fit steps (standing since 24 Dec) collapsed every register ask to one line, "N overdue asks (the oldest asked 14-Dec) · each ask stays on its work item and in the IT PM's register", and the last ask step dropped the item ids (`standup_card.py`, the `acap` and `nids` steps in `main`). The page is built from that card, so 43 asks on 9 people showed with no text, no id and no link; the register the line names is a private OneDrive file. My run report of 29 Dec listed the fit lines as a technical note ("register asks: all, collapsed ...") and did not say what the team could no longer see; the dry run of 28 Dec printed the same collapse lines (`card_dry_2026-12-28_f.txt`), and I did not read the 28 Dec report. The owner asked on 29 Dec why every line looked like that "without details or hyperlink to details".
+  - **How to apply:**
+    - When a run prints a collapse line for a block (asks, ids, rows), the report names, per person, what the page now shows only as a count, and says where the reader finds the detail. A count line on a public page without a link, pop-up or page behind it is a defect to fix, not a note.
+    - Built on 29 Dec (the owner chose "Add pop-up list"): `team_data.json` key `asks_detail`, `build_team_from_state.py` and `app.js` (AskPop). Each list is compared with the count printed on its line; a mismatch gives no list and the output says so.
+    - A decision to keep a limit ("Keep the limit", 28 Dec) is asked again with its visible effect when that effect first shows on the page.
+  - **Related:** #3572 and #3653 (what a collapsed ask must carry), #3651 (the page builder's gates).
+  - **Route:** tool build_team_from_state.py (built 29 Dec 2026; the plain-words line in the run report is still task text, step 5)
