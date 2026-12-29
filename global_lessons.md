@@ -20782,3 +20782,14 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - When the answer sends the question to other people, update every record that names the old person (weekly task prompt, notes, memory, work item) the same day (#3116).
   - **Related:** #3683 (the same question asked twice by two sessions), #3539 (no full task list for one-time tasks), #3116.
   - **Route:** skill scheduled-check (section 3: list the project's task folders before and after creating a dated check)
+
+## Check Teams mentions by their markup and the server list, not by colour (KhairGate HUB, 29 Dec 2026)
+
+3690. **A mention that looks plain in the Teams composer is not necessarily broken: the outer `<readonly>` element is dark by design, and the colour of the inner `<mention>` element (purple-blue, rgb 79, 82, 178) and the count of `<mention>` tags in `getData()` tell whether it will notify.**
+  - **Evidence:** 29 Dec 2026 (KhairGate HUB). I composed an announcement with seven people mentioned. In the screenshot the names looked like plain black text, unlike the blue names of my earlier replies. I changed the separator between the mentions and set the data again, still black. Only a computed-style check on the inner `<mention>` element (rgb 79, 82, 178, the same as a link) showed that the markup was right: the editor colours the inner tag, not the wrapper. After sending, the server read-back showed 7 of 7 mentions with their Azure AD ids. About six tool calls went on a problem that did not exist.
+  - **How to apply:**
+    - Before sending, check the number of `<mention mri=` tags (three per three-word name), the number of distinct `orgid:` ids against the people you named, and the computed colour of the first inner `<mention>`. Do not judge from a small screenshot.
+    - After sending, read the message with `read_resource` and compare its `mentions` list with the people named. That list is the proof, not the composer.
+    - A "(person) is out of office and may not respond" banner above the composer is information, not a block. Tell the owner.
+  - **Related:** #3134 (an empty first paragraph before a leading mention), #2730, #2738.
+  - **Route:** skill teams-message (section 4, steps 3 and 5: how to check mentions before Send)
