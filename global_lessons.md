@@ -20579,3 +20579,13 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
 - **How to apply:** In a digest or check hand-off, treat every owner, state and "newest message" as of its window, not as of now. Before repeating any of them in a post, a comment or a status line: (1) read the item's Assignee and State live; (2) read the chat by message id and report the newest message's id and time; (3) keep "who wrote the fix" apart from "who owns the item"; (4) decline follow-up drafts that the owner has not asked for (#3121) and name only the owner and the decision owner. Say in the reply which of the digest's lines were stale.
 - Related: Recurrence of #3295, #3320 (a digest is a starting point, not the current state), #3606 (re-read the board before a status line states it), #3121 (the PM does not chase or draft follow-ups unless asked).
 - **Route:** skill teams-message
+
+## Apiary and Honey (29 Dec 2026)
+
+3669. **When you create a one-time check while the project's regular check is still running, the regular run cannot see it: when its hand-off arrives, reconcile the two before you answer the owner.**
+  - **Evidence:** 29 Dec 2026, Apiary and Honey. The regular check started late (08:29 UTC) and listed the scheduled tasks early in its run. At about 08:38 UTC the owner approved "Create the check" in the main session, and `apiary-after-dt-meeting-check-2026-12-30` (Wed 30 Dec 09:30 Doha) was created. Minutes later the regular run handed off: "no Apiary one-time check is enabled", and it proposed a second one for the same day, 12:15 Doha, with the same scope. Its CLAUDE.md line, state file and sync batch all carried the outdated "not created".
+  - **How to apply:**
+    - Before creating a check, read `list_task_runs` of the regular task. If it is running, leave the files it writes alone (status line, state file), append only to HISTORY.md, and tell the owner those records do not name the new check yet.
+    - When the hand-off arrives, treat its "proposed, not created" as a claim with a time. Compare the scope and the slot with the check that exists, tell the owner one is enough (or which deadline still needs a second), and correct the status line, the state file and the batch in the same turn.
+  - **Related:** #3256 (never create a duplicate), #3607 (deadline-check rule), #3063 (`list_task_runs` can leave out a running run).
+  - **Route:** skill scheduled-check
