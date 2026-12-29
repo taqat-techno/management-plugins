@@ -20693,3 +20693,12 @@ Relief Center, 27 Dec 2026: on 24 Dec the owner ruled that work-item comments ca
     - When reading a hand-off, "the card was sent" does not mean every open item was asked. Read the card's body.
   - **Related:** #3653 (every open ask is a card point), #3524 (check a run against live records).
   - **Route:** skill scheduled-check (weekly task khairstore-readiness-weekly: compare the card with the pending list; built 29 Dec 2026, task step 2d)
+
+## Hand-off sent before its records were written (NAFLA, 29 Dec 2026)
+
+3682. **A check's hand-off can arrive before the records it cites exist. When the cited section is missing, look at whether the run is still working before calling the write failed, and do not edit the shared files until the run has written them.** On 29 Dec 2026 (NAFLA), the scheduled `nafla-check` sent its weekly heartbeat, stamped 15:06 Doha, pointing to HISTORY.md section "Check 29 Dec 2026" and the state file. At 15:07:51 Doha both files were still dated 27 Dec and held no 29 Dec entry. `get_session` showed the run as `working`. HISTORY.md, the notes file and the state file were all written at 15:08:53. The run had sent the hand-off first and then written everything in one go, although project-check section 9 step 7 (v1.3) says records, gate, hand-off, then the hand-off ID. The owner asked to save the lesson and update the notes file at that moment, so an immediate edit could have collided with the run's own write to the same files.
+    - Sending side: write the records and run the gate first, then send the hand-off, then add its ID. A heartbeat with "no change" follows the same order.
+    - Receiving side: grep for the cited section and read the file time. If it is missing, call `get_session` on the run. Still working: report "records not confirmed yet". Finished without the section: report a missing record.
+    - Before editing the notes file, HISTORY.md or the state file, wait until the run's section is on disk (a background wait on the section heading, with a time limit), then re-read and edit.
+    - Related: #3480, #3524 (check a hand-off against live records), #3669 (reconcile a run that is still going).
+    - **Route:** skill project-check (section 9 step 7, section 10); skill scheduled-check (section 3a, receiving session)
